@@ -948,7 +948,7 @@
         </button>
         <button onclick="switchTab('courses')" id="nav-courses" class="nav-btn">
           <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          <span>30讲系统课</span>
+          <span>系统课程</span>
           <span id="badge-courses" class="nav-badge nav-badge-teal">0/30</span>
         </button>
         <button onclick="switchTab('quiz')" id="nav-quiz" class="nav-btn">
@@ -1114,7 +1114,7 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="section-title">第 6 版全 10 章 · 30 讲零基础系统课程</h2>
+              <h2 class="section-title">第 6 版全 10 章 · 零基础系统课程库</h2>
               <p class="section-sub">从完全零基础扫盲一直讲到华为组网、国密等保、综合布线和专业英语。每讲自带配套真题！</p>
             </div>
             <span id="courses-mastery-pill" class="tag tag-sage" style="font-size:0.9rem; padding:0.38rem 0.85rem;">已掌握 0 / 30 讲</span>
@@ -1147,8 +1147,8 @@
             <div class="quiz-mode-bar">
               <button onclick="setQuizMode('all')" id="qmode-all" class="pill-btn">顺序/分章刷题</button>
               <button onclick="setQuizMode('mock')" id="qmode-mock" class="pill-btn pill-teal">75题全真模考</button>
-              <button onclick="setQuizMode('cases')" id="qmode-cases" class="pill-btn pill-amber">下午案例大题 (8套)</button>
-              <button onclick="setQuizMode('import')" id="qmode-import" class="pill-btn">导入外部题库</button>
+              <button onclick="setQuizMode('cases')" id="qmode-cases" class="pill-btn pill-amber">下午案例大题 (<span id="qmode-cases-cnt">8</span>套)</button>
+              <button onclick="setQuizMode('import')" id="qmode-import" class="pill-btn">导入课程包/题库</button>
             </div>
           </div>
 
@@ -1216,12 +1216,36 @@
           <div id="case-detail-stage"></div>
         </div>
 
-        <!-- 4. 自定义导入外部真题库 -->
-        <div id="quiz-import-wrapper" class="hidden">
+        <!-- 4. 导入 JSON 课程包 & 外部真题库 -->
+        <div id="quiz-import-wrapper" class="hidden" style="display:flex; flex-direction:column; gap:1.15rem;">
+          <!-- 新增：导入 JSON 课程包（同时扩充章节、课程讲义、配套真题、下午案例） -->
           <div class="card" style="display:flex; flex-direction:column; gap:1rem;">
             <div>
-              <h3 class="section-title">外部最新真题一键导入（随时扩充您的专属题库）</h3>
-              <p class="section-sub">以后您在网上找到的 2026/2027 最新年份真题，只要按下面简洁格式粘贴进来，就能在本系统的护眼大字界面里刷题、模考和记错题！</p>
+              <h3 class="section-title">📦 导入 JSON 课程包（一键扩充章节、讲义、配套真题与下午案例）</h3>
+              <p class="section-sub">支持选择本地 <span class="mono">.json</span> 文件或直接粘贴 JSON 课程包内容，系统会自动合并去重并动态更新全书讲数与每日计划！</p>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center;">
+              <label class="btn btn-soft-brand" style="cursor:pointer;">
+                📂 选择本地 JSON 课程包文件
+                <input type="file" id="json-pack-file" accept=".json,application/json" style="display:none;" onchange="handleJsonPackFile(event)" />
+              </label>
+              <button onclick="fillJsonPackSample()" class="btn btn-outline">查看/填入 JSON 课程包模板</button>
+              <button onclick="clearCustomCoursePack()" class="btn btn-crimson-soft" style="margin-left:auto;">清空已导入课程包</button>
+            </div>
+
+            <textarea id="json-pack-textarea" class="input-field mono" rows="7" style="font-size:0.84rem;" placeholder='支持粘贴包含 {"chapters":[], "lessons":[], "questions":[], "cases":[]} 的 JSON 课程包...'></textarea>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center;">
+              <button onclick="importJsonCoursePack()" class="btn btn-primary">📦 解析并合并 JSON 课程包</button>
+              <span id="json-pack-status" style="font-weight:700; color:var(--ink-secondary); font-size:0.9rem;"></span>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; gap:1rem;">
+            <div>
+              <h3 class="section-title">✍️ 纯文本真题快速导入（复制粘贴几道散题）</h3>
+              <p class="section-sub">以后在网上看到零散的新年份真题，按下面简洁文本格式粘贴即可导入题库刷题和记错题。</p>
             </div>
 
             <div class="tier-box tier-official">
@@ -1235,12 +1259,12 @@ D. 关闭交换机电源
 解析：VLAN 可以在交换机上逻辑隔离广播域，有效抑制广播风暴。</pre>
             </div>
 
-            <textarea id="import-textarea" class="input-field" rows="8" placeholder="把新题目按上面的格式粘贴到这里..."></textarea>
+            <textarea id="import-textarea" class="input-field" rows="7" placeholder="把新题目按上面的格式粘贴到这里..."></textarea>
 
             <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center;">
               <button onclick="fillImportSample()" class="btn btn-outline">填入 1 道格式示例</button>
-              <button onclick="runCustomImport()" class="btn btn-primary">解析并导入我的题库</button>
-              <button onclick="clearCustomQuestions()" class="btn btn-crimson-soft" style="margin-left:auto;">清空我导入的题目</button>
+              <button onclick="runCustomImport()" class="btn btn-primary">解析并导入纯文本真题</button>
+              <button onclick="clearCustomQuestions()" class="btn btn-crimson-soft" style="margin-left:auto;">清空纯文本导入题</button>
             </div>
 
             <div id="import-status-box" style="font-weight:700; color:var(--ink-secondary); font-size:0.92rem;"></div>
@@ -1393,7 +1417,7 @@ D. 关闭交换机电源
     </button>
     <button onclick="switchTab('courses')" id="mnav-courses" class="mnav-btn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      <span>30讲</span>
+      <span>课程</span>
     </button>
     <button onclick="switchTab('quiz')" id="mnav-quiz" class="mnav-btn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -2565,7 +2589,10 @@ D. 关闭交换机电源
         quizRecords: {},          // { q1: { chosen: 1, correct: true } }
         wrongBook: [],            // ['q2', ...]
         caseDone: [],             // ['c1', ...]
+        customChapters: [],       // JSON 课程包扩展章节
+        customLessons: [],        // JSON 课程包扩展讲义
         customQuestions: [],      // 用户自定义导入的外部真题
+        customCases: [],          // JSON 课程包扩展下午案例
         mockHistory: [],          // [{ date, score, total, passed }]
         checkInDates: [],
         subnetPracticeCount: 0,
@@ -2597,8 +2624,28 @@ D. 关闭交换机电源
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
+    function mergeById(baseArr, extraArr) {
+      const map = new Map();
+      baseArr.forEach(item => map.set(item.id, item));
+      (extraArr || []).forEach(item => { if (item && item.id) map.set(item.id, item); });
+      return Array.from(map.values());
+    }
+
+    function getAllChapters() {
+      return mergeById(CHAPTERS, state.customChapters);
+    }
+
+    function getAllLessons() {
+      const merged = mergeById(LESSONS, state.customLessons);
+      return merged.map((l, idx) => ({ ...l, num: l.num || (idx + 1) })).sort((a, b) => a.num - b.num);
+    }
+
     function getAllQuestions() {
-      return [...BUILTIN_QUIZ_DATA, ...(state.customQuestions || [])];
+      return mergeById(BUILTIN_QUIZ_DATA, state.customQuestions);
+    }
+
+    function getAllCases() {
+      return mergeById(CASE_DATA, state.customCases);
     }
 
     let toastTimer = null;
@@ -2647,12 +2694,17 @@ D. 关闭交换机电源
     }
 
     function updateHeaderStats() {
-      const masteredL = Object.values(state.lessonStatus).filter(v => v === 'mastered').length;
-      const blurryL = Object.values(state.lessonStatus).filter(v => v === 'blurry').length;
+      const allLessons = getAllLessons();
+      const allCases = getAllCases();
+      const masteredL = allLessons.filter(l => state.lessonStatus[l.id] === 'mastered').length;
+      const blurryL = allLessons.filter(l => state.lessonStatus[l.id] === 'blurry').length;
       const reviewTotal = blurryL + state.wrongBook.length;
 
       document.getElementById('header-streak-text').textContent = `累计打卡 ${state.checkInDates.length} 天`;
-      document.getElementById('badge-courses').textContent = `${masteredL}/30`;
+      document.getElementById('badge-courses').textContent = `${masteredL}/${allLessons.length}`;
+
+      const caseCntEl = document.getElementById('qmode-cases-cnt');
+      if (caseCntEl) caseCntEl.textContent = allCases.length;
 
       const bRev = document.getElementById('badge-review');
       bRev.textContent = reviewTotal;
@@ -2672,7 +2724,7 @@ D. 关闭交换机电源
 
     const TAB_TITLES = {
       home: '今日计划',
-      courses: '30讲系统课',
+      courses: '系统课程',
       quiz: '题库与模考',
       review: '复习与错题',
       subnet: '子网计算器',
@@ -2785,7 +2837,7 @@ D. 关闭交换机电源
         showToast('已停止语音朗读');
         return;
       }
-      const l = LESSONS.find(item => item.id === lessonId);
+      const l = getAllLessons().find(item => item.id === lessonId);
       if (!l) return;
       stopSpeech(true);
       speakingLessonId = lessonId;
@@ -2880,7 +2932,7 @@ D. 关闭交换机电源
     function setPace(paceId) {
       state.paceId = paceId;
       const pace = getPace();
-      const maxDays = Math.ceil(LESSONS.length / pace.lessonsPerDay);
+      const maxDays = Math.ceil(getAllLessons().length / pace.lessonsPerDay);
       if (state.currentStudyDay > maxDays) state.currentStudyDay = maxDays;
       saveState();
       renderHome();
@@ -2889,7 +2941,7 @@ D. 关闭交换机电源
 
     function shiftStudyDay(delta) {
       const pace = getPace();
-      const maxDays = Math.ceil(LESSONS.length / pace.lessonsPerDay);
+      const maxDays = Math.ceil(getAllLessons().length / pace.lessonsPerDay);
       const next = Math.max(1, Math.min(maxDays, (state.currentStudyDay || 1) + delta));
       if (next !== state.currentStudyDay) {
         state.currentStudyDay = next;
@@ -2924,9 +2976,10 @@ D. 关闭交换机电源
       else if (fromTab === 'courses') renderCourses();
       else if (fromTab === 'review') renderReview();
 
-      const mastered = Object.values(state.lessonStatus).filter(v => v === 'mastered').length;
+      const allLessons = getAllLessons();
+      const mastered = allLessons.filter(l => state.lessonStatus[l.id] === 'mastered').length;
       showToast(status === 'mastered'
-        ? `太棒了！本讲已标记掌握（全书已掌握 ${mastered} / 30 讲），接着做下面配套真题巩固吧！`
+        ? `太棒了！本讲已标记掌握（全书已掌握 ${mastered} / ${allLessons.length} 讲），接着做下面配套真题巩固吧！`
         : '没关系！已收入【复习与错题 → 模糊课程】，第 2 轮重点再过一遍就熟了！');
     }
 
@@ -2963,75 +3016,81 @@ D. 关闭交换机电源
       document.getElementById('countdown-days').textContent = diffDays;
       document.getElementById('countdown-date-label').textContent = `目标考试：${state.examDate}`;
 
+      const allChapters = getAllChapters();
+      const allLessons = getAllLessons();
+      const allQuestions = getAllQuestions();
+      const allCases = getAllCases();
+      const totalL = allLessons.length;
+
       const pace = getPace();
-      const maxDays = Math.ceil(LESSONS.length / pace.lessonsPerDay);
+      const round1Days = Math.ceil(totalL / pace.lessonsPerDay);
+      const maxDays = Math.max(1, round1Days);
       const dayNum = Math.max(1, Math.min(maxDays, state.currentStudyDay || 1));
       state.currentStudyDay = dayNum;
 
-      const masteredL = Object.values(state.lessonStatus).filter(v => v === 'mastered').length;
+      const masteredL = allLessons.filter(l => state.lessonStatus[l.id] === 'mastered').length;
       const answeredQ = Object.keys(state.quizRecords).length;
-      const totalQ = getAllQuestions().length;
+      const totalQ = allQuestions.length;
       const casesDone = state.caseDone.length;
 
-      // 估算考前能完整过几遍（每轮约需 round1Days 天精学 + 10 天巩固）
-      const daysPerCycle = pace.round1Days + 10;
+      // 动态估算考前能完整过几遍（自动随总讲数调整）
+      const daysPerCycle = round1Days + 10;
       const achievableRounds = diffDays > 0 ? Math.max(1, (diffDays / daysPerCycle)).toFixed(1) : '1.0';
-      const monthsNeeded = ((pace.round1Days * 3) / 30).toFixed(1);
+      const monthsNeeded = ((round1Days * 3) / 30).toFixed(1);
 
-      // 计算当前处于第几轮
       let currentRound = 1;
-      if (masteredL >= 30 && casesDone >= 6) currentRound = 3;
-      else if (masteredL >= 24) currentRound = 2;
+      if (masteredL >= totalL && casesDone >= Math.min(6, allCases.length)) currentRound = 3;
+      else if (masteredL >= Math.floor(totalL * 0.8)) currentRound = 2;
 
       document.getElementById('current-round-badge').textContent =
-        currentRound === 1 ? '当前：第 1 轮 · 精学全书 30 讲' :
+        currentRound === 1 ? `当前：第 1 轮 · 精学全书 ${totalL} 讲` :
         currentRound === 2 ? '当前：第 2 轮 · 错题清零 + 下午案例' :
         '当前：第 3 轮 · 75 题模考冲刺';
 
       document.getElementById('planner-forecast-text').innerHTML =
-        `按「<strong>${pace.name}</strong>」，约 <strong>${pace.round1Days} 天</strong>学完第 1 轮全书，<strong>约 ${monthsNeeded} 个月</strong>扎实过完 3 遍！按您当前距考试 <strong>${diffDays} 天</strong>，考前足足可以完整过约 <strong style="color:var(--sage);">${achievableRounds} 遍</strong>！`;
+        `按「<strong>${pace.name}</strong>」，约 <strong>${round1Days} 天</strong>学完第 1 轮全书（共 ${totalL} 讲），<strong>约 ${monthsNeeded} 个月</strong>扎实过完 3 遍！按您当前距考试 <strong>${diffDays} 天</strong>，考前足足可以完整过约 <strong style="color:var(--sage);">${achievableRounds} 遍</strong>！`;
 
-      // Hero 筹码
       document.getElementById('home-hero-metrics').innerHTML = `
-        <span class="hero-metric-chip">全书进度：${masteredL} / 30 讲</span>
+        <span class="hero-metric-chip">全书进度：${masteredL} / ${totalL} 讲</span>
         <span class="hero-metric-chip">已刷真题：${answeredQ} / ${totalQ} 题</span>
-        <span class="hero-metric-chip">下午案例：${casesDone} / ${CASE_DATA.length} 套</span>
+        <span class="hero-metric-chip">下午案例：${casesDone} / ${allCases.length} 套</span>
         <span class="hero-metric-chip">已完成轮次：${state.completedRounds} 轮</span>
       `;
 
-      // 节奏选择卡
-      document.getElementById('pace-selector-grid').innerHTML = PACE_CONFIGS.map(p => `
+      document.getElementById('pace-selector-grid').innerHTML = PACE_CONFIGS.map(p => {
+        const pDays = Math.ceil(totalL / p.lessonsPerDay);
+        return `
         <button onclick="setPace('${p.id}')" class="pace-card ${p.id === pace.id ? 'active' : ''}">
           <div style="display:flex; justify-content:space-between; align-items:center; width:100%; gap:0.4rem;">
             <strong style="font-size:0.96rem; color:var(--ink-primary);">${p.name}</strong>
             ${p.id === pace.id ? '<span class="tag tag-brand">当前</span>' : ''}
           </div>
-          <div style="font-size:0.84rem; font-weight:800; color:var(--teal);">${p.dailyMinutes} · ${p.totalMonths}</div>
+          <div style="font-size:0.84rem; font-weight:800; color:var(--teal);">${p.dailyMinutes} · ${pDays}天/轮</div>
           <div style="font-size:0.82rem; color:var(--ink-secondary);">${p.desc}</div>
         </button>
-      `).join('');
+      `;
+      }).join('');
 
-      // 三轮总览卡
-      const r1Pct = Math.round((masteredL / LESSONS.length) * 100);
-      const r2Pct = Math.round(((casesDone / CASE_DATA.length) * 0.6 + (Math.max(0, 1 - state.wrongBook.length / 20)) * 0.4) * 100);
+      const r1Pct = totalL ? Math.round((masteredL / totalL) * 100) : 0;
+      const r2Pct = Math.round(((casesDone / Math.max(1, allCases.length)) * 0.6 + (Math.max(0, 1 - state.wrongBook.length / 20)) * 0.4) * 100);
       const r3Passed = (state.mockHistory || []).some(m => m.passed);
-      const r3Pct = r3Passed ? 100 : Math.min(90, Math.round((answeredQ / 75) * 100));
+      const r3Pct = r3Passed ? 100 : Math.min(90, Math.round((answeredQ / Math.max(1, totalQ)) * 100));
 
       document.getElementById('rounds-overview-grid').innerHTML = `
         <div class="round-box ${currentRound === 1 ? 'is-current' : (r1Pct === 100 ? 'is-done' : '')}">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <strong style="color:var(--brand);">第 1 轮：精学全书</strong>
-            <span class="tag tag-brand">${masteredL}/30讲</span>
+            <span class="tag tag-brand">${masteredL}/${totalL}讲</span>
           </div>
-          <div style="font-size:0.83rem; color:var(--ink-secondary);">按天学完 10 大章 30 讲，每讲立刻做对应随堂真题，建立完整知识树。</div>
+          <div style="font-size:0.83rem; color:var(--ink-secondary);">按天学完 10 大章共 ${totalL} 讲，每讲立刻做对应随堂真题，建立完整知识树。</div>
           <div class="progress-track" style="height:0.62rem;"><div class="progress-fill progress-fill-brand" style="width:${r1Pct}%;"></div></div>
         </div>
         <div class="round-box ${currentRound === 2 ? 'is-current' : ''}">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <strong style="color:var(--amber);">第 2 轮：案例 + 补漏</strong>
-            <span class="tag tag-amber">案例 ${casesDone}/8</span>
+            <span class="tag tag-amber">案例 ${casesDone}/${allCases.length}</span>
           </div>
-          <div style="font-size:0.83rem; color:var(--ink-secondary);">清空【模糊课程】和【错题本】，攻克 8 套下午华为案例大题与子网计算。</div>
+          <div style="font-size:0.83rem; color:var(--ink-secondary);">清空【模糊课程】和【错题本】，攻克 ${allCases.length} 套下午华为案例大题与子网计算。</div>
           <div class="progress-track" style="height:0.62rem;"><div class="progress-fill progress-fill-amber" style="width:${r2Pct}%;"></div></div>
         </div>
         <div class="round-box ${currentRound === 3 ? 'is-current' : (r3Passed ? 'is-done' : '')}">
@@ -3039,16 +3098,15 @@ D. 关闭交换机电源
             <strong style="color:var(--sage);">第 3 轮：模考冲刺</strong>
             <span class="tag tag-sage">${r3Passed ? '模考已过线' : '冲 45+ 分'}</span>
           </div>
-          <div style="font-size:0.83rem; color:var(--ink-secondary);">限时刷 75 题全真模考稳定过 45 分，考前速背 30 句总口诀稳稳上岸！</div>
+          <div style="font-size:0.83rem; color:var(--ink-secondary);">限时刷 75 题全真模考稳定过 45 分，考前速背全书总口诀稳稳上岸！</div>
           <div class="progress-track" style="height:0.62rem;"><div class="progress-fill" style="width:${r3Pct}%;"></div></div>
         </div>
       `;
 
-      // 计算今天安排的具体课程（精准对应今日天次）
       const startIdx = (dayNum - 1) * pace.lessonsPerDay;
-      const todayLessons = LESSONS.slice(startIdx, startIdx + pace.lessonsPerDay);
+      const todayLessons = allLessons.slice(startIdx, startIdx + pace.lessonsPerDay);
       const todayLessonIds = todayLessons.map(l => l.id);
-      const todayQuizzes = BUILTIN_QUIZ_DATA.filter(q => todayLessonIds.includes(q.lessonId));
+      const todayQuizzes = allQuestions.filter(q => todayLessonIds.includes(q.lessonId));
 
       document.getElementById('today-plan-heading').textContent = `今日学习计划 · 第 ${dayNum} 天（共 ${maxDays} 天完成第 1 轮）`;
       document.getElementById('today-plan-sub').textContent =
@@ -3056,7 +3114,6 @@ D. 关闭交换机电源
       document.getElementById('btn-prev-day').disabled = dayNum <= 1;
       document.getElementById('btn-next-day').disabled = dayNum >= maxDays;
 
-      // 计算今日完成度（课程标记过状态 + 配套真题已作答）
       const lDoneCnt = todayLessons.filter(l => !!state.lessonStatus[l.id]).length;
       const qDoneCnt = todayQuizzes.filter(q => !!state.quizRecords[q.id]).length;
       const qRightCnt = todayQuizzes.filter(q => state.quizRecords[q.id] && state.quizRecords[q.id].correct).length;
@@ -3080,22 +3137,22 @@ D. 关闭交换机电源
       } else {
         tipEl.textContent = `第 ${dayNum} 天还差 ${totalItems - doneItems} 项，按顺序看完课程、做完下方配套题就收工！`;
         heroTitle.textContent = masteredL > 0
-          ? `您已掌握 ${masteredL} / 30 讲！按每天计划走，考前稳过 ${achievableRounds} 遍。`
+          ? `您已掌握 ${masteredL} / ${totalL} 讲！按每天计划走，考前稳过 ${achievableRounds} 遍。`
           : '零基础别怕！跟着每天 1 讲 + 对应习题，3 个月稳步通关！';
       }
 
-      // 渲染步骤 1：今日精学课程（5段式彻底讲透 + 语音听课！）
+      // 渲染步骤 1：今日精学课程
       document.getElementById('home-today-lessons').innerHTML = todayLessons.map(l => {
-        const ch = CHAPTERS.find(c => c.id === l.chapter);
+        const ch = allChapters.find(c => c.id === l.chapter) || { short: '扩展课' };
         const st = state.lessonStatus[l.id];
         const isSpk = speakingLessonId === l.id;
         return `
           <article class="lesson-card ${st === 'mastered' ? 'is-mastered' : (st === 'blurry' ? 'is-blurry' : '')}">
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
               <div style="display:flex; flex-wrap:wrap; gap:0.42rem;">
-                <span class="tag tag-brand">第 ${l.num} 讲 / 共 30 讲</span>
+                <span class="tag tag-brand">第 ${l.num} 讲 / 共 ${totalL} 讲</span>
                 <span class="tag tag-paper">${ch.short}</span>
-                <span class="tag tag-teal">约 ${l.duration}</span>
+                <span class="tag tag-teal">约 ${l.duration || '12分钟'}</span>
               </div>
               <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.42rem;">
                 <button onclick="toggleSpeakLesson('${l.id}')" class="speak-btn ${isSpk ? 'speaking' : ''}">${isSpk ? '⏹ 停止朗读' : '🔊 语音听本讲'}</button>
@@ -3114,11 +3171,11 @@ D. 关闭交换机电源
         `;
       }).join('');
 
-      // 渲染步骤 2：今日所学配套真题（直接原地作答 + 一步步白话解析！）
+      // 渲染步骤 2：今日所学配套真题
       const letters = ['A', 'B', 'C', 'D'];
-      document.getElementById('home-today-matching-quizzes').innerHTML = todayQuizzes.map((q, qIdx) => {
+      document.getElementById('home-today-matching-quizzes').innerHTML = todayQuizzes.length ? todayQuizzes.map((q, qIdx) => {
         const rec = state.quizRecords[q.id];
-        const lObj = LESSONS.find(l => l.id === q.lessonId);
+        const lObj = allLessons.find(l => l.id === q.lessonId) || { num: '?' };
         return `
           <div class="inline-quiz-card ${rec ? (rec.correct ? 'answered-ok' : 'answered-err') : ''}">
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.45rem;">
@@ -3156,12 +3213,12 @@ D. 关闭交换机电源
             ` : ''}
           </div>
         `;
-      }).join('');
+      }).join('') : '<div class="tier-box tier-official">本讲暂未绑定专属题，可在【题库与模考】自由刷题或通过 JSON 课程包补充配套题。</div>';
 
-      // 渲染步骤 3：温故知新（昨日旧课或模糊课口诀快览）
+      // 渲染步骤 3：温故知新
       const reviewWrap = document.getElementById('home-spaced-review-wrap');
-      const blurryLessons = LESSONS.filter(l => state.lessonStatus[l.id] === 'blurry' && !todayLessonIds.includes(l.id));
-      const prevLesson = startIdx > 0 ? LESSONS[startIdx - 1] : null;
+      const blurryLessons = allLessons.filter(l => state.lessonStatus[l.id] === 'blurry' && !todayLessonIds.includes(l.id));
+      const prevLesson = startIdx > 0 ? allLessons[startIdx - 1] : null;
       const reviewTarget = blurryLessons[0] || prevLesson;
 
       if (!reviewTarget) {
@@ -3215,33 +3272,35 @@ D. 关闭交换机电源
     }
 
     function renderCourses() {
-      const mastered = Object.values(state.lessonStatus).filter(v => v === 'mastered').length;
-      document.getElementById('courses-mastery-pill').textContent = `已掌握 ${mastered} / ${LESSONS.length} 讲`;
+      const allChapters = getAllChapters();
+      const allLessons = getAllLessons();
+      const allQuestions = getAllQuestions();
+      const mastered = allLessons.filter(l => state.lessonStatus[l.id] === 'mastered').length;
+      document.getElementById('courses-mastery-pill').textContent = `已掌握 ${mastered} / ${allLessons.length} 讲`;
 
-      const pills = [{ id: 'all', label: `全部 30 讲` }, ...CHAPTERS.map(c => ({ id: c.id, label: c.short }))];
+      const pills = [{ id: 'all', label: `全部 ${allLessons.length} 讲` }, ...allChapters.map(c => ({ id: c.id, label: c.short }))];
       document.getElementById('chapter-filter-pills').innerHTML = pills.map(p => `
         <button onclick="setChapterFilter('${p.id}')" class="pill-btn ${activeChapterFilter === p.id ? 'active' : ''}" style="min-height:2.2rem; padding:0.32rem 0.75rem; font-size:0.83rem;">${p.label}</button>
       `).join('');
 
-      let list = LESSONS;
+      let list = allLessons;
       if (activeChapterFilter !== 'all') list = list.filter(l => l.chapter === activeChapterFilter);
       if (courseSearchText) {
-        list = list.filter(l => (l.title + l.official + l.plain + l.example + l.pitfall + l.mnemonic).toLowerCase().includes(courseSearchText));
+        list = list.filter(l => (l.title + (l.official || '') + (l.plain || '') + (l.example || '') + (l.pitfall || '') + (l.mnemonic || '')).toLowerCase().includes(courseSearchText));
       }
 
       const box = document.getElementById('courses-list');
       if (list.length === 0) {
-        box.innerHTML = `<div class="card" style="text-align:center; padding:2.2rem;"><h3>没有找到匹配的课程</h3><button onclick="clearCourseSearch(); setChapterFilter('all');" class="btn btn-primary" style="margin-top:0.8rem;">查看全部 30 讲</button></div>`;
+        box.innerHTML = `<div class="card" style="text-align:center; padding:2.2rem;"><h3>没有找到匹配的课程</h3><button onclick="clearCourseSearch(); setChapterFilter('all');" class="btn btn-primary" style="margin-top:0.8rem;">查看全部 ${allLessons.length} 讲</button></div>`;
         return;
       }
 
-      // 查看单章或搜索时默认全展开；浏览全部 30 讲时支持按需展开，手机翻目录超清爽！
       const forceExpandAll = activeChapterFilter !== 'all' || !!courseSearchText;
 
       box.innerHTML = list.map(l => {
-        const ch = CHAPTERS.find(c => c.id === l.chapter);
+        const ch = allChapters.find(c => c.id === l.chapter) || { short: '扩展课' };
         const st = state.lessonStatus[l.id];
-        const qCount = BUILTIN_QUIZ_DATA.filter(q => q.lessonId === l.id).length;
+        const qCount = allQuestions.filter(q => q.lessonId === l.id).length;
         const isOpen = forceExpandAll || expandedCourseIds.has(l.id);
         const isSpk = speakingLessonId === l.id;
 
@@ -3507,7 +3566,7 @@ D. 关闭交换机电源
 
     function answerCaseQuestion(caseId, qIdx, optIdx) {
       caseAnswers[`${caseId}_${qIdx}`] = optIdx;
-      const c = CASE_DATA.find(item => item.id === caseId);
+      const c = getAllCases().find(item => item.id === caseId);
       const ok = c && c.questions[qIdx].answer === optIdx;
       if (c && c.questions.every((_, i) => caseAnswers[`${caseId}_${i}`] !== undefined)) {
         if (!state.caseDone.includes(caseId)) {
@@ -3522,13 +3581,14 @@ D. 关闭交换机电源
     }
 
     function renderCases() {
-      document.getElementById('case-selector-pills').innerHTML = CASE_DATA.map(c => `
+      const allCases = getAllCases();
+      document.getElementById('case-selector-pills').innerHTML = allCases.map(c => `
         <button onclick="selectCase('${c.id}')" class="pill-btn ${activeCaseId === c.id ? 'active' : ''}" style="min-height:2.25rem; font-size:0.84rem;">
           ${state.caseDone.includes(c.id) ? '✓ ' : ''}${c.tag}
         </button>
       `).join('');
 
-      const c = CASE_DATA.find(item => item.id === activeCaseId) || CASE_DATA[0];
+      const c = allCases.find(item => item.id === activeCaseId) || allCases[0];
       const letters = ['A', 'B', 'C'];
       document.getElementById('case-detail-stage').innerHTML = `
         <div class="card" style="display:flex; flex-direction:column; gap:1rem;">
@@ -3570,6 +3630,105 @@ D. 关闭交换机电源
           </div>
         </div>
       `;
+    }
+
+    // --- JSON 课程包一键导入（支持同时扩充章节/讲义/真题/案例，按 id 自动合并去重） ---
+    function fillJsonPackSample() {
+      const sample = {
+        lessons: [
+          {
+            id: 'L31',
+            num: 31,
+            chapter: 'ch2',
+            duration: '12分钟',
+            title: '【示例扩展课】光纤通信损耗与色散基础',
+            official: '光纤传输损伤主要包括衰减（损耗）和色散（模式色散、色度色散），单模光纤无模式色散。',
+            plain: '光在玻璃丝里跑太远会变暗（衰减），不同角度弹射的光跑得有快有慢会撞糊成一团（色散）。单模光纤只让一道光走直线，所以不会前后撞糊！',
+            example: '真题常问：为什么单模光纤比多模光纤传输距离远得多？答：因为单模光纤只传一种模式的光，不存在模式色散！',
+            pitfall: '别把衰减和色散混为一谈：衰减是信号变弱，色散是脉冲展宽失真。',
+            mnemonic: '多模有模式色散跑不远，单模只走直线跑长途！'
+          }
+        ],
+        questions: [
+          {
+            id: 'q76',
+            lessonId: 'L31',
+            chapter: 'ch2',
+            title: '单模光纤相比多模光纤传输距离更远、带宽更大，主要因为单模光纤消除了哪种失真？',
+            options: ['模式色散', '电压波动', '电磁感应', '雷击干扰'],
+            answer: 0,
+            steps: ['多模光纤多道光反弹路径长短不同导致“模式色散”；单模光纤只沿轴线走一道光，彻底消除了模式色散！选 A！']
+          }
+        ]
+      };
+      document.getElementById('json-pack-textarea').value = JSON.stringify(sample, null, 2);
+      showToast('已填入标准 JSON 课程包模板，点“解析并合并”即可测试效果！');
+    }
+
+    function handleJsonPackFile(evt) {
+      const file = evt.target.files && evt.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById('json-pack-textarea').value = e.target.result || '';
+        importJsonCoursePack();
+      };
+      reader.readAsText(file, 'utf-8');
+      evt.target.value = '';
+    }
+
+    function importJsonCoursePack() {
+      const raw = (document.getElementById('json-pack-textarea').value || '').trim();
+      const stEl = document.getElementById('json-pack-status');
+      if (!raw) { showToast('请先选择 .json 文件或粘贴 JSON 课程包内容'); return; }
+      try {
+        const pack = JSON.parse(raw);
+        let addCh = 0, addL = 0, addQ = 0, addC = 0;
+        if (Array.isArray(pack.chapters) && pack.chapters.length) {
+          state.customChapters = mergeById(state.customChapters || [], pack.chapters);
+          addCh = pack.chapters.length;
+        }
+        if (Array.isArray(pack.lessons) && pack.lessons.length) {
+          state.customLessons = mergeById(state.customLessons || [], pack.lessons);
+          addL = pack.lessons.length;
+        }
+        if (Array.isArray(pack.questions) && pack.questions.length) {
+          state.customQuestions = mergeById(state.customQuestions || [], pack.questions);
+          addQ = pack.questions.length;
+        }
+        if (Array.isArray(pack.cases) && pack.cases.length) {
+          state.customCases = mergeById(state.customCases || [], pack.cases);
+          addC = pack.cases.length;
+        }
+        if (addCh + addL + addQ + addC === 0) {
+          stEl.textContent = '未在 JSON 中找到 chapters / lessons / questions / cases 数组，请先点模板查看格式。';
+          return;
+        }
+        saveState();
+        updateHeaderStats();
+        document.getElementById('json-pack-textarea').value = '';
+        stEl.textContent = `✓ 导入成功！本次合并：${addL} 讲课程、${addQ} 道真题、${addC} 套案例（现共有 ${getAllLessons().length} 讲 / ${getAllQuestions().length} 题 / ${getAllCases().length} 套案例）！`;
+        showToast(`课程包导入成功！全书已自动扩充至 ${getAllLessons().length} 讲！`);
+      } catch (e) {
+        stEl.textContent = 'JSON 格式解析失败：' + e.message;
+        showToast('JSON 格式有误，请检查括号或引号');
+      }
+    }
+
+    function clearCustomCoursePack() {
+      const cntL = (state.customLessons || []).length;
+      const cntC = (state.customCases || []).length;
+      const cntCh = (state.customChapters || []).length;
+      if (cntL + cntC + cntCh === 0) { showToast('目前没有导入过 JSON 课程包'); return; }
+      if (window.confirm(`确定清空通过 JSON 课程包导入的 ${cntL} 讲扩展课与 ${cntC} 套扩展案例吗？内置内容不受影响。`)) {
+        state.customChapters = [];
+        state.customLessons = [];
+        state.customCases = [];
+        saveState();
+        updateHeaderStats();
+        document.getElementById('json-pack-status').textContent = '已清空导入的扩展课程包。';
+        showToast('已恢复为默认内置课程');
+      }
     }
 
     // --- 自定义外部真题导入 ---
@@ -3649,19 +3808,23 @@ D. 关闭交换机电源
       if (quizMode === 'mock') { renderMockExam(); return; }
       if (quizMode === 'cases') { renderCases(); return; }
       if (quizMode === 'import') {
-        document.getElementById('import-status-box').textContent = `当前已导入外部真题：${(state.customQuestions || []).length} 道（加上内置 75 道，共 ${getAllQuestions().length} 道）。`;
+        document.getElementById('import-status-box').textContent = `当前题库共 ${getAllQuestions().length} 道（内置 ${BUILTIN_QUIZ_DATA.length} 道 + 扩展 ${(state.customQuestions || []).length} 道）。`;
+        const jsEl = document.getElementById('json-pack-status');
+        if (jsEl) jsEl.textContent = `当前全书共 ${getAllLessons().length} 讲课程 · ${getAllQuestions().length} 道真题 · ${getAllCases().length} 套案例。`;
         return;
       }
 
+      const allChapters = getAllChapters();
+      const allLessons = getAllLessons();
       // 分章筛选栏
       const btns = [
         { id: 'all', label: `全部 (${getAllQuestions().length})` },
-        ...CHAPTERS.map(c => ({ id: c.id, label: c.short })),
+        ...allChapters.map(c => ({ id: c.id, label: c.short })),
         ...((state.customQuestions || []).length ? [{ id: 'custom', label: `我导入的 (${state.customQuestions.length})` }] : [])
       ];
       let extraTag = '';
       if (quizChapterFilter.startsWith('lesson:')) {
-        const lObj = LESSONS.find(l => l.id === quizChapterFilter.slice(7));
+        const lObj = allLessons.find(l => l.id === quizChapterFilter.slice(7));
         if (lObj) extraTag = `<span class="tag tag-teal">当前仅练：第 ${lObj.num} 讲配套题</span>`;
       }
       document.getElementById('quiz-chapter-filter-row').innerHTML =
@@ -3680,8 +3843,8 @@ D. 关闭交换机电源
 
       const q = list[quizIndex];
       const rec = state.quizRecords[q.id];
-      const ch = CHAPTERS.find(c => c.id === q.chapter);
-      const lObj = LESSONS.find(l => l.id === q.lessonId);
+      const ch = allChapters.find(c => c.id === q.chapter);
+      const lObj = allLessons.find(l => l.id === q.lessonId);
       const letters = ['A', 'B', 'C', 'D'];
       const pct = Math.round(((quizIndex + 1) / list.length) * 100);
 
@@ -3827,7 +3990,7 @@ D. 关闭交换机电源
       }
 
       if (reviewSubTab === 'blurry') {
-        const list = LESSONS.filter(l => state.lessonStatus[l.id] === 'blurry');
+        const list = getAllLessons().filter(l => state.lessonStatus[l.id] === 'blurry');
         if (list.length === 0) {
           stage.innerHTML = `<div class="card" style="text-align:center; padding:2.4rem;"><h3>🎉 目前没有标记为“有点模糊”的课程！</h3><p style="color:var(--ink-secondary); margin-top:0.4rem;">学习 30 讲时遇到记不牢的点，随时点“有点模糊”就会自动归集到这里。</p></div>`;
           return;
@@ -3851,12 +4014,13 @@ D. 关闭交换机电源
         return;
       }
 
-      // 考前 30 句总口诀
+      // 考前全书总口诀
+      const allLessons = getAllLessons();
       stage.innerHTML = `
         <div class="card">
-          <h3 class="section-title" style="margin-bottom:0.85rem;">考前必背 · 全书 30 句大白话总口诀（考前 1 周天天看一遍）</h3>
+          <h3 class="section-title" style="margin-bottom:0.85rem;">考前必背 · 全书 ${allLessons.length} 句大白话总口诀（考前 1 周天天看一遍）</h3>
           <div style="display:flex; flex-direction:column; gap:0.65rem;">
-            ${LESSONS.map(l => `
+            ${allLessons.map(l => `
               <div style="padding:0.85rem 1.05rem; border-radius:13px; background:#FEF6E4; border:1.5px solid #EFC985;">
                 <div style="font-size:0.86rem; font-weight:800; color:var(--brand); margin-bottom:0.2rem;">第 ${l.num} 讲 · ${l.title}</div>
                 <div class="tier-mnemonic-text">${l.mnemonic}</div>
@@ -4161,7 +4325,11 @@ D. 关闭交换机电源
     }
 
     function renderStats() {
-      const masteredL = Object.values(state.lessonStatus).filter(v => v === 'mastered').length;
+      const allChapters = getAllChapters();
+      const allLessons = getAllLessons();
+      const allCases = getAllCases();
+      const totalL = allLessons.length;
+      const masteredL = allLessons.filter(l => state.lessonStatus[l.id] === 'mastered').length;
       const answeredQ = Object.keys(state.quizRecords).length;
       const correctQ = Object.values(state.quizRecords).filter(r => r.correct).length;
       const accuracy = answeredQ > 0 ? Math.round((correctQ / answeredQ) * 100) : 0;
@@ -4169,16 +4337,16 @@ D. 关闭交换机电源
       document.getElementById('btn-manual-checkin').textContent = state.checkInDates.includes(getTodayStr()) ? '✓ 今日已打卡' : '点击今日打卡';
 
       document.getElementById('stats-kpi-grid').innerHTML = `
-        <div class="kpi-card accent-brand"><div class="kpi-title">全书 30 讲进度</div><div class="kpi-value" style="font-size:1.68rem; color:var(--brand);">${masteredL} <span style="font-size:0.9rem;">/ 30 讲</span></div><div class="kpi-desc">已完整过 ${state.completedRounds} 轮 · 打卡 ${checkDays} 天</div></div>
+        <div class="kpi-card accent-brand"><div class="kpi-title">全书 ${totalL} 讲进度</div><div class="kpi-value" style="font-size:1.68rem; color:var(--brand);">${masteredL} <span style="font-size:0.9rem;">/ ${totalL} 讲</span></div><div class="kpi-desc">已完整过 ${state.completedRounds} 轮 · 打卡 ${checkDays} 天</div></div>
         <div class="kpi-card accent-sage"><div class="kpi-title">真题刷题正确率</div><div class="kpi-value" style="font-size:1.68rem; color:var(--sage);">${accuracy}%</div><div class="kpi-desc">已刷 ${answeredQ} / ${getAllQuestions().length} 题</div></div>
-        <div class="kpi-card accent-amber"><div class="kpi-title">下午案例大题</div><div class="kpi-value" style="font-size:1.68rem; color:var(--amber);">${state.caseDone.length} <span style="font-size:0.9rem;">/ ${CASE_DATA.length} 套</span></div><div class="kpi-desc">华为实战配置大题</div></div>
+        <div class="kpi-card accent-amber"><div class="kpi-title">下午案例大题</div><div class="kpi-value" style="font-size:1.68rem; color:var(--amber);">${state.caseDone.length} <span style="font-size:0.9rem;">/ ${allCases.length} 套</span></div><div class="kpi-desc">华为实战配置大题</div></div>
         <div class="kpi-card accent-purple"><div class="kpi-title">75题模考最高分</div><div class="kpi-value" style="font-size:1.68rem; color:var(--purple);">${(state.mockHistory || []).length ? Math.max(...state.mockHistory.map(m => m.score)) + ' 分' : '未测'}</div><div class="kpi-desc">及格线 45 分（已测 ${(state.mockHistory || []).length} 次）</div></div>
       `;
 
-      document.getElementById('stats-chapter-bars').innerHTML = CHAPTERS.map(ch => {
-        const ls = LESSONS.filter(l => l.chapter === ch.id);
+      document.getElementById('stats-chapter-bars').innerHTML = allChapters.map(ch => {
+        const ls = allLessons.filter(l => l.chapter === ch.id);
         const done = ls.filter(l => state.lessonStatus[l.id] === 'mastered').length;
-        const pct = Math.round((done / ls.length) * 100);
+        const pct = ls.length ? Math.round((done / ls.length) * 100) : 0;
         return `
           <div>
             <div style="display:flex; justify-content:space-between; margin-bottom:0.3rem; font-weight:800; font-size:0.92rem;">
@@ -4190,10 +4358,11 @@ D. 关闭交换机电源
       }).join('');
 
       const mockPassed = (state.mockHistory || []).some(m => m.passed);
+      const ch1Lessons = allLessons.filter(l => l.chapter === 'ch1');
       const badges = [
-        { mark: '芽', title: '扫盲启航', desc: '掌握第 1 章零基础扫盲 3 讲', unlocked: LESSONS.filter(l => l.chapter === 'ch1').every(l => state.lessonStatus[l.id] === 'mastered') },
-        { mark: '半', title: '稳步过半', desc: '掌握全书 15 讲以上内容', unlocked: masteredL >= 15 },
-        { mark: '书', title: '第1轮通关', desc: '学完全书全部 30 讲', unlocked: masteredL >= 30 },
+        { mark: '芽', title: '扫盲启航', desc: '掌握第 1 章全部入门课程', unlocked: ch1Lessons.length > 0 && ch1Lessons.every(l => state.lessonStatus[l.id] === 'mastered') },
+        { mark: '半', title: '稳步过半', desc: `掌握全书一半以上内容（${Math.ceil(totalL / 2)} 讲）`, unlocked: masteredL >= Math.ceil(totalL / 2) },
+        { mark: '书', title: '第1轮通关', desc: `学完全书全部 ${totalL} 讲`, unlocked: masteredL >= totalL },
         { mark: '案', title: '华为案例通', desc: '完成至少 4 套下午案例大题', unlocked: state.caseDone.length >= 4 },
         { mark: '考', title: '模考过线', desc: '75 题全真模拟考达到 45 分及格线', unlocked: mockPassed },
         { mark: '冠', title: '三轮稳拿证', desc: '累计完成 2 轮以上系统复习', unlocked: state.completedRounds >= 2 }
