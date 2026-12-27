@@ -1470,7 +1470,7 @@ D. 关闭交换机电源
       },
       {
         "id": "ch6",
-        "name": "第6章 网络安全（含国密与等保2.0）",
+        "name": "第6章 网络安全（第6版完整精讲 · 含国密与等保2.0）",
         "short": "第6章 网络安全"
       },
       {
@@ -1947,42 +1947,104 @@ D. 关闭交换机电源
         "id": "L21",
         "num": 37,
         "chapter": "ch6",
-        "duration": "14分钟",
-        "title": "加密体制、数字签名、PKI 证书与国密 SM2/3/4/9",
-        "official": "对称加密（AES、DES、SM4）加解密用同一把密钥，速度快；非对称（RSA、ECC、SM2）分公钥与私钥。保密加密用“接收方公钥”；数字签名用“发送方私钥签名、发送方公钥验签”（防篡改、防抵赖）。哈希摘要（MD5、SHA-256、SM3）验证完整性。CA 机构用 CA 私钥签发数字证书确认身份。国密：SM2 非对称、SM3 哈希(256位)、SM4 对称(128位)、SM9 标识免证书。",
-        "plain": "这一讲很多新手容易把“公钥、私钥、加密、签名”绕晕！咱们拿“老张给老李寄重要合同”演一遍，保证 100% 彻底搞懂：<br/>• <strong>场景一：怕半路被人偷看（保密加密）</strong>——老李把自己打开的“公开挂锁（老李公钥）”寄给大家。老张把合同放进箱子，用<strong>老李的公钥</strong>锁上！寄过去后，全天下只有老李手里有配对钥匙（<strong>老李的私钥</strong>）能打开看！<br/>• <strong>场景二：怕老张事后赖账说“不是我发的”（数字签名）</strong>——全天下只有老张自己手里有私人印章（<strong>老张的私钥</strong>）。老张用<strong>自己的私钥</strong>在合同摘要上盖戳！老李收到后，拿公开的“老张印章样板（老张公钥）”一比对，完全吻合，老张绝对赖不掉！<br/>• <strong>场景三：怎么知道公钥真是老张的，不是骗子冒充的？</strong>——去公安局（<strong>CA 认证中心</strong>）办张盖了钢印的身份证，就叫<strong>数字证书</strong>！",
-        "example": "<strong>2025/2026 必考国密算法对照表（送分题！）：</strong><br/>• <strong>SM2</strong> = 国产非对称加密/签名（替代国外 RSA）<br/>• <strong>SM3</strong> = 国产哈希/摘要算法，输出 256 位（替代 MD5 / SHA-1）<br/>• <strong>SM4</strong> = 国产对称分组加密，密钥 128 位（替代 AES / DES）<br/>• <strong>SM9</strong> = 免数字证书的标识密码（直接用手机号/邮箱当公钥）",
-        "pitfall": "千万别记反！<strong>加密防偷看 → 用“对方公钥”</strong>；<strong>签名防抵赖 → 用“自己私钥”</strong>；<strong>CA 签发数字证书 → 用“CA 的私钥”</strong>！",
-        "mnemonic": "加密用对方公钥，签名用自己私钥，CA私钥发证书；国密：SM2非对称、SM3哈希256、SM4对称128！"
+        "duration": "24分钟",
+        "title": "第6章第1讲：信息安全 CIA 三要素、对称/非对称/哈希算法、数字签名与数字信封",
+        "diagramSvg": "<svg viewBox=\"0 0 740 182\" width=\"740\" height=\"182\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"14\" width=\"352\" height=\"154\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><text x=\"186\" y=\"38\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">① 加密保密（防别人偷看 → 机密性）</text><rect x=\"28\" y=\"52\" width=\"136\" height=\"46\" rx=\"8\" fill=\"#FFF\" stroke=\"#1D4A7A\" stroke-width=\"1.6\"/><text x=\"96\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#14365C\">发送方 A 加密</text><text x=\"96\" y=\"90\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#B42318\">用【接收方B的公钥】</text><line x1=\"164\" y1=\"75\" x2=\"206\" y2=\"75\" stroke=\"#1D4A7A\" stroke-width=\"2.5\"/><rect x=\"206\" y=\"52\" width=\"138\" height=\"46\" rx=\"8\" fill=\"#FFF\" stroke=\"#186A42\" stroke-width=\"1.6\"/><text x=\"275\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#115232\">接收方 B 解密</text><text x=\"275\" y=\"90\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#186A42\">用【接收方B的私钥】</text><text x=\"186\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">谁都能用 B 公钥锁箱，唯有 B 自己私钥能开！</text><text x=\"186\" y=\"150\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1D4A7A\">口诀：保密用收公加密、收私解密！</text><rect x=\"378\" y=\"14\" width=\"352\" height=\"154\" rx=\"12\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2\"/><text x=\"554\" y=\"38\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#7D3B06\">② 数字签名（防篡改+防抵赖 → 抗抵赖）</text><rect x=\"396\" y=\"52\" width=\"136\" height=\"46\" rx=\"8\" fill=\"#FFF\" stroke=\"#A6510A\" stroke-width=\"1.6\"/><text x=\"464\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7D3B06\">发送方 A 签名</text><text x=\"464\" y=\"90\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#B42318\">用【发送方A的私钥】</text><line x1=\"532\" y1=\"75\" x2=\"574\" y2=\"75\" stroke=\"#A6510A\" stroke-width=\"2.5\"/><rect x=\"574\" y=\"52\" width=\"138\" height=\"46\" rx=\"8\" fill=\"#FFF\" stroke=\"#186A42\" stroke-width=\"1.6\"/><text x=\"643\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#115232\">接收方 B 验签</text><text x=\"643\" y=\"90\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#186A42\">用【发送方A的公钥】</text><text x=\"554\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">唯有 A 私钥能盖此章，谁用 A 公钥都能验真！</text><text x=\"554\" y=\"150\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#A6510A\">口诀：签名用发私盖章、发公验真！</text></svg>",
+        "official": "<strong>【一、信息安全五大核心属性（CIA 铁三角必背！）】</strong><br/>1. <strong>机密性（Confidentiality）</strong>：防止未授权者偷看（靠<strong>加密</strong>保障）；<br/>2. <strong>完整性（Integrity）</strong>：防止数据在传输或存储中被篡改、删改（靠<strong>哈希摘要 / MAC / 数字签名</strong>保障）；<br/>3. <strong>可用性（Availability）</strong>：确保授权用户在需要时能正常访问服务不被瘫痪（防 DDoS、靠双机热备/备份保障）；<br/>4. <strong>可控性</strong>与<strong>不可否认性（抗抵赖，靠数字签名保障！）</strong>。<br/><br/><strong>【二、现代密码学三大支柱算法全对比（上午年年必考 2~3 分！）】</strong><br/>1. <strong>对称加密（单钥加密：加解密用同一把密钥）</strong>：<br/>• <strong>特点</strong>：<strong>加解密速度极快</strong>，适合加密海量文件正文；缺点是<strong>密钥分发与管理困难</strong>（n 人两两通信需 n(n-1)/2 把密钥），且无法提供不可否认性。<br/>• <strong>代表算法</strong>：<strong>DES</strong>（密钥仅 56 位，已暴力破解淘汰）、<strong>3DES</strong>、<strong>AES（128/192/256 位，国际主流！）</strong>、RC4、IDEA、<strong>国密 SM4</strong>。<br/>2. <strong>非对称加密（公钥密码：成对的公钥 Public Key + 私钥 Private Key）</strong>：<br/>• <strong>特点</strong>：公钥全网公开、私钥绝对保密；用其中一把锁上，必须用配对的另一把才能解开！<strong>彻底解决密钥分发难题并支持数字签名</strong>；缺点是<strong>计算极慢</strong>（比对称慢几百上千倍，绝不直接加密大电影！）。<br/>• <strong>代表算法</strong>：<strong>RSA</strong>（基于大整数素因子分解难题）、<strong>ECC（椭圆曲线，密钥短强度极高）</strong>、<strong>Diffie-Hellman（DH，专门用于安全密钥交换）</strong>、ElGamal、<strong>国密 SM2</strong>。<br/>3. <strong>单向散列/哈希摘要算法（Hash，无密钥、不可逆！）</strong>：<br/>• <strong>特点</strong>：把任意长度文件压成固定长度的“数字指纹”，<strong>单向不可逆（不能从指纹还原原文）</strong>、具备强<strong>雪崩效应</strong>（改原文一个标点指纹面目全非），专门验证<strong>数据完整性</strong>！<br/>• <strong>代表算法</strong>：<strong>MD5（128 位，已发现碰撞风险淘汰）</strong>、<strong>SHA-1（160 位）</strong>、<strong>SHA-256（256 位主流）</strong>、<strong>国密 SM3（256 位）</strong>；加上共享密钥做哈希叫 <strong>HMAC</strong>。<br/><br/><strong>【三、数字签名 vs 数字信封（全章头号高频考点！）】</strong><br/>1. <strong>数字签名（Digital Signature）</strong>：发送方 A 先对明文做哈希（如 SHA-256）生成短摘要 → 用 <strong>【A 的私钥】</strong>对摘要加密附在报文后发给 B → B 收到后，一边用 <strong>【A 的公钥】</strong>解密签名还原摘要，一边自己对原文算一遍哈希，两者完全一致即验签成功！<br/>   <em>核心作用</em>：提供<strong>完整性校验、身份认证、不可否认性（抗抵赖）</strong>——注意：<strong>纯数字签名不提供机密性（原文仍是明文！）</strong>。<br/>2. <strong>数字信封（Digital Envelope，混合加密，兼得速度与安全！）</strong>：发送方 A 随机生成一把临时<strong>对称会话密钥 K</strong>，用 <strong>K（AES）</strong>高速加密大文件正文；再用 <strong>【接收方 B 的公钥（RSA）】</strong>加密这把短小的密钥 K 装进“数字信封”一并寄出！B 先用自己私钥拆信封拿到 K，再用 K 秒速解开大文件！",
+        "plain": "很多人考密码学永远绕晕在“到底是用张三的公钥、张三的私钥，还是李四的公钥、李四的私钥”！今天用<strong>“带锁铁箱 + 私人印章”</strong>两个比方，让您这辈子再也不选错！<br/><br/><strong>1. 对称 vs 非对称 = 家里大门钥匙 vs 银行保险箱</strong><br/>• <strong>对称加密（AES/DES/SM4）</strong> = 一把普通铁钥匙，锁门和开门全用同一把！开门飞快，但怎么把钥匙安全寄给外地的朋友是个大麻烦！<br/>• <strong>非对称加密（RSA/ECC/SM2）</strong> = 每人手里有一对神奇搭档：<strong>公钥（挂在网上的敞口挂锁，随便谁拿去用）</strong> + <strong>私钥（揣在自己裤兜里绝不借人的唯一开锁钥匙）</strong>！<br/><br/><strong>2. 一秒分清“保密加密”还是“数字签名”（背死这两句！）</strong><br/>• <strong>想保密（只让李四看，不让外人偷看）</strong>：张三拿 <strong>【李四的公钥】</strong>把信锁进箱子寄给李四 → 全世界只有揣着 <strong>【李四私钥】</strong>的李四能打开！（用收件人的那一对！）；<br/>• <strong>想签名（证明这封信绝对是张三亲手写的，张三休想赖账！）</strong>：张三把文章算个指纹（哈希），拿揣在自己裤兜里的 <strong>【张三私钥】</strong>盖个独一无二的私章 → 李四拿网上的 <strong>【张三公钥】</strong>一验，果然对得上！因为全世界只有张三有张三私钥，张三绝对没法抵赖！（用发件人的那一对！）。<br/><br/><strong>3. 什么是数字信封？</strong><br/>非对称加密（RSA）太慢了，如果拿它直接加密 100 MB 合同要算半小时！聪明人先用飞快的 <strong>AES 对称密钥</strong> 0.1 秒把 100 MB 合同锁好，再把那把小小的 AES 密钥装进用<strong>接收方公钥</strong>封口的信封里一起寄过去——这就是<strong>数字信封</strong>，既快又不用提前见面传钥匙！",
+        "example": "<strong>【手把手练 1 道软考原味“双保险（既保密又防抵赖）”综合题！】</strong><br/>问：张三（A）要给李四（B）发一份高度机密的电子合同，要求同时满足<strong>① 防窃听（机密性）② 防篡改（完整性）③ 防张三事后赖账（抗抵赖）④ 加解密速度快</strong>。请问每一步分别用什么密钥？<br/>• <strong>防篡改 + 防赖账（签名）</strong>：先用 SHA-256 算合同摘要 → 用 <strong>【A 的私钥】</strong>加密摘要生成数字签名；<br/>• <strong>快 + 防窃听（数字信封）</strong>：生成临时对称密钥 K 用 AES 加密“合同+签名” → 用 <strong>【B 的公钥】</strong>加密临时密钥 K；<br/>• <strong>B 收到后反着拆</strong>：① 用 <strong>【B 的私钥】</strong>拆信封拿到 K → ② 用 K 解开得到合同与签名 → ③ 用 <strong>【A 的公钥】</strong>解开签名并比对哈希值！全满分！",
+        "pitfall": "<strong>【考场 5 大超级丢分坑！】</strong><br/>1. <strong>MD5（128位）、SHA-1（160位）、SHA-256（256位）、SM3（256位）全部是“单向哈希摘要算法”，不是加密算法！</strong>不能拿来加密还原原文！<br/>2. <strong>数字签名是用“发送方私钥”对“报文摘要”加密（不是直接加密整篇大报文，也不是用接收方公钥！）。</strong><br/>3. <strong>DES 有效密钥长度是 56 位（虽然分组是 64 位，但其中 8 位是奇偶校验位！）</strong>，早已被淘汰！<br/>4. <strong>非对称算法（RSA/ECC）只用于密钥交换、数字签名和数字信封，绝不用于直接加密海量数据流！</strong><br/>5. <strong>纯数字签名只保完整性和抗抵赖，不保机密性</strong>（因为谁都能用发送方公开的公钥解开签名看到摘要，原文也没加密！）。",
+        "mnemonic": "安全三要素 CIA（机密靠加密、完整靠哈希、可用防瘫痪）；对称 AES/DES/SM4 快却难传钥，非对称 RSA/ECC/SM2 慢却好签名；哈希 MD5(128)/SHA256/SM3 不可逆；加密用收公收私，签名用发私发公，混合提速数字信封！"
       },
       {
         "id": "L22",
         "num": 38,
         "chapter": "ch6",
-        "duration": "14分钟",
-        "title": "防火墙安全区域、ACL 过滤、NAT 与 IPSec VPN",
-        "diagramSvg": "<svg viewBox=\"0 0 740 165\" width=\"740\" height=\"165\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"18\" y=\"38\" width=\"165\" height=\"86\" rx=\"12\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.2\"/>\n          <text x=\"100\" y=\"68\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#115232\">Trust 内网办公区</text>\n          <text x=\"100\" y=\"90\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#186A42\">安全级别：85</text>\n          <text x=\"100\" y=\"110\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">员工电脑/财务内网</text>\n          <line x1=\"183\" y1=\"81\" x2=\"255\" y2=\"81\" stroke=\"#1D4A7A\" stroke-width=\"2.5\"/>\n          <rect x=\"255\" y=\"14\" width=\"210\" height=\"134\" rx=\"14\" fill=\"#FCEEEF\" stroke=\"#B4232C\" stroke-width=\"2.4\"/>\n          <text x=\"360\" y=\"42\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#8F1B22\">硬件防火墙 (Local: 100)</text>\n          <rect x=\"278\" y=\"56\" width=\"164\" height=\"76\" rx=\"10\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2\"/>\n          <text x=\"360\" y=\"81\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#7D3B06\">DMZ 前台接待区 (50)</text>\n          <text x=\"360\" y=\"102\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">对外官网 Web / 邮件服务器</text>\n          <text x=\"360\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"#A6510A\">NAT Server 映射到公网</text>\n          <line x1=\"465\" y1=\"81\" x2=\"540\" y2=\"81\" stroke=\"#B4232C\" stroke-width=\"2.5\"/>\n          <rect x=\"540\" y=\"38\" width=\"182\" height=\"86\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2.2\"/>\n          <text x=\"631\" y=\"68\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">Untrust 外网互联网</text>\n          <text x=\"631\" y=\"90\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#B4232C\">安全级别：5</text>\n          <text x=\"631\" y=\"110\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">外部访客/潜在黑客</text>\n        </svg>",
-        "official": "防火墙默认安全区域及优先级：Local(100) > Trust(85) > DMZ(50) > Untrust(5)。对外 Web/邮件服务器放 DMZ。华为 ACL：基本 ACL（2000~2999）只看源 IP；高级 ACL（3000~3999）可管源/目 IP、协议、端口，按编号从小到大命中即停。NAT：Easy IP（nat outbound）供内网集体上网；NAT Server 发布内网服务器。IPSec：AH 只认证不加密，ESP 加密+认证，网关互联选隧道模式。",
-        "plain": "<strong>1. 为什么公司官网不能放内网（Trust）也不能放外网（Untrust）？</strong>看上面的图就一目了然：放内网怕黑客攻破网站后溜进财务部偷账本；放外网完全没保安！所以专门在防火墙旁边修个“前台接待厅”叫 <strong>DMZ（50分）</strong>，既欢迎客户来浏览官网，又和内部办公室（85分）彻底隔开！<br/><strong>2. ACL 保安名单：</strong>2000 段保安只查“你是谁（源IP）”；3000 段高级保安盘问得最细，“你是谁、找谁、用几号门（端口）”全管，从第 1 条往下对，对上就立刻放行或赶走！<br/><strong>3. IPSec VPN：</strong>总公司和分公司通过公网传机密文件，<strong>AH</strong> 只是贴封条（透明，能偷看）；<strong>ESP</strong> 是装进密码铁箱+封条（又保密又防改）；两家公司路由器之间互联必选“<strong>隧道模式</strong>”！",
-        "example": "<strong>分清最常考的两种 NAT：</strong><br/>• 员工集体共享一个公网 IP 上淘宝/百度 → <strong>Easy IP（nat outbound）</strong><br/>• 外网客户通过公网 IP 访问公司内网官网服务器 → <strong>NAT Server（端口映射）</strong>",
-        "pitfall": "华为 ACL 规则后紧跟的地址掩码是<strong>反掩码</strong>（如允许单台主机 192.168.1.50 后面写 <strong>0</strong> 即 0.0.0.0；允许整个 /24 网段写 <strong>0.0.0.255</strong>）！",
-        "mnemonic": "Local100、Trust85、DMZ50、Untrust5；2000看源3000管端口；AH不加密ESP全保，网关VPN必隧道！"
+        "duration": "22分钟",
+        "title": "第6章第2讲：PKI 与 CA 数字证书、HTTPS/TLS、国密算法（SM2/3/4/9）与等保 2.0",
+        "official": "<strong>【一、PKI 公钥基础设施与 X.509 数字证书（上午必考！）】</strong><br/>1. <strong>为什么需要 CA（认证中心）？</strong>防止“中间人攻击”把张三的公钥偷偷换成黑客自己的公钥！权威第三方 <strong>CA</strong> 充当网络公安局，为用户的公钥颁发防伪身份证——<strong>数字证书（X.509 标准）</strong>。<br/>2. <strong>PKI 核心组件</strong>：<br/>• <strong>CA（Certificate Authority，认证中心）</strong>：PKI 最核心机构，负责签发、更新和吊销数字证书；<br/>• <strong>RA（Registration Authority，注册机构）</strong>：审核申请者真实身份材料（受理前台），不直接签发证书；<br/>• <strong>CRL（证书吊销列表）与 OCSP（在线证书状态协议）</strong>：万一某公司私钥泄露，通过定期发布黑名单（CRL）或实时在线查询（OCSP）宣告该证书作废！<br/>3. <strong>X.509 数字证书内容与验真机制（超高频！）</strong>：<br/>• 证书里写着：用户名称、<strong>用户的公钥</strong>、有效期、序列号、签发 CA 名称、以及 <strong>【CA 用自己私钥签的数字签名】</strong>；<br/>• <strong>铁律：数字证书里绝对不包含用户的私钥！</strong><br/>• <strong>如何验证一张网站证书是真是假？</strong>浏览器使用内置信任的 <strong>【CA 的公钥】</strong>解密证书上的签名来验证真伪！<br/><br/><strong>【二、HTTPS（HTTP + SSL/TLS，TCP 443 端口）】</strong><br/>1. <strong>工作流程</strong>：① 浏览器连服务器 443 端口 → ② 服务器发回自己的 <strong>CA 数字证书</strong> → ③ 浏览器用内置 <strong>CA 公钥</strong>验真证书并取出网站公钥 → ④ 双方利用非对称加密（RSA 或 ECDHE）安全协商出本次通话的临时<strong>对称会话密钥</strong> → ⑤ 后续网页账号密码全部用该<strong>对称密钥（AES/SM4）</strong>高速加密传输！<br/>2. <strong>TLS 1.3 革新</strong>：握手缩减为 1-RTT，强制前向保密（ECDHE），彻底废除 RC4、DES、MD5、SHA-1 等弱算法。<br/><br/><strong>【三、中国商用密码“国密”家族（第 6 版教材高频新考点！）】</strong><br/>我国国家密码管理局发布的自主可控商用密码标准（对标国际标准，记死 4 个代号！）：<br/>• <strong>SM2</strong>：<strong>非对称公钥密码算法</strong>（基于 256 位椭圆曲线 ECC，用于数字签名、密钥交换与加密，<strong>替代 RSA</strong>！）；<br/>• <strong>SM3</strong>：<strong>密码杂凑/哈希摘要算法</strong>（输出定长 <strong>256 位</strong>摘要，<strong>替代 MD5 / SHA-256</strong>！）；<br/>• <strong>SM4</strong>：<strong>对称分组加密算法</strong>（分组长 128 位、密钥长 128 位，公开算法，用于无线局域网 WAPI 及数据加密，<strong>替代 AES / DES</strong>！）；<br/>• <strong>SM1</strong>：对称分组加密（128 位），但算法本身<strong>不公开</strong>，仅以硬件芯片形式调用；<br/>• <strong>SM9</strong>：<strong>基于标识的密码算法（IBC）</strong>，可直接将用户邮箱、手机号、身份证号作为公钥，<strong>无需申请和管理传统 CA 数字证书！</strong><br/><br/><strong>【四、网络安全等级保护 2.0（等保 2.0，第 6 版新增重点！）】</strong><br/>1. <strong>保护等级划分（共 5 级）</strong>：一级（自主保护）、二级（指导保护，一般企业网站）、<strong>三级（监督保护，银行/三甲医院/政务核心系统，须每年测评 1 次！）</strong>、四级（强制保护，国家关键基础设施，须每半年测评 1 次）、五级（专控保护）。<br/>2. <strong>技术防护核心体系：“一个中心，三重防护”</strong>：<br/>• <strong>一个中心</strong>：<strong>安全管理中心</strong>（统一系统管理、审计管理、安全管理）；<br/>• <strong>三重防护</strong>：<strong>安全通信网络</strong>（传输加密/冗余）+ <strong>安全区域边界</strong>（防火墙/IPS/准入）+ <strong>安全计算环境</strong>（主机防毒/身份鉴别/双因子认证/数据备份）。<br/>3. <strong>日志合规铁律</strong>：《网络安全法》及等保 2.0 强制要求网络日志留存不少于 <strong>6 个月（180 天）</strong>！",
+        "plain": "咱们每天用手机逛淘宝、登网银，地址栏里那把绿色小锁（<strong>HTTPS</strong>）背后站着的就是 <strong>PKI 与 CA 证书</strong>，加上近两年必考的<strong>国密算法</strong>和<strong>等保 2.0</strong>，咱们用 3 句大白话全吃透：<br/><br/><strong>1. CA 数字证书 = 公安局盖钢印的身份证</strong><br/>网上有人声称“我是中国工商银行，这是我的公钥，快把密码发我！”您敢信吗？万一是骗子冒充的怎么办？<br/>这时工商银行掏出一张由权威机构 <strong>CA（公安局）用 CA 私钥盖了防伪钢印</strong>的电子身份证（<strong>数字证书</strong>），上面印着“工商银行名称 + 工商银行的公钥”。您的浏览器天生认识公安局的钢印（内置 <strong>CA 公钥</strong>），一验钢印是真的，立刻放心把钱转过去！<br/>记住：<strong>身份证上印的是姓名和公钥，绝不会把您的银行卡密码（用户私钥）印在身份证上到处发！</strong><br/><br/><strong>2. 中国“国密”算法家族怎么 10 秒背熟？（找国际双胞胎！）</strong><br/>国家推信创国产化，给国际密码全找了中国亲兄弟：<br/>• <strong>SM2（2 = 一对两把钥匙）</strong> → <strong>非对称</strong>（对标 RSA/ECC）！<br/>• <strong>SM3（3 = 散列“散”谐音！）</strong> → <strong>哈希散列摘要 256 位</strong>（对标 SHA-256）！<br/>• <strong>SM4（4 = 四平八稳对称！）</strong> → <strong>对称加密 128 位</strong>（对标 AES）！<br/>• <strong>SM9（9 = 九霄云外免证书！）</strong> → <strong>基于标识 IBC</strong>，直接拿手机号当公钥不用 CA 证书！<br/>这个谐音法是不是 10 秒就背死、一辈子忘不掉？<br/><br/><strong>3. 等保 2.0“一个中心、三重防护” = 银行大楼保安体系</strong><br/>大楼里设 1 个总监控室（<strong>安全管理中心</strong>），从外到里修三道防线：门口运钞公路（<strong>安全通信网络</strong>）→ 大门安检防弹墙（<strong>安全区域边界</strong>）→ 金库内部密码门（<strong>安全计算环境</strong>）！三级系统（医院/银行/地市级政务）<strong>每年必须找测评机构体检 1 次</strong>，监控录像日志必须存满 <strong>6 个月</strong>！",
+        "example": "<strong>【手把手练 2 道最新软考真题！】</strong><br/><strong>例 1（CA 证书验真用哪把钥匙？）：</strong>浏览器收到某银行网站的 X.509 数字证书后，用 <strong>【CA 的公钥】</strong>验证证书真伪；验真后再从证书里提取 <strong>【银行的公钥】</strong>协商会话密钥！<br/><strong>例 2（国密谐音秒答）：</strong>若某政务系统要做信创改造，把原来的 `RSA + SHA-256 + AES` 全部替换为国密算法，应依次替换为 → <strong>`SM2 + SM3 + SM4`</strong>！",
+        "pitfall": "<strong>【考场 5 大超级高频坑！】</strong><br/>1. <strong>数字证书里绝对没有“用户私钥”！</strong>只含用户公钥和 CA 私钥的签名！<br/>2. <strong>验证数字证书真伪用的是“CA 的公钥”，不是用户的公钥，也不是 CA 的私钥！</strong><br/>3. <strong>CRL 是离线定时下载的吊销黑名单列表（有延迟），OCSP 是实时在线查询证书是否被吊销！</strong><br/>4. <strong>国密 SM2（非对称）、SM3（哈希 256 位）、SM4（对称 128 位）、SM9（免证书标识密码）</strong>这四个千万别张冠李戴！<br/>5. <strong>等保 2.0 测评周期</strong>：三级系统<strong>每年 1 次</strong>，四级系统<strong>每半年 1 次</strong>；日志留存不少于 <strong>6 个月</strong>！",
+        "mnemonic": "CA 签发 RA 审，证书装用户公钥、盖 CA 私钥章、验证用 CA 公钥（绝无用户私钥！）；CRL 黑名单 OCSP 实时查；国密谐音：SM2 两把钥(非对称)、SM3 散列(256哈希)、SM4 四方对称(128)、SM9 免证书；等保 2.0 一中心三防护（通/边/计），三级一年一测、日志存六月！"
       },
       {
         "id": "L23",
         "num": 39,
         "chapter": "ch6",
-        "duration": "10分钟",
-        "title": "等保 2.0 核心框架与常见网络攻击防御（DDoS/SQL/XSS）",
-        "official": "等保 2.0（GB/T 22239-2019）分 1~5 级（二级自主保护、三级监督保护最常考），由“安全通用要求”+ 面向云计算、移动互联、物联网、工控系统的“安全扩展要求”组成，核心思想是“一个中心（安全管理中心），三重防护”。常见攻击：DDoS/SYN Flood（耗尽带宽连接，用流量清洗/SYN Cookie 防御）、SQL 注入（WAF + 参数化查询）、XSS 跨站脚本、ARP 欺骗（IP-MAC 静态绑定 / DAI）、勒索病毒（离线备份）。",
-        "plain": "<strong>1. 什么是等保 2.0？</strong>国家给各类信息系统定安保星级（1~5 级）：普通企业网站一般过二级；银行、医院、重要政务系统至少过三级（每年由测评机构体检一次）。新版 2.0 最大的亮点是把<strong>云主机、手机 App、物联网摄像头、工厂工控</strong>全纳入了“安全扩展要求”！<br/><strong>2. 常见黑客招数大白话：</strong><br/>• <strong>DDoS 攻击</strong>：雇 10 万个假顾客把店门堵得水泄不通，让真顾客进不来！<br/>• <strong>SQL 注入</strong>：在网页登录框里故意输一串数据库指令，骗后台把全公司密码吐出来——普通防火墙拦不住，必须上专查网页代码的 <strong>WAF（Web 应用防火墙）</strong>！<br/>• <strong>勒索病毒</strong>：悄悄把您电脑里所有文件加密锁死让您交钱——最管用的防线是<strong>定期做离线冷备份</strong>！",
-        "example": "<strong>攻击与防御一一对号（必拿分）：</strong><br/>• 防 SQL 注入 / XSS 网页攻击 → <strong>WAF + 参数化查询</strong><br/>• 防 ARP 冒充网关断网 → <strong>静态绑定 IP-MAC / 交换机 DAI</strong><br/>• 防勒索病毒加密文件 → <strong>定期离线备份 + 及时打补丁（关 445 端口）</strong>",
-        "pitfall": "传统硬件防火墙只查 IP 和端口，看不明白网页正文里的 SQL 注入语句，题目问防 SQL 注入必须选 <strong>WAF（Web 应用防火墙）</strong>！",
-        "mnemonic": "等保五级二三常考，一个中心三重防护，通用加扩展(云移物工)；防注入用WAF，防勒索重离线备份！"
+        "duration": "24分钟",
+        "title": "第6章第3讲：ACL 访问控制列表（2000/3000 编号、通配符奇偶匹配与华为配置实战）",
+        "official": "<strong>【一、ACL（访问控制列表）分类与华为编号范围（上下午必背！）】</strong><br/>1. <strong>基本 ACL（编号 2000 ~ 2999）</strong>：<strong>只能匹配源 IP 地址</strong>（及时间段/分片标志）。<br/>   <em>最佳实践部署位置</em>：应尽量应用在<strong>靠近目的端</strong>的接口（因为只看源 IP，若放在源端会把该用户访问其他正常网段的流量一并误杀！）。<br/>2. <strong>高级 ACL（编号 3000 ~ 3999，最常用！）</strong>：可精细匹配五元组——<strong>源 IP + 目的 IP + 协议（IP/TCP/UDP/ICMP）+ 源端口 + 目的端口</strong>！<br/>   <em>最佳实践部署位置</em>：应尽量应用在<strong>靠近源端</strong>的接口（尽早把非法数据包拦死在源头，绝不浪费中间骨干带宽！）。<br/>3. <strong>二层 ACL（编号 4000 ~ 4999）</strong>：基于源/目的 MAC 地址、以太网类型、VLAN ID 进行过滤。<br/><br/><strong>【二、ACL 匹配三大铁律（考场年年出陷阱！）】</strong><br/>1. <strong>按规则编号（rule ID，默认步长 5：5、10、15…）自上而下顺序匹配，一旦命中立刻执行 permit 或 deny 并停止继续往下查！</strong><br/>   → 推论：<strong>小范围精准规则（如拒绝某 1 台电脑）必须写在前面，大范围宽泛规则（如放行整个网段）写在后面！</strong>否则前面的大规则先把包放走了，后面的精准拒绝永远没机会执行！<br/>2. <strong>末尾隐含规则差异（华为设备超级考点！）</strong>：<br/>   • 在华为<strong>路由器/交换机</strong>接口用 <span class=\"mono\">traffic-filter</span> 过滤报文时，ACL 末尾默认隐含 <strong>permit any（未匹配到的流量默认放行！）</strong>；<br/>   • 在华为<strong>防火墙安全策略</strong>和<strong>思科 ACL</strong> 中，末尾默认隐含 <strong>deny any（未匹配到的流量一律拒绝！）</strong>。<br/>3. <strong>通配符掩码（Wildcard Mask）核心规则</strong>：<br/>   • <strong>0 表示对应二进制位必须严格精确匹配，1 表示任意（不关心，0 和 1 都行）！</strong><br/>   • 精确匹配单台主机：<span class=\"mono\">0.0.0.0</span>（全 0）；匹配所有地址：<span class=\"mono\">any</span>（等同 `0.0.0.0 255.255.255.255`）；<br/>   • <strong>不连续通配符奇偶匹配（上午高频拔高题！）</strong>：因为二进制最低位决定奇偶（0=偶，1=奇），因此通配符末字节写 <strong>`254`（二进制 `11111110`，前 7 位任意、最后 1 位必须精准匹配！）</strong>：<br/>     – 匹配 `192.168.1.0/24` 中所有<strong>偶数</strong>主机：<span class=\"mono\">192.168.1.0 0.0.0.254</span>；<br/>     – 匹配 `192.168.1.0/24` 中所有<strong>奇数</strong>主机：<span class=\"mono\">192.168.1.1 0.0.0.254</span>！<br/><br/><strong>【三、华为 ACL 必背配置模板（下午大题高频填空！）】</strong><br/>需求：禁止研发部（`192.168.20.0/24`）访问财务服务器（`10.1.1.100`）的 Web 服务（TCP 80），但允许访问其他服务：<br/>1. <span class=\"mono\">acl 3000</span><br/>2. <span class=\"mono\">rule 5 deny tcp source 192.168.20.0 0.0.0.255 destination 10.1.1.100 0 destination-port eq 80</span><br/>3. <span class=\"mono\">rule 10 permit ip</span><br/>4. 进入靠近研发部的入接口：<span class=\"mono\">interface GigabitEthernet 0/0/1</span> → <span class=\"mono\">traffic-filter inbound acl 3000</span>",
+        "plain": "把 <strong>ACL（访问控制列表）</strong>想成小区大门口保安手里的一张<strong>“白名单/黑名单放行条”</strong>，记住 3 个常识，上下午 ACL 题直接满分：<br/><br/><strong>1. 基本 ACL（2000）vs 高级 ACL（3000）怎么选？怎么挂？</strong><br/>• <strong>基本 ACL（2000~2999）</strong> = 粗心门卫，<strong>只看您从哪来（源 IP）</strong>，不问您要去哪、干啥！所以千万别让他站在宿舍门口（源端），否则他一拦就把您去食堂、去图书馆全拦死了！必须把他派到<strong>机密财务室门口（靠近目的端）</strong>站岗！<br/>• <strong>高级 ACL（3000~3999）</strong> = 精明门卫，既问您从哪来（源 IP），又问您去哪（目 IP），还翻包检查干啥事（TCP 80 还是 ICMP ping）！直接派到<strong>宿舍门口（靠近源端）</strong>站岗，不符合规矩当场轰回宿舍，省得您白跑一路占电梯（省带宽）！<br/><br/><strong>2. 顺序千万别写反！（按 rule 5 → 10 → 15 从上往下查，中一条立刻结束！）</strong><br/>假如您想“只拦住调皮鬼张三（`.10`），放行全班其他同学”：<br/>• ✅ 正确写法：`rule 5 deny 张三(.10)` 在上，`rule 10 permit 全班` 在下！<br/>• ❌ 错误写法：把 `rule 5 permit 全班` 写在了上面——张三一来，保安看第 1 条“全班放行”直接挥手把张三放进去了，根本不会再低头看第 2 条！<br/><br/><strong>3. 奇偶通配符 `0.0.0.254` 为什么能挑出所有偶数或奇数？</strong><br/>通配符里 <strong>0 = 严查，1 = 随便</strong>！`254` 的二进制是 <span class=\"mono\">1111111<strong>0</strong></span>——前面 7 位全是 1（随便您是谁），唯独最右边那 1 位是 <strong>0（必须严查！）</strong>！<br/>• 配 `192.168.1.0 0.0.0.254` → 最右边那位必须跟 `0` 一样是 <strong>0</strong> → 挑出全网所有<strong>偶数 IP</strong>！<br/>• 配 `192.168.1.1 0.0.0.254` → 最右边那位必须跟 `1` 一样是 <strong>1</strong> → 挑出全网所有<strong>奇数 IP</strong>！",
+        "example": "<strong>【手把手演练 1 道下午常考的“只拦单机 + 精准挂口”排错题！】</strong><br/>某交换机 G0/0/1 连办公区（`192.168.10.0/24`），网管写了一条高级 ACL 3001 禁止员工 `192.168.10.5` 访问外网 FTP（TCP 21）：<br/>• <span class=\"mono\">rule 5 deny tcp source 192.168.10.5 0 destination-port eq 21</span><br/>• 挂接口时看方向：员工发往外网的数据包是<strong>进入</strong> G0/0/1 口的 → 必须配在 G0/0/1 的 <strong>`inbound`（入方向）</strong>！如果挂在连外网路由器的上行口 G0/0/24，数据包是从 G0/0/24 <strong>出去</strong>的 → 就要配 <strong>`outbound`（出方向）</strong>！",
+        "pitfall": "<strong>【考场 4 大超级易错点！】</strong><br/>1. <strong>基本 ACL（2000~2999）靠近目的端；高级 ACL（3000~3999）靠近源端！</strong>这道理论题上午考过无数次！<br/>2. <strong>华为 ACL 编号规则</strong>：2000-2999 基本、3000-3999 高级、4000-4999 二层（思科是 1-99 标准、100-199 扩展，软考以华为为主但也可顺便瞄一眼！）。<br/>3. <strong>默认步长是 5（5、10、15…）</strong>，目的是方便日后在 `rule 5` 和 `rule 10` 之间插队补写 `rule 6/7/8/9` 而不用全删重写！<br/>4. <strong>分清 `inbound`（进接口）和 `outbound`（出接口）</strong>：站在这个路由器/交换机自身视角想象——数据包朝我肚子里钻就是 `inbound`，从我肚子里往外跑就是 `outbound`！",
+        "mnemonic": "华为 ACL 二千基本看源 IP（放目的端），三千高级五元组（放源端），四千二层看 MAC；步长默认五，先细后粗自上而下命中即停；通配符零严查一随便，254 巧分奇偶数；进肚子 inbound、出肚子 outbound！"
+      },
+      {
+        "id": "L6_4",
+        "num": 40,
+        "chapter": "ch6",
+        "duration": "22分钟",
+        "title": "第6章第4讲：NAT 网络地址转换全套（静态/动态/NAPT/Easy IP/NAT Server 与华为命令）",
+        "official": "<strong>【一、NAT（网络地址转换）核心作用】</strong><br/>将企业内网使用的 RFC 1918 私有 IP（`10.x`、`172.16~31.x`、`192.168.x`）在出口路由器/防火墙上转换为合法的公网 IP 访问互联网；既<strong>极大缓解了 IPv4 公网地址枯竭</strong>，又<strong>隐藏了内网真实拓扑结构增强安全性</strong>。<br/><br/><strong>【二、五种 NAT 模式全对比（上下午绝对高频！）】</strong><br/>1. <strong>静态 NAT（Static NAT，一对一固定映射）</strong>：1 个私网 IP 永久映射为 1 个公网 IP（双向可互访，但不节省公网 IP）。<br/>   华为命令：<span class=\"mono\">nat static global 202.96.1.10 inside 192.168.1.10</span><br/>2. <strong>动态 NAT（Dynamic NAT，多对多，无端口复用 `no-pat`）</strong>：从公网地址池动态借用公网 IP，用完归还；但同一时刻 1 个公网 IP 仍只能被 1 台内网主机独占。<br/>3. <strong>NAPT（网络地址端口转换 / PAT，多对一端口复用，企业主力！）</strong>：同时转换<strong>源 IP 地址和传输层源端口号</strong>！通过不同端口号区分不同内网电脑，实现<strong>成百上千台内网终端共用 1 个（或少量）公网 IP 同时上网！</strong><br/>   华为命令：<span class=\"mono\">nat address-group 1 202.96.1.10 202.96.1.12</span> → 出口下 <span class=\"mono\">nat outbound 2000 address-group 1</span>（注意：不加 `no-pat` 默认就是 NAPT 端口复用！）。<br/>4. <strong>Easy IP（华为最简 NAPT，下午案例出镜率最高！）</strong>：无需单独配置 `nat address-group` 公网地址池，<strong>直接借用出口路由器 WAN 接口自身的公网 IP 地址做 NAPT 端口复用！</strong>特别适合中小企业 PPPoE 拨号、公网 IP 会动态变化的场景！<br/>   华为命令（在出口 WAN 接口下仅需一行！）：<span class=\"mono\">nat outbound 2000</span><br/>5. <strong>NAT Server（目的 NAT / 内部服务器发布，下午必考！）</strong>：当外网客户需要主动访问公司内网 DMZ 区的网站/邮件服务器时，将“公网 IP + 公网端口”静态映射到“内网私网 IP + 私网端口”！<br/>   华为命令（在出口 WAN 接口下）：<span class=\"mono\">nat server protocol tcp global 202.96.1.10 80 inside 192.168.100.10 80</span>（如果直接用出口 IP，可写 `global current-interface 80`！）。<br/><br/><strong>【三、NAT 的天然局限性】</strong><br/>• 破坏了端到端 IP 透明性，增加出口设备维护 NAT 会话表的 CPU/内存开销；<br/>• 某些在应用层载荷内嵌入 IP 地址的协议（如主动模式 FTP、SIP VoIP、AH 协议）需借助 <strong>NAT ALG（应用层网关）</strong>辅助处理才能正常穿越 NAT。",
+        "plain": "一家 500 人的公司，电信只给分配了 <strong>1 个公网 IP 地址</strong>，怎么让 500 台电脑同时刷微信、看网页还不会把回复张冠李戴？全靠出口路由器的 <strong>NAT（门卫总机转接员）</strong>：<br/><br/><strong>1. NAPT / Easy IP = 公司总机号 + 500 个分机号！</strong><br/>• 公司对外的总机号码只有 1 个（公网 IP `202.96.1.1`）；<br/>• 财务张三（`192.168.1.10`）访问百度 → 出口路由器把源 IP 换成总机 `202.96.1.1`，并给张三贴个临时分机号 <strong>端口 50001</strong>，记在登记本（NAT 转换表）里；<br/>• 研发李四（`192.168.1.20`）同时访问百度 → 路由器也换成 `202.96.1.1`，但给李四贴 <strong>端口 50002</strong>；<br/>• 百度回包发给 `202.96.1.1:50001` 时，路由器翻登记本立刻精准递给张三；发给 `:50002` 时精准递给李四！<br/>• 如果公司直接拿出口网线口自己的公网 IP 当总机号、连地址池都省得建，就叫 <strong>Easy IP</strong>（华为最爱考的一行命令 `nat outbound 2000`）！<br/><br/><strong>2. NAT Server = 总机设置“按 1 转前台网站”！</strong><br/>刚才的 Easy IP 只能“里面主动访问外面”，外面客户想主动看您公司的官网怎么办？在路由器外网口配一条 <strong>NAT Server</strong>：“凡是外网敲门找 `202.96.1.1` 的 <strong>80 端口</strong>，立刻直接转给内网机房里的 `192.168.100.10:80` 官网服务器！”",
+        "example": "<strong>【手把手背熟 5 行下午华为出口路由器 NAT 满分配置！】</strong><br/>场景：公司内网 `192.168.0.0/16` 通过出口路由器 R1 的外网口 `G0/0/0`（公网 IP `202.100.1.2`）用 Easy IP 上网，同时对外发布内网 Web 服务器 `192.168.100.10`（TCP 80）：<br/>1. <span class=\"mono\">acl 2000</span><br/>2. <span class=\"mono\">rule 5 permit source 192.168.0.0 0.0.255.255</span>（先用基本 ACL 圈定允许上网的内网段！）<br/>3. <span class=\"mono\">interface GigabitEthernet 0/0/0</span>（<strong>切记：NAT 命令一律配在连接外网的出口 WAN 口上！</strong>）<br/>4. <span class=\"mono\">nat outbound 2000</span>（开启 Easy IP，直接借 G0/0/0 的公网 IP 供全公司上网！）<br/>5. <span class=\"mono\">nat server protocol tcp global current-interface 80 inside 192.168.100.10 80</span>（发布内网网站！）",
+        "pitfall": "<strong>【考场 4 大超级丢分坑！】</strong><br/>1. <strong>`nat outbound` 和 `nat server` 全部配在“连接外网的出口接口（WAN 口）”上，不是配在内网 LAN 口上！</strong><br/>2. <strong>华为配 NAPT 地址池时，千万别顺手加上 `no-pat`！</strong>加上 `no-pat` 就退化成了 1 对 1 动态 NAT（不复用端口），几个公网 IP 用完别人就全上不了网！<br/>3. <strong>Easy IP 命令 `nat outbound 2000` 后面绝对不跟 `address-group`！</strong>跟了地址池就是 NAPT，不跟地址池直接用接口 IP 才是 Easy IP！<br/>4. <strong>静态 NAT 和 NAT Server 的区别</strong>：静态 NAT 把整个 IP 所有端口全暴露（极不安全）；<strong>NAT Server 只精准映射指定协议和端口（如只暴露 80/443），安全得多！</strong>",
+        "mnemonic": "NAT 省公网藏内网，全部配在外网口！静态一对一不省号，动态 no-pat 不复口；NAPT 转 IP 又转口（千人共用一公网）；Easy IP 最省心，nat outbound 2000 借口 IP；外访内网发布站，必用 NAT Server 映端口！"
+      },
+      {
+        "id": "L6_5",
+        "num": 41,
+        "chapter": "ch6",
+        "duration": "22分钟",
+        "title": "第6章第5讲：企业防火墙技术（状态检测/NGFW）、四大安全区域（Trust/Untrust/DMZ）与安全策略",
+        "diagramSvg": "<svg viewBox=\"0 0 740 186\" width=\"740\" height=\"186\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"370\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">华为 USG 防火墙四大安全区域与经典域间安全策略（默认域间全拒绝！）</text><rect x=\"14\" y=\"48\" width=\"172\" height=\"82\" rx=\"10\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.2\"/><text x=\"100\" y=\"74\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#115232\">Trust 信任区 (85)</text><text x=\"100\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" fill=\"#186A42\">公司内网办公电脑/财务</text><text x=\"100\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#115232\">可访 Untrust 和 DMZ</text><line x1=\"186\" y1=\"89\" x2=\"264\" y2=\"89\" stroke=\"#186A42\" stroke-width=\"3\"/><rect x=\"264\" y=\"38\" width=\"212\" height=\"102\" rx=\"12\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2.4\"/><text x=\"370\" y=\"64\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#7D3B06\">企业防火墙 (NGFW)</text><text x=\"370\" y=\"86\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#B42318\">Local 本地 (100 最高)</text><text x=\"370\" y=\"106\" text-anchor=\"middle\" font-size=\"11\" fill=\"#7D3B06\">状态检测会话表 + 安全策略</text><text x=\"370\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#B42318\">严禁 DMZ 主动访问 Trust!</text><line x1=\"476\" y1=\"89\" x2=\"554\" y2=\"89\" stroke=\"#B42318\" stroke-width=\"3\"/><rect x=\"554\" y=\"48\" width=\"172\" height=\"82\" rx=\"10\" fill=\"#FCE8E8\" stroke=\"#B42318\" stroke-width=\"2.2\"/><text x=\"640\" y=\"74\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#912018\">Untrust 非信任区 (5)</text><text x=\"640\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" fill=\"#B42318\">外部互联网（风险最高）</text><text x=\"640\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#912018\">仅放行访问 DMZ 80/443</text><line x1=\"370\" y1=\"140\" x2=\"370\" y2=\"156\" stroke=\"#1D4A7A\" stroke-width=\"3\"/><rect x=\"190\" y=\"152\" width=\"360\" height=\"28\" rx=\"7\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"1.8\"/><text x=\"370\" y=\"171\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#14365C\">DMZ 隔离区 (50)：放置对外 Web / 邮件 / FTP 公共服务器</text></svg>",
+        "official": "<strong>【一、防火墙四代演进核心对比（上午必考！】</strong><br/>1. <strong>包过滤防火墙（第一代）</strong>：仅按静态规则逐包检查 IP 和端口（三/四层），不记录连接上下文状态，容易被伪造包绕过、处理慢。<br/>2. <strong>应用代理防火墙（第二代）</strong>：拆包到第 7 层替用户代理转发，安全性高但性能极差、扩展性差。<br/>3. <strong>状态检测防火墙（Stateful Inspection，第三代，现代核心基础！）</strong>：核心是维护一张动态<strong>状态会话表（Session Table）</strong>——只对每个 TCP/UDP 连接的<strong>首包</strong>执行完整安全策略检查并建表，后续同会话数据包及合法返程回包直接命中会话表<strong>极速放行</strong>，既快又防伪造返程包！<br/>4. <strong>NGFW（下一代防火墙，第四代主流！）</strong>：在状态检测基础上，深度集成<strong>精准应用识别（如放行微信聊天但禁微信发文件）、IPS 入侵防御、防病毒（AV）、URL 过滤、SSL 解密与用户身份联动</strong>。<br/><br/><strong>【二、华为 USG 防火墙四大默认安全区域（下午大题年年必考！）】</strong><br/>• <strong>Local（本地，防火墙设备本身）</strong>：安全级别 <strong>100</strong>（最高，且不可删除/不可改）；<br/>• <strong>Trust（信任区，公司内网办公网）</strong>：安全级别 <strong>85</strong>；<br/>• <strong>DMZ（非军事区 / 停火隔离区，放对外 Web/邮件/DNS/FTP 服务器！）</strong>：安全级别 <strong>50</strong>；<br/>• <strong>Untrust（非信任区，外部公网互联网）</strong>：安全级别 <strong>5</strong>（最低）。<br/><em>方向定义</em>：流量从<strong>高优先级区 → 低优先级区</strong>称为 <strong>Outbound（出方向）</strong>；从<strong>低优先级区 → 高优先级区</strong>称为 <strong>Inbound（入方向）</strong>。<br/><br/><strong>【三、防火墙区域规划与安全策略 4 大铁律（下午案例直接得分！）】</strong><br/>1. <strong>物理接口必须先划入某个安全区域（`firewall zone trust` → `add interface G1/0/1`），否则该接口无法正常转发任何业务流量！</strong><br/>2. <strong>华为 USG 防火墙默认策略：同安全区域内默认放行，不同安全区域之间（无论从高到低还是从低到高！）默认全部拒绝（`default action deny`）！</strong><br/>3. <strong>DMZ 隔离区黄金安全法则（常考问答！）</strong>：<br/>   • ✅ <strong>Trust → Untrust</strong>：允许内网员工访问外网；<br/>   • ✅ <strong>Trust → DMZ</strong>：允许内网员工管理/访问 DMZ 服务器；<br/>   • ✅ <strong>Untrust → DMZ</strong>：<strong>仅精准放行指定业务端口（如 TCP 80/443）</strong>供外网客户访问官网；<br/>   • ❌ <strong>Untrust → Trust</strong>：<strong>严禁直接主动发起访问！</strong><br/>   • ❌ <strong>DMZ → Trust</strong>：<strong>严禁 DMZ 服务器主动发起访问内网 Trust！</strong>（万一官网被黑客攻破，绝不能让黑客把 DMZ 当跳板杀进财务内网！）。<br/>4. <strong>防自身故障</strong>：企业核心出口常部署<strong>双防火墙热备（HRP 双机热备 + VRRP）</strong>，实时同步会话表，主墙宕机不断网！",
+        "plain": "如果把路由器比作“小区交通导航员”，那<strong>防火墙</strong>就是站在小区大门口全副武装的<strong>“特警安检大门”</strong>！<br/><br/><strong>1. 状态检测防火墙为什么比老式包过滤又快又安全？</strong><br/>• 老式包过滤像健忘症保安：您每次进门出门都得掏身份证盘问 10 分钟，而且坏人伪造一张“返程快递条”也能糊弄进来；<br/>• <strong>状态检测防火墙</strong>手里有个<strong>实时花名册（会话表）</strong>：您第一次出门去淘宝买东西（首包），保安核查允许后立刻在册子上记一笔“101 室张三出去了”；几秒后淘宝快递员按原路送货回来（返程包），保安瞄一眼册子立刻挥手放行！但如果外面有个陌生骗子冒充送货，册子上根本没登记您点过单，保安当场一脚踢出去！<br/><br/><strong>2. 为什么要专门单独建一个“DMZ 非军事区（优先级 50）”？</strong><br/>公司既要保护里面的核心财务电脑（<strong>Trust 85</strong>），又必须把公司官网放出来让全世界的陌生人（<strong>Untrust 5</strong>）随便访问！<br/>• 如果把官网直接放进内网 Trust：陌生人进来看官网顺手就能摸到财务室，太危险！<br/>• 如果把官网扔到外网 Untrust：官网裸奔没有防火墙保护，5 分钟就被黑掉！<br/>• <strong>最佳方案：在公司大门旁边单独修一间“对外会客厅（DMZ 50）”！</strong>外人只准进会客厅看官网（80/443），但会客厅通往内网财务室的门<strong>从里面反锁（严禁 DMZ 主动访问 Trust）</strong>——就算会客厅里混进了黑客，他也绝对进不了公司核心内网！",
+        "example": "<strong>【手把手背熟 1 套下午华为 USG 防火墙安全策略配置模板！】</strong><br/>需求：放行内网 Trust 区（`192.168.10.0/24`）访问外网 Untrust 区，并放行外网访问 DMZ 区官网（`192.168.100.10`）的 HTTP/HTTPS：<br/>1. <span class=\"mono\">firewall zone trust</span> → <span class=\"mono\">add interface GigabitEthernet 1/0/1</span><br/>2. <span class=\"mono\">firewall zone dmz</span> → <span class=\"mono\">add interface GigabitEthernet 1/0/2</span><br/>3. <span class=\"mono\">firewall zone untrust</span> → <span class=\"mono\">add interface GigabitEthernet 1/0/3</span><br/>4. <span class=\"mono\">security-policy</span><br/>   <span class=\"mono\">rule name trust_to_untrust</span><br/>   <span class=\"mono\">source-zone trust</span> → <span class=\"mono\">destination-zone untrust</span> → <span class=\"mono\">source-address 192.168.10.0 24</span> → <span class=\"mono\">action permit</span><br/>   <span class=\"mono\">rule name untrust_to_dmz_web</span><br/>   <span class=\"mono\">source-zone untrust</span> → <span class=\"mono\">destination-zone dmz</span> → <span class=\"mono\">destination-address 192.168.100.10 32</span> → <span class=\"mono\">service http https</span> → <span class=\"mono\">action permit</span>",
+        "pitfall": "<strong>【考场 5 大超级易错点！】</strong><br/>1. <strong>四大区域优先级数字记死</strong>：<strong>Local = 100、Trust = 85、DMZ = 50、Untrust = 5</strong>！<br/>2. <strong>华为 USG 防火墙不同区域之间默认“全部拒绝（deny）”！</strong>哪怕从高级别 Trust(85) 到低级别 Untrust(5)，不配安全策略一样不通！<br/>3. <strong>为什么连防火墙自己的接口 IP 都 ping 不通？</strong>因为访问防火墙本身属于 **Trust → Local** 跨区域流量，必须先在接口下开启 `service-manage ping permit` 或放行到 Local 区的安全策略！<br/>4. <strong>防火墙绝对防不住“已经绕过防火墙的内网内部互相攻击”或“插 U 盘带进来的病毒”！</strong>（常考防火墙局限性选择题！）。<br/>5. <strong>华为双防火墙热备协议叫 HRP（Huawei Redundancy Protocol）</strong>，负责主备墙之间实时同步会话状态表！",
+        "mnemonic": "防火墙状态检测查首包建会话；四区域 Local(100)、Trust(85)、DMZ(50)、Untrust(5)；跨区默认全拒绝，高到低 Out、低到高 In；DMZ 放公服，外只开 80/443，严禁 DMZ 倒灌 Trust；双墙同步靠 HRP！"
+      },
+      {
+        "id": "L6_6",
+        "num": 42,
+        "chapter": "ch6",
+        "duration": "24分钟",
+        "title": "第6章第6讲：VPN 虚拟专用网全套——IPSec VPN（AH/ESP、传输/隧道、IKE）、GRE 与 SSL VPN",
+        "official": "<strong>【一、VPN（虚拟专用网）核心原理与分类】</strong><br/>利用加密和隧道封装技术，在不可信的公共互联网上逻辑构建一条安全、私密的“虚拟加密专线”，大幅替代昂贵的运营商物理专线！按应用形态分为两大主流：<strong>站点到站点（Site-to-Site，总部↔分公司，主力用 IPSec VPN）</strong>与<strong>远程接入（Remote Access，出差员工手机/笔记本连回公司，主力用 SSL VPN）</strong>。<br/><br/><strong>【二、IPSec VPN（第 3 层网络层安全协议簇，上下午绝对必考！）】</strong><br/>IPSec 不是单一协议，而是由 <strong>AH、ESP、IKE</strong> 三大组件构成的安全框架：<br/>1. <strong>两大安全封装协议对比（上午每年必考！）</strong>：<br/>• <strong>AH（认证头，IP 协议号 51）</strong>：提供<strong>数据源身份认证、数据完整性校验、抗重放</strong>；但<strong>绝对不提供数据加密（不能保证机密性！）</strong>，且因校验保护了外层 IP 头，<strong>无法穿越 NAT！</strong><br/>• <strong>ESP（封装安全载荷，IP 协议号 50，企业绝对主流！）</strong>：同时提供<strong>数据加密（机密性）+ 完整性校验 + 身份认证 + 抗重放</strong>！支持 NAT 穿越（NAT-T 封装在 UDP 4500）！<br/>2. <strong>两种工作封装模式对比（高频画图考点！）</strong>：<br/>• <strong>传输模式（Transport Mode）</strong>：<strong>不添加新的外层 IP 头</strong>，只在原 IP 头和 TCP/UDP 载荷之间插入 AH/ESP 头，暴露原始源/目 IP；适用于<strong>两台主机之间端到端直接通信</strong>。<br/>• <strong>隧道模式（Tunnel Mode，Site-to-Site VPN 标配！）</strong>：把<strong>整个原始 IP 数据包（含原 IP 头！）全部加密保护</strong>，在最外面<strong>重新套上一层新的公网 IP 头</strong>（源/目为总部和分公司网关的公网 IP），彻底隐藏内网私网地址！适用于<strong>网关 ↔ 网关（路由器/防火墙互联）</strong>！<br/>3. <strong>IKE（因特网密钥交换协议，UDP 500；NAT 穿越用 UDP 4500）</strong>：自动动态协商 SA（安全联盟）与密钥刷新，分两阶段：<br/>• <strong>IKE 阶段 1</strong>：建立 IKE SA（管理通道），分<strong>主模式（6 个包，保护身份，需固定公网 IP）</strong>与<strong>野蛮模式（3 个包，快但明文暴露身份，支持动态 IP）</strong>；<br/>• <strong>IKE 阶段 2</strong>：快速模式（3 个包），在阶段 1 加密通道保护下协商真正传业务数据的 <strong>IPSec SA</strong>。<br/><br/><strong>【三、GRE over IPSec 与 SSL VPN】</strong><br/>1. <strong>GRE（通用路由封装，IP 协议号 47）</strong>：支持封装组播/广播流量（可以跑 OSPF/RIP 动态路由！），但 GRE 本身<strong>完全不加密</strong>！而纯 IPSec 只支持单播（跑不了 OSPF 组播）！因此企业总部↔分公司既要跑 OSPF 又要加密时，黄金组合是 <strong>GRE over IPSec</strong>（先用 GRE 把 OSPF 组播封成单播，再塞进 IPSec 隧道加密！）。<br/>2. <strong>SSL VPN（基于 HTTPS / TLS，默认 TCP 443 端口）</strong>：工作在应用层/传输层之间，<strong>专为出差员工移动办公设计</strong>！员工无需配置复杂路由和 IPSec 参数，打开浏览器输入公司 VPN 网址认证后即可安全访问内网 OA/邮箱，且走 443 端口<strong>100% 穿透酒店、高铁、咖啡馆防火墙与多层 NAT！</strong>",
+        "plain": "北京总公司和上海分公司想安全传机密财务报表，拉一条跨省物理专线一个月要花好几万！用 <strong>VPN</strong>，直接借普通 100 块钱的互联网宽带，给数据包套上一辆防弹装甲运钞车送过去，一分钱专线费都省了！<br/><br/><strong>1. AH vs ESP 一秒分清（绝不选错！）</strong><br/>• <strong>AH（协议号 51）</strong> = <strong>透明玻璃防盗箱</strong>：贴了防拆封条，别人没法偷偷调包（有完整性、防篡改），但箱子是透明的，路人一眼就能把里面的合同看个精光（<strong>AH 不加密！</strong>）；<br/>• <strong>ESP（协议号 50）</strong> = <strong>黑铁皮防弹运钞箱</strong>：外面涂黑谁也看不见里面（<strong>有加密保密！</strong>），还贴了防拆封条（有完整性认证），企业 99% 全用 ESP！<br/><br/><strong>2. 传输模式 vs 隧道模式 = “只锁箱子里面” vs “整辆车装进大集装箱”</strong><br/>• <strong>传输模式</strong>：原来的收发地址单（原 IP 头）露在外面，只给里面的信件加锁 → 适合两台电脑点对点用；<br/>• <strong>隧道模式</strong>：连同原信封地址（内网私网 IP）整封塞进一个全新的大集装箱（新公网 IP 头：北京网关 → 上海网关）！外人根本看不出是公司哪台电脑发的 → <strong>总部和分公司网关互联必选隧道模式！</strong><br/><br/><strong>3. 总部连分公司 vs 出差员工连公司怎么选 VPN？</strong><br/>• <strong>总部 ↔ 分公司固定办公网互联</strong> → 选 <strong>IPSec VPN（隧道模式 + ESP）</strong>；如果两头还要跑 OSPF 动态路由，就选 <strong>GRE over IPSec</strong>！<br/>• <strong>出差员工在酒店拿笔记本/手机随时连回公司 OA</strong> → 选 <strong>SSL VPN（TCP 443）</strong>，打开浏览器就能用，绝不会被酒店 Wi-Fi 拦截！",
+        "example": "<strong>【手把手分辨 2 道上下午必考 VPN 实战题】</strong><br/>1. <strong>某企业总部防火墙和分支机构防火墙之间建立了 IPSec VPN，要求两地财务部直接用私网 IP 互通且需高强度加密、支持穿越运营商 NAT，应选用什么协议和模式？</strong><br/>   → 协议：<strong>ESP（支持加密与 NAT-T UDP 4500）</strong>；模式：<strong>隧道模式（隐藏私网 IP）</strong>！<br/>2. <strong>两地路由器建了 IPSec VPN 后，发现只能配静态路由，OSPF 邻居始终起不来，为什么？怎么解决？</strong><br/>   → 因为纯 IPSec 不支持封装组播报文（OSPF Hello 走组播 224.0.0.5）！解决方法：采用 <strong>GRE over IPSec</strong>（先用 GRE 隧道承载 OSPF 组播，外层再套 IPSec 加密保护）！",
+        "pitfall": "<strong>【考场 5 大超级高频坑！】</strong><br/>1. <strong>AH 绝对不加密！（不提供机密性！）</strong>而且 AH 无法穿越 NAT！想要加密必须选 <strong>ESP</strong>！<br/>2. <strong>协议号与端口记清</strong>：<strong>ESP = IP 50、AH = IP 51、GRE = IP 47</strong>；密钥协商 <strong>IKE = UDP 500（NAT 穿越 UDP 4500）</strong>；<strong>SSL VPN = TCP 443</strong>！<br/>3. <strong>IPSec 工作在 OSI 第 3 层（网络层）</strong>，对上层所有应用完全透明；<strong>L2TP / PPTP 工作在第 2 层</strong>；<strong>SSL VPN 工作在传输层与应用层之间</strong>！<br/>4. <strong>GRE 本身完全不加密！</strong>考题问“单独配置 GRE 隧道能否保证数据机密性？”→ <strong>不能！</strong>必须和 IPSec 组合（GRE over IPSec）！<br/>5. <strong>远程移动出差办公首选 SSL VPN</strong>（无需复杂客户端、穿墙穿透力最强），站点对站点网关互联首选 <strong>IPSec 隧道模式</strong>！",
+        "mnemonic": "IPSec 三层保平安：AH(51) 只验不加密、ESP(50) 又加密又验真；主机用传输、网关必隧道（套新头藏私网）；IKE 协商用 UDP 500（穿 NAT 4500）；跑 OSPF 需 GRE over IPSec；出差移动办公认准 SSL VPN(443)！"
+      },
+      {
+        "id": "L6_7",
+        "num": 43,
+        "chapter": "ch6",
+        "duration": "24分钟",
+        "title": "第6章第7讲：常见网络攻击原理与精准防御大全（DDoS/SQL注入/XSS/CSRF/勒索蠕虫）",
+        "official": "<strong>【一、拒绝服务攻击（DoS / DDoS，破坏可用性！）】</strong><br/>1. <strong>SYN Flood（半连接泛洪）</strong>：伪造海量源 IP 发 TCP SYN 不回 ACK，耗尽服务器半连接队列 → 防御：<strong>SYN Cookie</strong>、防火墙 SYN 代理。<br/>2. <strong>Smurf 攻击（ICMP 广播放大）</strong>：伪造<strong>受害者 IP 作为源 IP</strong>，向一个网段的定向广播地址发 ICMP Echo 请求，诱使该网段上百台主机同时把海量回显砸向受害者！→ 防御：路由器关闭定向广播转发。<br/>3. <strong>Land 攻击（自环攻击）</strong>：故意把 TCP SYN 包的<strong>源 IP 和目的 IP（及端口）全伪造成受害者自己</strong>，诱使老旧系统自我无限回应死机！<br/>4. <strong>DNS / NTP 反射放大攻击 & CC 攻击</strong>：利用开放 DNS/NTP 服务器的“小请求换大响应”放大流量轰炸；<strong>CC 攻击</strong>模拟海量正常浏览器高频刷新动态网页/数据库搜索框，打瘫 Web 应用服务器！<br/><br/><strong>【二、内网二/三层欺骗与窃听攻击】</strong><br/>• <strong>ARP 欺骗 / 中间人攻击（MITM）</strong>：黑客向受害者伪造“我是网关”、向网关伪造“我是受害者”，窃听甚至篡改双向流量 → 防御：静态 ARP 绑定 + 交换机 <strong>DHCP Snooping + DAI（动态 ARP 检测）</strong>。<br/>• <strong>MAC 地址表泛洪攻击</strong>：黑客每秒发几万个伪造源 MAC 撑爆交换机 MAC 表，迫使交换机退化成集线器全网泛洪便于嗅探 → 防御：交换机开启<strong>端口安全（Port Security）</strong>限制单口最大学习 MAC 数！<br/>• <strong>DNS 缓存投毒 / 劫持</strong>：篡改 DNS 解析记录把银行域名指到假冒钓鱼 IP → 防御：<strong>DNSSEC</strong> 数字签名校验。<br/><br/><strong>【三、Web 应用层三大头号漏洞（OWASP Top 10，上午年年必考！）】</strong><br/>1. <strong>SQL 注入（SQL Injection）</strong>：黑客在登录框或 URL 参数里输入恶意 SQL 语句（如 <span class=\"mono\">' OR '1'='1' --</span>），骗过后台拼接进数据库查询，直接绕过密码登录甚至拖库删表！<br/>   → <strong>治本防御</strong>：后台代码严格采用<strong>参数化查询（预编译语句 PreparedStatement）</strong> + 输入校验 + 前端部署 <strong>WAF（Web 应用防火墙）</strong>！<br/>2. <strong>XSS（跨站脚本攻击，Cross-Site Scripting）</strong>：黑客把恶意 JavaScript 脚本（如 <span class=\"mono\">&lt;script&gt;偷Cookie&lt;/script&gt;</span>）写进网页评论区或链接，当其他正常用户在浏览器打开该页面时脚本自动运行，盗取用户登录态 Cookie！<br/>   → <strong>防御</strong>：对所有用户输入做 <strong>HTML 实体转义编码</strong> + Cookie 开启 <strong>HttpOnly</strong> 属性禁止 JS 读取 + CSP 内容安全策略。<br/>3. <strong>CSRF（跨站请求伪造）</strong>：受害者先登录了网银（浏览器存着有效 Cookie），未退出时误点了黑客发来的钓鱼网页链接，钓鱼网页悄悄借用浏览器自动附带的网银 Cookie 冒名发起转账请求！<br/>   → <strong>防御</strong>：敏感表单加入不可预测的随机 <strong>CSRF Token</strong> 校验 + 校验 HTTP `Referer` 来源 + 关键操作二次短信/密码验证！<br/><br/><strong>【四、四大恶意代码与漏洞概念对比（必考分辨！）】</strong><br/>• <strong>病毒（Virus）</strong>：必须寄生在正常宿主程序/文档中，靠用户运行或拷贝传播；<br/>• <strong>蠕虫（Worm）</strong>：<strong>独立程序，无需宿主文件！</strong>主动扫描网络系统漏洞（如 WannaCry 勒索蠕虫利用 Windows <strong>445 端口 SMB 永恒之蓝漏洞</strong>）自动疯狂感染全网！<br/>• <strong>木马（Trojan）</strong>：伪装成破解工具/美女图片诱骗下载，悄悄在后台开后门听黑客遥控，<strong>不主动自我复制传播</strong>；<br/>• <strong>勒索软件（Ransomware）</strong>：把受害者电脑/服务器所有文件高强度加密索要赎金 → <strong>终极防线：定期 3-2-1 离线异地备份 + 及时打补丁 + 边界封禁 445/135/139/3389 高危端口！</strong><br/>• <strong>零日漏洞（0-Day）</strong>：已被黑客发现利用、但软件官方尚未发布修复补丁的未知高危漏洞（最具杀伤力！）。",
+        "plain": "黑客的花招名字听着五花八门，其实全跟生活里的骗术一模一样！看懂下面这 5 个比方，上午安全攻防题 100% 拿满分：<br/><br/><strong>1. 三种经典 DDoS 捣乱法</strong><br/>• <strong>SYN Flood</strong> = 10 万个骗子同时给餐厅打电话订座说“我马上到”，结果一个都不来，把座位全占满让真顾客吃不上饭；<br/>• <strong>Smurf 攻击</strong> = 骗子故意冒用您的电话号码（伪造源 IP）给全城 500 家外卖店群发“回电确认”，500 家店同时把电话打爆您的手机！<br/>• <strong>Land 攻击</strong> = 骗子给您发一条源号码和目的号码<strong>全写成您自己号码</strong>的怪包，老式手机自己给自己打电话直接死机！<br/><br/><strong>2. Web 三大漏洞一秒分清（绝不混淆！）</strong><br/>• <strong>SQL 注入</strong> = 骗的是<strong>后台数据库</strong>！（往登录框塞一段数据库命令 `' OR '1'='1`，把门卫骗晕直接放进金库！治本靠“预编译参数化查询”+ WAF）；<br/>• <strong>XSS（跨站脚本）</strong> = 骗的是<strong>受害者浏览器</strong>！（黑客在论坛贴一段坏 JS 代码，谁点开帖子谁的浏览器就自动运行坏代码，把登录 Cookie 悄悄寄给黑客！）；<br/>• <strong>CSRF（跨站请求伪造）</strong> = <strong>冒名顶替签字！</strong>（您刚登录完网银没点退出，顺手点了黑客发来的中奖链接，黑客借着您浏览器里还没失效的网银通行证，悄悄替您点了“确认转账”！防它靠每次交易带一张随机一次性暗号 <strong>CSRF Token</strong>！）。<br/><br/><strong>3. 蠕虫 vs 木马 vs 勒索软件</strong><br/>• <strong>蠕虫（Worm）</strong> = 不用您点鼠标，自己顺着网线和 <strong>445 端口漏洞</strong>钻进全公司 100 台电脑自动传染（像“永恒之蓝”！）；<br/>• <strong>木马（Trojan）</strong> = 穿羊皮的狼，伪装成“免费修图软件”骗您亲自双击安装，进屋后悄悄给黑客留后门，但<strong>它不自己乱传染</strong>；<br/>• <strong>勒索软件</strong> = 把您电脑里全部图纸文件锁进黑客的加密保险箱逼您交赎金——一旦中招基本解不开，<strong>唯一救命稻草就是提前做好“离线冷备份”！</strong>",
+        "example": "<strong>【手把手分辨 2 道上午高频攻防原题】</strong><br/>1. <strong>Windows 电脑中了“永恒之蓝（WannaCry）”勒索蠕虫，第一时间应急处置应立刻在边界防火墙和内网交换机封禁哪个高危 TCP 端口？</strong><br/>   → 立刻封禁 <strong>TCP 445（SMB 文件共享端口）</strong>（以及 135/137/138/139）！同时立刻拔网线隔离受感染机器防止横向扩散！<br/>2. <strong>看到“偷 Cookie / 注入 `<script>` 脚本”立刻选 XSS；看到“`' OR 1=1` / 窃取数据库表”立刻选 SQL 注入；看到“已登录状态点钓鱼链接被冒名操作 / 用 Token 防御”立刻选 CSRF！</strong>",
+        "pitfall": "<strong>【考场 4 大超级易混坑！】</strong><br/>1. <strong>蠕虫 vs 病毒 vs 木马</strong>：<strong>无需宿主、主动靠网络漏洞自传播 = 蠕虫</strong>；必须寄生宿主文件 = 病毒；伪装留后门、不自我复制 = 木马！<br/>2. <strong>SQL 注入攻的是“数据库服务器”，XSS 攻的是“浏览网页的客户端浏览器”</strong>，两者别搞反！<br/>3. <strong>防 SQL 注入最治本的方法是“参数化查询（预编译语句）”</strong>，不是把数据库改成加密传输！<br/>4. <strong>Land 攻击特征是“源 IP = 目的 IP 且源端口 = 目的端口”</strong>；<strong>Smurf 攻击特征是“伪造受害者源 IP 向定向广播地址发 ICMP Echo 请求”</strong>！",
+        "mnemonic": "SYN 占半连、Smurf 借广播砸 ICMP、Land 源目全是自己；SQL 注入骗库靠预编译+WAF，XSS 藏脚本偷 Cookie 靠转义，CSRF 冒名转账靠 Token；蠕虫无宿主扫 445 自传播，木马伪装留后门不复制，勒索防不胜防唯靠离线备！"
+      },
+      {
+        "id": "L6_8",
+        "num": 44,
+        "chapter": "ch6",
+        "duration": "22分钟",
+        "title": "第6章第8讲：纵深安全设备部署全景（IDS vs IPS、WAF、堡垒机 4A、网闸、蜜罐与日志审计）",
+        "diagramSvg": "<svg viewBox=\"0 0 740 192\" width=\"740\" height=\"192\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"370\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">企业网纵深防御安全设备标准摆位图（下午拓扑填空必考！）</text><rect x=\"10\" y=\"48\" width=\"82\" height=\"52\" rx=\"8\" fill=\"#FCE8E8\" stroke=\"#B42318\" stroke-width=\"2\"/><text x=\"51\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#912018\">互联网</text><line x1=\"92\" y1=\"74\" x2=\"126\" y2=\"74\" stroke=\"#1D4A7A\" stroke-width=\"3\"/><rect x=\"126\" y=\"44\" width=\"106\" height=\"60\" rx=\"8\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2.2\"/><text x=\"179\" y=\"69\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7D3B06\">防火墙 FW</text><text x=\"179\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" fill=\"#A6510A\">串联(边界隔离)</text><line x1=\"232\" y1=\"74\" x2=\"268\" y2=\"74\" stroke=\"#1D4A7A\" stroke-width=\"3\"/><rect x=\"268\" y=\"44\" width=\"118\" height=\"60\" rx=\"8\" fill=\"#E6F7F5\" stroke=\"#0F766E\" stroke-width=\"2.2\"/><text x=\"327\" y=\"69\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#0B5D57\">IPS 入侵防御</text><text x=\"327\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0F766E\">串联(实时阻断)</text><line x1=\"386\" y1=\"74\" x2=\"424\" y2=\"74\" stroke=\"#1D4A7A\" stroke-width=\"3\"/><rect x=\"424\" y=\"44\" width=\"126\" height=\"60\" rx=\"8\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.2\"/><text x=\"487\" y=\"69\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#115232\">核心交换机</text><text x=\"487\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" fill=\"#186A42\">镜像口旁挂审计</text><line x1=\"550\" y1=\"74\" x2=\"588\" y2=\"74\" stroke=\"#186A42\" stroke-width=\"3\"/><rect x=\"588\" y=\"44\" width=\"140\" height=\"60\" rx=\"8\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><text x=\"658\" y=\"69\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#14365C\">内网办公/运维</text><text x=\"658\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1D4A7A\">运维经【堡垒机】</text><line x1=\"179\" y1=\"104\" x2=\"179\" y2=\"134\" stroke=\"#4338CA\" stroke-width=\"2.4\"/><rect x=\"76\" y=\"134\" width=\"206\" height=\"46\" rx=\"8\" fill=\"#EEF2FF\" stroke=\"#4338CA\" stroke-width=\"2\"/><text x=\"179\" y=\"154\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#312E81\">DMZ 区：WAF → Web 服务器</text><text x=\"179\" y=\"171\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4338CA\">WAF 专防 SQL 注入 / XSS / CC</text><line x1=\"487\" y1=\"104\" x2=\"487\" y2=\"134\" stroke=\"#64748B\" stroke-width=\"2.4\" stroke-dasharray=\"5 3\"/><rect x=\"354\" y=\"134\" width=\"350\" height=\"46\" rx=\"8\" fill=\"#F1F5F9\" stroke=\"#64748B\" stroke-width=\"1.8\"/><text x=\"529\" y=\"154\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#334155\">旁路部署（接镜像口，绝不拖慢网速、不断网！）</text><text x=\"529\" y=\"171\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">IDS 入侵检测 · 上网行为审计 · 日志审计 SOC · 蜜罐</text></svg>",
+        "official": "<strong>【一、IDS（入侵检测系统）vs IPS（入侵防御系统）全对比（上下午超级高频！）】</strong><br/>1. <strong>部署方式</strong>：<br/>• <strong>IDS（入侵检测）</strong>：<strong>旁路部署</strong>（接在核心交换机的<strong>端口镜像口</strong>上，接收流量副本）；<br/>• <strong>IPS（入侵防御）</strong>：<strong>串联（In-line）部署</strong>在主干网络路径中（所有数据包必须穿身而过！）。<br/>2. <strong>核心能力与风险对比</strong>：<br/>• <strong>IDS</strong>：只负责<strong>实时监测、告警、取证记录</strong>，<strong>不能直接拦截阻断</strong>攻击包（属于事中/事后）；优点是<strong>零网络延迟、绝不会因自身宕机导致全网断网！</strong><br/>• <strong>IPS</strong>：发现恶意攻击流量立刻<strong>实时丢弃阻断（主动防御）</strong>；缺点是存在单点故障风险，因此专业 IPS 硬件必须具备 <strong>Bypass（硬件旁路直通）</strong>功能——一旦断电或死机，继电器自动物理直通保网不断！<br/>3. <strong>两种检测原理</strong>：<strong>特征检测（误用检测，比对已知攻击特征库，误报率低但防不住 0-Day 未知攻击）</strong> vs <strong>异常检测（建立正常行为基线，能发现未知 0-Day 攻击但误报率较高！）</strong>。<br/><br/><strong>【二、企业安全机房 6 大专用设备精准分工（下午拓扑填空必背！）】</strong><br/>1. <strong>WAF（Web 应用防火墙）</strong>：专门部署在 <strong>DMZ 区 Web 服务器前端</strong>，深度解析 <strong>HTTP/HTTPS（第 7 层）</strong>，专杀 <strong>SQL 注入、XSS 跨站脚本、CSRF、网页篡改、Webshell 和 CC 攻击</strong>（普通网络防火墙管不到 HTTP 载荷里的 SQL 语句！）。<br/>2. <strong>堡垒机（运维安全审计系统）</strong>：部署在运维管理区，作为管理员登录全网服务器、数据库、路由交换机的<strong>唯一合法跳板入口</strong>，实现 <strong>4A 管控</strong>——<strong>统一认证（Authentication）、细粒度授权（Authorization）、账号集中管理（Account）、全程操作录像审计（Audit）</strong>，彻底杜绝共享 root 密码和事后扯皮！<br/>3. <strong>安全隔离网闸（GAP，物理隔离设备）</strong>：用于政务/涉密/金融核心内网与外网之间，采用“内网单元 + 外网单元 + 专用高速摆渡开关”架构，<strong>内外网绝不同时物理连通、彻底斩断 TCP/IP 协议直连</strong>，仅以纯数据摆渡方式交换合规文件！<br/>4. <strong>上网行为管理 / 流量审计设备</strong>：管控员工上班禁止看视频、限制 P2P 下载、禁止外发机密文件并记录上网日志。<br/>5. <strong>日志审计 / 态势感知平台（SOC / SIEM）</strong>：通过 <strong>Syslog（UDP 514）</strong>集中收集全网防火墙、交换机、服务器日志做关联分析告警，满足等保 2.0 <strong>日志保存 ≥ 6 个月</strong>要求。<br/>6. <strong>蜜罐（Honeypot）</strong>：故意架设带虚假诱饵漏洞的假主机（主动诱捕陷阱），吸引黑客攻击以消耗黑客精力、提前预警并完整记录黑客最新攻击手法！",
+        "plain": "光买一台防火墙守大门远远不够，真正通过等保 2.0 测评的企业机房都是<strong>“各路安全专家联手布阵”</strong>！用大楼保安团队 1 分钟把这 7 个设备认全：<br/><br/><strong>1. IDS vs IPS = “监控摄像头” vs “武装安检防爆门”</strong><br/>• <strong>IDS（旁路接镜像口）</strong> = 走廊角落里的<strong>高清摄像头</strong>：把路过的所有人录像分析，发现小偷立刻拉警报打电话通知保安，但摄像头自己没长手拦不住小偷！好处是摄像头坏了也不堵路！<br/>• <strong>IPS（串联在主干路上）</strong> = 大门口的<strong>武装安检门</strong>：所有人必须从它肚子里钻过去，发现带炸弹当场拦截丢掉！但万一安检门停电卡死会把整栋楼堵死，所以必须带 <strong>Bypass 自动开门开关</strong>（一断电立刻直通放行）！<br/><br/><strong>2. WAF = 专门保护“对外网店柜台”的保镖</strong><br/>普通防火墙只管“谁能进 80 端口”，但不管您进店后嘴里喊的是“买商品”还是暗藏 <strong>SQL 注入 / XSS 坏脚本</strong>！<strong>WAF</strong> 专门站在 Web 网站服务器门口，把每一句 HTTP 请求翻译出来逐字安检，专治各种网页黑客！<br/><br/><strong>3. 堡垒机 = 机房里的“统一刷脸登记领钥匙 + 全程录像亭”</strong><br/>以前 5 个运维工程师全用同一个 `root` 密码直接连生产数据库，哪天数据库表被误删了，谁都不承认！上了<strong>堡垒机</strong>后，所有服务器屏蔽直连，只能先刷自己工号登录堡垒机，点哪个命令、改了哪行配置<strong>全程录屏审计</strong>，一秒追责到个人！<br/><br/><strong>4. 网闸（GAP）= 银行防弹玻璃下的“双门单开递钱抽屉”</strong><br/>推开外门放钱时，里门死死锁着；关死外门后，柜员再开里门取钱——<strong>内外两扇门永远不会同时打开</strong>，任何网络攻击连接直接被物理剪断！",
+        "example": "<strong>【手把手练 1 道下午高频“拓扑空框选设备”真题！】</strong><br/>某单位等保三级整改，请把以下 5 个需求精准匹配到对应安全设备：<br/>1. 保护官网防 SQL 注入、XSS 和网页防篡改 → <strong>WAF（Web 应用防火墙）</strong>（放 DMZ 区 Web 前面）；<br/>2. 防止外包运维人员乱删数据库且全程操作录屏可回溯 → <strong>堡垒机（运维审计 4A）</strong>；<br/>3. 在不影响核心交换机转发性能的前提下监测内网异常攻击流量 → <strong>IDS（旁路接核心交换机镜像口）</strong>；<br/>4. 政务涉密内网与互联网之间需要最高强度物理隔离摆渡交换文件 → <strong>安全隔离网闸（GAP）</strong>；<br/>5. 集中收集全网日志保存 180 天以上并做大屏攻击关联分析 → <strong>日志审计 / 态势感知（SOC/SIEM）</strong>！",
+        "pitfall": "<strong>【考场 4 大超级高频坑！】</strong><br/>1. <strong>IDS 是“旁路接镜像口”（只检测告警不阻断）；IPS 是“串联在主干路上”（实时阻断，需 Bypass 功能）！</strong>下午画图题绝对不能把俩位置画反！<br/>2. <strong>特征检测（误用检测）查不了未知 0-Day 攻击，异常检测能查未知攻击但误报率偏高！</strong><br/>3. <strong>防 SQL 注入、XSS、网页篡改不要只答普通防火墙，最精准答案一定是 WAF！</strong><br/>4. <strong>堡垒机解决的是“运维人员权限管控与全程操作录像审计（4A）”</strong>，不是防外部 DDoS 攻击的！",
+        "mnemonic": "IDS 旁路镜像只报警（零延时不断网），IPS 串联阻断配 Bypass；特征查已知、异常抓 0-Day；WAF 守 DMZ 专杀 SQL 与 XSS；堡垒机 4A 录屏管运维；网闸摆渡断直连；蜜罐钓鱼诱黑客，SOC 存日志满六月！"
       },
       {
         "id": "L24",
-        "num": 40,
+        "num": 45,
         "chapter": "ch7",
         "duration": "12分钟",
         "title": "DNS 递归/迭代解析、记录类型与 DHCP 四步/中继",
@@ -1994,7 +2056,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L25",
-        "num": 41,
+        "num": 46,
         "chapter": "ch7",
         "duration": "10分钟",
         "title": "HTTP/HTTPS 状态码与电子邮件协议（SMTP/POP3/IMAP）",
@@ -2006,7 +2068,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L26",
-        "num": 42,
+        "num": 47,
         "chapter": "ch7",
         "duration": "10分钟",
         "title": "Linux 服务器高频运维命令与文件权限数字速算",
@@ -2018,7 +2080,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L27",
-        "num": 43,
+        "num": 48,
         "chapter": "ch8",
         "duration": "15分钟",
         "title": "华为 VRP 核心命令体系与下午案例排错三步法",
@@ -2030,7 +2092,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L28",
-        "num": 44,
+        "num": 49,
         "chapter": "ch9",
         "duration": "10分钟",
         "title": "SNMP 网管协议、Windows 排错命令与网络分层定位",
@@ -2042,7 +2104,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L29",
-        "num": 45,
+        "num": 50,
         "chapter": "ch10",
         "duration": "12分钟",
         "title": "RAID 阵列、SAN/NAS 存储架构与综合布线六大子系统",
@@ -2054,7 +2116,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L30",
-        "num": 46,
+        "num": 51,
         "chapter": "ch10",
         "duration": "12分钟",
         "title": "软考上午最后 5 分：高频网络专业英语 30 词速背表",
@@ -5671,131 +5733,803 @@ D. 关闭交换机电源
         ]
       },
       {
-        "id": "q54",
+        "id": "q6_1_1",
         "lessonId": "L21",
         "chapter": "ch6",
-        "title": "【2025/2026高频】我国商用密码（国密）算法中，属于“非对称加密/签名”、“杂凑哈希(256位)”和“对称分组加密(128位)”的依次是？",
+        "title": "【第6章第1讲·真题1】发送方 A 向接收方 B 发送一份重要电子合同，既要保证合同内容不被窃听（机密性），又要让 B 能够确认合同确由 A 签署且 A 事后无法抵赖（数字签名）。采用非对称加密时，A 加密合同和 A 对摘要签名分别应使用哪两把密钥？",
         "options": [
-          "SM2、SM3、SM4",
-          "SM4、SM3、SM2",
-          "SM3、SM2、SM4",
-          "SM9、SM4、SM3"
-        ],
-        "answer": 0,
-        "steps": [
-          "背牢国密三剑客顺序：SM2 非对称（替 RSA）、SM3 哈希摘要（替 MD5）、SM4 对称加密（替 AES）！选 A！"
-        ]
-      },
-      {
-        "id": "q55",
-        "lessonId": "L21",
-        "chapter": "ch6",
-        "title": "老张通过网络给老李发重要合同，为证明合同确实是老张本人发出（不可抵赖）且途中未被篡改，老张制作“数字签名”时应使用？",
-        "options": [
-          "老张的公钥",
-          "老张的私钥",
-          "老李的公钥",
-          "老李的私钥"
+          "加密用 A 的公钥；签名用 B 的私钥",
+          "加密用 B 的公钥；签名用 A 的私钥",
+          "加密用 A 的私钥；签名用 B 的公钥",
+          "加密和签名全部使用 B 的公钥"
         ],
         "answer": 1,
         "steps": [
-          "保密加密用对方公钥，数字签名像盖私人印章，必须用发送方自己独有的“老张私钥”！选 B！"
+          "✅ 为什么选 B：背死黄金口诀“保密用收公收私，签名用发私发公”！想保密让 B 独看 → 用接收方 B 的公钥加密（唯有 B 私钥能解）；想签名防 A 抵赖 → 用发送方 A 自己独有的私钥签摘要（谁用 A 公钥都能验真）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：彻底搞反！A 没有 B 的私钥根本没法用 B 的私钥签名，且用 A 公钥加密后 B 没有 A 私钥也解不开。",
+          "• C 错：用 A 私钥加密全网都能用 A 公钥解开，根本毫无保密性可言。",
+          "• D 错：如果用 B 的公钥签名，全世界任何人都能伪造，A 完全可以抵赖说不是自己签的！"
         ]
       },
       {
-        "id": "q56",
+        "id": "q6_1_2",
         "lessonId": "L21",
         "chapter": "ch6",
-        "title": "在 PKI 公钥基础设施中，权威数字证书认证机构（CA）颁发的数字证书，核心作用是证明什么？并用哪把密钥签发？",
+        "title": "【第6章第1讲·真题2】以下密码算法按“对称加密算法、非对称加密算法、单向哈希摘要算法”的顺序排列，完全正确的一组是？",
         "options": [
-          "证明某公钥确实归属某实体，用 CA 的私钥签发",
-          "用来加快下载速度，用用户密码签发",
-          "用来替代 IP 地址，用路由器签发",
-          "证明网线是六类线"
+          "RSA、AES、MD5",
+          "AES、RSA、SHA-256",
+          "DES、SHA-1、ECC",
+          "MD5、SM2、SM4"
         ],
-        "answer": 0,
+        "answer": 1,
         "steps": [
-          "CA 就像发身份证的公安局，用 CA 自己的私钥盖章签发证书，浏览器用内置的 CA 公钥一验证，就知道网站公钥是真的！选 A！"
+          "✅ 为什么选 B：AES 是国际主流对称分组加密算法，RSA 是最经典的非对称公钥密码算法，SHA-256 是 256 位单向哈希摘要算法，顺序完全准确！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把 RSA（非对称）和 AES（对称）顺序写颠倒了。",
+          "• C 错：SHA-1 是哈希摘要算法，ECC（椭圆曲线）才是非对称加密算法，后两个写反了。",
+          "• D 错：MD5 是哈希摘要，SM4 是对称加密，顺序全乱。"
         ]
       },
       {
-        "id": "q57",
-        "lessonId": "L22",
+        "id": "q6_1_3",
+        "lessonId": "L21",
         "chapter": "ch6",
-        "title": "企业部署硬件防火墙后，对外提供互联网访问的公司官网 Web 服务器和邮件服务器应当放在哪个安全区域？",
+        "title": "【第6章第1讲·真题3】在电子商务和加密邮件中广泛采用“数字信封（Digital Envelope）”技术来传输大型机密文件，其核心设计原理是？",
         "options": [
-          "Trust（信任区，85）",
-          "Untrust（非信任区，5）",
-          "DMZ（非军事化区，50）",
-          "Local（本地区，100）"
+          "直接用 RSA 非对称算法逐字节加密整个 500 MB 的文件正文",
+          "使用随机生成的对称密钥（如 AES）高速加密大文件正文，再用接收方的公钥加密这把短小的对称密钥一并发送，兼顾高速与密钥分发安全",
+          "使用 MD5 哈希算法加密文件，接收方再用 MD5 逆向解密还原文件",
+          "把对称密钥以明文写在邮件标题里，文件用 Base64 编码"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：数字信封就是“混合加密体制”的经典落地——取对称加密（AES）之“快”加密海量正文，取非对称加密（接收方公钥）之“安全易分发”保护那把短小的对称密钥，一举两得！",
+          "❌ 其他选项错在哪：",
+          "• A 错：RSA 数学运算极慢，绝不会直接用来加密几百 MB 的大文件。",
+          "• C 错：MD5 是单向不可逆摘要算法，根本不能“逆向解密还原文件”！",
+          "• D 错：明文发密钥和 Base64 编码毫无加密安全性可言。"
+        ]
+      },
+      {
+        "id": "q6_1_4",
+        "lessonId": "L21",
+        "chapter": "ch6",
+        "title": "【第6章第1讲·真题4】关于 MD5、SHA-256 等单向散列（哈希）算法及数字签名的特性，下列说法错误的是？",
+        "options": [
+          "单向散列算法能将任意长度的数据映射为固定长度的摘要，用于验证数据完整性",
+          "MD5 输出固定 128 位摘要，SHA-256 输出固定 256 位摘要",
+          "对明文进行纯数字签名后，既能防止篡改和抵赖，也能防止第三方偷看明文内容（保证机密性）",
+          "DES 对称加密算法的有效密钥长度为 56 位，因密钥过短已不安全"
         ],
         "answer": 2,
         "steps": [
-          "DMZ 像公司前台接待厅（50分），既让外客访问官网，又和内部核心办公区（Trust 85）隔离开！选 C！"
+          "✅ 为什么选 C（选错误项！）：纯数字签名只是把明文的哈希摘要用发送方私钥加密附在原文后面，原始报文依然是明文传输的！因此纯数字签名只保证完整性、身份认证和抗抵赖，绝不保证机密性（要保密必须额外做加密）！",
+          "❌ 其他选项错在哪（A/B/D 均正确）：",
+          "• A 正确：哈希单向不可逆、定长输出、防篡改。",
+          "• B 正确：MD5 为 128 位，SHA-1 为 160 位，SHA-256 与国密 SM3 均为 256 位。",
+          "• D 正确：DES 有效密钥仅 56 位（含 8 位校验凑 64 位），早已被暴力穷举破解淘汰。"
         ]
       },
       {
-        "id": "q58",
-        "lessonId": "L22",
+        "id": "q6_1_5",
+        "lessonId": "L21",
         "chapter": "ch6",
-        "title": "在华为路由器上禁止财务电脑（192.168.10.5）访问外网网页服务（TCP 80 端口），允许其他业务，应配哪类 ACL？",
+        "title": "【第6章第1讲·真题5】在信息安全 CIA 三大基本属性中，黑客发起 DDoS 拒绝服务攻击把公司电商网站打瘫痪导致顾客无法下单，直接破坏了哪一项属性？而黑客篡改财务转账金额直接破坏了哪一项属性？",
         "options": [
-          "基本 ACL（2000~2999）",
-          "高级 ACL（3000~3999）",
-          "二层 ACL（4000~4999）",
-          "标准编号 1000"
+          "机密性；可用性",
+          "可用性；完整性",
+          "完整性；机密性",
+          "不可否认性；可用性"
         ],
         "answer": 1,
         "steps": [
-          "2000 基本 ACL 只看源 IP 管不了端口；要精准管到 TCP 80 端口必须用 3000~3999 高级 ACL！选 B！"
+          "✅ 为什么选 B：DDoS 攻击让合法用户在需要时无法正常访问网站服务，直接破坏的是“可用性（Availability）”；篡改转账金额使数据内容失真，直接破坏的是“完整性（Integrity）”！",
+          "❌ 其他选项错在哪：",
+          "• A 错：机密性防的是信息泄露偷看，DDoS 是打瘫系统不让用，破坏可用性。",
+          "• C 错：篡改数据是破坏完整性，不是破坏机密性。",
+          "• D 错：不可否认性防的是事后赖账，与 DDoS 打瘫网站无关。"
         ]
       },
       {
-        "id": "q59",
+        "id": "q6_2_1",
         "lessonId": "L22",
         "chapter": "ch6",
-        "title": "总部与分部网关之间搭建 IPSec VPN，要求数据既保密加密又防篡改，且保护整个内网原 IP 数据包，应选哪种组合？",
+        "title": "【第6章第2讲·真题1】在 PKI 公钥基础设施中，关于 X.509 数字证书的内容及验证真伪方式，下列说法完全正确的是？",
         "options": [
-          "AH 协议 + 传输模式",
-          "ESP 协议 + 隧道模式",
-          "AH 协议 + 隧道模式",
-          "Telnet + 传输模式"
+          "数字证书中包含用户的公钥和用户的私钥，浏览器使用用户的私钥验证证书真伪",
+          "数字证书中包含用户身份信息、用户公钥以及 CA 的数字签名（绝不含用户私钥）；浏览器使用 CA 的公钥验证该证书的真伪",
+          "RA（注册机构）负责直接用自己的私钥签发所有用户的数字证书",
+          "一旦数字证书在有效期内私钥泄露，只能等它到期自然失效，无法提前吊销"
         ],
         "answer": 1,
         "steps": [
-          "AH 不加密，要加密必选 ESP；网关对网关保护整个原 IP 包必选隧道模式！选 B！"
+          "✅ 为什么选 B：数字证书就像 CA 盖章的电子身份证，里面只有用户身份、用户公钥和 CA 私钥的签名，绝对严禁放入用户私钥！任何人收到证书后，用公开信任的 CA 公钥即可验明证书真伪！",
+          "❌ 其他选项错在哪：",
+          "• A 错：用户私钥绝对不能写进公开发布的数字证书里，且验证书用的是 CA 的公钥！",
+          "• C 错：RA 只负责审核申请者身份材料，真正签发和吊销证书的核心机构是 CA！",
+          "• D 错：私钥泄露后可立刻通过 CA 吊销，并写入 CRL（证书吊销列表）或通过 OCSP 实时告知全球浏览器作废！"
         ]
       },
       {
-        "id": "q60",
-        "lessonId": "L23",
+        "id": "q6_2_2",
+        "lessonId": "L22",
         "chapter": "ch6",
-        "title": "【2025/2026高频】根据等保 2.0 标准，除“安全通用要求”外，还针对云计算、移动互联、物联网和工控系统制定了什么？",
+        "title": "【第6章第2讲·真题2】某政务云平台开展国产商用密码（国密）信创升级，计划把原有系统中的非对称算法 RSA、哈希算法 SHA-256、对称算法 AES 全部替换为我国自主国密算法，依次应选用？",
         "options": [
-          "安全扩展要求",
-          "硬件降配要求",
-          "临时豁免要求",
-          "免测条款"
+          "SM4、SM3、SM2",
+          "SM2、SM3、SM4",
+          "SM3、SM2、SM9",
+          "SM9、SM4、SM1"
         ],
-        "answer": 0,
+        "answer": 1,
         "steps": [
-          "等保 2.0 框架：安全通用要求 + 安全扩展要求（云移物工），一个中心三重防护！选 A！"
+          "✅ 为什么选 B：用谐音口诀 3 秒秒杀——SM2（2=两把钥匙→非对称，替代 RSA）、SM3（3=散列哈希 256 位，替代 SHA-256）、SM4（4=四方对称 128 位，替代 AES）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把 SM2（非对称）和 SM4（对称）顺序写颠倒了！",
+          "• C 错：SM3 是哈希、SM2 是非对称、SM9 是基于标识免证书的密码算法，全错位了。",
+          "• D 错：SM9 不是标准替代 RSA 证书体系的对标项，且 SM4 是对称加密不是哈希算法。"
         ]
       },
       {
-        "id": "q61",
-        "lessonId": "L23",
+        "id": "q6_2_3",
+        "lessonId": "L22",
         "chapter": "ch6",
-        "title": "为了有效防范黑客在公司网站输入框中发起“SQL 注入”和“XSS 跨站脚本”攻击，最对口的安全防护设备是？",
+        "title": "【第6章第2讲·真题3】在我国国密算法体系中，哪一种算法属于“基于标识的密码算法（IBC）”，可以直接使用用户的电子邮箱、手机号或设备 ID 作为公钥，从而大幅简化甚至免去传统 CA 数字证书管理？",
         "options": [
-          "WAF（Web 应用防火墙）配合代码参数化查询",
-          "集线器",
-          "多模光纤",
-          "RAID 0 磁盘阵列"
+          "SM2",
+          "SM3",
+          "SM4",
+          "SM9"
+        ],
+        "answer": 3,
+        "steps": [
+          "✅ 为什么选 D：SM9 是我国自主制定的基于标识的密码算法（IBC），直接将用户身份标识（邮箱、手机号等）转化为公钥，无需向 CA 申请和分发庞杂的数字证书，非常适合海量物联网和政务终端！",
+          "❌ 其他选项错在哪：",
+          "• A 错：SM2 是标准椭圆曲线公钥密码算法，通常仍需配合 PKI/CA 证书使用。",
+          "• B 错：SM3 是 256 位单向哈希摘要算法。",
+          "• C 错：SM4 是 128 位对称分组加密算法。"
+        ]
+      },
+      {
+        "id": "q6_2_4",
+        "lessonId": "L22",
+        "chapter": "ch6",
+        "title": "【第6章第2讲·真题4】依据我国《网络安全等级保护基本要求》（等保 2.0）及《网络安全法》，等保 2.0 技术防护体系的“一个中心，三重防护”具体是指什么？且第三级信息系统每年至少应开展几次等保测评、网络日志至少留存多久？",
+        "options": [
+          "安全管理中心 + 安全通信网络、安全区域边界、安全计算环境；三级系统每年测评 1 次、日志留存不少于 6 个月",
+          "数据中心 + 防火墙、交换机、路由器；三级系统每 3 年测评 1 次、日志留存不少于 1 个月",
+          "认证中心 + 物理安全、人员安全、制度安全；三级系统每月测评 1 次、日志留存不少于 1 年",
+          "监控中心 + 杀毒软件、密码本、UPS 电源；三级系统无需定期测评"
         ],
         "answer": 0,
         "steps": [
-          "传统防火墙只看 IP 和端口，看懂网页里的 SQL 注入/XSS 攻击代码必须上 WAF（Web 应用防火墙）+ 规范代码！选 A！"
+          "✅ 为什么选 A：背死等保 2.0 黄金考点——“一个中心（安全管理中心），三重防护（安全通信网络 + 安全区域边界 + 安全计算环境）”；第三级系统（监督保护）必须每年测评 1 次（四级每半年 1 次），且《网络安全法》强制要求日志留存不少于 6 个月！",
+          "❌ 其他选项错在哪：",
+          "• B 错：三重防护的规范名称不是具体硬件名，且三级系统是每年 1 次、日志留存 6 个月（不是 1 个月）。",
+          "• C 错：三级系统无需每月测评，且三重技术防护不是物理/人员/制度。",
+          "• D 错：三级以上系统国家强制要求定期由合规测评机构开展测评。"
+        ]
+      },
+      {
+        "id": "q6_2_5",
+        "lessonId": "L22",
+        "chapter": "ch6",
+        "title": "【第6章第2讲·真题5】在 HTTPS（默认 TCP 443 端口）安全网页通信建立过程中，为什么既用到了非对称加密算法，又用到了对称加密算法？",
+        "options": [
+          "纯粹为了把网速故意降慢一点",
+          "利用 CA 证书和非对称加密解决服务器身份验证与临时会话密钥的安全协商，握手完成后切换为高效的对称加密算法来加解密海量网页数据",
+          "非对称加密用来传图片，对称加密用来传文字",
+          "HTTPS 只使用非对称加密，完全不使用对称加密"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：HTTPS 是典型的“混合密码体制”——握手阶段用 CA 证书验证网站真身、用非对称算法（RSA/ECDHE）安全商量出一把临时对称密钥；真正传网页图文视频时立刻改用飞快的对称加密（AES/SM4），兼得极高安全性与极快速度！",
+          "❌ 其他选项错在哪：",
+          "• A 错：恰恰相反，引入对称加密是为了避免纯非对称把服务器算卡死。",
+          "• C 错：握手完后所有 HTTP 应用层数据（文字、图片、Cookie、密码）全部统一走对称会话密钥加密。",
+          "• D 错：如果全程只用非对称加密，一台大型电商服务器几百个并发就会被算力瞬间拖垮！"
+        ]
+      },
+      {
+        "id": "q6_3_1",
+        "lessonId": "L23",
+        "chapter": "ch6",
+        "title": "【第6章第3讲·真题1】关于华为路由器/交换机 ACL（访问控制列表）的编号分类及最佳实践部署位置，下列说法完全正确的是？",
+        "options": [
+          "基本 ACL（2000~2999）只能匹配源 IP，应尽量部署在靠近目的端的位置；高级 ACL（3000~3999）可匹配五元组，应尽量部署在靠近源端的位置",
+          "基本 ACL（2000~2999）可匹配目的端口号，应尽量部署在靠近源端的位置",
+          "高级 ACL（3000~3999）只能匹配源 MAC 地址，应部署在核心交换机上",
+          "华为基本 ACL 编号范围是 1~99，高级 ACL 编号范围是 100~199"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：基本 ACL（2000~2999）只看源 IP，放源端会误伤该源访问其他目标的合法流量，所以必须放“靠近目的端”；高级 ACL（3000~3999）精准锁定源目 IP 与端口，放“靠近源端”尽早丢弃垃圾流量节省带宽！",
+          "❌ 其他选项错在哪：",
+          "• B 错：基本 ACL 不能匹配目的 IP 和端口号，且放源端会误杀正常流量。",
+          "• C 错：按 MAC 地址过滤的是二层 ACL（4000~4999），高级 ACL（3000~3999）匹配三/四层五元组。",
+          "• D 错：1~99 和 100~199 是思科设备的编号范围，华为设备标准是 2000~2999 基本、3000~3999 高级！"
+        ]
+      },
+      {
+        "id": "q6_3_2",
+        "lessonId": "L23",
+        "chapter": "ch6",
+        "title": "【第6章第3讲·真题2】网管希望使用 1 条基本 ACL 规则，精准匹配 `192.168.10.0/24` 网段中所有主机位为“奇数”的 IP 地址（如 .1、.3、.5、…、.255），应编写的源地址与通配符掩码是？",
+        "options": [
+          "192.168.10.0 0.0.0.255",
+          "192.168.10.0 0.0.0.254",
+          "192.168.10.1 0.0.0.254",
+          "192.168.10.1 0.0.0.0"
+        ],
+        "answer": 2,
+        "steps": [
+          "✅ 为什么选 C：通配符掩码中“0 表示严格匹配，1 表示任意忽略”！`254` 的二进制为 `11111110`，前 7 位任意、最后 1 位（决定奇偶的最低位）必须严格匹配！源地址末位写 `1`（奇数）+ 通配符 `0.0.0.254` → 精准抓出所有奇数 IP！",
+          "❌ 其他选项错在哪：",
+          "• A 错：0.0.0.255 末字节全 1，匹配了全部 256 个奇偶地址。",
+          "• B 错：192.168.10.0 配合 0.0.0.254 要求最后一位严格等于 0，匹配的是全部“偶数”IP！",
+          "• D 错：0.0.0.0 全 0 精确匹配，只匹配 `192.168.10.1` 这一台单机，漏掉了 .3、.5 等其他奇数主机。"
+        ]
+      },
+      {
+        "id": "q6_3_3",
+        "lessonId": "L23",
+        "chapter": "ch6",
+        "title": "【第6章第3讲·真题3】工程师在华为路由器上配置了如下基本 ACL 2000 并应用在入接口，试图“禁止主机 192.168.1.10 访问，允许 192.168.1.0/24 其余所有主机访问”：\n`rule 5 permit source 192.168.1.0 0.0.0.255`\n`rule 10 deny source 192.168.1.10 0`\n结果测试发现 192.168.1.10 依然畅通无阻，根本原因是？",
+        "options": [
+          "通配符掩码 0 写错了，单机应写 255",
+          "ACL 自上而下按编号顺序匹配、命中即停：`192.168.1.10` 先命中了 rule 5 的大范围放行规则，后面的 rule 10 永远不会被执行",
+          "基本 ACL 不支持 `deny` 动作",
+          "必须把两台设备全部重启 ACL 才会生效"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：ACL 严格按规则编号从小到大（5 → 10）逐条查，命中第一条就立刻执行并结束！`192.168.1.10` 属于 `192.168.1.0/24`，先撞上了 `rule 5 permit` 直接被放走了，后面的 `rule 10 deny` 沦为废纸！必须把精准拒绝写在 `rule 5`、宽泛放行写在 `rule 10`！",
+          "❌ 其他选项错在哪：",
+          "• A 错：单机精确匹配的通配符掩码正是全 0（`0` 等价于 `0.0.0.0`），完全正确。",
+          "• C 错：基本 ACL 当然支持 permit 和 deny 两种动作。",
+          "• D 错：ACL 敲完立刻动态生效，无需重启设备。"
+        ]
+      },
+      {
+        "id": "q6_3_4",
+        "lessonId": "L23",
+        "chapter": "ch6",
+        "title": "【第6章第3讲·真题4】若要编写一条华为高级 ACL 3000 规则，精准“禁止办公网段 10.1.10.0/24 访问财务服务器 10.1.99.8 的 HTTPS（TCP 443）服务”，语法完全正确的是？",
+        "options": [
+          "rule 5 deny ip source 10.1.10.0 0.0.0.255 destination 10.1.99.8 0",
+          "rule 5 deny tcp source 10.1.10.0 0.0.0.255 destination 10.1.99.8 0 destination-port eq 443",
+          "rule 5 deny udp source 10.1.10.0 0.0.0.255 destination 10.1.99.8 0 destination-port eq 443",
+          "rule 5 deny tcp source 10.1.10.0 255.255.255.0 destination 10.1.99.8 0 destination-port eq 80"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：HTTPS 使用传输层 TCP 443 端口；网段 `10.1.10.0/24` 反掩码 `0.0.0.255`；单机服务器 `10.1.99.8` 反掩码 `0`；目的端口 `destination-port eq 443`，语法 100% 精准！",
+          "❌ 其他选项错在哪：",
+          "• A 错：`deny ip` 把所有协议（包括正常业务和 ping）一锅端全封死了，不符合“只禁止 HTTPS”的要求。",
+          "• C 错：HTTPS 走的是 TCP 443 而不是 UDP 443。",
+          "• D 错：犯了两个错——把子网掩码 `255.255.255.0` 当反掩码填了，且 80 是明文 HTTP 不是 HTTPS 443！"
+        ]
+      },
+      {
+        "id": "q6_3_5",
+        "lessonId": "L23",
+        "chapter": "ch6",
+        "title": "【第6章第3讲·真题5】在华为设备上，如果只配置了 `acl 2000` 及一条规则 `rule 5 deny source 192.168.1.5 0`（没有手写任何 permit 规则），然后将它通过 `traffic-filter inbound acl 2000` 应用在路由器接口上，结果会怎样？",
+        "options": [
+          "所有主机（包括 192.168.1.6）的流量全部被阻断",
+          "仅 192.168.1.5 被阻断，其他所有主机流量正常放行（华为接口 traffic-filter 下默认隐含 permit any）",
+          "连 192.168.1.5 也会被放行",
+          "路由器接口自动关闭变为 DOWN"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：这是华为设备与思科设备在 ACL 上最常考的区别！华为路由器/交换机在接口下用 `traffic-filter` 调用 ACL 时，末尾默认隐含 `permit any`（放行未匹配流量），因此只写一条 deny 就能精准拦截 `.5` 而不误伤他人！（注意：防火墙安全策略里默认末尾才是 `deny all`！）。",
+          "❌ 其他选项错在哪：",
+          "• A 错：那是思科 ACL（末尾隐含 deny any）或华为防火墙安全策略的表现，不是华为路由器 `traffic-filter` 的默认行为。",
+          "• C 错：`.5` 明确命中了 `rule 5 deny`，一定会被拦截。",
+          "• D 错：应用 ACL 过滤数据包绝不会导致物理接口 Down。"
+        ]
+      },
+      {
+        "id": "q6_4_1",
+        "lessonId": "L6_4",
+        "chapter": "ch6",
+        "title": "【第6章第4讲·真题1】某 300 人的中小企业仅向电信租用了 1 条宽带（获得 1 个动态变化的公网 IP 地址），希望让全公司 300 台内网电脑同时访问互联网，最简单、最标准的华为 NAT 配置方式是？",
+        "options": [
+          "静态 NAT（1 对 1 映射）",
+          "动态 NAT（带 `no-pat` 参数）",
+          "Easy IP（在出口 WAN 接口下配置 `nat outbound 2000`，直接复用接口公网 IP 与端口）",
+          "NAT Server（目的端口映射）"
+        ],
+        "answer": 2,
+        "steps": [
+          "✅ 为什么选 C：仅 1 个且动态变化的公网 IP，带几百台内网电脑同时上网 → 华为 Easy IP（无需地址池，直接借用 WAN 口当前公网 IP 做 NAPT 端口复用）是唯一最简、最标准的满分方案！",
+          "❌ 其他选项错在哪：",
+          "• A 错：静态 NAT 1 对 1，1 个公网 IP 只能让 1 台电脑上网。",
+          "• B 错：加了 `no-pat` 表示不做端口复用，同一时刻 1 个公网 IP 依然只能供 1 台电脑上网，其他 299 台全断网！",
+          "• D 错：NAT Server 是给外网客户主动访问公司内部服务器用的，不是给内网员工上网用的。"
+        ]
+      },
+      {
+        "id": "q6_4_2",
+        "lessonId": "L6_4",
+        "chapter": "ch6",
+        "title": "【第6章第4讲·真题2】NAPT（网络地址端口转换 / PAT）之所以能让成百上千台私网电脑同时共用 1 个公网 IP 地址上网且回包绝不混淆，核心依赖的是同时转换了数据包的哪两个字段？",
+        "options": [
+          "源 MAC 地址 和 目的 MAC 地址",
+          "源 IP 地址 和 传输层源端口号（TCP/UDP Port）",
+          "目的 IP 地址 和 VLAN ID",
+          "IP 首部 TTL 和 协议号"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：NAPT（Network Address Port Translation）比普通 NAT 多了一个 P（Port 端口）——把不同内网电脑的私网 IP 统一换成同一个公网 IP，但为每个连接分配独一无二的公网源端口号并记入 NAT 转换表，回包按端口号精准分回给原电脑！",
+          "❌ 其他选项错在哪：",
+          "• A 错：MAC 地址只在本段链路有效，不能跨公网区分数百台内网主机。",
+          "• C 错：VLAN ID 只在局域网二层有效，出路由器公网口后早已剥离。",
+          "• D 错：TTL 和协议号无法区分同一台或不同内网主机的并发会话。"
+        ]
+      },
+      {
+        "id": "q6_4_3",
+        "lessonId": "L6_4",
+        "chapter": "ch6",
+        "title": "【第6章第4讲·真题3】公司内网 DMZ 区架设了一台企业官网 Web 服务器（私网 IP `192.168.100.10`，监听 TCP 80 端口），现需让公网互联网用户访问出口公网 IP `202.96.1.10` 的 80 端口即可打开公司官网。应在出口路由器 WAN 口配置哪条华为命令？",
+        "options": [
+          "nat outbound 2000",
+          "nat server protocol tcp global 202.96.1.10 80 inside 192.168.100.10 80",
+          "ip route-static 192.168.100.10 32 202.96.1.10",
+          "nat static global 192.168.100.10 inside 202.96.1.10"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：对外发布内网服务器指定端口，标准华为命令就是 `nat server protocol <协议> global <公网IP> <公网端口> inside <内网IP> <内网端口>`！精准把外网 80 端口请求映射到内网服务器 80 端口！",
+          "❌ 其他选项错在哪：",
+          "• A 错：`nat outbound 2000` 是内网主动访问外网的 Easy IP，外网用户无法主动访问内网服务器。",
+          "• C 错：单纯静态路由无法把公网目的 IP 翻译成私网 IP。",
+          "• D 错：把 `global`（公网）和 `inside`（私网）两个地址填颠倒了！"
+        ]
+      },
+      {
+        "id": "q6_4_4",
+        "lessonId": "L6_4",
+        "chapter": "ch6",
+        "title": "【第6章第4讲·真题4】在华为路由器上配置了公网地址池 `nat address-group 1 202.96.1.10 202.96.1.13`（共 4 个公网 IP），然后在外网出口敲入了 `nat outbound 2000 address-group 1 no-pat`。此时公司内网最多允许多少台电脑“同时”访问外网？",
+        "options": [
+          "成千上万台电脑",
+          "仅允许 4 台电脑同时访问外网（因加了 no-pat 禁用了端口复用！）",
+          "仅允许 1 台电脑访问外网",
+          "0 台（完全不能上网）"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：超级经典陷阱！`no-pat` 表示“不做端口地址转换（只转 IP 不转端口）”，退化成了纯动态 NAT！地址池里只有 4 个公网 IP（.10/.11/.12/.13），同一时刻最多只能一对一借给 4 台内网电脑，第 5 台电脑立刻断网！删掉 `no-pat` 才是 NAPT！",
+          "❌ 其他选项错在哪：",
+          "• A 错：只有不加 `no-pat` 开启端口复用（NAPT）时才能支持成千上万台电脑同时上网。",
+          "• C 错：地址池里有 4 个公网 IP，不是 1 个。",
+          "• D 错：前 4 台内网电脑依然可以正常借用公网 IP 上网。"
+        ]
+      },
+      {
+        "id": "q6_4_5",
+        "lessonId": "L6_4",
+        "chapter": "ch6",
+        "title": "【第6章第4讲·真题5】下列关于 NAT 地址转换的局限性，说法完全正确的是？",
+        "options": [
+          "NAT 会导致所有网页 HTTP 协议全部无法打开",
+          "NAT 破坏了端到端 IP 透明性，对于主动模式 FTP、SIP VoIP 等在应用层载荷中内嵌 IP 地址的协议，需要借助 NAT ALG（应用层网关）辅助才能正常穿透",
+          "启用 NAT 后企业就再也不需要部署防火墙和杀毒软件了",
+          "NAT 只能在 IPv6 网络中使用，不能用于 IPv4"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：普通 NAT 只改 IP 头和 TCP/UDP 端口，看不懂应用层正文里夹带的私网 IP（例如主动模式 FTP 的 PORT 命令或 VoIP 信令），必须由路由器开启 NAT ALG 深入应用层同步替换载荷里的 IP 才能通！",
+          "❌ 其他选项错在哪：",
+          "• A 错：HTTP/HTTPS 完美兼容 NAT，全球数十亿台设备每天都靠 NAT 刷网页。",
+          "• C 错：NAT 虽能隐藏内网拓扑，但绝防不住网页病毒、勒索软件、SQL 注入等攻击，不能替代防火墙与杀毒软件。",
+          "• D 错：NAT 正是为了拯救 IPv4 公网地址枯竭而发明的，IPv6 反而希望恢复端到端直连不再需要 NAT！"
+        ]
+      },
+      {
+        "id": "q6_5_1",
+        "lessonId": "L6_5",
+        "chapter": "ch6",
+        "title": "【第6章第5讲·真题1】在华为 USG 企业级防火墙中，默认内置了四个安全区域：Local、Trust、DMZ 和 Untrust。它们默认的安全优先级从高到低依次是？",
+        "options": [
+          "Trust(100) > Local(85) > DMZ(50) > Untrust(5)",
+          "Local(100) > Trust(85) > DMZ(50) > Untrust(5)",
+          "Local(100) > DMZ(85) > Trust(50) > Untrust(5)",
+          "Untrust(100) > DMZ(50) > Trust(15) > Local(0)"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：背死华为防火墙四大默认安全区域优先级——Local（防火墙自己）100 最高 > Trust（内网信任区）85 > DMZ（对外服务器隔离区）50 > Untrust（外网互联网）5 最低！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把 Local(100) 和 Trust(85) 颠倒了，防火墙自身管理平面 Local 永远是最高级 100。",
+          "• C 错：DMZ 直接暴露给外网访问，风险远高于内网 Trust，因此 DMZ 是 50、Trust 是 85。",
+          "• D 错：彻底倒反天罡，互联网 Untrust 风险最大，安全级别最低仅为 5。"
+        ]
+      },
+      {
+        "id": "q6_5_2",
+        "lessonId": "L6_5",
+        "chapter": "ch6",
+        "title": "【第6章第5讲·真题2】某企业部署了一台三接口防火墙（分别连接内网 Trust、服务器隔离区 DMZ 和外网 Untrust），企业对外官网 Web 服务器部署在 DMZ 区。下列哪条防火墙安全策略存在严重安全隐患，应当严禁配置？",
+        "options": [
+          "允许 Trust → Untrust 访问互联网",
+          "允许 Untrust → DMZ 访问官网服务器的 TCP 80/443 端口",
+          "允许 Trust → DMZ 供运维人员管理服务器",
+          "允许 DMZ → Trust 任意端口主动发起访问公司内网办公区和财务区"
+        ],
+        "answer": 3,
+        "steps": [
+          "✅ 为什么选 D：这是防火墙 DMZ 规划的头号铁律！DMZ 服务器直接面对公网极易遭到黑客入侵，如果放行 DMZ → Trust 主动访问，一旦官网被攻破，黑客立刻把 DMZ 服务器当成跳板长驱直入内网财务系统！因此严禁 DMZ 主动访问 Trust！",
+          "❌ 其他选项错在哪：",
+          "• A 错：Trust → Untrust 是员工正常上网的必要策略（高到低出方向）。",
+          "• B 错：Untrust → DMZ 精准只放行 80/443 是对外提供网站服务的标准安全做法。",
+          "• C 错：Trust → DMZ 允许内网运维访问和管理服务器，符合由高安全区向低安全区发起访问的原则。"
+        ]
+      },
+      {
+        "id": "q6_5_3",
+        "lessonId": "L6_5",
+        "chapter": "ch6",
+        "title": "【第6章第5讲·真题3】与传统第一代静态包过滤防火墙相比，现代主流“状态检测防火墙（Stateful Inspection）”最核心的技术优势是？",
+        "options": [
+          "不再检查任何 IP 和端口号，直接全放行",
+          "通过维护动态会话状态表，仅对连接的首包进行完整安全策略检查并建表，后续同会话及合法返程包直接匹配会话表高速放行，同时有效拦截伪造的孤立返程包",
+          "可以彻底防住员工在公司内网互相插 U 盘传播病毒",
+          "把所有数据包全部解密后用明文转发给互联网"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：状态检测防火墙的灵魂就是“动态会话表（Session Table）”——首包安检建表、后续包极速匹配放行，既大幅提升转发吞吐量，又彻底封杀了无首包登记的伪造 ACK/返程探测包！",
+          "❌ 其他选项错在哪：",
+          "• A 错：首包必须严格按安全策略检查五元组甚至应用层特征，绝不会全放行。",
+          "• C 错：防火墙部署在网络边界，管不了物理插 U 盘和绕过防火墙的内网同网段互传。",
+          "• D 错：防火墙不会把加密通信变成明文裸奔发往互联网。"
+        ]
+      },
+      {
+        "id": "q6_5_4",
+        "lessonId": "L6_5",
+        "chapter": "ch6",
+        "title": "【第6章第5讲·真题4】在华为 USG 防火墙上，工程师已把 G1/0/1 划入 Trust 区、G1/0/2 划入 Untrust 区并配好了 IP 和默认路由，但尚未配置任何 `security-policy` 安全策略。此时内网员工能否访问互联网？",
+        "options": [
+          "能访问，因为 Trust(85) 优先级高于 Untrust(5)，从高到低默认自动放行",
+          "不能访问，因为华为 USG 防火墙在不同安全区域之间默认全部拒绝（deny all），必须手工配置放行策略",
+          "只能 ping 通外网，不能打开网页",
+          "只有晚上非工作时间才能自动放行"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：华为 USG 系列新防火墙出于“最小权限白名单”安全原则，默认规则是“同安全区域内默认放行，所有跨区域流量（包括 Trust → Untrust！）默认全部拒绝（default action deny）”！必须手工写 `security-policy` 明确 `permit` 才能通！",
+          "❌ 其他选项错在哪：",
+          "• A 错：经典考场误区！优先级高低只决定方向叫 Outbound 还是 Inbound，绝不代表自动放行！",
+          "• C 错：跨区默认连 ICMP ping 也会全部拦截。",
+          "• D 错：防火墙没有按昼夜自动放行的默认规则。"
+        ]
+      },
+      {
+        "id": "q6_5_5",
+        "lessonId": "L6_5",
+        "chapter": "ch6",
+        "title": "【第6章第5讲·真题5】以下关于边界防火墙安全防护能力局限性的说法，完全正确的是？",
+        "options": [
+          "只要在公司出口买了一台最贵的防火墙，就能 100% 防住所有内外部安全威胁",
+          "防火墙无法防范不经过防火墙的内网内部攻击、员工通过 U 盘/自带热点绕过边界的行为，且传统网络层防火墙难以防御应用层 SQL 注入攻击",
+          "防火墙可以自动修复操作系统和数据库里的所有软件漏洞",
+          "防火墙绝对无法控制进出公司的 TCP/UDP 端口号"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：边界防火墙只守大门——绕开大门的内网互攻、物理 U 盘、私开手机热点，以及普通三/四层防火墙看不懂的 Web SQL 注入，都超出了传统防火墙的能力边界，必须配合 WAF、终端杀毒、准入控制构建纵深防御！",
+          "❌ 其他选项错在哪：",
+          "• A 错：没有任何单一安全设备能做到 100% 防护，安全必须分层纵深防御。",
+          "• C 错：修复软件漏洞必须靠及时打官方补丁，防火墙无法自动改代码修补漏洞。",
+          "• D 错：管控进出 IP 和 TCP/UDP 端口号恰恰是防火墙最基本的看家本领。"
+        ]
+      },
+      {
+        "id": "q6_6_1",
+        "lessonId": "L6_6",
+        "chapter": "ch6",
+        "title": "【第6章第6讲·真题1】在 IPSec VPN 协议簇中，关于 AH（认证头，协议号 51）与 ESP（封装安全载荷，协议号 50）两大核心协议的对比，下列说法完全正确的是？",
+        "options": [
+          "AH 提供高强度数据加密，但不能验证数据完整性",
+          "AH 只提供身份认证和完整性校验，不提供数据加密（不能保证机密性）且无法穿越 NAT；ESP 同时提供数据加密与完整性认证，支持 NAT 穿越",
+          "ESP 只加密不认证，必须强制与 AH 同时叠加使用",
+          "AH 和 ESP 都运行在应用层，使用 TCP 443 端口"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：背死 IPSec 双雄对比——AH（51）只防篡改验真身、完全不加密且怕 NAT；ESP（50）既加密又防篡改还支持 NAT 穿越（UDP 4500），是企业 IPSec VPN 的绝对首选！",
+          "❌ 其他选项错在哪：",
+          "• A 错：正好说反了！AH 是“只认证不加密”！",
+          "• C 错：ESP 自身已经同时集成了加密和完整性认证功能，实战中单独用 ESP 即可，无需叠加 AH。",
+          "• D 错：IPSec 工作在第 3 层网络层（直接封装在 IP 协议号 50/51），走 TCP 443 的是 SSL VPN！"
+        ]
+      },
+      {
+        "id": "q6_6_2",
+        "lessonId": "L6_6",
+        "chapter": "ch6",
+        "title": "【第6章第6讲·真题2】北京总部防火墙与上海分公司防火墙通过公共互联网建立站点到站点（Site-to-Site）IPSec VPN，使两地员工使用私网 IP 加密互通并隐藏内网真实地址。应采用 IPSec 的哪种工作模式？",
+        "options": [
+          "传输模式（Transport Mode）",
+          "隧道模式（Tunnel Mode）",
+          "明文直连模式",
+          "半双工模式"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：网关到网关（Site-to-Site）互联必须选用 IPSec 隧道模式！隧道模式会把整个原始内网 IP 包（含源/目私网 IP）全部加密保护，外面重新封装一层双方防火墙公网 IP 头，完美穿越互联网且彻底隐藏内网私网地址！",
+          "❌ 其他选项错在哪：",
+          "• A 错：传输模式不加新 IP 头，直接把内网私网 IP 暴露在最外面，公网路由器根本不路由私网 IP，只适合主机到主机端到端通信。",
+          "• C 错：明文直连既不安全也无法穿越公网路由私网 IP。",
+          "• D 错：半双工是物理/链路层双工概念，不是 IPSec 工作模式。"
+        ]
+      },
+      {
+        "id": "q6_6_3",
+        "lessonId": "L6_6",
+        "chapter": "ch6",
+        "title": "【第6章第6讲·真题3】某公司有 200 名销售人员常年全国各地出差，经常在酒店、高铁或客户公司 Wi-Fi 环境下使用手机或笔记本安全访问公司内网 OA 系统，希望部署简单、免配复杂路由且能轻松穿透各类外网防火墙。最适合选用的 VPN 方案是？",
+        "options": [
+          "站点到站点纯硬件 IPSec VPN",
+          "SSL VPN（基于 HTTPS / TCP 443 端口）",
+          "纯 GRE 隧道（不加密）",
+          "拉一条物理单模光纤到销售员入住的酒店"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：出差移动办公远程接入（Remote Access）的首选就是 SSL VPN！它复用标准 HTTPS（TCP 443），员工打开网页浏览器或轻量客户端即可安全连入公司内网，几乎能 100% 穿透任何酒店/机场防火墙和多层 NAT！",
+          "❌ 其他选项错在哪：",
+          "• A 错：传统 IPSec 需在两端配复杂策略且常被酒店防火墙拦住 UDP 500/ESP 协议，最适合固定分支机构网关互联。",
+          "• C 错：纯 GRE 隧道完全不加密，在酒店公共 Wi-Fi 下明文传财务 OA 极其危险。",
+          "• D 错：给流动出差人员拉物理光纤完全不现实。"
+        ]
+      },
+      {
+        "id": "q6_6_4",
+        "lessonId": "L6_6",
+        "chapter": "ch6",
+        "title": "【第6章第6讲·真题4】企业总部与分支机构路由器之间希望通过公网加密隧道互联，并且要求在隧道里直接运行 OSPF 动态路由协议自动学习两地路由。最佳实践方案是？",
+        "options": [
+          "单独部署纯 GRE 隧道",
+          "单独部署纯 IPSec 传输模式",
+          "部署 GRE over IPSec（先用 GRE 封装 OSPF 组播，外层再套 IPSec 加密保护）",
+          "单独部署 AH 认证模式"
+        ],
+        "answer": 2,
+        "steps": [
+          "✅ 为什么选 C：这是广域网工程的黄金组合！纯 GRE 能传 OSPF 组播但不加密；纯 IPSec 加密极强但只支持单播、传不了 OSPF 组播！把两者合体做成 GRE over IPSec，完美同时满足“跑 OSPF 动态路由 + 高强度加密”两大需求！",
+          "❌ 其他选项错在哪：",
+          "• A 错：纯 GRE 隧道本身完全不加密，违反了“加密隧道”的安全要求。",
+          "• B 错：纯 IPSec 不支持封装 OSPF 的组播 Hello 报文（224.0.0.5），OSPF 邻居起不来。",
+          "• D 错：AH 既不支持组播也不提供任何加密保护。"
+        ]
+      },
+      {
+        "id": "q6_6_5",
+        "lessonId": "L6_6",
+        "chapter": "ch6",
+        "title": "【第6章第6讲·真题5】在 IPSec VPN 中，负责在通信双方网关之间自动协商安全联盟（SA）、交换并定期刷新加密密钥的协议是？它默认使用的传输层协议和端口号是？",
+        "options": [
+          "IKE 协议；UDP 500 端口（NAT 穿越时为 UDP 4500）",
+          "SNMP 协议；UDP 161 端口",
+          "ARP 协议；TCP 500 端口",
+          "SSL 协议；TCP 443 端口"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：IKE（Internet Key Exchange，因特网密钥交换协议）是 IPSec 的自动钥匙管家，默认走 UDP 500 端口（遇到中间有 NAT 时自动切换为 NAT-T 的 UDP 4500 端口），省去管理员每天手工换密钥的麻烦！",
+          "❌ 其他选项错在哪：",
+          "• B 错：SNMP（UDP 161）是网管监控设备性能用的，不负责 IPSec 密钥交换。",
+          "• C 错：ARP 是二层 IP 解析 MAC 协议，没有 TCP 端口。",
+          "• D 错：SSL（TCP 443）是 SSL VPN / HTTPS 用的，不是 IPSec 的自动密钥交换协议。"
+        ]
+      },
+      {
+        "id": "q6_7_1",
+        "lessonId": "L6_7",
+        "chapter": "ch6",
+        "title": "【第6章第7讲·真题1】黑客在某企业网站登录页面的用户名输入框中故意填入 `' OR '1'='1' --`，成功绕过密码验证直接登录后台甚至窃取了整张客户信息表。这种攻击类型及最治本的代码防御措施分别是？",
+        "options": [
+          "XSS 跨站脚本攻击；给 Cookie 加 HttpOnly 属性",
+          "SQL 注入攻击；后台严格采用参数化查询（预编译语句）并结合 WAF 防护",
+          "CSRF 跨站请求伪造；校验随机 CSRF Token",
+          "SYN Flood 攻击；开启 SYN Cookie"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：在输入框里构造 `' OR '1'='1` 拼入后台数据库 SQL 查询语句，是教科书级典型的 SQL 注入攻击！最彻底治本的防御是在服务端代码中使用“参数化查询（预编译语句）”，把用户输入彻底当纯数据而不当 SQL 代码执行，再配合前端 WAF 拦截！",
+          "❌ 其他选项错在哪：",
+          "• A 错：XSS 是注入恶意 JavaScript 脚本在浏览器偷 Cookie，不是往数据库拼 SQL 语句。",
+          "• C 错：CSRF 是诱导已登录用户点钓鱼链接冒名操作，与 `' OR '1'='1` 无关。",
+          "• D 错：SYN Flood 是 TCP 传输层半连接拒绝服务攻击。"
+        ]
+      },
+      {
+        "id": "q6_7_2",
+        "lessonId": "L6_7",
+        "chapter": "ch6",
+        "title": "【第6章第7讲·真题2】关于 Web 应用层的 XSS（跨站脚本攻击）和 CSRF（跨站请求伪造），以下区分与防御说法完全正确的是？",
+        "options": [
+          "XSS 是往网页中注入恶意 JavaScript 代码并在受害者浏览器执行（常用于盗取 Cookie），防御靠 HTML 转义编码和 HttpOnly；CSRF 是借用受害者已登录态冒名发起恶意请求，防御靠随机 CSRF Token",
+          "XSS 和 CSRF 都属于网络层 DDoS 拒绝服务攻击",
+          "XSS 专门攻击路由器路由表，CSRF 专门攻击交换机 MAC 表",
+          "只要给网站装上 HTTPS 证书，就能彻底免疫 SQL 注入、XSS 和 CSRF"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：一针见血区分两大 Web 漏洞——XSS 靠执行恶意 JS 脚本窃取浏览器 Cookie（防它靠转义编码 + HttpOnly）；CSRF 借浏览器自动带 Cookie 的机制冒名转账/改密（防它靠不可预测的 CSRF Token）！",
+          "❌ 其他选项错在哪：",
+          "• B 错：两者都属于第 7 层 Web 应用层逻辑漏洞攻击，不是打爆带宽的 DDoS。",
+          "• C 错：两者与路由器/交换机底层的路由表、MAC 表毫无关系。",
+          "• D 错：超级经典考场大坑！HTTPS 只加密传输通道防止中途窃听，黑客依然可以通过加密后的 HTTPS 通道正常发送 SQL 注入、XSS 和 CSRF 恶意请求！"
+        ]
+      },
+      {
+        "id": "q6_7_3",
+        "lessonId": "L6_7",
+        "chapter": "ch6",
+        "title": "【第6章第7讲·真题3】2017 年爆发席卷全球医院和高校的“永恒之蓝（WannaCry）”勒索事件中，该恶意软件无需寄生在用户文档中，就能通过网络自动扫描并利用 Windows 高危端口漏洞疯狂感染全网电脑并加密文件。它属于哪类恶意代码？应急处置应第一时间封禁哪个端口？",
+        "options": [
+          "特洛伊木马；封禁 TCP 80 端口",
+          "网络蠕虫（勒索蠕虫）；第一时间封禁 TCP 445（SMB）端口并做离线异地备份防御",
+          "普通宏病毒；封禁 UDP 53 端口",
+          "广告弹窗插件；封禁 TCP 443 端口"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：无需宿主文件、主动扫描网络漏洞自我复制传播是“蠕虫（Worm）”的典型定义！WannaCry 勒索蠕虫利用的正是 Windows SMB 文件共享协议的 TCP 445 端口漏洞，应急必封 445 端口，终极防勒索必靠定期离线异地备份！",
+          "❌ 其他选项错在哪：",
+          "• A 错：木马的核心特征是“伪装欺骗留后门、不主动自我复制传播”，且 80 是正常网页端口。",
+          "• C 错：病毒必须寄生在宿主程序/文档中不会脱离宿主跨网自动扫描，且 UDP 53 是 DNS 解析端口。",
+          "• D 错：443 是正常 HTTPS 加密网站端口，封掉全网网页都打不开。"
+        ]
+      },
+      {
+        "id": "q6_7_4",
+        "lessonId": "L6_7",
+        "chapter": "ch6",
+        "title": "【第6章第7讲·真题4】在 DDoS 攻击中，攻击者伪造受害者的 IP 地址作为源 IP，向某第三方网段的定向广播地址发送大量 ICMP Echo 请求报文，诱使该网段上百台主机同时将应答报文放大砸向受害者。这种经典攻击称为？",
+        "options": [
+          "Land 攻击",
+          "Smurf 攻击",
+          "ARP 欺骗攻击",
+          "缓冲区溢出攻击"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：冒充受害者源 IP + 往定向广播地址发 ICMP Echo 请求 + 借助整网主机回包放大轰炸受害者，这就是教科书经典的 Smurf（蓝精灵）放大攻击！关闭路由器定向广播转发即可防御。",
+          "❌ 其他选项错在哪：",
+          "• A 错：Land 攻击是把 TCP SYN 包的“源 IP 和目的 IP 都伪造成受害者自己”，诱导受害者自己打自己。",
+          "• C 错：ARP 欺骗是局域网伪造 IP-MAC 映射的中间人窃听攻击。",
+          "• D 错：缓冲区溢出是往软件内存缓冲区写入超长数据覆盖返回地址执行恶意代码的系统漏洞攻击。"
+        ]
+      },
+      {
+        "id": "q6_7_5",
+        "lessonId": "L6_7",
+        "chapter": "ch6",
+        "title": "【第6章第7讲·真题5】网络安全领域常提到的“零日漏洞（0-Day Vulnerability）”准确含义是指？",
+        "options": [
+          "存在时间不到 1 天就立刻被所有人彻底忘掉的小毛病",
+          "已经被发现或被黑客用于实战攻击，但软件官方厂商尚未发布正式修复补丁的未知高危漏洞",
+          "只在每月 1 号零点才会触发的定时逻辑炸弹",
+          "只存在于 0.0.0.0 默认路由里的配置错误"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：0-Day（零日漏洞）意指“距离官方发布补丁还有 0 天可用修复时间”——黑客已经掌握并开始攻击，但厂商还没出补丁、传统特征库也还没收录，破坏力极大！",
+          "❌ 其他选项错在哪：",
+          "• A 错：零日漏洞往往极度危险、价值连城，绝不是无关紧要的小毛病。",
+          "• C 错：按特定日期触发的是“逻辑炸弹”，不是零日漏洞。",
+          "• D 错：与默认路由 0.0.0.0 毫无关系。"
+        ]
+      },
+      {
+        "id": "q6_8_1",
+        "lessonId": "L6_8",
+        "chapter": "ch6",
+        "title": "【第6章第8讲·真题1】关于入侵检测系统（IDS）与入侵防御系统（IPS）在企业网络中的部署方式和功能差异，下列说法完全正确的是？",
+        "options": [
+          "IDS 必须串联部署在出口主干链路上，能实时丢弃攻击数据包",
+          "IDS 采用旁路镜像部署，只负责监测告警和取证、不影响主干网速也不会造成单点断网；IPS 采用串联部署，能实时阻断攻击包但通常需具备硬件 Bypass 直通防断网功能",
+          "IPS 采用旁路部署，完全无法拦截实时攻击流量",
+          "IDS 和 IPS 的特征检测引擎能够 100% 精准识别所有未知零日（0-Day）攻击"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：牢记“IDS 旁路镜像只报警，IPS 串联主干能阻断（配 Bypass 防死机断网）”，这是软考上下午拓扑设计绝对必考的黄金对比！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把 IDS 和 IPS 的部署方式和阻断能力彻底说反了！",
+          "• C 错：IPS（Prevention 防御）串联在主干上，核心价值正是实时丢弃拦截攻击包。",
+          "• D 错：基于特征库的“特征检测（误用检测）”只能查已知攻击，对未知 0-Day 漏洞束手无策（需靠异常行为检测弥补）。"
+        ]
+      },
+      {
+        "id": "q6_8_2",
+        "lessonId": "L6_8",
+        "chapter": "ch6",
+        "title": "【第6章第8讲·真题2】某医院为了防止外包运维人员登录核心数据库和核心交换机时越权误操作、杜绝多人共用一个 root 账号事后无法追责，要求实现“统一身份认证、细粒度授权、集中账号管理及全程操作录像审计（4A）”。应重点部署哪种安全设备？",
+        "options": [
+          "WAF（Web 应用防火墙）",
+          "堡垒机（运维安全审计系统）",
+          "无线控制器 AC",
+          "二层接入交换机"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：看到“运维管理、防共享 root 扯皮、4A 管控（认证/授权/账号/审计）、字符与图形操作全程录屏回放”，闭眼秒选堡垒机（运维安全审计系统）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：WAF 部署在 DMZ 网站前防外部 SQL 注入和 XSS，不管内部运维人员 SSH/RDP 录屏审计。",
+          "• C 错：无线控制器 AC 只用来管理瘦 AP 下发 Wi-Fi 配置。",
+          "• D 错：二层接入交换机仅负责局域网数据帧转发，不具备运维 4A 录屏审计能力。"
+        ]
+      },
+      {
+        "id": "q6_8_3",
+        "lessonId": "L6_8",
+        "chapter": "ch6",
+        "title": "【第6章第8讲·真题3】某电商公司已经部署了传统边界状态检测防火墙，但官网依然频频遭到 SQL 注入、XSS 跨站脚本和网页篡改攻击。应在 DMZ 区 Web 服务器前端增配哪类专用设备？",
+        "options": [
+          "集线器（Hub）",
+          "WAF（Web 应用防火墙）",
+          "DHCP 服务器",
+          "中继器（Repeater）"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：普通防火墙只管到三/四层（开放 80/443 后就放行所有 HTTP 包），看不懂里面藏的 SQL 注入和 XSS 代码；专守第 7 层 HTTP/HTTPS 的 WAF（Web 应用防火墙）才是网站安全的专属克星！",
+          "❌ 其他选项错在哪：",
+          "• A 错：集线器是老旧物理层信号放大设备，毫无安全防护能力。",
+          "• C 错：DHCP 服务器只负责动态分配 IP 地址。",
+          "• D 错：中继器只管物理层电信号整形放大。"
+        ]
+      },
+      {
+        "id": "q6_8_4",
+        "lessonId": "L6_8",
+        "chapter": "ch6",
+        "title": "【第6章第8讲·真题4】在政务核心涉密内网与互联网之间需要交换少量审批文件，但国家保密规范严禁内外网存在任何 TCP/IP 协议直接连通。最符合“物理逻辑强隔离、双端绝不同时接通、纯数据摆渡”要求的安全设备是？",
+        "options": [
+          "普通三层路由器",
+          "安全隔离与信息交换系统（安全网闸 GAP）",
+          "无线网桥 AP",
+          "静态 NAT 网关"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：安全隔离网闸（GAP）采用“内网机 + 外网机 + 专用摆渡开关”的物理断开架构，内外两侧绝不同时连通，彻底剥离和斩断 TCP/IP 协议会话，只把剥离干净的纯业务数据摆渡过去，安全隔离等级远高于防火墙！",
+          "❌ 其他选项错在哪：",
+          "• A 错：三层路由器直接转发 IP 数据包，内外网处于实时逻辑连通状态。",
+          "• C 错：无线网桥属于透明二层无线桥接，直接打通内外网且增加空口泄密风险。",
+          "• D 错：NAT 网关仍然维持端到端实时 TCP/IP 会话连接，不是物理摆渡隔离。"
+        ]
+      },
+      {
+        "id": "q6_8_5",
+        "lessonId": "L6_8",
+        "chapter": "ch6",
+        "title": "【第6章第8讲·真题5】在企业主动安全防御体系中，管理员故意在隔离区架设一台看似存在高危漏洞、存有假机密数据的诱饵主机，用来吸引黑客火力、拖延其进攻真实业务并完整收集其最新攻击工具与手法。这种主动诱捕技术称为？",
+        "options": [
+          "蜜罐（Honeypot）技术",
+          "负载均衡技术",
+          "链路聚合技术",
+          "生成树协议"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：蜜罐（Honeypot）就是网络安全里的“钓鱼诱饵陷阱”——故意露破绽引黑客上钩，既保护了真服务器、争取了应急时间，又能第一时间捕获黑客的新型攻击工具和 0-Day 手法！",
+          "❌ 其他选项错在哪：",
+          "• B 错：负载均衡是把正常海量客户请求分摊给多台真实服务器防过载的。",
+          "• C 错：链路聚合是把多条物理网线捆绑提速增冗余的。",
+          "• D 错：生成树协议是二层交换机破除物理环路用的。"
         ]
       },
       {
