@@ -1443,932 +1443,1679 @@ D. 关闭交换机电源
      * 第 1 部分：第 6 版教材全 10 大章节 & 30 讲零基础系统课程
      *****************************************************************/
     const CHAPTERS = [
-      { id: 'ch1', name: '第1章 零基础扫盲与考试全景', short: '第1章 扫盲' },
-      { id: 'ch2', name: '第2章 计算机基础、系统与法规', short: '第2章 计基法规' },
-      { id: 'ch3', name: '第3章 数据通信基础与计算', short: '第3章 数据通信' },
-      { id: 'ch4', name: '第4章 局域网与以太网交换技术', short: '第4章 局域网' },
-      { id: 'ch5', name: '第5章 无线通信网（WLAN/Wi-Fi 6）', short: '第5章 无线网' },
-      { id: 'ch6', name: '第6章 IP子网划分与核心路由', short: '第6章 IP与路由' },
-      { id: 'ch7', name: '第7章 下一代互联网 IPv6', short: '第7章 IPv6' },
-      { id: 'ch8', name: '第8章 网络安全、国密与等保2.0', short: '第8章 安全国密' },
-      { id: 'ch9', name: '第9章 服务器、Linux与华为组网', short: '第9章 华为实战' },
-      { id: 'ch10', name: '第10章 网管、布线、存储与专业英语', short: '第10章 网管英语' }
+      {
+        "id": "ch1",
+        "name": "第1章 计算机网络概论（含扫盲与计基法规）",
+        "short": "第1章 概论"
+      },
+      {
+        "id": "ch2",
+        "name": "第2章 数据通信基础",
+        "short": "第2章 数据通信"
+      },
+      {
+        "id": "ch3",
+        "name": "第3章 局域网",
+        "short": "第3章 局域网"
+      },
+      {
+        "id": "ch4",
+        "name": "第4章 无线通信网",
+        "short": "第4章 无线网"
+      },
+      {
+        "id": "ch5",
+        "name": "第5章 网络互连（IP/路由/广域网/IPv6）",
+        "short": "第5章 网络互连"
+      },
+      {
+        "id": "ch6",
+        "name": "第6章 网络安全（含国密与等保2.0）",
+        "short": "第6章 网络安全"
+      },
+      {
+        "id": "ch7",
+        "name": "第7章 网络操作系统与应用服务器",
+        "short": "第7章 系统服务"
+      },
+      {
+        "id": "ch8",
+        "name": "第8章 组网技术（华为实战核心）",
+        "short": "第8章 组网技术"
+      },
+      {
+        "id": "ch9",
+        "name": "第9章 网络管理",
+        "short": "第9章 网络管理"
+      },
+      {
+        "id": "ch10",
+        "name": "第10章 网络规划和设计（含存储与英语）",
+        "short": "第10章 规划英语"
+      }
     ];
 
     const LESSONS = [
-      // === 第1章：零基础扫盲与考试全景 ===
       {
-        id: 'L1', num: 1, chapter: 'ch1', duration: '10分钟',
-        title: '认识网络三大设备与 2025–2026 机考连考规则',
-        diagramSvg: `<svg viewBox="0 0 740 175" width="740" height="175" xmlns="http://www.w3.org/2000/svg">
-          <rect x="10" y="38" width="120" height="76" rx="12" fill="#EAF2FA" stroke="#1D4A7A" stroke-width="2.2"/>
-          <text x="70" y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#14365C">外网互联网</text>
-          <text x="70" y="94" text-anchor="middle" font-size="12" fill="#435166">电信/联通/移动</text>
-          <line x1="130" y1="76" x2="180" y2="76" stroke="#1D4A7A" stroke-width="3"/>
-          <rect x="180" y="38" width="132" height="76" rx="12" fill="#FEF5E6" stroke="#A6510A" stroke-width="2.2"/>
-          <text x="246" y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#7D3B06">光猫(翻译官)</text>
-          <text x="246" y="94" text-anchor="middle" font-size="12" fill="#435166">光信号 ↔ 电信号</text>
-          <line x1="312" y1="76" x2="360" y2="76" stroke="#1D4A7A" stroke-width="3"/>
-          <rect x="360" y="38" width="146" height="76" rx="12" fill="#E8F6EE" stroke="#186A42" stroke-width="2.2"/>
-          <text x="433" y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#115232">路由器(总大门)</text>
-          <text x="433" y="94" text-anchor="middle" font-size="12" fill="#435166">连外网 / 找路径</text>
-          <line x1="506" y1="76" x2="554" y2="76" stroke="#1D4A7A" stroke-width="3"/>
-          <rect x="554" y="38" width="176" height="76" rx="12" fill="#E6F7F5" stroke="#0F766E" stroke-width="2.2"/>
-          <text x="642" y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#0B5D57">交换机(大插线板)</text>
-          <text x="642" y="94" text-anchor="middle" font-size="12" fill="#435166">连公司几十台电脑</text>
-          <text x="370" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#435166">机考两科连考约240分钟：上午75题单选(45分过) + 下午4道案例大题(45分过)</text>
-        </svg>`,
-        official: '软考中级《网络工程师》实行全面机考连考：第一科《基础知识》（75 道单选，满分 75，45 分及格），第二科《应用技术》（4 道案例分析大题，满分 75，45 分及格），两科同场过线即获国家级中级职称证书。三大基础设备：光猫做光电转换、交换机互联局域网电脑、路由器互联不同网络。',
-        plain: '很多朋友刚开始学，最晕的就是“光猫、路由器、交换机长得都像盒子，到底谁干啥？”。咱们拿小区生活打个比方：<br/>• <strong>光猫</strong>：运营商拉进屋里的细光纤里跑的是“光”，电脑网线里跑的是“电”，光猫就是把“光”翻译成“电”的翻译官。<br/>• <strong>路由器</strong>：就像小区总大门兼导航仪。您想看抖音、查百度，数据必须出小区大门，全靠路由器看地址指路，决定往哪条大路送。<br/>• <strong>交换机</strong>：路由器身上网口很少，公司有 50 台电脑怎么插？交换机就是机房里的“24 口高速大插线板”，专门把公司内部电脑连成一片局域网，互相传文件飞快。',
-        example: '<strong>真实例子：</strong>您家客厅电视柜上那个带天线的“无线路由器”，其实是厂家把【小路由器 + 4口小交换机 + 无线Wi-Fi】合装进了一个塑料盒里；但在公司机房和软考题里，路由器和交换机是分开的两台大铁盒子，各干各的活！',
-        pitfall: '软考两科满分都是 75 分、45 分及格（不是 100 分 60 分及格！），而且必须“同一次考试两科都 ≥ 45 分”才拿证，单科成绩不保留到下一次。',
-        mnemonic: '光猫译信号、路由找外路、交换接电脑；两科连考四小时，各满四五即拿证！'
+        "id": "L1",
+        "num": 1,
+        "chapter": "ch1",
+        "duration": "12分钟",
+        "title": "第1章第1讲：机考连考规则、网络组成与三大核心设备扫盲",
+        "diagramSvg": "<svg viewBox=\"0 0 740 175\" width=\"740\" height=\"175\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"10\" y=\"34\" width=\"120\" height=\"76\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2.2\"/>\n      <text x=\"70\" y=\"66\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#14365C\">外网互联网</text>\n      <text x=\"70\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">电信/联通/移动</text>\n      <line x1=\"130\" y1=\"72\" x2=\"178\" y2=\"72\" stroke=\"#1D4A7A\" stroke-width=\"3\"/>\n      <rect x=\"178\" y=\"34\" width=\"132\" height=\"76\" rx=\"12\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2.2\"/>\n      <text x=\"244\" y=\"66\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#7D3B06\">光猫(调制解调)</text>\n      <text x=\"244\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">光信号 ↔ 电信号</text>\n      <line x1=\"310\" y1=\"72\" x2=\"358\" y2=\"72\" stroke=\"#1D4A7A\" stroke-width=\"3\"/>\n      <rect x=\"358\" y=\"34\" width=\"146\" height=\"76\" rx=\"12\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.2\"/>\n      <text x=\"431\" y=\"66\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#115232\">路由器(总大门)</text>\n      <text x=\"431\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">跨网指路 / 隔广播</text>\n      <line x1=\"504\" y1=\"72\" x2=\"552\" y2=\"72\" stroke=\"#1D4A7A\" stroke-width=\"3\"/>\n      <rect x=\"552\" y=\"34\" width=\"178\" height=\"76\" rx=\"12\" fill=\"#E6F7F5\" stroke=\"#0F766E\" stroke-width=\"2.2\"/>\n      <text x=\"641\" y=\"66\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0B5D57\">交换机(大插线板)</text>\n      <text x=\"641\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">连公司几十台电脑</text>\n      <text x=\"370\" y=\"144\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#435166\">逻辑组成：通信子网（网线/路由/交换机，管搬运） + 资源子网（电脑/服务器，管提供服务）</text>\n    </svg>",
+        "official": "1. 软考中级《网络工程师》实行全面机考连考（总计约 240 分钟）：第一科《基础知识》（75 道单选，45/75 及格），第二科《应用技术》（4 道案例分析大题，45/75 及格），同场两科均过 45 分即获证。<br/>2. 计算机网络从逻辑功能上划分为两大子网：<strong>通信子网</strong>（由传输介质、交换机、路由器等组成，负责数据搬运与转发）和<strong>资源子网</strong>（由主机、服务器、终端等组成，负责数据处理与信息资源共享）。<br/>3. 计算机网络核心功能：数据通信、资源共享（硬件/软件/数据）、分布式处理与负载均衡。",
+        "plain": "刚开始学网络，先把整个网络想成一家“全国顺丰快递公司”：<br/>• <strong>通信子网</strong> = 快递公司的公路、卡车、中转分拣中心（也就是<strong>网线、光纤、交换机、路由器</strong>），只负责把包裹安全送到目的地，不管箱子里装的是什么。<br/>• <strong>资源子网</strong> = 发件人和收件人家里（也就是<strong>办公电脑、网站服务器、打印机</strong>），真正干活、存资料、看网页全在这里。<br/>再分清机房里最常见的三个盒子：<strong>光猫</strong>把马路上进来的光信号翻译成电信号；<strong>路由器</strong>是小区总大门兼导航仪（专门往外网找路）；<strong>交换机</strong>是单位里的 24 口高速大插线板（专门接内部几十台电脑）。",
+        "example": "<strong>考场真实问法演练：</strong><br/>问：在计算机网络逻辑结构中，路由器、交换机和传输线路属于哪个子网？网站服务器和用户电脑属于哪个子网？<br/>答：负责搬运转发的路由/交换机/线路属于<strong>通信子网</strong>；提供网页和资源的电脑/服务器属于<strong>资源子网</strong>！",
+        "pitfall": "① 软考两科满分都是 <strong>75 分、45 分及格</strong>，且单科成绩不滚动保留，必须同一次考试两科都 ≥ 45 分；② 家里带天线的无线路由器其实是“路由器 + 小交换机 + 无线AP”三合一，在企业机房和软考题里它们是分开的！",
+        "mnemonic": "通信子网管搬运（路由交换和网线），资源子网管干活（电脑主机服务器）；两科连考四小时，各满四五即拿证！"
       },
       {
-        id: 'L2', num: 2, chapter: 'ch1', duration: '12分钟',
-        title: '30 秒玩懂二进制与 8 位权值（子网计算的根基）',
-        hasBinaryToy: true,
-        official: '计算机和网络底层只认识二进制数字 0 和 1。每 8 位二进制（8 bit）组成 1 个字节（1 Byte），每位从左到右代表的十进制权值依次为 128、64、32、16、8、4、2、1，全部为 1 时最大值是 255。十六进制用 0~9 和 A~F（代表 10~15）表示，1 位十六进制正好对应 4 位二进制。',
-        plain: '千万别被“二进制”三个字吓住！您平时用的十进制是“满 10 进 1”；电脑里全是微型电灯开关，只有“灭（0）”和“亮（1）”两种状态，所以叫二进制。<br/>怎么把 8 位二进制变成咱们熟悉的普通数字？想象面前排着 <strong>8 盏标了价签的小灯泡</strong>，从左到右每盏灯的价签每次砍一半：<strong>128、64、32、16、8、4、2、1</strong>。<br/><strong>哪盏灯亮（写 1），就把它的价签加起来；灭（写 0）的就不算！</strong>比如只亮最左边 2 盏灯，就是 128 + 64 = 192。不信您现在点一点下面这排小灯，亲手按两下瞬间就会！',
-        example: '<strong>手把手算 2 道必考转换：</strong><br/>① <span class="mono">11100000</span>（最左连亮 3 盏）= 128 + 64 + 32 = <strong>224</strong>（这就是 /27 子网掩码的尾数！）。<br/>② 十六进制 <span class="mono">0x2F</span> 转十进制：记住字母 A=10、B=11、C=12、D=13、E=14、F=15，所以 2F = 2×16 + 15 = <strong>47</strong>！',
-        pitfall: '十六进制里的字母 A 是 10 不是 11，F 是 15 不是 16！另外记住 1 字节(Byte) = 8 比特(bit)，宽带百兆是 Mbps(比特)，下载速度显示 MB/s(字节)要除以 8。',
-        mnemonic: '八盏灯身价每次砍一半：128、64、32、16、8、4、2、1；连亮1到4盏：128、192、224、240！'
+        "id": "L2",
+        "num": 2,
+        "chapter": "ch1",
+        "duration": "12分钟",
+        "title": "第1章第2讲：二进制、十六进制、8位权值与宽带速率换算",
+        "hasBinaryToy": true,
+        "official": "1. 计算机底层使用二进制（0/1），1 字节（Byte, B）= 8 比特（bit, b）。<br/>2. 8 位无符号二进制权值从左到右为 128、64、32、16、8、4、2、1，范围 0~255。<br/>3. 十六进制基数为 16（0~9, A=10, B=11, C=12, D=13, E=14, F=15），1 位十六进制正好对应 4 位二进制（如 F = 1111）。<br/>4. 速率单位：通信带宽按 1000 进位（1 Mbps = 10^6 bps），存储容量按 1024 进位（1 KB = 1024 B）。",
+        "plain": "零基础考网络工程师，只要攻克这一小关，后面学 IP、子网掩码、MAC 地址、IPv6 全都畅通无阻！<br/>• <strong>二进制转十进制（8 盏灯法）</strong>：把 8 位二进制想成 8 盏标了价签的开关灯（<strong>128、64、32、16、8、4、2、1</strong>）。灯亮（1）就把价签加起来，灯灭（0）就不算！您可以点一点下面这排小灯亲自试！<br/>• <strong>为什么家里办了 100M 宽带，下载电影却只显示 12.5 MB/s？</strong>因为运营商说的是 <strong>100 Mbps（小写 b，比特）</strong>，而电脑下载软件显示的是 <strong>MB/s（大写 B，字节）</strong>。1 字节 = 8 比特，所以 <strong>100 ÷ 8 = 12.5 MB/s</strong>，并不是运营商缺斤少两！",
+        "example": "<strong>手把手练 3 道高频基础换算：</strong><br/>① <span class=\"mono\">11110000</span>（连亮前 4 盏灯）= 128+64+32+16 = <strong>240</strong>（/28 掩码尾数）<br/>② 十六进制 <span class=\"mono\">0x2F</span> 转十进制 = 2×16 + 15 = <strong>47</strong>；转二进制直接每位拆 4 位：2=<span class=\"mono\">0010</span>，F=<span class=\"mono\">1111</span> → <span class=\"mono\">00101111</span>！<br/>③ 1000M（千兆）宽带理论最高下载速度 = 1000 ÷ 8 = <strong>125 MB/s</strong>！",
+        "pitfall": "区分大小写 <strong>B</strong> 和 <strong>b</strong>：大写 <strong>B</strong> 是字节（Byte），小写 <strong>b</strong> 是比特（bit），<strong>1 B = 8 b</strong>！题目算传输时间时，如果文件大小给的是 MB（字节）而带宽给的是 Mbps（比特），一定要先把文件大小 <strong>× 8</strong> 统一成比特再除以带宽！",
+        "mnemonic": "八盏灯 128、64、32、16、8、4、2、1；1字节等于8比特，大B换小b记得乘以8；1位十六进制顶4位二进制！"
       },
       {
-        id: 'L3', num: 3, chapter: 'ch1', duration: '10分钟',
-        title: 'IP、子网掩码、默认网关、DNS 四兄弟全景',
-        official: '电脑上网必须具备四个核心参数：① IP 地址（网络逻辑地址）；② 子网掩码（界定网络号与主机号）；③ 默认网关（本网段通往外部网络的路由器接口 IP）；④ DNS 服务器（把英文域名翻译为 IP 地址）。',
-        plain: '打开电脑网络设置，总能看到这 4 排神秘数字。咱们用“寄快递”来认亲，保准您一辈子忘不了：<br/>• <strong>IP 地址（如 192.168.1.10）</strong>：就是您家的完整门牌号，相当于“阳光小区 10 号”。<br/>• <strong>子网掩码（如 255.255.255.0）</strong>：像一把尺子，255 对着的部分说明是“小区名（192.168.1）”，0 对着的部分是“具体房号（10）”。靠它电脑才知道谁跟自己是同一个小区的邻居！<br/>• <strong>默认网关（如 192.168.1.1）</strong>：就是小区大门口的保安亭。凡是寄给小区外面人的包裹，全送到网关这里往外发。<br/>• <strong>DNS（如 114.114.114.114）</strong>：就是查号台电话簿！人脑只记得 www.baidu.com，电脑只认数字 IP，全靠 DNS 一秒钟把网址翻成 IP。',
-        example: '<strong>考场高频排错场景：</strong>同事喊“电脑打不开淘宝和百度了！”，您测试发现用 ping 114.114.114.114 能通、微信也能发消息，唯独浏览器输网址打不开——说明路完全通（IP、掩码、网关、网线全好），<strong>唯一罢工的就是“查号台” DNS！</strong>',
-        pitfall: '很多新手以为“网关”和“DNS”是一回事。记住：网关负责“送数据包出大门”，DNS 只负责“查网址对应的 IP”，分工完全不同！',
-        mnemonic: 'IP门牌、掩码划界、网关出大门、DNS查电话簿；能通IP打不开网页，99%是DNS坏！'
-      },
-
-      // === 第2章：计算机基础、操作系统与法规 ===
-      {
-        id: 'L4', num: 4, chapter: 'ch2', duration: '12分钟',
-        title: 'CPU、存储层次（Cache/内存）与指令流水线计算',
-        official: '计算机存储金字塔从快到慢：CPU 寄存器 > 高速缓存（Cache，由 SRAM 制成）> 主存（内存，由 DRAM 制成）> 硬盘（外存）。指令流水线把执行拆成多段并行，执行 n 条指令总时间 = 第 1 条指令完整时间 + (n - 1) × 最长单段周期（瓶颈周期）。',
-        plain: '<strong>1. 为什么电脑要分 Cache、内存、硬盘？</strong>想象您在家做饭：<br/>• <strong>CPU</strong> 是大厨本人，炒菜飞快；<strong>寄存器</strong>是大厨手里正握着的锅铲（最快）；<br/>• <strong>Cache（高速缓存）</strong>是灶台边的小调料盒（容量很小，但大厨伸手 0.1 秒就拿到，用来解决“大厨手太快、去仓库拿菜太慢”的矛盾）；<br/>• <strong>内存</strong>是厨房操作台（断电菜就没了）；<strong>硬盘</strong>是楼下大冷库（空间巨大，关机不丢，但跑一趟最慢）。<br/><strong>2. 什么是指令流水线？</strong>就像工厂流水线做饭，分三道工序：洗菜(2分钟) → 切菜(3分钟) → 炒菜(1分钟)。第 1 盘菜从头到尾必须老老实实走完 2+3+1=6 分钟；但从第 2 盘开始，三个人同时干活，每隔<strong>最慢那个人（3分钟）</strong>就能出一盘新菜！',
-        example: '<strong>手把手算 1 道真题：</strong>流水线分 3 段：取指 2ns、分析 3ns、执行 1ns，问连续执行 100 条指令要多久？<br/>• 第 1 步：算第 1 条走全套 = 2 + 3 + 1 = <strong>6 ns</strong>；<br/>• 第 2 步：找最慢那一段（瓶颈）= <strong>3 ns</strong>；<br/>• 第 3 步：剩下 100 - 1 = 99 条，每 3 ns 出一条 → 99 × 3 = <strong>297 ns</strong>；<br/>• 合计 = 6 + 297 = <strong>303 ns</strong>！是不是小学加减乘就会算？',
-        pitfall: '千万别把“剩下 99 条”错算成“100 条”！记住公式里永远是 <strong>(n - 1)</strong> 乘以最慢那一段，因为第 1 条已经单独算过全套了！',
-        mnemonic: '速度：寄存器 > Cache > 内存 > 硬盘；流水线时间 = 第一条全套 + (n-1)×最慢一段！'
+        "id": "L3",
+        "num": 3,
+        "chapter": "ch1",
+        "duration": "14分钟",
+        "title": "第1章第3讲：网络分类、拓扑结构、四大参数与时延性能指标",
+        "diagramSvg": "<svg viewBox=\"0 0 740 168\" width=\"740\" height=\"168\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"12\" y=\"16\" width=\"168\" height=\"136\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2\"/>\n      <text x=\"96\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">星型拓扑(最常用)</text>\n      <circle cx=\"96\" cy=\"84\" r=\"16\" fill=\"#1D4A7A\"/><text x=\"96\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" fill=\"#FFF\">交换机</text>\n      <line x1=\"96\" y1=\"68\" x2=\"96\" y2=\"50\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><circle cx=\"96\" cy=\"48\" r=\"5\" fill=\"#186A42\"/>\n      <line x1=\"80\" y1=\"84\" x2=\"54\" y2=\"84\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"84\" r=\"5\" fill=\"#186A42\"/>\n      <line x1=\"112\" y1=\"84\" x2=\"138\" y2=\"84\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><circle cx=\"142\" cy=\"84\" r=\"5\" fill=\"#186A42\"/>\n      <line x1=\"96\" y1=\"100\" x2=\"96\" y2=\"116\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><circle cx=\"96\" cy=\"118\" r=\"5\" fill=\"#186A42\"/>\n      <text x=\"96\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">易排错，但中心单点故障</text>\n\n      <rect x=\"195\" y=\"16\" width=\"168\" height=\"136\" rx=\"12\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2\"/>\n      <text x=\"279\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#7D3B06\">总线型拓扑(老式)</text>\n      <line x1=\"215\" y1=\"84\" x2=\"343\" y2=\"84\" stroke=\"#A6510A\" stroke-width=\"4\"/>\n      <line x1=\"235\" y1=\"84\" x2=\"235\" y2=\"62\" stroke=\"#A6510A\" stroke-width=\"2\"/><circle cx=\"235\" cy=\"60\" r=\"5\" fill=\"#A6510A\"/>\n      <line x1=\"279\" y1=\"84\" x2=\"279\" y2=\"106\" stroke=\"#A6510A\" stroke-width=\"2\"/><circle cx=\"279\" cy=\"108\" r=\"5\" fill=\"#A6510A\"/>\n      <line x1=\"323\" y1=\"84\" x2=\"323\" y2=\"62\" stroke=\"#A6510A\" stroke-width=\"2\"/><circle cx=\"323\" cy=\"60\" r=\"5\" fill=\"#A6510A\"/>\n      <text x=\"279\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">省线但主干断全网瘫</text>\n\n      <rect x=\"378\" y=\"16\" width=\"168\" height=\"136\" rx=\"12\" fill=\"#E6F7F5\" stroke=\"#0F766E\" stroke-width=\"2\"/>\n      <text x=\"462\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0B5D57\">环型拓扑</text>\n      <circle cx=\"462\" cy=\"84\" r=\"28\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.5\"/>\n      <circle cx=\"462\" cy=\"56\" r=\"5\" fill=\"#0F766E\"/><circle cx=\"490\" cy=\"84\" r=\"5\" fill=\"#0F766E\"/>\n      <circle cx=\"462\" cy=\"112\" r=\"5\" fill=\"#0F766E\"/><circle cx=\"434\" cy=\"84\" r=\"5\" fill=\"#0F766E\"/>\n      <text x=\"462\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">单向传递，节点断则环断</text>\n\n      <rect x=\"561\" y=\"16\" width=\"168\" height=\"136\" rx=\"12\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2\"/>\n      <text x=\"645\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#115232\">网状拓扑(最可靠)</text>\n      <line x1=\"612\" y1=\"62\" x2=\"678\" y2=\"62\" stroke=\"#186A42\" stroke-width=\"2\"/>\n      <line x1=\"612\" y1=\"106\" x2=\"678\" y2=\"106\" stroke=\"#186A42\" stroke-width=\"2\"/>\n      <line x1=\"612\" y1=\"62\" x2=\"612\" y2=\"106\" stroke=\"#186A42\" stroke-width=\"2\"/>\n      <line x1=\"678\" y1=\"62\" x2=\"678\" y2=\"106\" stroke=\"#186A42\" stroke-width=\"2\"/>\n      <line x1=\"612\" y1=\"62\" x2=\"678\" y2=\"106\" stroke=\"#186A42\" stroke-width=\"1.8\"/>\n      <line x1=\"678\" y1=\"62\" x2=\"612\" y2=\"106\" stroke=\"#186A42\" stroke-width=\"1.8\"/>\n      <circle cx=\"612\" cy=\"62\" r=\"5\" fill=\"#115232\"/><circle cx=\"678\" cy=\"62\" r=\"5\" fill=\"#115232\"/>\n      <circle cx=\"612\" cy=\"106\" r=\"5\" fill=\"#115232\"/><circle cx=\"678\" cy=\"106\" r=\"5\" fill=\"#115232\"/>\n      <text x=\"645\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">多路冗余不瘫，但成本高</text>\n    </svg>",
+        "official": "1. 按覆盖范围分：个域网（PAN，蓝牙）、局域网（LAN，一栋楼/园区）、城域网（MAN，一座城）、广域网（WAN，跨省/国）。<br/>2. 常见拓扑：星型（中心交换机互联，易排错但有中心单点故障）、总线型、环型、树型、网状（高可靠冗余，常用于核心骨干网，n 个节点全网状需 n(n-1)/2 条链路）。<br/>3. 电脑联网四大参数：IP（门牌）、子网掩码（划小区边界）、默认网关（出小区大门）、DNS（查网址电话簿）。<br/>4. 核心性能指标：总时延 = 发送时延（数据长度÷带宽）+ 传播时延（距离÷光速）+ 处理时延 + 排队时延。电磁波在光纤/铜线中传播速度约 2×10^8 m/s（20 万公里/秒）。",
+        "plain": "<strong>1. 四种拓扑怎么记？</strong>看上面的图：平时公司里每台电脑拉一根网线插到机房交换机上，就是<strong>星型拓扑</strong>（哪台电脑网线断了不影响别人，但中心交换机一坏全屋断网）；银行总行和各大省行骨干网绝不能断，互相拉满备用线，就是<strong>网状拓扑</strong>！<br/><strong>2. 最爱考的两个时延（别绕晕！）：</strong>想象车队过收费站开往北京：<br/>• <strong>发送时延（传输时延）</strong>：一排 100 辆车<strong>全部开出收费站大门</strong>花的时间（取决于车多长 ÷ 收费口带宽有多宽！带宽升级成千兆，变快的就是发送时延！）。<br/>• <strong>传播时延</strong>：第一辆车在高速公路上<strong>从上海开到北京</strong>花的时间（只取决于距离 ÷ 光速 20 万公里/秒！就算把宽带升级成万兆，光速不变，传播时延也一点不会变短！）。",
+        "example": "<strong>手把手算 2 道经典真题：</strong><br/>① 5 个核心路由器要做成“全网状（两两直连）”拓扑，需要拉几条专线？<br/>套公式 n(n-1)/2 = 5 × 4 ÷ 2 = <strong>10 条</strong>！<br/>② 1000 公里长光纤（光速 2×10^8 m/s = 200 公里/毫秒），单程传播时延是多少？<br/>答：1000 ÷ 200 = <strong>5 毫秒（5 ms）</strong>！记住 <strong>200 公里 ≈ 1 毫秒</strong>，考场秒算！",
+        "pitfall": "问“把 100M 宽带升级成 1000M 宽带，能不能缩短传播时延？”——<strong>不能！</strong>提高带宽只能缩短“发送时延”，传播时延只跟物理距离和介质光速有关！",
+        "mnemonic": "星型最常见、网状最可靠（全连 n(n-1)/2 条线）；带宽提速减发送，距离光速定传播（200公里1毫秒）；IP门牌、掩码划界、网关大门、DNS查号！"
       },
       {
-        id: 'L5', num: 5, chapter: 'ch2', duration: '12分钟',
-        title: '系统串并联可靠性计算与海明码/CRC 校验',
-        official: '可靠性 R（0~1 之间，如 0.9 表示 90% 正常概率）。串联系统：R = R1 × R2（任一故障则系统瘫痪）；并联系统（热备冗余）：R = 1 - (1 - R1)(1 - R2)（全部故障才瘫痪）。检错纠错：奇偶校验只能检奇数位错；CRC 循环冗余校验用于以太网帧尾检错（不纠错）；海明码既能检错也能纠正 1 位错。',
-        plain: '<strong>1. 串联和并联怎么秒算？</strong>“可靠性 0.9”就是“有 90% 的把握不出故障（10% 会坏）”：<br/>• <strong>串联</strong>像一根链条扣两环，任何一环断了整根就断，所以可靠率越串越低，直接<strong>相乘</strong>（0.9 × 0.8 = 0.72）。<br/>• <strong>并联</strong>像公司给重要网络装了<strong>一主一备两台防火墙</strong>，只要有一台活着就能正常上班！什么时候才会彻底瘫痪？只有<strong>两台倒霉同时坏掉</strong>！单台坏的概率是 1 - 0.9 = 0.1，两台同时坏是 0.1 × 0.1 = 0.01（只有 1% 概率全挂），所以正常概率高达 1 - 0.01 = <strong>0.99（99%）</strong>！<br/><strong>2. 什么是 CRC 和海明码？</strong>数据在网线里跑可能受干扰把 0 变成 1。<strong>CRC</strong> 好比快递箱上的“封条校验码”，收货方一算封条对不上，就知道包裹坏了直接扔掉让对方重发（以太网最常用）；<strong>海明码</strong>更厉害，不仅知道坏了，还能精准定位坏的是哪一位并当场修好！',
-        example: '<strong>真题实操：</strong>两台可靠性均为 0.9 的路由器并联热备，总可靠性是多少？<br/>① 一台坏的概率：1 - 0.9 = 0.1；<br/>② 两台同时坏的概率：0.1 × 0.1 = 0.01；<br/>③ 至少一台好的概率：1 - 0.01 = <strong>0.99</strong>！',
-        pitfall: '并联千万别直接把两个 0.9 加起来（0.9+0.9=1.8 概率不可能超过 1！），一定要用“1 减去全坏的乘积”！',
-        mnemonic: '串联直接相乘，并联 1 减全坏积；CRC 只查错以太网用，海明码能查又能纠！'
+        "id": "L4",
+        "num": 4,
+        "chapter": "ch1",
+        "duration": "14分钟",
+        "title": "第1章第4讲：OSI 七层模型、TCP/IP 四层架构与数据封装",
+        "diagramSvg": "<svg viewBox=\"0 0 740 218\" width=\"740\" height=\"218\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"14\" y=\"10\" width=\"180\" height=\"36\" rx=\"8\" fill=\"#EEF2FF\" stroke=\"#4338CA\" stroke-width=\"2\"/>\n      <text x=\"104\" y=\"33\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#312E81\">7-5 应用/表示/会话层</text>\n      <text x=\"210\" y=\"33\" font-size=\"13\" font-weight=\"700\" fill=\"#435166\">→ 写信内容（HTTP/DNS/SMTP/SSH） [单位：报文]</text>\n      <rect x=\"14\" y=\"52\" width=\"180\" height=\"34\" rx=\"8\" fill=\"#E6F7F5\" stroke=\"#0F766E\" stroke-width=\"2\"/>\n      <text x=\"104\" y=\"74\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0B5D57\">4. 传输层 (TCP/UDP)</text>\n      <text x=\"210\" y=\"74\" font-size=\"13\" font-weight=\"700\" fill=\"#435166\">→ 装盒编号 + 贴端口号（防丢）    [单位：数据段]</text>\n      <rect x=\"14\" y=\"92\" width=\"180\" height=\"34\" rx=\"8\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2\"/>\n      <text x=\"104\" y=\"114\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#115232\">3. 网络层 (IP/路由器)</text>\n      <text x=\"210\" y=\"114\" font-size=\"13\" font-weight=\"700\" fill=\"#435166\">→ 贴收发省市地址（IP/ARP/ICMP）  [单位：包/分组]</text>\n      <rect x=\"14\" y=\"132\" width=\"180\" height=\"34\" rx=\"8\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2\"/>\n      <text x=\"104\" y=\"154\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#7D3B06\">2. 数据链路层 (交换机)</text>\n      <text x=\"210\" y=\"154\" font-size=\"13\" font-weight=\"700\" fill=\"#435166\">→ 贴硬件门牌号（MAC）+ CRC 封条  [单位：帧]</text>\n      <rect x=\"14\" y=\"172\" width=\"180\" height=\"34\" rx=\"8\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2\"/>\n      <text x=\"104\" y=\"194\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#14365C\">1. 物理层 (集线器/网线)</text>\n      <text x=\"210\" y=\"194\" font-size=\"13\" font-weight=\"700\" fill=\"#435166\">→ 变成 0 和 1 的电脉冲/光信号飞出  [单位：比特]</text>\n    </svg>",
+        "official": "1. OSI 七层参考模型（从下往上）：①物理层（比特，网线/中继器/集线器）→ ②数据链路层（帧，网卡/网桥/交换机）→ ③网络层（包/分组，路由器/三层交换机，IP/ICMP/ARP/OSPF）→ ④传输层（数据段，TCP/UDP）→ ⑤会话层（建立管理会话）→ ⑥表示层（数据格式、加密/压缩）→ ⑦应用层（报文，HTTP/DNS/FTP/SMTP）。<br/>2. TCP/IP 四层模型：网络接口层（对应 OSI 1~2 层）、网际层（对应 3 层）、传输层（对应 4 层）、应用层（合并 OSI 5~7 层）。<br/>3. 封装与解封装：发送方自上而下逐层加头部（链路层还加尾部 FCS）；接收方自下而上逐层拆头部。",
+        "plain": "为什么要把网络硬分成七层？就像您寄跨省快递，快递公司分成几道流水线，每道工序只管自己的事：<br/>• <strong>应用层</strong>：您把要寄的书装进书包（写好网页请求或微信文字）；<br/>• <strong>表示层</strong>：给书包套上加密密码袋或压缩袋（<strong>加密、压缩、编码转换全归表示层！</strong>）；<br/>• <strong>传输层</strong>：决定走“丢了包赔的顺丰（TCP）”还是“快但不保赔的平邮（UDP）”，并贴上<strong>端口号</strong>；<br/>• <strong>网络层</strong>：贴上“北京市海淀区 → 上海市浦东新区”的大快递单（<strong>IP 地址</strong>），由路由器负责跨省选路；<br/>• <strong>数据链路层</strong>：贴上这一站到下一站的本地门牌号（<strong>MAC 地址</strong>），并贴上防拆封条（CRC），由交换机转发；<br/>• <strong>物理层</strong>：装上货车开上公路（变成网线里的电信号飞出去）！收件人收到后，反过来从下往上一层层拆快递盒！",
+        "example": "<strong>上午选择题最爱考的“设备/协议归哪层”速查表：</strong><br/>• 第 1 层（物理层）：网线、光纤、中继器、集线器（Hub）<br/>• 第 2 层（数据链路层）：网卡、网桥、二层交换机（Switch）、以太网、PPP、VLAN<br/>• 第 3 层（网络层）：路由器（Router）、三层交换机、IP、ICMP、ARP、OSPF<br/>• 第 4 层（传输层）：TCP、UDP（负责端到端进程通信）<br/>• 第 6 层（表示层）：数据加密解密、压缩解压缩、格式转换（ASCII/JPEG）",
+        "pitfall": "两个超级容易选错的细节：① 问“数据的加密和压缩在 OSI 哪一层完成？”——不是应用层，是<strong>第 6 层表示层</strong>！② 审题一定看清“从下往上第 3 层（网络层）”还是“从上往下第 3 层（会话层）”！",
+        "mnemonic": "物数网传会表应，比帧包段报；集线物理、交换链路、路由网络；加密压缩找表示，端到端靠传输！"
       },
       {
-        id: 'L6', num: 6, chapter: 'ch2', duration: '10分钟',
-        title: '软件著作权、专利权与国家标准代号（白送分题）',
-        official: '著作权自作品创作完成起自动产生（无需登记），个人保护期为终生加死后 50 年，法人/单位软件保护期为首次发表后 50 年。职务软件（本职工作或主要利用单位物质技术条件开发）著作权归单位。专利权实行“先申请原则”（谁先提交申请归谁），发明专利 20 年、实用新型 10 年、外观设计 15 年。标准：GB 为强制国标，GB/T 为推荐国标。',
-        plain: '这一讲完全没有技术难度，就是生活法律常识，每次上午考试稳送 2~3 分！您只记三件生活事：<br/>• <strong>著作权（版权）</strong>：您写了一篇心得或一个软件，<strong>写完那一秒版权自动归您</strong>，不用跑去办证；但如果是公司发工资、拿公司电脑让您写的软件，版权归公司（您只有署名权），保护期统统是 <strong>50 年</strong>。<br/>• <strong>专利权</strong>：两家公司同时发明了同一种芯片，专利给谁？<strong>不管谁先造出来，谁先去专利局递交申请表就给谁！</strong>（先申请原则）。<br/>• <strong>国标代号</strong>：看到 GB 后面带个 <strong>/T</strong>，字母 T 就是拼音“推荐（Tui）”，表示推荐采用；不带 /T 的纯 GB 就是国家强制必须遵守！',
-        example: '<strong>考场真题秒杀：</strong>“GB/T 22239-2019（等保 2.0）属于哪类标准？”——看到 GB/T 里的 /T，一秒选“推荐性国家标准”！',
-        pitfall: '别把“专利保护期”和“著作权保护期”记混！著作权是 50 年，发明专利是 20 年，实用新型专利是 10 年，外观设计 15 年。',
-        mnemonic: '著作完成自动有、单位出钱归单位、保护五十年；专利先申请（发明20实用10）；GB强制、GB/T推荐！'
-      },
-
-      // === 第3章：数据通信基础与计算 ===
-      {
-        id: 'L7', num: 7, chapter: 'ch3', duration: '12分钟',
-        title: '曼彻斯特编码与波特率/比特率换算',
-        official: '传统 10M 以太网采用曼彻斯特编码：每个比特周期中间必发生一次电平跳变（既表示 0/1 又自带时钟同步），编码效率 50%（波特率 = 2 × 比特率）。百兆/千兆以太网采用 4B/5B（效率 80%）和 8B/10B。比特率（R，单位 bps）与波特率（B，单位 Baud）关系：R = B × log2(N)，N 为码元电平种类数。',
-        plain: '很多零基础朋友看到“波特率、比特率、log2(N)”就头大。咱们用“交警打旗语”来彻底讲明白：<br/>• <strong>波特率（Baud）</strong>：交警<strong>每秒挥几次旗子</strong>（每秒变几次信号）。<br/>• <strong>比特率（bps）</strong>：每秒实际传递了<strong>多少个 0/1 信息</strong>。<br/>• 如果交警只有 2 种手势（举高=1、放下=0），挥 1 次旗只传 1 位信息；但如果规定了 <strong>16 种不同手势</strong>，每种手势就能一口气代表 <strong>4 位二进制</strong>（因为 2×2×2×2 = 16，也就是 4 个 2 相乘！），那么每秒挥 1200 次旗，就能传 1200 × 4 = 4800 比特！<br/>• <strong>曼彻斯特编码</strong>：就像发报员每发 1 个字必须敲两下桌子帮对方对表，好处是双方永远不会乱拍子（自带时钟同步），代价是效率打对折（只有 50%）！',
-        example: '<strong>必备“几个 2 相乘”对照表（背熟 5 个数，不用懂对数 log！）：</strong><br/>• N = 2 → 乘 <strong>1</strong> &nbsp;|&nbsp; N = 4 → 乘 <strong>2</strong> &nbsp;|&nbsp; N = 8 → 乘 <strong>3</strong> &nbsp;|&nbsp; N = 16 → 乘 <strong>4</strong> &nbsp;|&nbsp; N = 64 → 乘 <strong>6</strong><br/><strong>真题演示：</strong>波特率 1200 Baud，采用 16 种电平（16-QAM），求比特率？查表 16 对应乘 4 → 1200 × 4 = <strong>4800 bps</strong>！',
-        pitfall: '问“曼彻斯特编码传送 10Mbps 数据需要多大波特率”时，因为 1 比特要跳变 2 次，波特率是比特率的 2 倍，即 20M Baud！',
-        mnemonic: '曼彻斯特自带时钟、效率50%（波特=2倍比特）；4B/5B效率80%；4乘2、8乘3、16乘4！'
+        "id": "L5",
+        "num": 5,
+        "chapter": "ch1",
+        "duration": "15分钟",
+        "title": "第1章第5讲：计算机基础（存储层次、流水线与系统可靠性计算）",
+        "official": "1. 存储金字塔（从快到慢）：CPU 寄存器 > 高速缓存 Cache（SRAM，按内容/地址相联映射，解决 CPU 与内存速度差）> 主存（内存，DRAM 需定时刷新）> 外存（SSD/硬盘）。<br/>2. 指令流水线：执行 n 条指令总时间 = 第 1 条指令完整时间 + (n - 1) × 最长单段周期（瓶颈周期）；吞吐率 = n / 总时间。<br/>3. 内存按字节编址：地址范围从 A 到 B，总字节数 = (B - A + 1) 字节（十六进制相减加 1）。<br/>4. 系统可靠性：串联 R = R1 × R2；并联 R = 1 - (1 - R1)(1 - R2)。",
+        "plain": "软考上午前 10 道题里一定会出 3~4 道计算机基础小计算，掌握这 3 个小学算术套路直接稳拿 4 分！<br/>• <strong>1. Cache 与内存</strong>：把 CPU 当大厨，<strong>Cache</strong> 是灶台边的小调料盒（用极快的 SRAM 芯片做，伸手就拿），<strong>内存</strong>是操作台（用 DRAM 做，断电清空且要不停刷新），<strong>硬盘</strong>是楼下大冷库（断电不丢但最慢）。<br/>• <strong>2. 指令流水线</strong>：像 3 个人配合做饭：洗菜(2分) → 切菜(3分) → 炒菜(1分)。做 100 盘菜，<strong>第 1 盘必须老实走完全程（2+3+1=6分）</strong>，后面 99 盘每隔<strong>最慢那个人（3分）</strong>就能出一盘，所以总时间 = 6 + 99×3 = <strong>303 分</strong>！<br/>• <strong>3. 串联 vs 并联可靠性</strong>：串联像一根链条扣两环，全好才好 → <strong>直接相乘</strong>（0.9×0.8=0.72）；并联像公司装了主备两台防火墙，只有“两台倒霉同时坏”才断网 → <strong>1 减去全坏的乘积</strong>（1 - 0.1×0.1 = 0.99）！",
+        "example": "<strong>加餐一道高频真题（混联系统可靠性）：</strong><br/>先由两台可靠性 0.9 的防火墙<strong>并联</strong>，再与一台可靠性 0.9 的核心交换机<strong>串联</strong>，总可靠性是多少？<br/>• 第 1 步（先算并联部分）：1 - (1 - 0.9)×(1 - 0.9) = 1 - 0.01 = <strong>0.99</strong>；<br/>• 第 2 步（再与后面串联相乘）：0.99 × 0.9 = <strong>0.891</strong>！拆成两步是不是一下就会了？",
+        "pitfall": "① 流水线公式里永远是 <strong>(n - 1)</strong> 乘以最慢一段，千万别乘 n！② 记住内存芯片工艺：<strong>Cache 用 SRAM（静态、不用刷新、极快）</strong>，<strong>主存内存用 DRAM（动态、需要定时刷新）</strong>！",
+        "mnemonic": "速度：寄存器>Cache(SRAM)>内存(DRAM)>硬盘；流水线=第一条全套+(n-1)×最慢段；串联相乘、并联1减全坏积！"
       },
       {
-        id: 'L8', num: 8, chapter: 'ch3', duration: '12分钟',
-        title: '奈奎斯特定理（无噪声）与香农定理（有噪声）速算',
-        official: '奈奎斯特定理（理想无噪声信道）：极限速率 C = 2 × W × log2(N)（W 为带宽 Hz，N 为电平数）。香农定理（有噪声信道）：极限速率 C = W × log2(1 + S/N)。信噪比换算：dB = 10 × log10(S/N)，即 10dB→10、20dB→100、30dB→1000。',
-        plain: '这俩名字听着像天书，其实考场题型超级死板，全考两个送分套路！<br/>• <strong>什么时候用奈奎斯特？</strong>题目里出现“<strong>无噪声 / 理想信道</strong>”字样！算法：<strong>2 × 带宽 × (查表 N 对应几)</strong>。比如带宽 4kHz、4 种电平（查表 4 对应 2），答案 = 2 × 4 × 2 = 16 kbps！<br/>• <strong>什么时候用香农？</strong>题目里出现“<strong>有噪声 / 信噪比 XX dB</strong>”字样！最爱考的就是 <strong>30 dB</strong>！记住神奇结论：<br/>&nbsp;&nbsp;① 30 dB 意思是信号比噪声强 1000 倍（有几个 10 dB，1 后面就写几个 0：30dB 就是 1000）；<br/>&nbsp;&nbsp;② 1000 + 1 = 1001，约等于 <strong>1024</strong>；<br/>&nbsp;&nbsp;③ 几个 2 相乘等于 1024？正好 <strong>10 个 2</strong>！<br/>&nbsp;&nbsp;④ 所以只要题目给的是 <strong>30 dB</strong>，直接拿<strong>带宽 × 10</strong> 就是最终答案！（如 3kHz × 10 = 30 kbps！）',
-        example: '<strong>香农信噪比考场万能速查表（直接背乘数！）：</strong><br/>• 信噪比 <strong>10 dB</strong> → S/N = 10 → 带宽 × <strong>3.46</strong><br/>• 信噪比 <strong>20 dB</strong> → S/N = 100 → 带宽 × <strong>6.66</strong><br/>• 信噪比 <strong>30 dB</strong> → S/N = 1000 → 带宽 × <strong>10</strong>（考率 80% 以上！）<br/><strong>真题：</strong>电话信道带宽 3kHz、信噪比 30dB，最大速率？3 × 10 = <strong>30 kbps</strong>，3 秒出答案！',
-        pitfall: '千万分清两个公式前面有没有“2×”：无噪声奈奎斯特前面有 <strong>2 × W</strong>，有噪声香农前面只有 <strong>W</strong>（没有 2）！',
-        mnemonic: '无噪奈奎斯特 2W·log2N；有噪香农 W·log2(1+S/N)；见到 30dB 别犹豫，带宽直接乘以 10！'
+        "id": "L6",
+        "num": 6,
+        "chapter": "ch1",
+        "duration": "12分钟",
+        "title": "第1章第6讲：知识产权（著作权/专利/商业秘密）与标准代号",
+        "official": "1. 著作权：作品创作完成即自动取得（无需登记）。个人作品保护期为终生加死后 50 年；单位（法人）软件保护期为首次发表后 50 年。职务软件（本职工作或主要利用单位物质技术条件开发）著作权归单位。<strong>委托开发软件若合同未明确约定著作权归属，归受托方（开发方）所有！</strong><br/>2. 专利权：实行“先申请原则”（同日申请则协商）；发明专利保护 20 年、实用新型 10 年、外观设计 15 年（均自申请日起算）。<br/>3. 商标权：核准注册起 10 年，到期可无限次续展。<br/>4. 商业秘密：无固定保护期限（只要不泄密就永远受保护）。<br/>5. 标准代号：GB（强制国标）、GB/T（推荐国标）、YD/T（通信行业推荐标准）、ISO/IEC/IEEE（国际标准）、RFC（互联网 IETF 技术标准文档）。",
+        "plain": "这一讲纯属“背会就白送 2~3 分”的福利章节，用生活常识 3 分钟全记牢：<br/>• <strong>写软件/写书（著作权）</strong>：写完落笔那一秒自动归您，保护 50 年。但如果拿公司工资、用公司设备写的，版权归公司！<strong>特别注意外包合同</strong>：甲公司花钱请乙软件公司开发一套系统，合同里忘了写版权归谁——法律规定归干活的<strong>乙公司（受托方）</strong>！<br/>• <strong>搞发明（专利权）</strong>：两家厂同时造出新芯片，谁先跑到专利局递交申请表，专利就归谁！<br/>• <strong>认准标准代号</strong>：国标看到 <strong>/T</strong> 就是拼音“推荐（Tui）”，不带 /T 的纯 GB 就是国家强制；互联网协议标准文档（比如 IP、TCP、OSPF 规范）全叫 <strong>RFC</strong>！",
+        "example": "<strong>一口气记住 4 大知识产权保护期对比表：</strong><br/>• <strong>软件著作权</strong>：发表后 <strong>50 年</strong>（个人为终生+死后50年）<br/>• <strong>发明专利</strong>：申请日起 <strong>20 年</strong>（实用新型 10 年、外观 15 年）<br/>• <strong>注册商标</strong>：<strong>10 年</strong>，但可<strong>无限次续展</strong>（百年老字号全靠它）<br/>• <strong>商业秘密</strong>：<strong>无期限</strong>（比如可口可乐配方，保密一天受保护一天）",
+        "pitfall": "上午法律题头号深坑：甲委托乙开发软件，<strong>合同未约定著作权归属时，不归出钱的甲方，而是归干活的受托方（乙方）！</strong>每年考这道题都有一大批人凭直觉选甲方而丢分！",
+        "mnemonic": "著作完成自动有、单位出钱归单位、外包未签归受托；专利先申请（发20实10外15）；商标10年无限续，GB强制GB/T推，互联网标准叫RFC！"
       },
       {
-        id: 'L9', num: 9, chapter: 'ch3', duration: '10分钟',
-        title: '多路复用（FDM/TDM/WDM）与电路交换 vs 分组交换',
-        official: '多路复用让多路信号共享一根传输线：频分复用（FDM，按频率切分，如广播电视）、时分复用（TDM，按时间片轮流发，如 E1=2.048Mbps）、波分复用（WDM，光纤中同时传多束不同波长激光）。交换方式：电路交换先建独占物理通路（传统电话）；分组交换切包存储转发（互联网）。',
-        plain: '<strong>1. 什么是多路复用？</strong>铺一根跨省光缆太贵了，怎么让成千上万人的数据挤在同一根线上又不串台？<br/>• <strong>FDM（频分）</strong>：像把大马路画成 10 条平行车道，各走各的频率（比如收音机调不同频道）；<br/>• <strong>TDM（时分）</strong>：像十字路口红绿灯，大家按毫秒轮流通过，快得您根本感觉不到停顿；<br/>• <strong>WDM（波分）</strong>：专门用在光纤里！把红、橙、黄、绿几十束不同颜色（波长）的激光同时打进一根细光纤，容量瞬间翻几十倍！<br/><strong>2. 电路交换 vs 分组交换：</strong><br/>• <strong>电路交换</strong>像老式包场打电话：拨通后这根线只归您俩独占，就算您俩半天不说话，别人也不能用（浪费但延迟极低）；<br/>• <strong>分组交换</strong>像现代发快递：把大文件切成一个个小包裹贴上地址扔进网里，大家混着装车，哪条路堵了路由器自动绕道（互联网用的就是它，利用率极高！）。',
-        example: '<strong>考场常问：</strong>“为什么互联网不用电路交换而用分组交换？”——因为上网看网页时大部分时间在“看屏幕不发数据”，电路交换独占线路太浪费，分组交换按包动态共享线路，利用率最高！',
-        pitfall: '记一个常见数字：欧洲和中国采用的 E1 信道速率是 <strong>2.048 Mbps</strong>（由 32 路 64kbps 时分复用组成），美国 T1 是 1.544 Mbps。',
-        mnemonic: '光纤多波长用 WDM，电话独占是电路交换，互联网切包是分组交换，E1 速率 2.048M！'
-      },
-
-      // === 第4章：局域网与以太网交换技术 ===
-      {
-        id: 'L10', num: 10, chapter: 'ch4', duration: '12分钟',
-        title: 'OSI 七层模型、TCP/IP 四层与以太网帧长规定',
-        diagramSvg: `<svg viewBox="0 0 740 215" width="740" height="215" xmlns="http://www.w3.org/2000/svg">
-          <rect x="18" y="12" width="175" height="36" rx="8" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
-          <text x="105" y="35" text-anchor="middle" font-size="13" font-weight="800" fill="#312E81">7-5 应用/表示/会话层</text>
-          <text x="215" y="35" font-size="13" font-weight="700" fill="#435166">→ 写信内容（网页HTTP / 邮件SMTP）  [单位：报文]</text>
-          <rect x="18" y="54" width="175" height="34" rx="8" fill="#E6F7F5" stroke="#0F766E" stroke-width="2"/>
-          <text x="105" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#0B5D57">4. 传输层 (TCP/UDP)</text>
-          <text x="215" y="76" font-size="13" font-weight="700" fill="#435166">→ 装盒编号 + 贴端口号（防丢）     [单位：数据段]</text>
-          <rect x="18" y="94" width="175" height="34" rx="8" fill="#E8F6EE" stroke="#186A42" stroke-width="2"/>
-          <text x="105" y="116" text-anchor="middle" font-size="13" font-weight="800" fill="#115232">3. 网络层 (IP/路由器)</text>
-          <text x="215" y="116" font-size="13" font-weight="700" fill="#435166">→ 贴收发件人省市大地址（IP）      [单位：包/分组]</text>
-          <rect x="18" y="134" width="175" height="34" rx="8" fill="#FEF5E6" stroke="#A6510A" stroke-width="2"/>
-          <text x="105" y="156" text-anchor="middle" font-size="13" font-weight="800" fill="#7D3B06">2. 数据链路层 (交换机)</text>
-          <text x="215" y="156" font-size="13" font-weight="700" fill="#435166">→ 贴硬件门牌号（MAC）+ CRC封条  [单位：帧]</text>
-          <rect x="18" y="174" width="175" height="32" rx="8" fill="#EAF2FA" stroke="#1D4A7A" stroke-width="2"/>
-          <text x="105" y="195" text-anchor="middle" font-size="13" font-weight="800" fill="#14365C">1. 物理层 (网线/光纤)</text>
-          <text x="215" y="195" font-size="13" font-weight="700" fill="#435166">→ 变成 0 和 1 的电脉冲/光信号飞出去 [单位：比特]</text>
-        </svg>`,
-        official: 'OSI 七层从下到上：物理层(比特)、数据链路层(帧)、网络层(包/分组)、传输层(段)、会话层、表示层、应用层(报文)。以太网 IEEE 802.3 帧最小长度 64 字节，最大数据载荷（MTU）1500 字节，最大帧长 1518 字节（加 4 字节 802.1Q VLAN 标签为 1522 字节）。MAC 地址长 48 位（6 字节）。',
-        plain: '为什么要把网络硬分成七层？就像快递公司分“客服接单 → 打包封箱 → 省际分拣 → 小区派送 → 货车公路”，每层只操心自己那一摊事，坏了哪层修哪层，互不干扰！<br/><strong>以太网包裹的两个硬尺寸规定：</strong><br/>• <strong>最小 64 字节</strong>：包裹不能太小，否则还没走出网线碰到撞车，发件人就以为发完了；<br/>• <strong>最大装货（MTU）1500 字节</strong>：货车车厢最大只装 1500 字节数据，加上 18 字节快递单（头尾）总共 1518 字节，如果多贴一张部门标签（VLAN Tag，4 字节）就是 1522 字节！',
-        example: '<strong>三组地址长度对比（必背防混）：</strong><br/>• IPv4 地址 = <strong>32 位</strong>（4 字节）<br/>• 网卡 MAC 地址 = <strong>48 位</strong>（6 字节，如 AA-BB-CC-11-22-33）<br/>• IPv6 地址 = <strong>128 位</strong>（16 字节）',
-        pitfall: '题目问“从下往上第 3 层”是网络层，问“从上往下第 3 层”是会话层！审题一定看清“从下往上”还是“从上往下”！',
-        mnemonic: '物数网传会表应，比帧包段报；以太网最小64字节，MTU 1500，VLAN标签4字节，MAC长48位！'
+        "id": "L7",
+        "num": 7,
+        "chapter": "ch2",
+        "duration": "12分钟",
+        "title": "曼彻斯特编码与波特率/比特率换算",
+        "official": "传统 10M 以太网采用曼彻斯特编码：每个比特周期中间必发生一次电平跳变（既表示 0/1 又自带时钟同步），编码效率 50%（波特率 = 2 × 比特率）。百兆/千兆以太网采用 4B/5B（效率 80%）和 8B/10B。比特率（R，单位 bps）与波特率（B，单位 Baud）关系：R = B × log2(N)，N 为码元电平种类数。",
+        "plain": "很多零基础朋友看到“波特率、比特率、log2(N)”就头大。咱们用“交警打旗语”来彻底讲明白：<br/>• <strong>波特率（Baud）</strong>：交警<strong>每秒挥几次旗子</strong>（每秒变几次信号）。<br/>• <strong>比特率（bps）</strong>：每秒实际传递了<strong>多少个 0/1 信息</strong>。<br/>• 如果交警只有 2 种手势（举高=1、放下=0），挥 1 次旗只传 1 位信息；但如果规定了 <strong>16 种不同手势</strong>，每种手势就能一口气代表 <strong>4 位二进制</strong>（因为 2×2×2×2 = 16，也就是 4 个 2 相乘！），那么每秒挥 1200 次旗，就能传 1200 × 4 = 4800 比特！<br/>• <strong>曼彻斯特编码</strong>：就像发报员每发 1 个字必须敲两下桌子帮对方对表，好处是双方永远不会乱拍子（自带时钟同步），代价是效率打对折（只有 50%）！",
+        "example": "<strong>必备“几个 2 相乘”对照表（背熟 5 个数，不用懂对数 log！）：</strong><br/>• N = 2 → 乘 <strong>1</strong> &nbsp;|&nbsp; N = 4 → 乘 <strong>2</strong> &nbsp;|&nbsp; N = 8 → 乘 <strong>3</strong> &nbsp;|&nbsp; N = 16 → 乘 <strong>4</strong> &nbsp;|&nbsp; N = 64 → 乘 <strong>6</strong><br/><strong>真题演示：</strong>波特率 1200 Baud，采用 16 种电平（16-QAM），求比特率？查表 16 对应乘 4 → 1200 × 4 = <strong>4800 bps</strong>！",
+        "pitfall": "问“曼彻斯特编码传送 10Mbps 数据需要多大波特率”时，因为 1 比特要跳变 2 次，波特率是比特率的 2 倍，即 20M Baud！",
+        "mnemonic": "曼彻斯特自带时钟、效率50%（波特=2倍比特）；4B/5B效率80%；4乘2、8乘3、16乘4！"
       },
       {
-        id: 'L11', num: 11, chapter: 'ch4', duration: '12分钟',
-        title: 'CSMA/CD 协议、冲突域/广播域与双绞线/光纤介质',
-        official: '共享以太网采用 CSMA/CD（带冲突检测的载波监听多路访问，遇冲突按二进制指数退避算法等待重发）。集线器（物理层）所有口同属 1 个冲突域和 1 个广播域；交换机（链路层）隔离冲突域，默认不隔离广播域；路由器（网络层）既隔离冲突域又隔离广播域。双绞线（UTP）限长 100 米；多模光纤（LED 光源）适合短距，单模光纤（激光 LD）适合长距离干线。',
-        plain: '<strong>1. 什么是冲突域和广播域？</strong><br/>• <strong>冲突域</strong>好比“一屋子人同时说话互相盖过声音听不清”；<strong>广播域</strong>好比“楼道里装了个大喇叭，一喊全层都听见”。<br/>• <strong>集线器（Hub）</strong>是个大通铺：啥都不隔，大家全吵在一起（早已被淘汰，但考试爱拿来当对比）。<br/>• <strong>交换机（Switch）</strong>给每个网口隔出独立小包间：说话互不撞车（<strong>隔开了冲突域</strong>），但默认广播大喇叭全楼都能听见（<strong>不隔广播域</strong>，除非划 VLAN）。<br/>• <strong>路由器（Router）</strong>是防盗隔音大门：连广播大喇叭也彻底挡在外面（<strong>冲突域、广播域全隔开</strong>）！<br/><strong>2. 选网线还是选光纤？</strong>100 米以内选便宜的双绞线（普通网线）；超过 100 米到 2 公里选多模光纤；几公里到几十公里长途必须上激光单模光纤！',
-        example: '<strong>考场送分判断：</strong>一台 24 口交换机，没有划分 VLAN，请问它有几个冲突域、几个广播域？<br/>答：每个口 1 个独立包间 → <strong>24 个冲突域</strong>；没划 VLAN 全楼听一个喇叭 → <strong>1 个广播域</strong>！',
-        pitfall: '问“交换机能不能隔离广播域”：默认情况下<strong>不能</strong>；只有“划分了 VLAN”之后才能隔离广播域！',
-        mnemonic: '先听后发、边发边听、冲突停发、随机重发；集线器啥都不隔，交换机隔冲突，路由器全都隔；双绞线百米封顶！'
+        "id": "L8",
+        "num": 8,
+        "chapter": "ch2",
+        "duration": "12分钟",
+        "title": "奈奎斯特定理（无噪声）与香农定理（有噪声）速算",
+        "official": "奈奎斯特定理（理想无噪声信道）：极限速率 C = 2 × W × log2(N)（W 为带宽 Hz，N 为电平数）。香农定理（有噪声信道）：极限速率 C = W × log2(1 + S/N)。信噪比换算：dB = 10 × log10(S/N)，即 10dB→10、20dB→100、30dB→1000。",
+        "plain": "这俩名字听着像天书，其实考场题型超级死板，全考两个送分套路！<br/>• <strong>什么时候用奈奎斯特？</strong>题目里出现“<strong>无噪声 / 理想信道</strong>”字样！算法：<strong>2 × 带宽 × (查表 N 对应几)</strong>。比如带宽 4kHz、4 种电平（查表 4 对应 2），答案 = 2 × 4 × 2 = 16 kbps！<br/>• <strong>什么时候用香农？</strong>题目里出现“<strong>有噪声 / 信噪比 XX dB</strong>”字样！最爱考的就是 <strong>30 dB</strong>！记住神奇结论：<br/>&nbsp;&nbsp;① 30 dB 意思是信号比噪声强 1000 倍（有几个 10 dB，1 后面就写几个 0：30dB 就是 1000）；<br/>&nbsp;&nbsp;② 1000 + 1 = 1001，约等于 <strong>1024</strong>；<br/>&nbsp;&nbsp;③ 几个 2 相乘等于 1024？正好 <strong>10 个 2</strong>！<br/>&nbsp;&nbsp;④ 所以只要题目给的是 <strong>30 dB</strong>，直接拿<strong>带宽 × 10</strong> 就是最终答案！（如 3kHz × 10 = 30 kbps！）",
+        "example": "<strong>香农信噪比考场万能速查表（直接背乘数！）：</strong><br/>• 信噪比 <strong>10 dB</strong> → S/N = 10 → 带宽 × <strong>3.46</strong><br/>• 信噪比 <strong>20 dB</strong> → S/N = 100 → 带宽 × <strong>6.66</strong><br/>• 信噪比 <strong>30 dB</strong> → S/N = 1000 → 带宽 × <strong>10</strong>（考率 80% 以上！）<br/><strong>真题：</strong>电话信道带宽 3kHz、信噪比 30dB，最大速率？3 × 10 = <strong>30 kbps</strong>，3 秒出答案！",
+        "pitfall": "千万分清两个公式前面有没有“2×”：无噪声奈奎斯特前面有 <strong>2 × W</strong>，有噪声香农前面只有 <strong>W</strong>（没有 2）！",
+        "mnemonic": "无噪奈奎斯特 2W·log2N；有噪香农 W·log2(1+S/N)；见到 30dB 别犹豫，带宽直接乘以 10！"
       },
       {
-        id: 'L12', num: 12, chapter: 'ch4', duration: '14分钟',
-        title: 'VLAN、Trunk、生成树（STP/RSTP/MSTP）与链路聚合',
-        official: 'VLAN（802.1Q）在交换机逻辑隔离广播域：Access 接主机、Trunk 传多 VLAN。生成树防二层环路广播风暴：STP(802.1D) 有 5 状态收敛慢；RSTP(802.1w) 精简为 Discarding（丢弃）、Learning（学习）、Forwarding（转发）三状态；MSTP(802.1s) 支持多实例负载均衡。根桥（桥 ID 最小：先比优先级默认 32768 再比 MAC）所有端口均为指定端口 DP。Eth-Trunk 将多根网线捆成一条逻辑链路扩容备份。',
-        plain: '<strong>1. 为什么要有生成树（STP/RSTP）？</strong>机房里怕两台交换机之间网线断了，往往会多插一根备用网线形成一个“圈（环路）”。可交换机很傻，广播包进了圈就会像无头苍蝇一样一圈圈无限死循环转下去，3 秒钟就能把整个公司网络卡死（叫<strong>广播风暴</strong>）！<br/>生成树协议就像交警：先选出一位“总老大（根桥，谁的编号越小谁当老大）”，再把圈里多余的那根备用口临时贴封条封住（阻塞）；一旦主网线被老鼠咬断了，交警立刻撕掉封条放行备用线！<br/><strong>2. 那 Eth-Trunk 链路聚合又是什么？</strong>如果嫌生成树封住一根线浪费带宽，就把这两根线捆在一起告诉交换机“这是同一根加粗的双车道高速公路”，既不形成环路，速度还翻倍！',
-        example: '<strong>真题常问 3 连击：</strong><br/>① RSTP 精简后的 3 种端口状态？答：<strong>丢（Discarding）、学（Learning）、转（Forwarding）</strong>。<br/>② 根桥上所有端口都是什么角色？答：老大往外发数据全放行，全都是<strong>指定端口（DP）</strong>。<br/>③ 两台交换机桥优先级都是默认 32768，谁当根桥？答：比 MAC 地址，<strong>越小越当老大</strong>！',
-        pitfall: '注意区别“越大越优先”还是“越小越优先”：<strong>STP 选根桥、华为路由优先级都是“越小越优先”</strong>；唯独后面的 <strong>VRRP 选主设备是“越大越优先”</strong>！',
-        mnemonic: 'RSTP(802.1w)三状态：丢、学、转；STP越小越当根桥，根桥全口都是指定口(DP)；多线捆绑 Eth-Trunk！'
-      },
-
-      // === 第5章：无线通信网（WLAN/Wi-Fi 6） ===
-      {
-        id: 'L13', num: 13, chapter: 'ch5', duration: '10分钟',
-        title: 'Wi-Fi 演进与 Wi-Fi 6（802.11ax）核心新技术',
-        official: '无线标准：802.11n(Wi-Fi 4) → 802.11ac(Wi-Fi 5，仅5GHz) → 802.11ax(Wi-Fi 6，2.4G+5G)。Wi-Fi 6 五大特性：OFDMA（多用户并发）、上下行 MU-MIMO、1024-QAM 高阶调制、TWT（目标唤醒省电）、BSS Coloring（着色降同频干扰）。无线访问控制采用 CSMA/CA（冲突避免，用 RTS/CTS 解决隐藏终端问题）。',
-        plain: '<strong>1. 为什么有线用 CSMA/CD，无线必须用 CSMA/CA？</strong>在有线网线里能听见撞车（CD=撞了再检测停发）；但在空气中发无线电波，相隔两堵墙的两部手机互相听不见对方在发信号（叫“隐藏终端”），等撞车就晚了！所以无线必须改成 <strong>CSMA/CA（提前打招呼避免撞车）</strong>，发数据前先喊一声“我要发了，大家让一让”（RTS/CTS）！<br/><strong>2. Wi-Fi 6 凭什么比老 Wi-Fi 快还不卡？</strong><br/>• <strong>OFDMA</strong>：以前 Wi-Fi 5 像一辆大卡车，一次只能拉一个人的快递；Wi-Fi 6 把车厢隔成几十个小格，一趟车同时给十几部手机送货，火车站、会议室人多也不卡！<br/>• <strong>TWT（目标唤醒）</strong>：路由器跟手机约好“过 5 秒再醒来收数据，平时放心睡觉”，极大省电！',
-        example: '<strong>2025/2026 真题一眼秒选：</strong>题目问“Wi-Fi 6 对应的标准代号是什么？改善多用户并发的核心技术是什么？”——标准 <strong>802.11ax</strong>，核心多址技术 <strong>OFDMA</strong>！',
-        pitfall: '别把有线和无线搞混：有线以太网是 <strong>802.3 + CSMA/CD</strong>；无线 Wi-Fi 是 <strong>802.11 + CSMA/CA</strong>！',
-        mnemonic: '有线 802.3 撞了停(CD)，无线 802.11 提前避(CA)；Wi-Fi 6 是 802.11ax：OFDMA并发、1024-QAM提速、TWT省电！'
+        "id": "L9",
+        "num": 9,
+        "chapter": "ch2",
+        "duration": "10分钟",
+        "title": "多路复用（FDM/TDM/WDM）与电路交换 vs 分组交换",
+        "official": "多路复用让多路信号共享一根传输线：频分复用（FDM，按频率切分，如广播电视）、时分复用（TDM，按时间片轮流发，如 E1=2.048Mbps）、波分复用（WDM，光纤中同时传多束不同波长激光）。交换方式：电路交换先建独占物理通路（传统电话）；分组交换切包存储转发（互联网）。",
+        "plain": "<strong>1. 什么是多路复用？</strong>铺一根跨省光缆太贵了，怎么让成千上万人的数据挤在同一根线上又不串台？<br/>• <strong>FDM（频分）</strong>：像把大马路画成 10 条平行车道，各走各的频率（比如收音机调不同频道）；<br/>• <strong>TDM（时分）</strong>：像十字路口红绿灯，大家按毫秒轮流通过，快得您根本感觉不到停顿；<br/>• <strong>WDM（波分）</strong>：专门用在光纤里！把红、橙、黄、绿几十束不同颜色（波长）的激光同时打进一根细光纤，容量瞬间翻几十倍！<br/><strong>2. 电路交换 vs 分组交换：</strong><br/>• <strong>电路交换</strong>像老式包场打电话：拨通后这根线只归您俩独占，就算您俩半天不说话，别人也不能用（浪费但延迟极低）；<br/>• <strong>分组交换</strong>像现代发快递：把大文件切成一个个小包裹贴上地址扔进网里，大家混着装车，哪条路堵了路由器自动绕道（互联网用的就是它，利用率极高！）。",
+        "example": "<strong>考场常问：</strong>“为什么互联网不用电路交换而用分组交换？”——因为上网看网页时大部分时间在“看屏幕不发数据”，电路交换独占线路太浪费，分组交换按包动态共享线路，利用率最高！",
+        "pitfall": "记一个常见数字：欧洲和中国采用的 E1 信道速率是 <strong>2.048 Mbps</strong>（由 32 路 64kbps 时分复用组成），美国 T1 是 1.544 Mbps。",
+        "mnemonic": "光纤多波长用 WDM，电话独占是电路交换，互联网切包是分组交换，E1 速率 2.048M！"
       },
       {
-        id: 'L14', num: 14, chapter: 'ch5', duration: '10分钟',
-        title: '企业 WLAN 瘦 AP + AC 组网、CAPWAP 隧道与 WPA3',
-        official: '大型企业无线网采用“AC（无线控制器）+ Fit AP（瘦 AP）”集中架构：AP 与 AC 间建立 CAPWAP 隧道（UDP 5246 控制 / 5247 数据），常由 PoE 交换机通过一根网线同时供电和传数据。2.4GHz 互不重叠信道只有 1、6、11 三个。无线加密标准演进：WEP（极不安全）→ WPA/WPA2(AES) → WPA3（最新最安全）。',
-        plain: '您家里装一个路由器就行（叫“胖 AP”，自己管自己）；但如果一栋 20 层写字楼要挂 100 个天花板 Wi-Fi 盒子，难道让网管爬梯子一台台改密码吗？<br/>太累了！所以企业把天花板上的盒子做成没大脑的<strong>“瘦 AP”</strong>，全听机房里一台总司令<strong>“AC（无线控制器）”</strong>统一发号施令！瘦 AP 怎么听司令的话？通过一条专用加密管道叫 <strong>CAPWAP 隧道</strong>；而且天花板上拉电源插座太麻烦，直接用 <strong>PoE 交换机</strong>通过一根网线顺带把电也送过去！',
-        example: '<strong>办公室 Wi-Fi 不打架秘诀：</strong>2.4GHz 频段很窄，相邻三个办公室如果都用 1 信道就会互相串台卡顿，网管规划时必须错开填 <strong>1、6、11</strong> 这三个完全不重叠的黄金信道！',
-        pitfall: '如果瘦 AP 和控制器 AC 不在同一个网段，AP 开机找不到 AC 怎么办？下午案例考过很多次：在 DHCP 地址池里加一句 <strong>option 43</strong> 把 AC 的 IP 告诉 AP！',
-        mnemonic: '企业无线 AC 管瘦 AP，走 CAPWAP 隧道、PoE 供电、跨网段靠 Option 43；2.4G 信道 1、6、11；安全选 WPA3！'
-      },
-
-      // === 第6章：IP子网划分与核心路由 ===
-      {
-        id: 'L15', num: 15, chapter: 'ch6', duration: '12分钟',
-        title: 'IPv4 分类、私有地址、ARP 与 ICMP 协议',
-        official: 'A类(1~126, /8)、B类(128~191, /16)、C类(192~223, /24)；127.0.0.1 本地环回测试；169.254.0.0/16 为 DHCP 失败自动分配的私有地址（APIPA）。RFC1918 私网三段：10.0.0.0/8、172.16.0.0~172.31.255.255、192.168.0.0/16。ARP 由 IP 查 MAC（广播问、单播答）。ICMP 负责差错报告与连通测试（ping 和 tracert 均基于 ICMP）。',
-        plain: '<strong>1. 公网 IP vs 私网 IP：</strong>全球公网 IP 像花钱办的“全国唯一手机号”，早就分完了；所以国际组织专门留出 3 段<strong>“免费内部短号（私网 IP）”</strong>：10 开头、172.16~31 开头、192.168 开头。每家公司内部随便用，出外网时统一由路由器翻译（NAT）成公网号！<br/><strong>2. 两个特殊报错 IP：</strong><br/>• <strong>127.0.0.1</strong>：电脑“照镜子”地址，ping 它通说明自己网卡没坏。<br/>• <strong>169.254.x.x</strong>：电脑“找不到组织”地址！一看到电脑 IP 变成 169.254 开头，说明网线松了或 DHCP 服务器挂了，没要到正经 IP！<br/><strong>3. ARP 和 ICMP：</strong>ARP 是在办公室大喊（广播）“谁是老王（IP）？”，老王私聊（单播）告诉您工位号（MAC）；ICMP 是网络邮差，您敲 ping 测试通不通，就是邮差跑一趟看对方回不回话！',
-        example: '<strong>一眼判别私网地址：</strong><br/>• 172.20.5.1 → 20 在 16~31 之间，是<strong>私网</strong>！<br/>• 172.32.5.1 → 32 超出 31 了，是<strong>公网</strong>！（考场头号陷阱！）',
-        pitfall: '跨网段通信时，电脑发 ARP 找的<strong>不是</strong>远方目标服务器的 MAC，而是<strong>本网段默认网关的 MAC</strong>（先把包交给小区大门）！',
-        mnemonic: '私网 10 / 172.16~31 / 192.168；127 测自己，169.254 没要到 IP；ARP 广播问单播答，ping 走 ICMP！'
+        "id": "L10",
+        "num": 10,
+        "chapter": "ch3",
+        "duration": "12分钟",
+        "title": "以太网帧结构（64字节最小帧 / MTU 1500）与 MAC 地址",
+        "official": "OSI 七层从下到上：物理层(比特)、数据链路层(帧)、网络层(包/分组)、传输层(段)、会话层、表示层、应用层(报文)。以太网 IEEE 802.3 帧最小长度 64 字节，最大数据载荷（MTU）1500 字节，最大帧长 1518 字节（加 4 字节 802.1Q VLAN 标签为 1522 字节）。MAC 地址长 48 位（6 字节）。",
+        "plain": "为什么要把网络硬分成七层？就像快递公司分“客服接单 → 打包封箱 → 省际分拣 → 小区派送 → 货车公路”，每层只操心自己那一摊事，坏了哪层修哪层，互不干扰！<br/><strong>以太网包裹的两个硬尺寸规定：</strong><br/>• <strong>最小 64 字节</strong>：包裹不能太小，否则还没走出网线碰到撞车，发件人就以为发完了；<br/>• <strong>最大装货（MTU）1500 字节</strong>：货车车厢最大只装 1500 字节数据，加上 18 字节快递单（头尾）总共 1518 字节，如果多贴一张部门标签（VLAN Tag，4 字节）就是 1522 字节！",
+        "example": "<strong>三组地址长度对比（必背防混）：</strong><br/>• IPv4 地址 = <strong>32 位</strong>（4 字节）<br/>• 网卡 MAC 地址 = <strong>48 位</strong>（6 字节，如 AA-BB-CC-11-22-33）<br/>• IPv6 地址 = <strong>128 位</strong>（16 字节）",
+        "pitfall": "题目问“从下往上第 3 层”是网络层，问“从上往下第 3 层”是会话层！审题一定看清“从下往上”还是“从上往下”！",
+        "mnemonic": "物数网传会表应，比帧包段报；以太网最小64字节，MTU 1500，VLAN标签4字节，MAC长48位！"
       },
       {
-        id: 'L16', num: 16, chapter: 'ch6', duration: '15分钟',
-        title: '子网划分“步长速算法”与 CIDR 超网聚合（必考大项）',
-        official: '借用 n 位主机位划出 2^n 个子网；剩余 m 位主机位，每子网总地址 2^m 个，可用主机 2^m - 2（减全 0 网络号与全 1 广播地址）。VLSM 按部门人数不等长划分子网节省地址；CIDR 路由汇聚将多个连续网段找出最长公共前缀合并，减少路由表条目。',
-        plain: '子网划分是 50 岁考生最怕的一块，但只要学会<strong>“切蛋糕步长法”</strong>，一辈子不用手算二进制！<br/>假设题目给您 <span class="mono"><strong>192.168.1.70/26</strong></span>，只要 3 步：<br/>• <strong>第 1 步（找掩码尾数）</strong>：前 3 段占 24 位，/26 在第 4 段借了 2 位（回忆第 2 讲点亮前 2 盏灯：128+64 = <strong>192</strong>）。<br/>• <strong>第 2 步（256 减掩码得步长）</strong>：<strong>256 - 192 = 64</strong>！这意味着咱们把 0~255 这块大蛋糕，<strong>每 64 个号切一块</strong>：第 1 块 0~63，第 2 块 64~127，第 3 块 128~191，第 4 块 192~255！<br/>• <strong>第 3 步（对号入座、掐头去尾）</strong>：题目里的 .70 刚好落在 <strong>64~127</strong> 这块里！所以开头 <strong>.64 是网络号</strong>，结尾 <strong>.127 是广播地址</strong>，中间 <strong>.65~.126（共 62 个）全能给电脑用</strong>！',
-        example: '<strong>反过来：按人数选掩码 + 超网聚合巧算：</strong><br/>① 部门要装 28 台电脑 → 先加头尾 2 个 = 30 个 → 找比 30 大的最小“2 的次方”是 <strong>32</strong>（步长=32）→ 掩码 = 256 - 32 = <strong>224</strong>（即 /27）！<br/>② 合并 4 个连续 /24 网段（如 16、17、18、19）→ 口诀“2合减1、4合减2、8合减3” → 24 - 2 = <strong>/22</strong>，结果 <strong>192.168.16.0/22</strong>！',
-        pitfall: '算可用主机数千万别忘“减 2”（掐掉网络号和广播地址）！另外超网合并时，开头那个数字必须能被合并数量整除（比如 16 能被 4 整除，17、18、19、20 就不能直接合并成 /22！）。',
-        mnemonic: '步长 = 256 减掩码，网络号是步长倍数，可用主机记减 2；超网 2合减1、4合减2、8合减3！'
+        "id": "L11",
+        "num": 11,
+        "chapter": "ch3",
+        "duration": "12分钟",
+        "title": "CSMA/CD 协议、冲突域/广播域与双绞线/光纤介质",
+        "official": "共享以太网采用 CSMA/CD（带冲突检测的载波监听多路访问，遇冲突按二进制指数退避算法等待重发）。集线器（物理层）所有口同属 1 个冲突域和 1 个广播域；交换机（链路层）隔离冲突域，默认不隔离广播域；路由器（网络层）既隔离冲突域又隔离广播域。双绞线（UTP）限长 100 米；多模光纤（LED 光源）适合短距，单模光纤（激光 LD）适合长距离干线。",
+        "plain": "<strong>1. 什么是冲突域和广播域？</strong><br/>• <strong>冲突域</strong>好比“一屋子人同时说话互相盖过声音听不清”；<strong>广播域</strong>好比“楼道里装了个大喇叭，一喊全层都听见”。<br/>• <strong>集线器（Hub）</strong>是个大通铺：啥都不隔，大家全吵在一起（早已被淘汰，但考试爱拿来当对比）。<br/>• <strong>交换机（Switch）</strong>给每个网口隔出独立小包间：说话互不撞车（<strong>隔开了冲突域</strong>），但默认广播大喇叭全楼都能听见（<strong>不隔广播域</strong>，除非划 VLAN）。<br/>• <strong>路由器（Router）</strong>是防盗隔音大门：连广播大喇叭也彻底挡在外面（<strong>冲突域、广播域全隔开</strong>）！<br/><strong>2. 选网线还是选光纤？</strong>100 米以内选便宜的双绞线（普通网线）；超过 100 米到 2 公里选多模光纤；几公里到几十公里长途必须上激光单模光纤！",
+        "example": "<strong>考场送分判断：</strong>一台 24 口交换机，没有划分 VLAN，请问它有几个冲突域、几个广播域？<br/>答：每个口 1 个独立包间 → <strong>24 个冲突域</strong>；没划 VLAN 全楼听一个喇叭 → <strong>1 个广播域</strong>！",
+        "pitfall": "问“交换机能不能隔离广播域”：默认情况下<strong>不能</strong>；只有“划分了 VLAN”之后才能隔离广播域！",
+        "mnemonic": "先听后发、边发边听、冲突停发、随机重发；集线器啥都不隔，交换机隔冲突，路由器全都隔；双绞线百米封顶！"
       },
       {
-        id: 'L17', num: 17, chapter: 'ch6', duration: '14分钟',
-        title: 'TCP 三次握手/四次挥手、滑动窗口与必背端口大全',
-        diagramSvg: `<svg viewBox="0 0 740 185" width="740" height="185" xmlns="http://www.w3.org/2000/svg">
-          <rect x="35" y="18" width="130" height="44" rx="10" fill="#EAF2FA" stroke="#1D4A7A" stroke-width="2.2"/>
-          <text x="100" y="45" text-anchor="middle" font-size="14" font-weight="800" fill="#14365C">客户端(您)</text>
-          <line x1="100" y1="62" x2="100" y2="172" stroke="#1D4A7A" stroke-width="2.5" stroke-dasharray="5 4"/>
-          <rect x="575" y="18" width="130" height="44" rx="10" fill="#E8F6EE" stroke="#186A42" stroke-width="2.2"/>
-          <text x="640" y="45" text-anchor="middle" font-size="14" font-weight="800" fill="#115232">服务器(网站)</text>
-          <line x1="640" y1="62" x2="640" y2="172" stroke="#186A42" stroke-width="2.5" stroke-dasharray="5 4"/>
-          <line x1="110" y1="84" x2="625" y2="96" stroke="#1D4A7A" stroke-width="2.6"/>
-          <text x="370" y="80" text-anchor="middle" font-size="13" font-weight="800" fill="#1D4A7A">① 第1次握手 [SYN=1] ：“喂！能听见我说话吗？” →</text>
-          <line x1="630" y1="120" x2="115" y2="132" stroke="#A6510A" stroke-width="2.6"/>
-          <text x="370" y="116" text-anchor="middle" font-size="13" font-weight="800" fill="#A6510A">← ② 第2次握手 [SYN=1, ACK=1] ：“听见啦！你能听见我吗？”</text>
-          <line x1="110" y1="156" x2="625" y2="168" stroke="#186A42" stroke-width="2.6"/>
-          <text x="370" y="152" text-anchor="middle" font-size="13" font-weight="800" fill="#186A42">③ 第3次握手 [ACK=1] ：“我也听见啦，正式开始传数据！” →</text>
-        </svg>`,
-        official: 'TCP 面向连接、可靠传输：三次握手建连（SYN → SYN+ACK → ACK），四次挥手断连（用 FIN 标志）。靠滑动窗口实现“流量控制”，靠慢开始/拥塞避免/快重传/快恢复实现“拥塞控制”。UDP 无连接、开销小。必背端口：FTP(20数据/21控制)、SSH(22)、Telnet(23)、SMTP(25)、DNS(53)、DHCP(67/68)、HTTP(80)、POP3(110)、SNMP(161/162)、BGP(179)、HTTPS(443)。',
-        plain: '<strong>1. TCP vs UDP：</strong>TCP 像“打电话”，必须先确认双方都听得见（三次握手），没听清还要重说，稳当但稍慢，适合传文件、看网页；UDP 像“用对讲机喊话”，直接喊不管对方在不在，快且省事，适合微信语音、看直播和查 DNS！<br/><strong>2. 流量控制 vs 拥塞控制（别晕！）：</strong><br/>• <strong>流量控制（滑动窗口）</strong>是怕“收货人仓库小，被发件人撑爆”，收货人随时报一句“我还能装 5 箱”；<br/>• <strong>拥塞控制</strong>是怕“中间高速公路堵死”，发现丢包了大家主动踩刹车降速！<br/><strong>3. 端口号是什么？</strong>一台服务器就像一栋写字楼，IP 是大楼地址，<strong>端口号就是房间号</strong>：80 号房管网页，22 号房管加密远程登录，53 号房管查域名！',
-        example: '<strong>上午必拿分端口速背分组：</strong><br/>• 远程登录一对：<strong>22</strong> 安全加密 SSH，<strong>23</strong> 明文裸奔 Telnet<br/>• 网页一对：<strong>80</strong> 普通 HTTP，<strong>443</strong> 加密 HTTPS<br/>• 传文件一对：FTP 控制 <strong>21</strong>、数据 <strong>20</strong><br/>• 基础设施三组：DNS <strong>53</strong>、DHCP <strong>67/68</strong>、网管 SNMP <strong>161/162</strong>、BGP <strong>179</strong>',
-        pitfall: '“SSH 安全登录”端口是 22，“Telnet 明文登录”端口是 23，别记反！另外问“建立连接第 2 次握手标志位”一定是 <strong>SYN 和 ACK 同时为 1</strong>！',
-        mnemonic: '握手二次 SYN+ACK，挥手用 FIN；22安全SSH、23明文Telnet、53 DNS、80/443网页、161/162 SNMP、179 BGP！'
+        "id": "L12",
+        "num": 12,
+        "chapter": "ch3",
+        "duration": "14分钟",
+        "title": "VLAN、Trunk、生成树（STP/RSTP/MSTP）与链路聚合",
+        "official": "VLAN（802.1Q）在交换机逻辑隔离广播域：Access 接主机、Trunk 传多 VLAN。生成树防二层环路广播风暴：STP(802.1D) 有 5 状态收敛慢；RSTP(802.1w) 精简为 Discarding（丢弃）、Learning（学习）、Forwarding（转发）三状态；MSTP(802.1s) 支持多实例负载均衡。根桥（桥 ID 最小：先比优先级默认 32768 再比 MAC）所有端口均为指定端口 DP。Eth-Trunk 将多根网线捆成一条逻辑链路扩容备份。",
+        "plain": "<strong>1. 为什么要有生成树（STP/RSTP）？</strong>机房里怕两台交换机之间网线断了，往往会多插一根备用网线形成一个“圈（环路）”。可交换机很傻，广播包进了圈就会像无头苍蝇一样一圈圈无限死循环转下去，3 秒钟就能把整个公司网络卡死（叫<strong>广播风暴</strong>）！<br/>生成树协议就像交警：先选出一位“总老大（根桥，谁的编号越小谁当老大）”，再把圈里多余的那根备用口临时贴封条封住（阻塞）；一旦主网线被老鼠咬断了，交警立刻撕掉封条放行备用线！<br/><strong>2. 那 Eth-Trunk 链路聚合又是什么？</strong>如果嫌生成树封住一根线浪费带宽，就把这两根线捆在一起告诉交换机“这是同一根加粗的双车道高速公路”，既不形成环路，速度还翻倍！",
+        "example": "<strong>真题常问 3 连击：</strong><br/>① RSTP 精简后的 3 种端口状态？答：<strong>丢（Discarding）、学（Learning）、转（Forwarding）</strong>。<br/>② 根桥上所有端口都是什么角色？答：老大往外发数据全放行，全都是<strong>指定端口（DP）</strong>。<br/>③ 两台交换机桥优先级都是默认 32768，谁当根桥？答：比 MAC 地址，<strong>越小越当老大</strong>！",
+        "pitfall": "注意区别“越大越优先”还是“越小越优先”：<strong>STP 选根桥、华为路由优先级都是“越小越优先”</strong>；唯独后面的 <strong>VRRP 选主设备是“越大越优先”</strong>！",
+        "mnemonic": "RSTP(802.1w)三状态：丢、学、转；STP越小越当根桥，根桥全口都是指定口(DP)；多线捆绑 Eth-Trunk！"
       },
       {
-        id: 'L18', num: 18, chapter: 'ch6', duration: '16分钟',
-        title: '静态路由、RIP、OSPF、BGP 与 VRRP 核心对比',
-        official: '路由器查表原则：先“最长掩码匹配”，掩码相同时比“路由优先级”（华为默认：直连 0、OSPF 10、静态 60、RIP 100，越小越优先）。RIP 距离矢量(UDP 520，最大 15 跳)；OSPF 链路状态(IP 协议号 89，骨干区域 Area 0，按带宽算 Cost，宣告用反掩码)；BGP 路径矢量(TCP 179，AS_PATH 防环，Open/Keepalive/Update/Notification 四报文)；VRRP 网关热备(IP 协议号 112，组播 224.0.0.18，默认优先 100 越大越当 Master)。',
-        plain: '这是整本书分值最重的一讲！把这 4 个协议当成 4 种交通方式，瞬间就不乱了：<br/>• <strong>RIP（老式问路）</strong>：只数经过几个红绿灯（跳数），不管路是土路还是高速，最多走 15 步，16 步就放弃（只适合小公司）。<br/>• <strong>OSPF（全城高德地图）</strong>：大中型企业最爱！每台路由器手里都有全公司地图，自动算带宽最快路线，大网络分区时所有区必须连着“市中心（Area 0）”。<br/>• <strong>BGP（跨国航班调度）</strong>：专门用在电信、联通、移动等大型运营商（自治系统 AS）之间！走最稳的 TCP 179，每条路线盖上经过的 AS 编号戳（AS_PATH），看到自己编号就拒收防死循环！<br/>• <strong>VRRP（网关替补保镖）</strong>：安排两台路由器一主（Master）一备（Backup）共用一个虚拟网关 IP，平时老大干活，老大死机保镖 3 秒无缝顶上！',
-        example: '<strong>一张表彻底搞定 4 大协议对比（必看！）：</strong><br/>• <strong>RIP</strong>：UDP 520 · 看跳数(最大15) · 华为优先 100<br/>• <strong>OSPF</strong>：IP 协议号 89 · 看带宽 · 骨干 Area 0 · 华为优先 10<br/>• <strong>BGP</strong>：TCP 179 · 跨 AS · AS_PATH 防环 · 报错发 Notification<br/>• <strong>VRRP</strong>：IP 协议号 112 · 组播 224.0.0.18 · 优先默认 100（<strong>越大越当主！</strong>）',
-        pitfall: '头号易错坑：华为路由器里 <strong>OSPF 优先级（10）比手动配的静态路由（60）更高</strong>（数字越小越优先）；而 <strong>VRRP 选举 Master 则是数字越大越优先</strong>！',
-        mnemonic: '华为优先：直0、O10、静60、R100（越小越听话）；OSPF(89/Area0)，BGP(TCP179/AS_PATH)，VRRP(112/224.0.0.18/大当主)！'
-      },
-
-      // === 第7章：下一代互联网 IPv6 ===
-      {
-        id: 'L19', num: 19, chapter: 'ch7', duration: '10分钟',
-        title: 'IPv6 128 位地址格式、最简压缩与地址类型',
-        official: 'IPv6 地址长 128 位，分为 8 组 16 位十六进制数，用冒号分隔。简写规则：① 每组开头的“前导 0”可省略（末尾 0 绝不可省）；② 连续全 0 组可用“::”压缩，全地址中“::”最多出现一次。地址类型：单播（全球单播 2000::/3、链路本地 FE80::/10、环回 ::1）、组播（FF00::/8）、任播（IPv6 彻底取消了广播地址）。',
-        plain: '以前的 IPv4 只有 43 亿个地址，早就分完了；所以国际推出 128 位的 IPv6，号称“给地球上每一粒沙子发一个 IP 都用不完”！<br/>因为写出来太长（足足 8 组字母数字），规定了两条“偷懒简写规矩”：<br/>• <strong>规矩一：砍头不砍尾</strong>。比如 <span class="mono">0db8</span> 开头的 0 可以砍成 <span class="mono">db8</span>；但 <span class="mono">ff00</span> 后面两个 0 绝对不能砍，就像 100 块砍掉后面两个 0 变成 1 块，钱就缩水了！<br/>• <strong>规矩二：双冒号 :: 只用一次</strong>。把连续几组全 0 缩成一个 <span class="mono">::</span>；如果用两次，别人就猜不出两边各省了多少组 0 了！',
-        example: '<strong>手把手压缩真题：</strong><span class="mono">2001:0db8:0000:0000:0000:ff00:0042:8329</span><br/>① 砍每组前导 0 → <span class="mono">2001:db8:0:0:0:ff00:42:8329</span>（注意 ff00 没动！）<br/>② 把连续 3 个 0 压成 :: → <span class="mono"><strong>2001:db8::ff00:42:8329</strong></span>！',
-        pitfall: '软考最爱考的判断题：<strong>IPv6 里有没有广播地址？没有！</strong>IPv6 彻底取消了广播，改用组播（FF 开头）和任播！环回测试地址也从 127.0.0.1 变成了 <strong>::1</strong>！',
-        mnemonic: '128位八组冒号分，前导零可砍末尾零别动，双冒号仅一次；无广播，FE80本地链路，FF组播，::1环回！'
+        "id": "L13",
+        "num": 13,
+        "chapter": "ch4",
+        "duration": "10分钟",
+        "title": "Wi-Fi 演进与 Wi-Fi 6（802.11ax）核心新技术",
+        "official": "无线标准：802.11n(Wi-Fi 4) → 802.11ac(Wi-Fi 5，仅5GHz) → 802.11ax(Wi-Fi 6，2.4G+5G)。Wi-Fi 6 五大特性：OFDMA（多用户并发）、上下行 MU-MIMO、1024-QAM 高阶调制、TWT（目标唤醒省电）、BSS Coloring（着色降同频干扰）。无线访问控制采用 CSMA/CA（冲突避免，用 RTS/CTS 解决隐藏终端问题）。",
+        "plain": "<strong>1. 为什么有线用 CSMA/CD，无线必须用 CSMA/CA？</strong>在有线网线里能听见撞车（CD=撞了再检测停发）；但在空气中发无线电波，相隔两堵墙的两部手机互相听不见对方在发信号（叫“隐藏终端”），等撞车就晚了！所以无线必须改成 <strong>CSMA/CA（提前打招呼避免撞车）</strong>，发数据前先喊一声“我要发了，大家让一让”（RTS/CTS）！<br/><strong>2. Wi-Fi 6 凭什么比老 Wi-Fi 快还不卡？</strong><br/>• <strong>OFDMA</strong>：以前 Wi-Fi 5 像一辆大卡车，一次只能拉一个人的快递；Wi-Fi 6 把车厢隔成几十个小格，一趟车同时给十几部手机送货，火车站、会议室人多也不卡！<br/>• <strong>TWT（目标唤醒）</strong>：路由器跟手机约好“过 5 秒再醒来收数据，平时放心睡觉”，极大省电！",
+        "example": "<strong>2025/2026 真题一眼秒选：</strong>题目问“Wi-Fi 6 对应的标准代号是什么？改善多用户并发的核心技术是什么？”——标准 <strong>802.11ax</strong>，核心多址技术 <strong>OFDMA</strong>！",
+        "pitfall": "别把有线和无线搞混：有线以太网是 <strong>802.3 + CSMA/CD</strong>；无线 Wi-Fi 是 <strong>802.11 + CSMA/CA</strong>！",
+        "mnemonic": "有线 802.3 撞了停(CD)，无线 802.11 提前避(CA)；Wi-Fi 6 是 802.11ax：OFDMA并发、1024-QAM提速、TWT省电！"
       },
       {
-        id: 'L20', num: 20, chapter: 'ch7', duration: '10分钟',
-        title: 'IPv6 邻居发现（NDP）与 IPv4→IPv6 三大过渡技术',
-        official: 'IPv6 取消了 ARP，改用基于 ICMPv6 的邻居发现协议（NDP，含 NS/NA/RS/RA 报文）完成地址解析和无状态地址自动配置（SLAAC）。IPv4 向 IPv6 演进的三大过渡技术：① 双协议栈（设备同时支持 v4 与 v6）；② 隧道技术（把 IPv6 包封装进 IPv4 包穿越 IPv4 网络）；③ 地址翻译技术（NAT64 / DNS64）。',
-        plain: '全世界几十亿台老电脑、老路由器不可能一夜之间全扔掉换成 IPv6，所以必须平滑过渡，一共就 3 招：<br/>• <strong>第 1 招（双协议栈）</strong>：像一个人同时会说普通话（IPv4）和英语（IPv6），碰见谁就说哪种话。<br/>• <strong>第 2 招（隧道技术）</strong>：两座新建的 IPv6 园区之间隔着一段老旧的 IPv4 马路，怎么办？把 IPv6 快递盒整个塞进一个 IPv4 装甲箱里运过去，到了对面再拆开！<br/>• <strong>第 3 招（NAT64 翻译）</strong>：纯 IPv6 新手机想看纯 IPv4 老网站，中间站个翻译官把两边地址互相翻译！<br/>另外记住：IPv6 里不再用 ARP 找人，改用 <strong>NDP（邻居发现协议）</strong>，电脑插上网线还能自己生成 IP！',
-        example: '<strong>考场对号入座：</strong>题目出现“两个 IPv6 孤岛跨越中间 IPv4 骨干网互通”，立刻选<strong>隧道技术</strong>；问“取代 ARP 的协议”，立刻选 <strong>NDP</strong>！',
-        pitfall: 'NDP 不是独立的新传输协议，它底层封装在 <strong>ICMPv6</strong> 报文里！',
-        mnemonic: 'IPv6 没 ARP 用 NDP（基于ICMPv6）；过渡三板斧：双协议栈、隧道封装、NAT64翻译！'
-      },
-
-      // === 第8章：网络安全、国密与等保2.0 ===
-      {
-        id: 'L21', num: 21, chapter: 'ch8', duration: '14分钟',
-        title: '加密体制、数字签名、PKI 证书与国密 SM2/3/4/9',
-        official: '对称加密（AES、DES、SM4）加解密用同一把密钥，速度快；非对称（RSA、ECC、SM2）分公钥与私钥。保密加密用“接收方公钥”；数字签名用“发送方私钥签名、发送方公钥验签”（防篡改、防抵赖）。哈希摘要（MD5、SHA-256、SM3）验证完整性。CA 机构用 CA 私钥签发数字证书确认身份。国密：SM2 非对称、SM3 哈希(256位)、SM4 对称(128位)、SM9 标识免证书。',
-        plain: '这一讲很多新手容易把“公钥、私钥、加密、签名”绕晕！咱们拿“老张给老李寄重要合同”演一遍，保证 100% 彻底搞懂：<br/>• <strong>场景一：怕半路被人偷看（保密加密）</strong>——老李把自己打开的“公开挂锁（老李公钥）”寄给大家。老张把合同放进箱子，用<strong>老李的公钥</strong>锁上！寄过去后，全天下只有老李手里有配对钥匙（<strong>老李的私钥</strong>）能打开看！<br/>• <strong>场景二：怕老张事后赖账说“不是我发的”（数字签名）</strong>——全天下只有老张自己手里有私人印章（<strong>老张的私钥</strong>）。老张用<strong>自己的私钥</strong>在合同摘要上盖戳！老李收到后，拿公开的“老张印章样板（老张公钥）”一比对，完全吻合，老张绝对赖不掉！<br/>• <strong>场景三：怎么知道公钥真是老张的，不是骗子冒充的？</strong>——去公安局（<strong>CA 认证中心</strong>）办张盖了钢印的身份证，就叫<strong>数字证书</strong>！',
-        example: '<strong>2025/2026 必考国密算法对照表（送分题！）：</strong><br/>• <strong>SM2</strong> = 国产非对称加密/签名（替代国外 RSA）<br/>• <strong>SM3</strong> = 国产哈希/摘要算法，输出 256 位（替代 MD5 / SHA-1）<br/>• <strong>SM4</strong> = 国产对称分组加密，密钥 128 位（替代 AES / DES）<br/>• <strong>SM9</strong> = 免数字证书的标识密码（直接用手机号/邮箱当公钥）',
-        pitfall: '千万别记反！<strong>加密防偷看 → 用“对方公钥”</strong>；<strong>签名防抵赖 → 用“自己私钥”</strong>；<strong>CA 签发数字证书 → 用“CA 的私钥”</strong>！',
-        mnemonic: '加密用对方公钥，签名用自己私钥，CA私钥发证书；国密：SM2非对称、SM3哈希256、SM4对称128！'
+        "id": "L14",
+        "num": 14,
+        "chapter": "ch4",
+        "duration": "10分钟",
+        "title": "企业 WLAN 瘦 AP + AC 组网、CAPWAP 隧道与 WPA3",
+        "official": "大型企业无线网采用“AC（无线控制器）+ Fit AP（瘦 AP）”集中架构：AP 与 AC 间建立 CAPWAP 隧道（UDP 5246 控制 / 5247 数据），常由 PoE 交换机通过一根网线同时供电和传数据。2.4GHz 互不重叠信道只有 1、6、11 三个。无线加密标准演进：WEP（极不安全）→ WPA/WPA2(AES) → WPA3（最新最安全）。",
+        "plain": "您家里装一个路由器就行（叫“胖 AP”，自己管自己）；但如果一栋 20 层写字楼要挂 100 个天花板 Wi-Fi 盒子，难道让网管爬梯子一台台改密码吗？<br/>太累了！所以企业把天花板上的盒子做成没大脑的<strong>“瘦 AP”</strong>，全听机房里一台总司令<strong>“AC（无线控制器）”</strong>统一发号施令！瘦 AP 怎么听司令的话？通过一条专用加密管道叫 <strong>CAPWAP 隧道</strong>；而且天花板上拉电源插座太麻烦，直接用 <strong>PoE 交换机</strong>通过一根网线顺带把电也送过去！",
+        "example": "<strong>办公室 Wi-Fi 不打架秘诀：</strong>2.4GHz 频段很窄，相邻三个办公室如果都用 1 信道就会互相串台卡顿，网管规划时必须错开填 <strong>1、6、11</strong> 这三个完全不重叠的黄金信道！",
+        "pitfall": "如果瘦 AP 和控制器 AC 不在同一个网段，AP 开机找不到 AC 怎么办？下午案例考过很多次：在 DHCP 地址池里加一句 <strong>option 43</strong> 把 AC 的 IP 告诉 AP！",
+        "mnemonic": "企业无线 AC 管瘦 AP，走 CAPWAP 隧道、PoE 供电、跨网段靠 Option 43；2.4G 信道 1、6、11；安全选 WPA3！"
       },
       {
-        id: 'L22', num: 22, chapter: 'ch8', duration: '14分钟',
-        title: '防火墙安全区域、ACL 过滤、NAT 与 IPSec VPN',
-        diagramSvg: `<svg viewBox="0 0 740 165" width="740" height="165" xmlns="http://www.w3.org/2000/svg">
-          <rect x="18" y="38" width="165" height="86" rx="12" fill="#E8F6EE" stroke="#186A42" stroke-width="2.2"/>
-          <text x="100" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="#115232">Trust 内网办公区</text>
-          <text x="100" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="#186A42">安全级别：85</text>
-          <text x="100" y="110" text-anchor="middle" font-size="11" fill="#435166">员工电脑/财务内网</text>
-          <line x1="183" y1="81" x2="255" y2="81" stroke="#1D4A7A" stroke-width="2.5"/>
-          <rect x="255" y="14" width="210" height="134" rx="14" fill="#FCEEEF" stroke="#B4232C" stroke-width="2.4"/>
-          <text x="360" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#8F1B22">硬件防火墙 (Local: 100)</text>
-          <rect x="278" y="56" width="164" height="76" rx="10" fill="#FEF5E6" stroke="#A6510A" stroke-width="2"/>
-          <text x="360" y="81" text-anchor="middle" font-size="13" font-weight="800" fill="#7D3B06">DMZ 前台接待区 (50)</text>
-          <text x="360" y="102" text-anchor="middle" font-size="11" fill="#435166">对外官网 Web / 邮件服务器</text>
-          <text x="360" y="120" text-anchor="middle" font-size="11" fill="#A6510A">NAT Server 映射到公网</text>
-          <line x1="465" y1="81" x2="540" y2="81" stroke="#B4232C" stroke-width="2.5"/>
-          <rect x="540" y="38" width="182" height="86" rx="12" fill="#EAF2FA" stroke="#1D4A7A" stroke-width="2.2"/>
-          <text x="631" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="#14365C">Untrust 外网互联网</text>
-          <text x="631" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="#B4232C">安全级别：5</text>
-          <text x="631" y="110" text-anchor="middle" font-size="11" fill="#435166">外部访客/潜在黑客</text>
-        </svg>`,
-        official: '防火墙默认安全区域及优先级：Local(100) > Trust(85) > DMZ(50) > Untrust(5)。对外 Web/邮件服务器放 DMZ。华为 ACL：基本 ACL（2000~2999）只看源 IP；高级 ACL（3000~3999）可管源/目 IP、协议、端口，按编号从小到大命中即停。NAT：Easy IP（nat outbound）供内网集体上网；NAT Server 发布内网服务器。IPSec：AH 只认证不加密，ESP 加密+认证，网关互联选隧道模式。',
-        plain: '<strong>1. 为什么公司官网不能放内网（Trust）也不能放外网（Untrust）？</strong>看上面的图就一目了然：放内网怕黑客攻破网站后溜进财务部偷账本；放外网完全没保安！所以专门在防火墙旁边修个“前台接待厅”叫 <strong>DMZ（50分）</strong>，既欢迎客户来浏览官网，又和内部办公室（85分）彻底隔开！<br/><strong>2. ACL 保安名单：</strong>2000 段保安只查“你是谁（源IP）”；3000 段高级保安盘问得最细，“你是谁、找谁、用几号门（端口）”全管，从第 1 条往下对，对上就立刻放行或赶走！<br/><strong>3. IPSec VPN：</strong>总公司和分公司通过公网传机密文件，<strong>AH</strong> 只是贴封条（透明，能偷看）；<strong>ESP</strong> 是装进密码铁箱+封条（又保密又防改）；两家公司路由器之间互联必选“<strong>隧道模式</strong>”！',
-        example: '<strong>分清最常考的两种 NAT：</strong><br/>• 员工集体共享一个公网 IP 上淘宝/百度 → <strong>Easy IP（nat outbound）</strong><br/>• 外网客户通过公网 IP 访问公司内网官网服务器 → <strong>NAT Server（端口映射）</strong>',
-        pitfall: '华为 ACL 规则后紧跟的地址掩码是<strong>反掩码</strong>（如允许单台主机 192.168.1.50 后面写 <strong>0</strong> 即 0.0.0.0；允许整个 /24 网段写 <strong>0.0.0.255</strong>）！',
-        mnemonic: 'Local100、Trust85、DMZ50、Untrust5；2000看源3000管端口；AH不加密ESP全保，网关VPN必隧道！'
+        "id": "L15",
+        "num": 15,
+        "chapter": "ch5",
+        "duration": "12分钟",
+        "title": "IPv4 分类、私有地址、ARP 与 ICMP 协议",
+        "official": "A类(1~126, /8)、B类(128~191, /16)、C类(192~223, /24)；127.0.0.1 本地环回测试；169.254.0.0/16 为 DHCP 失败自动分配的私有地址（APIPA）。RFC1918 私网三段：10.0.0.0/8、172.16.0.0~172.31.255.255、192.168.0.0/16。ARP 由 IP 查 MAC（广播问、单播答）。ICMP 负责差错报告与连通测试（ping 和 tracert 均基于 ICMP）。",
+        "plain": "<strong>1. 公网 IP vs 私网 IP：</strong>全球公网 IP 像花钱办的“全国唯一手机号”，早就分完了；所以国际组织专门留出 3 段<strong>“免费内部短号（私网 IP）”</strong>：10 开头、172.16~31 开头、192.168 开头。每家公司内部随便用，出外网时统一由路由器翻译（NAT）成公网号！<br/><strong>2. 两个特殊报错 IP：</strong><br/>• <strong>127.0.0.1</strong>：电脑“照镜子”地址，ping 它通说明自己网卡没坏。<br/>• <strong>169.254.x.x</strong>：电脑“找不到组织”地址！一看到电脑 IP 变成 169.254 开头，说明网线松了或 DHCP 服务器挂了，没要到正经 IP！<br/><strong>3. ARP 和 ICMP：</strong>ARP 是在办公室大喊（广播）“谁是老王（IP）？”，老王私聊（单播）告诉您工位号（MAC）；ICMP 是网络邮差，您敲 ping 测试通不通，就是邮差跑一趟看对方回不回话！",
+        "example": "<strong>一眼判别私网地址：</strong><br/>• 172.20.5.1 → 20 在 16~31 之间，是<strong>私网</strong>！<br/>• 172.32.5.1 → 32 超出 31 了，是<strong>公网</strong>！（考场头号陷阱！）",
+        "pitfall": "跨网段通信时，电脑发 ARP 找的<strong>不是</strong>远方目标服务器的 MAC，而是<strong>本网段默认网关的 MAC</strong>（先把包交给小区大门）！",
+        "mnemonic": "私网 10 / 172.16~31 / 192.168；127 测自己，169.254 没要到 IP；ARP 广播问单播答，ping 走 ICMP！"
       },
       {
-        id: 'L23', num: 23, chapter: 'ch8', duration: '10分钟',
-        title: '等保 2.0 核心框架与常见网络攻击防御（DDoS/SQL/XSS）',
-        official: '等保 2.0（GB/T 22239-2019）分 1~5 级（二级自主保护、三级监督保护最常考），由“安全通用要求”+ 面向云计算、移动互联、物联网、工控系统的“安全扩展要求”组成，核心思想是“一个中心（安全管理中心），三重防护”。常见攻击：DDoS/SYN Flood（耗尽带宽连接，用流量清洗/SYN Cookie 防御）、SQL 注入（WAF + 参数化查询）、XSS 跨站脚本、ARP 欺骗（IP-MAC 静态绑定 / DAI）、勒索病毒（离线备份）。',
-        plain: '<strong>1. 什么是等保 2.0？</strong>国家给各类信息系统定安保星级（1~5 级）：普通企业网站一般过二级；银行、医院、重要政务系统至少过三级（每年由测评机构体检一次）。新版 2.0 最大的亮点是把<strong>云主机、手机 App、物联网摄像头、工厂工控</strong>全纳入了“安全扩展要求”！<br/><strong>2. 常见黑客招数大白话：</strong><br/>• <strong>DDoS 攻击</strong>：雇 10 万个假顾客把店门堵得水泄不通，让真顾客进不来！<br/>• <strong>SQL 注入</strong>：在网页登录框里故意输一串数据库指令，骗后台把全公司密码吐出来——普通防火墙拦不住，必须上专查网页代码的 <strong>WAF（Web 应用防火墙）</strong>！<br/>• <strong>勒索病毒</strong>：悄悄把您电脑里所有文件加密锁死让您交钱——最管用的防线是<strong>定期做离线冷备份</strong>！',
-        example: '<strong>攻击与防御一一对号（必拿分）：</strong><br/>• 防 SQL 注入 / XSS 网页攻击 → <strong>WAF + 参数化查询</strong><br/>• 防 ARP 冒充网关断网 → <strong>静态绑定 IP-MAC / 交换机 DAI</strong><br/>• 防勒索病毒加密文件 → <strong>定期离线备份 + 及时打补丁（关 445 端口）</strong>',
-        pitfall: '传统硬件防火墙只查 IP 和端口，看不明白网页正文里的 SQL 注入语句，题目问防 SQL 注入必须选 <strong>WAF（Web 应用防火墙）</strong>！',
-        mnemonic: '等保五级二三常考，一个中心三重防护，通用加扩展(云移物工)；防注入用WAF，防勒索重离线备份！'
-      },
-
-      // === 第9章：服务器、Linux与华为组网实战 ===
-      {
-        id: 'L24', num: 24, chapter: 'ch9', duration: '12分钟',
-        title: 'DNS 递归/迭代解析、记录类型与 DHCP 四步/中继',
-        official: 'DNS 解析：客户端向本地 DNS 服务器发“递归查询”（一次问到底）；本地 DNS 向根/顶级/权威服务器发“迭代查询”（指路自己接着问）。资源记录：A（域名→IPv4）、AAAA（域名→IPv6）、CNAME（别名）、MX（邮件服务器）、PTR（反向 IP→域名）。DHCP 四步 DORA（Discover→Offer→Request→ACK），50%单播续租、87.5%广播续租，跨网段需配 DHCP 中继（dhcp select relay）。',
-        plain: '<strong>1. 递归 vs 迭代（一秒分清！）：</strong><br/>• <strong>递归查询</strong>像老板交代秘书：“帮我查一下张总手机号，查不到别回来！”（秘书全权跑腿包办到底）——您的电脑查本地 DNS 就是递归。<br/>• <strong>迭代查询</strong>像秘书跑去问路人，路人说：“我不知道，但你可以去问前面的物业大爷！”（指个方向让您自己接着跑下一趟）——本地 DNS 向上找根服务器就是迭代！<br/><strong>2. DHCP 四步走（DORA，像动画片“朵拉”）：</strong>新电脑一开机像新员工入职找工位：① 大喊谁分工位(<strong>D</strong>iscover) → ② 行政回 302 空着行吗(<strong>O</strong>ffer) → ③ 员工大声宣布我要 302(<strong>R</strong>equest) → ④ 行政盖章批准(<strong>A</strong>CK)！租期用了一半（50%）悄悄单播打个招呼续租！',
-        example: '<strong>DNS 记录类型记法：</strong><br/>• <strong>A</strong> = 查 IPv4（32 位）；<strong>AAAA</strong> = 查 IPv6（128 位正好是 32 位的 4 倍，所以 4 个 A！）<br/>• <strong>MX</strong> = Mail 邮件服务器；<strong>CNAME</strong> = 网站起小名（别名）；<strong>PTR</strong> = 倒着拿 IP 反查域名！',
-        pitfall: 'DHCP 前三步里，为什么第 3 步 Request（我选定这个 IP 啦）还要发<strong>广播</strong>？因为刚才可能有两台 DHCP 服务器都给您报了价，广播宣布选了 A 家，B 家听见了才能把刚才预留的 IP 收回去分给别人！',
-        mnemonic: '主机查本地递归，本地查外网迭代；A是v4、AAAA是v6、MX邮件、PTR反查；DHCP记DORA，50%单播续！'
+        "id": "L16",
+        "num": 16,
+        "chapter": "ch5",
+        "duration": "15分钟",
+        "title": "子网划分“步长速算法”与 CIDR 超网聚合（必考大项）",
+        "official": "借用 n 位主机位划出 2^n 个子网；剩余 m 位主机位，每子网总地址 2^m 个，可用主机 2^m - 2（减全 0 网络号与全 1 广播地址）。VLSM 按部门人数不等长划分子网节省地址；CIDR 路由汇聚将多个连续网段找出最长公共前缀合并，减少路由表条目。",
+        "plain": "子网划分是 50 岁考生最怕的一块，但只要学会<strong>“切蛋糕步长法”</strong>，一辈子不用手算二进制！<br/>假设题目给您 <span class=\"mono\"><strong>192.168.1.70/26</strong></span>，只要 3 步：<br/>• <strong>第 1 步（找掩码尾数）</strong>：前 3 段占 24 位，/26 在第 4 段借了 2 位（回忆第 2 讲点亮前 2 盏灯：128+64 = <strong>192</strong>）。<br/>• <strong>第 2 步（256 减掩码得步长）</strong>：<strong>256 - 192 = 64</strong>！这意味着咱们把 0~255 这块大蛋糕，<strong>每 64 个号切一块</strong>：第 1 块 0~63，第 2 块 64~127，第 3 块 128~191，第 4 块 192~255！<br/>• <strong>第 3 步（对号入座、掐头去尾）</strong>：题目里的 .70 刚好落在 <strong>64~127</strong> 这块里！所以开头 <strong>.64 是网络号</strong>，结尾 <strong>.127 是广播地址</strong>，中间 <strong>.65~.126（共 62 个）全能给电脑用</strong>！",
+        "example": "<strong>反过来：按人数选掩码 + 超网聚合巧算：</strong><br/>① 部门要装 28 台电脑 → 先加头尾 2 个 = 30 个 → 找比 30 大的最小“2 的次方”是 <strong>32</strong>（步长=32）→ 掩码 = 256 - 32 = <strong>224</strong>（即 /27）！<br/>② 合并 4 个连续 /24 网段（如 16、17、18、19）→ 口诀“2合减1、4合减2、8合减3” → 24 - 2 = <strong>/22</strong>，结果 <strong>192.168.16.0/22</strong>！",
+        "pitfall": "算可用主机数千万别忘“减 2”（掐掉网络号和广播地址）！另外超网合并时，开头那个数字必须能被合并数量整除（比如 16 能被 4 整除，17、18、19、20 就不能直接合并成 /22！）。",
+        "mnemonic": "步长 = 256 减掩码，网络号是步长倍数，可用主机记减 2；超网 2合减1、4合减2、8合减3！"
       },
       {
-        id: 'L25', num: 25, chapter: 'ch9', duration: '10分钟',
-        title: 'HTTP/HTTPS 状态码与电子邮件协议（SMTP/POP3/IMAP）',
-        official: 'HTTP 状态码：200（成功）、301/302（永久/临时重定向）、403（无权禁止访问）、404（网页资源未找到）、500/502/503（服务器内部/网关/过载错误）。HTTPS（TCP 443）= HTTP + TLS 加密。邮件协议：SMTP（TCP 25，发送与服务器转发）；POP3（TCP 110，下载收取）；IMAP（TCP 143，多端双向实时同步）。',
-        plain: '<strong>1. 网页报错数字怎么看？</strong>不用全背，看第一位数字就猜中九成：<br/>• <strong>2 开头（200）</strong>：绿灯，网页正常打开！<br/>• <strong>3 开头（301/302）</strong>：搬家指路牌，自动把您跳转到新网址！<br/>• <strong>4 开头（403/404）</strong>：您这边出岔子了（403 没权限进，404 网址打错找不着网页）！<br/>• <strong>5 开头（500/502/503）</strong>：不管您的事，是对面网站服务器崩了或太卡！<br/><strong>2. 邮箱三个英文协议：</strong>发信一律走 <strong>SMTP（25）</strong>；收信有两种——<strong>POP3（110）</strong>像把信全抱回家看完就完，<strong>IMAP（143）</strong>像云端同步，手机上删了一封邮件，办公室电脑里也跟着同步删掉！',
-        example: '<strong>生活场景 秒答考题：</strong>“出差用手机和公司电脑同时看一个企业邮箱，希望两头已读/未读状态实时保持一致，收件协议应选哪一个？”——果断选 <strong>IMAP（143 端口）</strong>！',
-        pitfall: '注意 SMTP 不仅用于“用户发信给邮箱服务器”，也用于“QQ 邮箱服务器把信转给网易邮箱服务器”；收信绝对不用 SMTP！',
-        mnemonic: '200好、301跳、403无权、404找不到、5开头服务器糟；发信SMTP 25，收信POP3 110 或 IMAP 143！'
+        "id": "L17",
+        "num": 17,
+        "chapter": "ch5",
+        "duration": "14分钟",
+        "title": "TCP 三次握手/四次挥手、滑动窗口与必背端口大全",
+        "diagramSvg": "<svg viewBox=\"0 0 740 185\" width=\"740\" height=\"185\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"35\" y=\"18\" width=\"130\" height=\"44\" rx=\"10\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2.2\"/>\n          <text x=\"100\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">客户端(您)</text>\n          <line x1=\"100\" y1=\"62\" x2=\"100\" y2=\"172\" stroke=\"#1D4A7A\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/>\n          <rect x=\"575\" y=\"18\" width=\"130\" height=\"44\" rx=\"10\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.2\"/>\n          <text x=\"640\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#115232\">服务器(网站)</text>\n          <line x1=\"640\" y1=\"62\" x2=\"640\" y2=\"172\" stroke=\"#186A42\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/>\n          <line x1=\"110\" y1=\"84\" x2=\"625\" y2=\"96\" stroke=\"#1D4A7A\" stroke-width=\"2.6\"/>\n          <text x=\"370\" y=\"80\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#1D4A7A\">① 第1次握手 [SYN=1] ：“喂！能听见我说话吗？” →</text>\n          <line x1=\"630\" y1=\"120\" x2=\"115\" y2=\"132\" stroke=\"#A6510A\" stroke-width=\"2.6\"/>\n          <text x=\"370\" y=\"116\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#A6510A\">← ② 第2次握手 [SYN=1, ACK=1] ：“听见啦！你能听见我吗？”</text>\n          <line x1=\"110\" y1=\"156\" x2=\"625\" y2=\"168\" stroke=\"#186A42\" stroke-width=\"2.6\"/>\n          <text x=\"370\" y=\"152\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#186A42\">③ 第3次握手 [ACK=1] ：“我也听见啦，正式开始传数据！” →</text>\n        </svg>",
+        "official": "TCP 面向连接、可靠传输：三次握手建连（SYN → SYN+ACK → ACK），四次挥手断连（用 FIN 标志）。靠滑动窗口实现“流量控制”，靠慢开始/拥塞避免/快重传/快恢复实现“拥塞控制”。UDP 无连接、开销小。必背端口：FTP(20数据/21控制)、SSH(22)、Telnet(23)、SMTP(25)、DNS(53)、DHCP(67/68)、HTTP(80)、POP3(110)、SNMP(161/162)、BGP(179)、HTTPS(443)。",
+        "plain": "<strong>1. TCP vs UDP：</strong>TCP 像“打电话”，必须先确认双方都听得见（三次握手），没听清还要重说，稳当但稍慢，适合传文件、看网页；UDP 像“用对讲机喊话”，直接喊不管对方在不在，快且省事，适合微信语音、看直播和查 DNS！<br/><strong>2. 流量控制 vs 拥塞控制（别晕！）：</strong><br/>• <strong>流量控制（滑动窗口）</strong>是怕“收货人仓库小，被发件人撑爆”，收货人随时报一句“我还能装 5 箱”；<br/>• <strong>拥塞控制</strong>是怕“中间高速公路堵死”，发现丢包了大家主动踩刹车降速！<br/><strong>3. 端口号是什么？</strong>一台服务器就像一栋写字楼，IP 是大楼地址，<strong>端口号就是房间号</strong>：80 号房管网页，22 号房管加密远程登录，53 号房管查域名！",
+        "example": "<strong>上午必拿分端口速背分组：</strong><br/>• 远程登录一对：<strong>22</strong> 安全加密 SSH，<strong>23</strong> 明文裸奔 Telnet<br/>• 网页一对：<strong>80</strong> 普通 HTTP，<strong>443</strong> 加密 HTTPS<br/>• 传文件一对：FTP 控制 <strong>21</strong>、数据 <strong>20</strong><br/>• 基础设施三组：DNS <strong>53</strong>、DHCP <strong>67/68</strong>、网管 SNMP <strong>161/162</strong>、BGP <strong>179</strong>",
+        "pitfall": "“SSH 安全登录”端口是 22，“Telnet 明文登录”端口是 23，别记反！另外问“建立连接第 2 次握手标志位”一定是 <strong>SYN 和 ACK 同时为 1</strong>！",
+        "mnemonic": "握手二次 SYN+ACK，挥手用 FIN；22安全SSH、23明文Telnet、53 DNS、80/443网页、161/162 SNMP、179 BGP！"
       },
       {
-        id: 'L26', num: 26, chapter: 'ch9', duration: '10分钟',
-        title: 'Linux 服务器高频运维命令与文件权限数字速算',
-        official: 'Linux 高频命令：ip addr / ifconfig（查网卡 IP）、traceroute（追踪路由路径）、ss / netstat -tulnp（查监听端口）、ps -ef / top（查进程与资源）、systemctl restart（重启服务）、chmod（修改文件权限）。权限数值：r(读)=4、w(写)=2、x(执行)=1，三位数字依次代表所有者(u)、所属组(g)、其他人(o)。',
-        plain: '很多朋友没用过 Linux 黑屏系统，其实软考只考 5~6 个固定单词和一道超级简单的“数钞票算权限”题！<br/><strong>怎么 5 秒算懂 chmod 754？</strong><br/>Linux 给文件权限发了三张不同面额的钞票：<strong>读(r) = 4 块、写(w) = 2 块、执行(x) = 1 块</strong>。<br/>把一个数字拆成 4、2、1 的加法就行：<br/>• <strong>7</strong> = 4 + 2 + 1 → 读、写、执行全给（<span class="mono"><strong>rwx</strong></span>）<br/>• <strong>6</strong> = 4 + 2 → 只给读和写（<span class="mono"><strong>rw-</strong></span>）<br/>• <strong>5</strong> = 4 + 1 → 只给读和执行（<span class="mono"><strong>r-x</strong></span>）<br/>• <strong>4</strong> = 4 → 只许看一眼，不许改也不许运行（<span class="mono"><strong>r--</strong></span>）',
-        example: '<strong>手把手算真题：</strong><span class="mono">chmod 754 backup.sh</span> 代表什么权限？<br/>• 第 1 位（文件主人）= 7 = 4+2+1 → <strong>rwx</strong><br/>• 第 2 位（同组同事）= 5 = 4+1 → <strong>r-x</strong><br/>• 第 3 位（外面陌生人）= 4 → <strong>r--</strong><br/>合起来就是 <strong>rwx、r-x、r--</strong>！是不是比买菜算账还简单？',
-        pitfall: 'Windows 和 Linux 两个容易混的命令：Windows 查 IP 是 <span class="mono">ipconfig</span>、查路径是 <span class="mono">tracert</span>；Linux 查 IP 是 <span class="mono">ifconfig / ip addr</span>、查路径是全拼 <span class="mono">traceroute</span>！',
-        mnemonic: '读4写2执行1，755是rwxr-xr-x；Linux查IP用 ip addr，查路全拼 traceroute，改权限用 chmod！'
+        "id": "L18",
+        "num": 18,
+        "chapter": "ch5",
+        "duration": "16分钟",
+        "title": "静态路由、RIP、OSPF、BGP 与 VRRP 核心对比",
+        "official": "路由器查表原则：先“最长掩码匹配”，掩码相同时比“路由优先级”（华为默认：直连 0、OSPF 10、静态 60、RIP 100，越小越优先）。RIP 距离矢量(UDP 520，最大 15 跳)；OSPF 链路状态(IP 协议号 89，骨干区域 Area 0，按带宽算 Cost，宣告用反掩码)；BGP 路径矢量(TCP 179，AS_PATH 防环，Open/Keepalive/Update/Notification 四报文)；VRRP 网关热备(IP 协议号 112，组播 224.0.0.18，默认优先 100 越大越当 Master)。",
+        "plain": "这是整本书分值最重的一讲！把这 4 个协议当成 4 种交通方式，瞬间就不乱了：<br/>• <strong>RIP（老式问路）</strong>：只数经过几个红绿灯（跳数），不管路是土路还是高速，最多走 15 步，16 步就放弃（只适合小公司）。<br/>• <strong>OSPF（全城高德地图）</strong>：大中型企业最爱！每台路由器手里都有全公司地图，自动算带宽最快路线，大网络分区时所有区必须连着“市中心（Area 0）”。<br/>• <strong>BGP（跨国航班调度）</strong>：专门用在电信、联通、移动等大型运营商（自治系统 AS）之间！走最稳的 TCP 179，每条路线盖上经过的 AS 编号戳（AS_PATH），看到自己编号就拒收防死循环！<br/>• <strong>VRRP（网关替补保镖）</strong>：安排两台路由器一主（Master）一备（Backup）共用一个虚拟网关 IP，平时老大干活，老大死机保镖 3 秒无缝顶上！",
+        "example": "<strong>一张表彻底搞定 4 大协议对比（必看！）：</strong><br/>• <strong>RIP</strong>：UDP 520 · 看跳数(最大15) · 华为优先 100<br/>• <strong>OSPF</strong>：IP 协议号 89 · 看带宽 · 骨干 Area 0 · 华为优先 10<br/>• <strong>BGP</strong>：TCP 179 · 跨 AS · AS_PATH 防环 · 报错发 Notification<br/>• <strong>VRRP</strong>：IP 协议号 112 · 组播 224.0.0.18 · 优先默认 100（<strong>越大越当主！</strong>）",
+        "pitfall": "头号易错坑：华为路由器里 <strong>OSPF 优先级（10）比手动配的静态路由（60）更高</strong>（数字越小越优先）；而 <strong>VRRP 选举 Master 则是数字越大越优先</strong>！",
+        "mnemonic": "华为优先：直0、O10、静60、R100（越小越听话）；OSPF(89/Area0)，BGP(TCP179/AS_PATH)，VRRP(112/224.0.0.18/大当主)！"
       },
       {
-        id: 'L27', num: 27, chapter: 'ch9', duration: '15分钟',
-        title: '华为 VRP 核心命令体系与下午案例排错三步法',
-        official: '华为 VRP 四大视图：用户视图 <Huawei>（display 查看、save 保存）、系统视图 [Huawei]（sysname/vlan/acl/ospf/ip route-static）、接口视图 [Huawei-G0/0/1]（ip address/port link-type/nat outbound）、协议视图。高频查错命令：display ip interface brief（查全接口 IP 与 UP/DOWN）、display ip routing-table（查路由表）、display ospf peer（查邻居）、display vrrp（查主备）。',
-        plain: '下午 4 道案例大题里，有 2~3 道都是华为配置填空和排错！其实不用死记硬背成百条命令，抓住<strong>“看括号 + 排错三板斧”</strong>就能稳拿高分：<br/>• <strong>看括号认屋子</strong>：尖括号 <span class="mono">&lt;Huawei&gt;</span> 在机房门口（只能看 display 和存盘 save）；敲 <span class="mono">sys</span> 变成方括号 <span class="mono">[Huawei]</span> 进了总控室（改全局配置）；敲 <span class="mono">undo + 原命令</span> 就是万能橡皮擦（撤销）！<br/>• <strong>下午排错题 90% 就藏在这三个地方</strong>：<br/>&nbsp;&nbsp;① 看<strong>接口状态</strong>：网口是不是被关了（需要 <span class="mono">undo shutdown</span>）或 IP 写错网段了？<br/>&nbsp;&nbsp;② 看<strong>交换机 Trunk 口</strong>：两台交换机相连的 Trunk 口是不是漏放行了某个部门的 VLAN？<br/>&nbsp;&nbsp;③ 看<strong>路由与安全策略</strong>：OSPF 是不是把反掩码写成了正掩码？防火墙是不是忘了放行 Untrust→DMZ？',
-        example: '<strong>下午题出镜率第一的 4 条黄金命令：</strong><br/>① <span class="mono">vlan batch 10 20</span>（批量建 VLAN）<br/>② <span class="mono">port trunk allow-pass vlan 10 20</span>（Trunk 放行 VLAN）<br/>③ <span class="mono">ip route-static 0.0.0.0 0.0.0.0 下一跳</span>（默认路由）<br/>④ <span class="mono">display ip interface brief</span>（一眼查所有口通不通）',
-        pitfall: '考试填空时，<strong>思科（Cisco）和华为命令千万别混写</strong>！华为一律用 <span class="mono">display</span>（不是 show）、<span class="mono">port</span>（不是 switchport）、<span class="mono">ip route-static</span>（不是 ip route）、<span class="mono">undo</span>（不是 no）！',
-        mnemonic: '尖括号看与存，sys进方括号改配置，undo当橡皮；排错三步查：接口IP、Trunk放行、路由与策略！'
-      },
-
-      // === 第10章：网管、布线、存储与专业英语 ===
-      {
-        id: 'L28', num: 28, chapter: 'ch10', duration: '10分钟',
-        title: 'SNMP 网管协议、Windows 排错命令与网络分层定位',
-        official: 'SNMP 基于 UDP：管理站（NMS）查询/修改代理（Agent）参数用 UDP 161；Agent 遇故障主动向 NMS 发告警（Trap）用 UDP 162；数据存在 MIB 库中；SNMPv3 增加认证和加密。Windows 排错命令：ipconfig /all、ping、tracert、arp -a、netstat -an、nslookup。排错原则：先物理后逻辑、由近及远。',
-        plain: '<strong>1. SNMP 怎么管几百台交换机？</strong>想象大物业的监控室（NMS 管理站），每栋楼里住着一位楼层保安（设备里的 Agent）：平时监控室打电话查岗拨 <strong>161</strong>；万一哪台交换机着火或断网了，楼层保安不等查岗，主动打 <strong>162 报警（Trap）</strong>！老版本 v1/v2c 没加密，要安全必选 <strong>SNMPv3</strong>！<br/><strong>2. 现场断网“由近及远”四步法：</strong><br/>① <span class="mono">ipconfig /all</span> 看自己拿到正经 IP 没（别是 169.254）；<br/>② <span class="mono">ping 127.0.0.1</span> 测自己电脑网卡好不好；<br/>③ <span class="mono">ping 网关</span> 测出没出公司内网；<br/>④ <span class="mono">ping 114.114.114.114</span> 测外网通不通，最后 <span class="mono">nslookup</span> 查 DNS！',
-        example: '<strong>五个常用 Windows 命令对号入座：</strong><br/>• 查本机 IP/MAC/DNS → <span class="mono">ipconfig /all</span><br/>• 查电脑开了哪些端口/连着谁 → <span class="mono">netstat -an</span><br/>• 查半路卡在哪台路由器 → <span class="mono">tracert 目标IP</span><br/>• 查本地 IP 与 MAC 对应表 → <span class="mono">arp -a</span>',
-        pitfall: '问 SNMP 走 TCP 还是 UDP？记住 SNMP 为了省资源、不卡死网络，走的是轻量级的 <strong>UDP</strong>（161 和 162）！',
-        mnemonic: 'SNMP 走 UDP：查岗 161、报警 Trap 162、安全选 v3；修网由近及远：测自己→测网关→测公网→测DNS！'
+        "id": "L19",
+        "num": 19,
+        "chapter": "ch5",
+        "duration": "10分钟",
+        "title": "IPv6 128 位地址格式、最简压缩与地址类型",
+        "official": "IPv6 地址长 128 位，分为 8 组 16 位十六进制数，用冒号分隔。简写规则：① 每组开头的“前导 0”可省略（末尾 0 绝不可省）；② 连续全 0 组可用“::”压缩，全地址中“::”最多出现一次。地址类型：单播（全球单播 2000::/3、链路本地 FE80::/10、环回 ::1）、组播（FF00::/8）、任播（IPv6 彻底取消了广播地址）。",
+        "plain": "以前的 IPv4 只有 43 亿个地址，早就分完了；所以国际推出 128 位的 IPv6，号称“给地球上每一粒沙子发一个 IP 都用不完”！<br/>因为写出来太长（足足 8 组字母数字），规定了两条“偷懒简写规矩”：<br/>• <strong>规矩一：砍头不砍尾</strong>。比如 <span class=\"mono\">0db8</span> 开头的 0 可以砍成 <span class=\"mono\">db8</span>；但 <span class=\"mono\">ff00</span> 后面两个 0 绝对不能砍，就像 100 块砍掉后面两个 0 变成 1 块，钱就缩水了！<br/>• <strong>规矩二：双冒号 :: 只用一次</strong>。把连续几组全 0 缩成一个 <span class=\"mono\">::</span>；如果用两次，别人就猜不出两边各省了多少组 0 了！",
+        "example": "<strong>手把手压缩真题：</strong><span class=\"mono\">2001:0db8:0000:0000:0000:ff00:0042:8329</span><br/>① 砍每组前导 0 → <span class=\"mono\">2001:db8:0:0:0:ff00:42:8329</span>（注意 ff00 没动！）<br/>② 把连续 3 个 0 压成 :: → <span class=\"mono\"><strong>2001:db8::ff00:42:8329</strong></span>！",
+        "pitfall": "软考最爱考的判断题：<strong>IPv6 里有没有广播地址？没有！</strong>IPv6 彻底取消了广播，改用组播（FF 开头）和任播！环回测试地址也从 127.0.0.1 变成了 <strong>::1</strong>！",
+        "mnemonic": "128位八组冒号分，前导零可砍末尾零别动，双冒号仅一次；无广播，FE80本地链路，FF组播，::1环回！"
       },
       {
-        id: 'L29', num: 29, chapter: 'ch10', duration: '12分钟',
-        title: 'RAID 阵列、SAN/NAS 存储架构与综合布线六大子系统',
-        official: 'RAID 0（条带化，最快无容错，利用率 100%）；RAID 1（镜像，坏 1 块不丢，利用率 50%）；RAID 5（分布式校验，至少 3 块盘，坏 1 块不丢，利用率 (N-1)/N）；RAID 10（先镜像再条带，至少 4 块盘，利用率 50%，兼顾速度与高可靠）。存储：NAS 为文件级网络共享（NFS/SMB），SAN 为块级高速存储（FC-SAN/iSCSI）。综合布线六大子系统：工作区、水平（不超 90 米）、垂直干线、设备间、管理间、建筑群。',
-        plain: '<strong>1. 四种 RAID 磁盘阵列（把多块硬盘拼一块用）：</strong><br/>• <strong>RAID 0</strong>：两手同时搬砖，速度最快、容量一点不浪费，但摔碎 1 块盘数据全完蛋！<br/>• <strong>RAID 1</strong>：重要合同原样复印两份，坏 1 块还有备份，但花两倍钱只用一半容量（50%）！<br/>• <strong>RAID 5（企业最爱）</strong>：至少 3 块盘凑份子买保险，只拿 1 块盘的空间存校验码，坏任意 1 块都能算回来！（比如 4 块 2TB 盘，可用 3×2=<strong>6TB</strong>！）<br/>• <strong>RAID 10</strong>：至少 4 块盘，又快又稳的土豪方案。<br/><strong>2. NAS vs SAN：</strong>NAS 像公司共享文件夹（按文件存，便宜方便）；SAN 像给数据库服务器直挂了一块超高速大硬盘（按数据块读写，性能顶天）！<br/><strong>3. 综合布线看写字楼：</strong>工位墙口到电脑是<strong>工作区</strong>；同楼层吊顶拉到弱电井是<strong>水平子系统（不超 90 米）</strong>；弱电井上下贯通楼层是<strong>垂直干线</strong>；两栋楼之间连光缆是<strong>建筑群</strong>！',
-        example: '<strong>真题秒算：</strong>服务器装了 5 块 4TB 硬盘做 RAID 5，最多允许坏几块？实际可用多大空间？<br/>答：RAID 5 永远只允许坏 <strong>1 块</strong>；可用空间 = (5 - 1) × 4TB = <strong>16 TB</strong>！',
-        pitfall: '综合布线长度两个数字别记混：水平子系统永久链路（墙面插座到弱电间配线架）最大 <strong>90 米</strong>；加上两端跳线（共 10 米）总信道长度最大 <strong>100 米</strong>！',
-        mnemonic: 'RAID 0快1稳5三块10四块；文件共享 NAS、高速块级 SAN；水平布线 90 米，总长不超 100 米！'
+        "id": "L20",
+        "num": 20,
+        "chapter": "ch5",
+        "duration": "10分钟",
+        "title": "IPv6 邻居发现（NDP）与 IPv4→IPv6 三大过渡技术",
+        "official": "IPv6 取消了 ARP，改用基于 ICMPv6 的邻居发现协议（NDP，含 NS/NA/RS/RA 报文）完成地址解析和无状态地址自动配置（SLAAC）。IPv4 向 IPv6 演进的三大过渡技术：① 双协议栈（设备同时支持 v4 与 v6）；② 隧道技术（把 IPv6 包封装进 IPv4 包穿越 IPv4 网络）；③ 地址翻译技术（NAT64 / DNS64）。",
+        "plain": "全世界几十亿台老电脑、老路由器不可能一夜之间全扔掉换成 IPv6，所以必须平滑过渡，一共就 3 招：<br/>• <strong>第 1 招（双协议栈）</strong>：像一个人同时会说普通话（IPv4）和英语（IPv6），碰见谁就说哪种话。<br/>• <strong>第 2 招（隧道技术）</strong>：两座新建的 IPv6 园区之间隔着一段老旧的 IPv4 马路，怎么办？把 IPv6 快递盒整个塞进一个 IPv4 装甲箱里运过去，到了对面再拆开！<br/>• <strong>第 3 招（NAT64 翻译）</strong>：纯 IPv6 新手机想看纯 IPv4 老网站，中间站个翻译官把两边地址互相翻译！<br/>另外记住：IPv6 里不再用 ARP 找人，改用 <strong>NDP（邻居发现协议）</strong>，电脑插上网线还能自己生成 IP！",
+        "example": "<strong>考场对号入座：</strong>题目出现“两个 IPv6 孤岛跨越中间 IPv4 骨干网互通”，立刻选<strong>隧道技术</strong>；问“取代 ARP 的协议”，立刻选 <strong>NDP</strong>！",
+        "pitfall": "NDP 不是独立的新传输协议，它底层封装在 <strong>ICMPv6</strong> 报文里！",
+        "mnemonic": "IPv6 没 ARP 用 NDP（基于ICMPv6）；过渡三板斧：双协议栈、隧道封装、NAT64翻译！"
       },
       {
-        id: 'L30', num: 30, chapter: 'ch10', duration: '12分钟',
-        title: '软考上午最后 5 分：高频网络专业英语 30 词速背表',
-        official: '上午综合知识最后 5 道题（第 71~75 题，共 5 分）为一段网络技术短文的完形填空，考查网络核心术语在语境中的含义，不考偏难语法。',
-        plain: '很多 50 岁考生一见最后 5 道英文题就直接闭眼蒙 C，太可惜了！其实软考专业英语<strong>根本不是高考英语</strong>，文章讲的都是咱们前面 29 讲学过的防火墙、路由器、加密、带宽、冗余！只要把下面这 <strong>30 个高频核心词混个眼熟</strong>，抓句中关键词对号入座，这 5 分轻松白捡 3~4 分，关键时刻能救命过 45 分！',
-        example: `<strong>考前必背 · 高频网络专业英语 30 词大字速查表：</strong>
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(12.5rem, 1fr)); gap:0.45rem; margin-top:0.55rem; font-size:0.9rem;">
-            <div><strong>1. Protocol</strong> — 协议</div>
-            <div><strong>2. Packet / Frame</strong> — 数据包 / 帧</div>
-            <div><strong>3. Router / Switch</strong> — 路由器 / 交换机</div>
-            <div><strong>4. Gateway</strong> — 网关</div>
-            <div><strong>5. Subnet / Mask</strong> — 子网 / 掩码</div>
-            <div><strong>6. Bandwidth</strong> — 带宽</div>
-            <div><strong>7. Latency / Delay</strong> — 延迟 / 时延</div>
-            <div><strong>8. Throughput</strong> — 吞吐量</div>
-            <div><strong>9. Congestion</strong> — 拥塞（堵车）</div>
-            <div><strong>10. Collision</strong> — 冲突 / 碰撞</div>
-            <div><strong>11. Broadcast</strong> — 广播</div>
-            <div><strong>12. Multicast / Unicast</strong> — 组播 / 单播</div>
-            <div><strong>13. Firewall</strong> — 防火墙</div>
-            <div><strong>14. Encryption</strong> — 加密</div>
-            <div><strong>15. Authentication</strong> — 身份认证</div>
-            <div><strong>16. Integrity</strong> — 完整性</div>
-            <div><strong>17. Availability</strong> — 可用性</div>
-            <div><strong>18. Vulnerability</strong> — 安全漏洞</div>
-            <div><strong>19. Redundancy</strong> — 冗余 / 热备</div>
-            <div><strong>20. Failover</strong> — 故障切换</div>
-            <div><strong>21. Topology</strong> — 网络拓扑</div>
-            <div><strong>22. Architecture</strong> — 架构</div>
-            <div><strong>23. Virtualization</strong> — 虚拟化</div>
-            <div><strong>24. Cloud Computing</strong> — 云计算</div>
-            <div><strong>25. Wireless / Wi-Fi</strong> — 无线网络</div>
-            <div><strong>26. Fiber Optic</strong> — 光纤</div>
-            <div><strong>27. Transmission</strong> — 传输</div>
-            <div><strong>28. Configuration</strong> — 配置</div>
-            <div><strong>29. Troubleshooting</strong> — 故障排查</div>
-            <div><strong>30. Performance</strong> — 性能</div>
-          </div>`,
-        pitfall: '做最后 5 道英语题时，<strong>不要逐词硬翻译整篇文章！</strong>直接看空格前后的熟悉名词（如看到 security device + filter traffic 就秒选 Firewall；看到 high availability + backup 就秒选 Redundancy）！',
-        mnemonic: 'Bandwidth带宽、Latency延迟、Encryption加密、Authentication认证、Congestion拥塞、Redundancy冗余——抓关键词稳拿分！'
+        "id": "L21",
+        "num": 21,
+        "chapter": "ch6",
+        "duration": "14分钟",
+        "title": "加密体制、数字签名、PKI 证书与国密 SM2/3/4/9",
+        "official": "对称加密（AES、DES、SM4）加解密用同一把密钥，速度快；非对称（RSA、ECC、SM2）分公钥与私钥。保密加密用“接收方公钥”；数字签名用“发送方私钥签名、发送方公钥验签”（防篡改、防抵赖）。哈希摘要（MD5、SHA-256、SM3）验证完整性。CA 机构用 CA 私钥签发数字证书确认身份。国密：SM2 非对称、SM3 哈希(256位)、SM4 对称(128位)、SM9 标识免证书。",
+        "plain": "这一讲很多新手容易把“公钥、私钥、加密、签名”绕晕！咱们拿“老张给老李寄重要合同”演一遍，保证 100% 彻底搞懂：<br/>• <strong>场景一：怕半路被人偷看（保密加密）</strong>——老李把自己打开的“公开挂锁（老李公钥）”寄给大家。老张把合同放进箱子，用<strong>老李的公钥</strong>锁上！寄过去后，全天下只有老李手里有配对钥匙（<strong>老李的私钥</strong>）能打开看！<br/>• <strong>场景二：怕老张事后赖账说“不是我发的”（数字签名）</strong>——全天下只有老张自己手里有私人印章（<strong>老张的私钥</strong>）。老张用<strong>自己的私钥</strong>在合同摘要上盖戳！老李收到后，拿公开的“老张印章样板（老张公钥）”一比对，完全吻合，老张绝对赖不掉！<br/>• <strong>场景三：怎么知道公钥真是老张的，不是骗子冒充的？</strong>——去公安局（<strong>CA 认证中心</strong>）办张盖了钢印的身份证，就叫<strong>数字证书</strong>！",
+        "example": "<strong>2025/2026 必考国密算法对照表（送分题！）：</strong><br/>• <strong>SM2</strong> = 国产非对称加密/签名（替代国外 RSA）<br/>• <strong>SM3</strong> = 国产哈希/摘要算法，输出 256 位（替代 MD5 / SHA-1）<br/>• <strong>SM4</strong> = 国产对称分组加密，密钥 128 位（替代 AES / DES）<br/>• <strong>SM9</strong> = 免数字证书的标识密码（直接用手机号/邮箱当公钥）",
+        "pitfall": "千万别记反！<strong>加密防偷看 → 用“对方公钥”</strong>；<strong>签名防抵赖 → 用“自己私钥”</strong>；<strong>CA 签发数字证书 → 用“CA 的私钥”</strong>！",
+        "mnemonic": "加密用对方公钥，签名用自己私钥，CA私钥发证书；国密：SM2非对称、SM3哈希256、SM4对称128！"
+      },
+      {
+        "id": "L22",
+        "num": 22,
+        "chapter": "ch6",
+        "duration": "14分钟",
+        "title": "防火墙安全区域、ACL 过滤、NAT 与 IPSec VPN",
+        "diagramSvg": "<svg viewBox=\"0 0 740 165\" width=\"740\" height=\"165\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"18\" y=\"38\" width=\"165\" height=\"86\" rx=\"12\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.2\"/>\n          <text x=\"100\" y=\"68\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#115232\">Trust 内网办公区</text>\n          <text x=\"100\" y=\"90\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#186A42\">安全级别：85</text>\n          <text x=\"100\" y=\"110\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">员工电脑/财务内网</text>\n          <line x1=\"183\" y1=\"81\" x2=\"255\" y2=\"81\" stroke=\"#1D4A7A\" stroke-width=\"2.5\"/>\n          <rect x=\"255\" y=\"14\" width=\"210\" height=\"134\" rx=\"14\" fill=\"#FCEEEF\" stroke=\"#B4232C\" stroke-width=\"2.4\"/>\n          <text x=\"360\" y=\"42\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#8F1B22\">硬件防火墙 (Local: 100)</text>\n          <rect x=\"278\" y=\"56\" width=\"164\" height=\"76\" rx=\"10\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2\"/>\n          <text x=\"360\" y=\"81\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#7D3B06\">DMZ 前台接待区 (50)</text>\n          <text x=\"360\" y=\"102\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">对外官网 Web / 邮件服务器</text>\n          <text x=\"360\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"#A6510A\">NAT Server 映射到公网</text>\n          <line x1=\"465\" y1=\"81\" x2=\"540\" y2=\"81\" stroke=\"#B4232C\" stroke-width=\"2.5\"/>\n          <rect x=\"540\" y=\"38\" width=\"182\" height=\"86\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2.2\"/>\n          <text x=\"631\" y=\"68\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">Untrust 外网互联网</text>\n          <text x=\"631\" y=\"90\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#B4232C\">安全级别：5</text>\n          <text x=\"631\" y=\"110\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">外部访客/潜在黑客</text>\n        </svg>",
+        "official": "防火墙默认安全区域及优先级：Local(100) > Trust(85) > DMZ(50) > Untrust(5)。对外 Web/邮件服务器放 DMZ。华为 ACL：基本 ACL（2000~2999）只看源 IP；高级 ACL（3000~3999）可管源/目 IP、协议、端口，按编号从小到大命中即停。NAT：Easy IP（nat outbound）供内网集体上网；NAT Server 发布内网服务器。IPSec：AH 只认证不加密，ESP 加密+认证，网关互联选隧道模式。",
+        "plain": "<strong>1. 为什么公司官网不能放内网（Trust）也不能放外网（Untrust）？</strong>看上面的图就一目了然：放内网怕黑客攻破网站后溜进财务部偷账本；放外网完全没保安！所以专门在防火墙旁边修个“前台接待厅”叫 <strong>DMZ（50分）</strong>，既欢迎客户来浏览官网，又和内部办公室（85分）彻底隔开！<br/><strong>2. ACL 保安名单：</strong>2000 段保安只查“你是谁（源IP）”；3000 段高级保安盘问得最细，“你是谁、找谁、用几号门（端口）”全管，从第 1 条往下对，对上就立刻放行或赶走！<br/><strong>3. IPSec VPN：</strong>总公司和分公司通过公网传机密文件，<strong>AH</strong> 只是贴封条（透明，能偷看）；<strong>ESP</strong> 是装进密码铁箱+封条（又保密又防改）；两家公司路由器之间互联必选“<strong>隧道模式</strong>”！",
+        "example": "<strong>分清最常考的两种 NAT：</strong><br/>• 员工集体共享一个公网 IP 上淘宝/百度 → <strong>Easy IP（nat outbound）</strong><br/>• 外网客户通过公网 IP 访问公司内网官网服务器 → <strong>NAT Server（端口映射）</strong>",
+        "pitfall": "华为 ACL 规则后紧跟的地址掩码是<strong>反掩码</strong>（如允许单台主机 192.168.1.50 后面写 <strong>0</strong> 即 0.0.0.0；允许整个 /24 网段写 <strong>0.0.0.255</strong>）！",
+        "mnemonic": "Local100、Trust85、DMZ50、Untrust5；2000看源3000管端口；AH不加密ESP全保，网关VPN必隧道！"
+      },
+      {
+        "id": "L23",
+        "num": 23,
+        "chapter": "ch6",
+        "duration": "10分钟",
+        "title": "等保 2.0 核心框架与常见网络攻击防御（DDoS/SQL/XSS）",
+        "official": "等保 2.0（GB/T 22239-2019）分 1~5 级（二级自主保护、三级监督保护最常考），由“安全通用要求”+ 面向云计算、移动互联、物联网、工控系统的“安全扩展要求”组成，核心思想是“一个中心（安全管理中心），三重防护”。常见攻击：DDoS/SYN Flood（耗尽带宽连接，用流量清洗/SYN Cookie 防御）、SQL 注入（WAF + 参数化查询）、XSS 跨站脚本、ARP 欺骗（IP-MAC 静态绑定 / DAI）、勒索病毒（离线备份）。",
+        "plain": "<strong>1. 什么是等保 2.0？</strong>国家给各类信息系统定安保星级（1~5 级）：普通企业网站一般过二级；银行、医院、重要政务系统至少过三级（每年由测评机构体检一次）。新版 2.0 最大的亮点是把<strong>云主机、手机 App、物联网摄像头、工厂工控</strong>全纳入了“安全扩展要求”！<br/><strong>2. 常见黑客招数大白话：</strong><br/>• <strong>DDoS 攻击</strong>：雇 10 万个假顾客把店门堵得水泄不通，让真顾客进不来！<br/>• <strong>SQL 注入</strong>：在网页登录框里故意输一串数据库指令，骗后台把全公司密码吐出来——普通防火墙拦不住，必须上专查网页代码的 <strong>WAF（Web 应用防火墙）</strong>！<br/>• <strong>勒索病毒</strong>：悄悄把您电脑里所有文件加密锁死让您交钱——最管用的防线是<strong>定期做离线冷备份</strong>！",
+        "example": "<strong>攻击与防御一一对号（必拿分）：</strong><br/>• 防 SQL 注入 / XSS 网页攻击 → <strong>WAF + 参数化查询</strong><br/>• 防 ARP 冒充网关断网 → <strong>静态绑定 IP-MAC / 交换机 DAI</strong><br/>• 防勒索病毒加密文件 → <strong>定期离线备份 + 及时打补丁（关 445 端口）</strong>",
+        "pitfall": "传统硬件防火墙只查 IP 和端口，看不明白网页正文里的 SQL 注入语句，题目问防 SQL 注入必须选 <strong>WAF（Web 应用防火墙）</strong>！",
+        "mnemonic": "等保五级二三常考，一个中心三重防护，通用加扩展(云移物工)；防注入用WAF，防勒索重离线备份！"
+      },
+      {
+        "id": "L24",
+        "num": 24,
+        "chapter": "ch7",
+        "duration": "12分钟",
+        "title": "DNS 递归/迭代解析、记录类型与 DHCP 四步/中继",
+        "official": "DNS 解析：客户端向本地 DNS 服务器发“递归查询”（一次问到底）；本地 DNS 向根/顶级/权威服务器发“迭代查询”（指路自己接着问）。资源记录：A（域名→IPv4）、AAAA（域名→IPv6）、CNAME（别名）、MX（邮件服务器）、PTR（反向 IP→域名）。DHCP 四步 DORA（Discover→Offer→Request→ACK），50%单播续租、87.5%广播续租，跨网段需配 DHCP 中继（dhcp select relay）。",
+        "plain": "<strong>1. 递归 vs 迭代（一秒分清！）：</strong><br/>• <strong>递归查询</strong>像老板交代秘书：“帮我查一下张总手机号，查不到别回来！”（秘书全权跑腿包办到底）——您的电脑查本地 DNS 就是递归。<br/>• <strong>迭代查询</strong>像秘书跑去问路人，路人说：“我不知道，但你可以去问前面的物业大爷！”（指个方向让您自己接着跑下一趟）——本地 DNS 向上找根服务器就是迭代！<br/><strong>2. DHCP 四步走（DORA，像动画片“朵拉”）：</strong>新电脑一开机像新员工入职找工位：① 大喊谁分工位(<strong>D</strong>iscover) → ② 行政回 302 空着行吗(<strong>O</strong>ffer) → ③ 员工大声宣布我要 302(<strong>R</strong>equest) → ④ 行政盖章批准(<strong>A</strong>CK)！租期用了一半（50%）悄悄单播打个招呼续租！",
+        "example": "<strong>DNS 记录类型记法：</strong><br/>• <strong>A</strong> = 查 IPv4（32 位）；<strong>AAAA</strong> = 查 IPv6（128 位正好是 32 位的 4 倍，所以 4 个 A！）<br/>• <strong>MX</strong> = Mail 邮件服务器；<strong>CNAME</strong> = 网站起小名（别名）；<strong>PTR</strong> = 倒着拿 IP 反查域名！",
+        "pitfall": "DHCP 前三步里，为什么第 3 步 Request（我选定这个 IP 啦）还要发<strong>广播</strong>？因为刚才可能有两台 DHCP 服务器都给您报了价，广播宣布选了 A 家，B 家听见了才能把刚才预留的 IP 收回去分给别人！",
+        "mnemonic": "主机查本地递归，本地查外网迭代；A是v4、AAAA是v6、MX邮件、PTR反查；DHCP记DORA，50%单播续！"
+      },
+      {
+        "id": "L25",
+        "num": 25,
+        "chapter": "ch7",
+        "duration": "10分钟",
+        "title": "HTTP/HTTPS 状态码与电子邮件协议（SMTP/POP3/IMAP）",
+        "official": "HTTP 状态码：200（成功）、301/302（永久/临时重定向）、403（无权禁止访问）、404（网页资源未找到）、500/502/503（服务器内部/网关/过载错误）。HTTPS（TCP 443）= HTTP + TLS 加密。邮件协议：SMTP（TCP 25，发送与服务器转发）；POP3（TCP 110，下载收取）；IMAP（TCP 143，多端双向实时同步）。",
+        "plain": "<strong>1. 网页报错数字怎么看？</strong>不用全背，看第一位数字就猜中九成：<br/>• <strong>2 开头（200）</strong>：绿灯，网页正常打开！<br/>• <strong>3 开头（301/302）</strong>：搬家指路牌，自动把您跳转到新网址！<br/>• <strong>4 开头（403/404）</strong>：您这边出岔子了（403 没权限进，404 网址打错找不着网页）！<br/>• <strong>5 开头（500/502/503）</strong>：不管您的事，是对面网站服务器崩了或太卡！<br/><strong>2. 邮箱三个英文协议：</strong>发信一律走 <strong>SMTP（25）</strong>；收信有两种——<strong>POP3（110）</strong>像把信全抱回家看完就完，<strong>IMAP（143）</strong>像云端同步，手机上删了一封邮件，办公室电脑里也跟着同步删掉！",
+        "example": "<strong>生活场景 秒答考题：</strong>“出差用手机和公司电脑同时看一个企业邮箱，希望两头已读/未读状态实时保持一致，收件协议应选哪一个？”——果断选 <strong>IMAP（143 端口）</strong>！",
+        "pitfall": "注意 SMTP 不仅用于“用户发信给邮箱服务器”，也用于“QQ 邮箱服务器把信转给网易邮箱服务器”；收信绝对不用 SMTP！",
+        "mnemonic": "200好、301跳、403无权、404找不到、5开头服务器糟；发信SMTP 25，收信POP3 110 或 IMAP 143！"
+      },
+      {
+        "id": "L26",
+        "num": 26,
+        "chapter": "ch7",
+        "duration": "10分钟",
+        "title": "Linux 服务器高频运维命令与文件权限数字速算",
+        "official": "Linux 高频命令：ip addr / ifconfig（查网卡 IP）、traceroute（追踪路由路径）、ss / netstat -tulnp（查监听端口）、ps -ef / top（查进程与资源）、systemctl restart（重启服务）、chmod（修改文件权限）。权限数值：r(读)=4、w(写)=2、x(执行)=1，三位数字依次代表所有者(u)、所属组(g)、其他人(o)。",
+        "plain": "很多朋友没用过 Linux 黑屏系统，其实软考只考 5~6 个固定单词和一道超级简单的“数钞票算权限”题！<br/><strong>怎么 5 秒算懂 chmod 754？</strong><br/>Linux 给文件权限发了三张不同面额的钞票：<strong>读(r) = 4 块、写(w) = 2 块、执行(x) = 1 块</strong>。<br/>把一个数字拆成 4、2、1 的加法就行：<br/>• <strong>7</strong> = 4 + 2 + 1 → 读、写、执行全给（<span class=\"mono\"><strong>rwx</strong></span>）<br/>• <strong>6</strong> = 4 + 2 → 只给读和写（<span class=\"mono\"><strong>rw-</strong></span>）<br/>• <strong>5</strong> = 4 + 1 → 只给读和执行（<span class=\"mono\"><strong>r-x</strong></span>）<br/>• <strong>4</strong> = 4 → 只许看一眼，不许改也不许运行（<span class=\"mono\"><strong>r--</strong></span>）",
+        "example": "<strong>手把手算真题：</strong><span class=\"mono\">chmod 754 backup.sh</span> 代表什么权限？<br/>• 第 1 位（文件主人）= 7 = 4+2+1 → <strong>rwx</strong><br/>• 第 2 位（同组同事）= 5 = 4+1 → <strong>r-x</strong><br/>• 第 3 位（外面陌生人）= 4 → <strong>r--</strong><br/>合起来就是 <strong>rwx、r-x、r--</strong>！是不是比买菜算账还简单？",
+        "pitfall": "Windows 和 Linux 两个容易混的命令：Windows 查 IP 是 <span class=\"mono\">ipconfig</span>、查路径是 <span class=\"mono\">tracert</span>；Linux 查 IP 是 <span class=\"mono\">ifconfig / ip addr</span>、查路径是全拼 <span class=\"mono\">traceroute</span>！",
+        "mnemonic": "读4写2执行1，755是rwxr-xr-x；Linux查IP用 ip addr，查路全拼 traceroute，改权限用 chmod！"
+      },
+      {
+        "id": "L27",
+        "num": 27,
+        "chapter": "ch8",
+        "duration": "15分钟",
+        "title": "华为 VRP 核心命令体系与下午案例排错三步法",
+        "official": "华为 VRP 四大视图：用户视图 <Huawei>（display 查看、save 保存）、系统视图 [Huawei]（sysname/vlan/acl/ospf/ip route-static）、接口视图 [Huawei-G0/0/1]（ip address/port link-type/nat outbound）、协议视图。高频查错命令：display ip interface brief（查全接口 IP 与 UP/DOWN）、display ip routing-table（查路由表）、display ospf peer（查邻居）、display vrrp（查主备）。",
+        "plain": "下午 4 道案例大题里，有 2~3 道都是华为配置填空和排错！其实不用死记硬背成百条命令，抓住<strong>“看括号 + 排错三板斧”</strong>就能稳拿高分：<br/>• <strong>看括号认屋子</strong>：尖括号 <span class=\"mono\">&lt;Huawei&gt;</span> 在机房门口（只能看 display 和存盘 save）；敲 <span class=\"mono\">sys</span> 变成方括号 <span class=\"mono\">[Huawei]</span> 进了总控室（改全局配置）；敲 <span class=\"mono\">undo + 原命令</span> 就是万能橡皮擦（撤销）！<br/>• <strong>下午排错题 90% 就藏在这三个地方</strong>：<br/>&nbsp;&nbsp;① 看<strong>接口状态</strong>：网口是不是被关了（需要 <span class=\"mono\">undo shutdown</span>）或 IP 写错网段了？<br/>&nbsp;&nbsp;② 看<strong>交换机 Trunk 口</strong>：两台交换机相连的 Trunk 口是不是漏放行了某个部门的 VLAN？<br/>&nbsp;&nbsp;③ 看<strong>路由与安全策略</strong>：OSPF 是不是把反掩码写成了正掩码？防火墙是不是忘了放行 Untrust→DMZ？",
+        "example": "<strong>下午题出镜率第一的 4 条黄金命令：</strong><br/>① <span class=\"mono\">vlan batch 10 20</span>（批量建 VLAN）<br/>② <span class=\"mono\">port trunk allow-pass vlan 10 20</span>（Trunk 放行 VLAN）<br/>③ <span class=\"mono\">ip route-static 0.0.0.0 0.0.0.0 下一跳</span>（默认路由）<br/>④ <span class=\"mono\">display ip interface brief</span>（一眼查所有口通不通）",
+        "pitfall": "考试填空时，<strong>思科（Cisco）和华为命令千万别混写</strong>！华为一律用 <span class=\"mono\">display</span>（不是 show）、<span class=\"mono\">port</span>（不是 switchport）、<span class=\"mono\">ip route-static</span>（不是 ip route）、<span class=\"mono\">undo</span>（不是 no）！",
+        "mnemonic": "尖括号看与存，sys进方括号改配置，undo当橡皮；排错三步查：接口IP、Trunk放行、路由与策略！"
+      },
+      {
+        "id": "L28",
+        "num": 28,
+        "chapter": "ch9",
+        "duration": "10分钟",
+        "title": "SNMP 网管协议、Windows 排错命令与网络分层定位",
+        "official": "SNMP 基于 UDP：管理站（NMS）查询/修改代理（Agent）参数用 UDP 161；Agent 遇故障主动向 NMS 发告警（Trap）用 UDP 162；数据存在 MIB 库中；SNMPv3 增加认证和加密。Windows 排错命令：ipconfig /all、ping、tracert、arp -a、netstat -an、nslookup。排错原则：先物理后逻辑、由近及远。",
+        "plain": "<strong>1. SNMP 怎么管几百台交换机？</strong>想象大物业的监控室（NMS 管理站），每栋楼里住着一位楼层保安（设备里的 Agent）：平时监控室打电话查岗拨 <strong>161</strong>；万一哪台交换机着火或断网了，楼层保安不等查岗，主动打 <strong>162 报警（Trap）</strong>！老版本 v1/v2c 没加密，要安全必选 <strong>SNMPv3</strong>！<br/><strong>2. 现场断网“由近及远”四步法：</strong><br/>① <span class=\"mono\">ipconfig /all</span> 看自己拿到正经 IP 没（别是 169.254）；<br/>② <span class=\"mono\">ping 127.0.0.1</span> 测自己电脑网卡好不好；<br/>③ <span class=\"mono\">ping 网关</span> 测出没出公司内网；<br/>④ <span class=\"mono\">ping 114.114.114.114</span> 测外网通不通，最后 <span class=\"mono\">nslookup</span> 查 DNS！",
+        "example": "<strong>五个常用 Windows 命令对号入座：</strong><br/>• 查本机 IP/MAC/DNS → <span class=\"mono\">ipconfig /all</span><br/>• 查电脑开了哪些端口/连着谁 → <span class=\"mono\">netstat -an</span><br/>• 查半路卡在哪台路由器 → <span class=\"mono\">tracert 目标IP</span><br/>• 查本地 IP 与 MAC 对应表 → <span class=\"mono\">arp -a</span>",
+        "pitfall": "问 SNMP 走 TCP 还是 UDP？记住 SNMP 为了省资源、不卡死网络，走的是轻量级的 <strong>UDP</strong>（161 和 162）！",
+        "mnemonic": "SNMP 走 UDP：查岗 161、报警 Trap 162、安全选 v3；修网由近及远：测自己→测网关→测公网→测DNS！"
+      },
+      {
+        "id": "L29",
+        "num": 29,
+        "chapter": "ch10",
+        "duration": "12分钟",
+        "title": "RAID 阵列、SAN/NAS 存储架构与综合布线六大子系统",
+        "official": "RAID 0（条带化，最快无容错，利用率 100%）；RAID 1（镜像，坏 1 块不丢，利用率 50%）；RAID 5（分布式校验，至少 3 块盘，坏 1 块不丢，利用率 (N-1)/N）；RAID 10（先镜像再条带，至少 4 块盘，利用率 50%，兼顾速度与高可靠）。存储：NAS 为文件级网络共享（NFS/SMB），SAN 为块级高速存储（FC-SAN/iSCSI）。综合布线六大子系统：工作区、水平（不超 90 米）、垂直干线、设备间、管理间、建筑群。",
+        "plain": "<strong>1. 四种 RAID 磁盘阵列（把多块硬盘拼一块用）：</strong><br/>• <strong>RAID 0</strong>：两手同时搬砖，速度最快、容量一点不浪费，但摔碎 1 块盘数据全完蛋！<br/>• <strong>RAID 1</strong>：重要合同原样复印两份，坏 1 块还有备份，但花两倍钱只用一半容量（50%）！<br/>• <strong>RAID 5（企业最爱）</strong>：至少 3 块盘凑份子买保险，只拿 1 块盘的空间存校验码，坏任意 1 块都能算回来！（比如 4 块 2TB 盘，可用 3×2=<strong>6TB</strong>！）<br/>• <strong>RAID 10</strong>：至少 4 块盘，又快又稳的土豪方案。<br/><strong>2. NAS vs SAN：</strong>NAS 像公司共享文件夹（按文件存，便宜方便）；SAN 像给数据库服务器直挂了一块超高速大硬盘（按数据块读写，性能顶天）！<br/><strong>3. 综合布线看写字楼：</strong>工位墙口到电脑是<strong>工作区</strong>；同楼层吊顶拉到弱电井是<strong>水平子系统（不超 90 米）</strong>；弱电井上下贯通楼层是<strong>垂直干线</strong>；两栋楼之间连光缆是<strong>建筑群</strong>！",
+        "example": "<strong>真题秒算：</strong>服务器装了 5 块 4TB 硬盘做 RAID 5，最多允许坏几块？实际可用多大空间？<br/>答：RAID 5 永远只允许坏 <strong>1 块</strong>；可用空间 = (5 - 1) × 4TB = <strong>16 TB</strong>！",
+        "pitfall": "综合布线长度两个数字别记混：水平子系统永久链路（墙面插座到弱电间配线架）最大 <strong>90 米</strong>；加上两端跳线（共 10 米）总信道长度最大 <strong>100 米</strong>！",
+        "mnemonic": "RAID 0快1稳5三块10四块；文件共享 NAS、高速块级 SAN；水平布线 90 米，总长不超 100 米！"
+      },
+      {
+        "id": "L30",
+        "num": 30,
+        "chapter": "ch10",
+        "duration": "12分钟",
+        "title": "软考上午最后 5 分：高频网络专业英语 30 词速背表",
+        "official": "上午综合知识最后 5 道题（第 71~75 题，共 5 分）为一段网络技术短文的完形填空，考查网络核心术语在语境中的含义，不考偏难语法。",
+        "plain": "很多 50 岁考生一见最后 5 道英文题就直接闭眼蒙 C，太可惜了！其实软考专业英语<strong>根本不是高考英语</strong>，文章讲的都是咱们前面 29 讲学过的防火墙、路由器、加密、带宽、冗余！只要把下面这 <strong>30 个高频核心词混个眼熟</strong>，抓句中关键词对号入座，这 5 分轻松白捡 3~4 分，关键时刻能救命过 45 分！",
+        "example": "<strong>考前必背 · 高频网络专业英语 30 词大字速查表：</strong>\n          <div style=\"display:grid; grid-template-columns:repeat(auto-fit, minmax(12.5rem, 1fr)); gap:0.45rem; margin-top:0.55rem; font-size:0.9rem;\">\n            <div><strong>1. Protocol</strong> — 协议</div>\n            <div><strong>2. Packet / Frame</strong> — 数据包 / 帧</div>\n            <div><strong>3. Router / Switch</strong> — 路由器 / 交换机</div>\n            <div><strong>4. Gateway</strong> — 网关</div>\n            <div><strong>5. Subnet / Mask</strong> — 子网 / 掩码</div>\n            <div><strong>6. Bandwidth</strong> — 带宽</div>\n            <div><strong>7. Latency / Delay</strong> — 延迟 / 时延</div>\n            <div><strong>8. Throughput</strong> — 吞吐量</div>\n            <div><strong>9. Congestion</strong> — 拥塞（堵车）</div>\n            <div><strong>10. Collision</strong> — 冲突 / 碰撞</div>\n            <div><strong>11. Broadcast</strong> — 广播</div>\n            <div><strong>12. Multicast / Unicast</strong> — 组播 / 单播</div>\n            <div><strong>13. Firewall</strong> — 防火墙</div>\n            <div><strong>14. Encryption</strong> — 加密</div>\n            <div><strong>15. Authentication</strong> — 身份认证</div>\n            <div><strong>16. Integrity</strong> — 完整性</div>\n            <div><strong>17. Availability</strong> — 可用性</div>\n            <div><strong>18. Vulnerability</strong> — 安全漏洞</div>\n            <div><strong>19. Redundancy</strong> — 冗余 / 热备</div>\n            <div><strong>20. Failover</strong> — 故障切换</div>\n            <div><strong>21. Topology</strong> — 网络拓扑</div>\n            <div><strong>22. Architecture</strong> — 架构</div>\n            <div><strong>23. Virtualization</strong> — 虚拟化</div>\n            <div><strong>24. Cloud Computing</strong> — 云计算</div>\n            <div><strong>25. Wireless / Wi-Fi</strong> — 无线网络</div>\n            <div><strong>26. Fiber Optic</strong> — 光纤</div>\n            <div><strong>27. Transmission</strong> — 传输</div>\n            <div><strong>28. Configuration</strong> — 配置</div>\n            <div><strong>29. Troubleshooting</strong> — 故障排查</div>\n            <div><strong>30. Performance</strong> — 性能</div>\n          </div>",
+        "pitfall": "做最后 5 道英语题时，<strong>不要逐词硬翻译整篇文章！</strong>直接看空格前后的熟悉名词（如看到 security device + filter traffic 就秒选 Firewall；看到 high availability + backup 就秒选 Redundancy）！",
+        "mnemonic": "Bandwidth带宽、Latency延迟、Encryption加密、Authentication认证、Congestion拥塞、Redundancy冗余——抓关键词稳拿分！"
       }
     ];
 
     /*****************************************************************
-     * 第 2 部分：75 道全套最新真题（精准对应 L1~L30 全部 30 讲！）
+     * 第 2 部分：全套真题库（精准对应每一讲，持续按章扩充中！）
      *****************************************************************/
     const BUILTIN_QUIZ_DATA = [
-      // L1 (2题)
       {
-        id: 'q1', lessonId: 'L1', chapter: 'ch1',
-        title: '软考中级《网络工程师》机考连考包含“基础知识”和“应用技术”两科，每科满分和合格分数线分别是？',
-        options: ['满分 100 分，60 分及格', '满分 75 分，45 分及格', '满分 150 分，90 分及格', '满分 75 分，50 分及格'], answer: 1,
-        steps: ['软考中级两科满分均为 75 分，国家统一固定合格标准为满分的 60%，即 45 分及格！', '只要同一场考试两科都 ≥ 45 分即可拿证，不用追求满分。']
-      },
-      {
-        id: 'q2', lessonId: 'L1', chapter: 'ch1',
-        title: '办公室有 30 台电脑要组成内部高速局域网互相传文件，并连到外网，最合理的设备分工是？',
-        options: ['用交换机连接 30 台电脑，用路由器连接外网', '全用光猫直接插 30 根网线', '只用中继器连外网', '用路由器直接插 30 台显示器'], answer: 0,
-        steps: ['光猫负责光电转换；交换机像“多孔高速插线板”接内部多台电脑；路由器负责跨网段指路连外网。选 A！']
-      },
-
-      // L2 (3题)
-      {
-        id: 'q3', lessonId: 'L2', chapter: 'ch1',
-        title: '8 位二进制数 11000000（最左边亮两盏灯）转换成十进制数字是多少？',
-        options: ['128', '192', '224', '240'], answer: 1,
-        steps: ['8 盏灯从左到右权值是 128、64、32、16、8、4、2、1。', '亮了最左两盏：128 + 64 = 192！这就是 /26 子网掩码尾数 192 的由来。']
-      },
-      {
-        id: 'q4', lessonId: 'L2', chapter: 'ch1',
-        title: '8 位二进制数 11100000（最左边连续亮 3 盏灯）转换成十进制是多少？',
-        options: ['192', '224', '240', '248'], answer: 1,
-        steps: ['把最左 3 盏灯的权值相加：128 + 64 + 32 = 224！', '背熟子网掩码连亮数列：128、192、224、240、248、252、254、255。']
-      },
-      {
-        id: 'q5', lessonId: 'L2', chapter: 'ch1',
-        title: '十六进制数 0x2F 转换成十进制是多少？',
-        options: ['35', '47', '45', '52'], answer: 1,
-        steps: ['十六进制里 A=10, B=11, C=12, D=13, E=14, F=15。', '2F = 2 × 16 + 15 = 32 + 15 = 47！选 B！']
-      },
-
-      // L3 (2题)
-      {
-        id: 'q6', lessonId: 'L3', chapter: 'ch1',
-        title: '电脑配置网络参数时，哪一项决定了“哪些电脑和我在同一个局域网小区，哪些必须出门找网关”？',
-        options: ['子网掩码', 'DNS 服务器', 'MAC 地址', '计算机名称'], answer: 0,
-        steps: ['子网掩码用来划分“网络位（小区名）”和“主机位（门牌号）”，判断目标 IP 是否在同一网段！选 A！']
-      },
-      {
-        id: 'q7', lessonId: 'L3', chapter: 'ch1',
-        title: '员工电脑能 ping 通 114.114.114.114（外网 IP），但输入任何网站域名（如 www.baidu.com）都打不开，最可能是？',
-        options: ['网线松动', '默认网关错了', 'DNS 域名解析配置错误或故障', '电脑显卡坏了'], answer: 2,
-        steps: ['能通外网 IP 说明网线、网卡、IP 和网关全都正常！唯一罢工的是把域名翻译成 IP 的 DNS 电话簿。选 C！']
-      },
-
-      // L4 (3题)
-      {
-        id: 'q8', lessonId: 'L4', chapter: 'ch2',
-        title: '以下计算机存储部件中，按存取速度从快到慢排列正确的是？',
-        options: ['硬盘 > 内存 > Cache > 寄存器', '寄存器 > Cache > 内存 > 硬盘', 'Cache > 寄存器 > 硬盘 > 内存', '内存 > Cache > 寄存器 > 硬盘'], answer: 1,
-        steps: ['离 CPU 越近越快：CPU 内部寄存器最快，其次高速缓存 Cache（SRAM），再是主存（DRAM 内存），最慢是外存硬盘。选 B！']
-      },
-      {
-        id: 'q9', lessonId: 'L4', chapter: 'ch2',
-        title: '某指令流水线分为取指(2ns)、分析(3ns)、执行(1ns)三段，连续执行 100 条指令总共需要多少时间？',
-        options: ['600 ns', '303 ns', '203 ns', '306 ns'], answer: 1,
-        steps: ['记住流水线白话公式：第一条走全套 + 剩下 (n-1) 条 × 最慢那段！', '第一条全套 = 2 + 3 + 1 = 6 ns；最慢一段是 3 ns；剩下 99 条 × 3 = 297 ns；合计 6 + 297 = 303 ns！选 B！']
-      },
-      {
-        id: 'q10', lessonId: 'L4', chapter: 'ch2',
-        title: '计算机中 Cache（高速缓冲存储器）主要解决什么矛盾？',
-        options: ['CPU 速度太快与内存（主存）速度相对较慢的矛盾', '显示器太大与键盘太小的矛盾', '网线太短与房间太大的矛盾', '电源功率不足的矛盾'], answer: 0,
-        steps: ['CPU 算得飞快，内存跟不上节奏，所以在两者之间放一小块极快的 Cache（调料盘）存放常用数据，大幅提升效率！选 A！']
-      },
-
-      // L5 (3题)
-      {
-        id: 'q11', lessonId: 'L5', chapter: 'ch2',
-        title: '某网络系统由两台可靠性均为 0.9 的防火墙“并联（双机热备）”组成，只要有一台正常系统就正常，则并联后的系统可靠性为？',
-        options: ['0.81', '0.90', '0.99', '1.80'], answer: 2,
-        steps: ['并联口诀：1 减去“两台同时坏的概率”！', '单台坏的概率 = 1 - 0.9 = 0.1；两台同时坏 = 0.1 × 0.1 = 0.01；所以可靠性 = 1 - 0.01 = 0.99！选 C！']
-      },
-      {
-        id: 'q12', lessonId: 'L5', chapter: 'ch2',
-        title: '某通信链路由两个可靠性分别为 0.9 和 0.8 的部件“串联”而成，任一部件损坏链路即中断，则总可靠性为？',
-        options: ['0.72', '0.85', '0.98', '0.18'], answer: 0,
-        steps: ['串联口诀：全好才算好，直接相乘！0.9 × 0.8 = 0.72！选 A！']
-      },
-      {
-        id: 'q13', lessonId: 'L5', chapter: 'ch2',
-        title: '以太网数据帧尾部普遍采用哪一种校验方式来检测传输过程中是否发生比特错误？',
-        options: ['CRC 循环冗余校验', 'MD5 加密', 'RSA 签名', 'ARP 解析'], answer: 0,
-        steps: ['以太网帧尾 FCS 字段采用的就是 CRC-32 循环冗余校验（检错能力极强）；而海明码特点是“能检错也能纠 1 位错”。选 A！']
-      },
-
-      // L6 (2题)
-      {
-        id: 'q14', lessonId: 'L6', chapter: 'ch2',
-        title: '王工在某公司任职期间，受公司指派并主要利用公司机房设备和资金开发了一套网管软件，该软件的著作权归谁？保护期为多久？',
-        options: ['归王工个人，保护期 10 年', '归公司所有，保护期为首次发表后 50 年', '归王工和公司共有，保护期 20 年', '不享受著作权保护'], answer: 1,
-        steps: ['职务软件作品（单位出钱出设备指派开发）著作权归单位所有，单位软件著作权保护期固定为首次发表后 50 年！选 B！']
-      },
-      {
-        id: 'q15', lessonId: 'L6', chapter: 'ch2',
-        title: '以下我国标准代号中，属于“推荐性国家标准”的是哪一个？',
-        options: ['GB 18030', 'GB/T 22239-2019', 'ISO 9001', 'IEEE 802.11'], answer: 1,
-        steps: ['记住送分口诀：GB 是强制国标，带 /T（推荐 Tui）的 GB/T 是推荐性国家标准（如等保 2.0 标准 GB/T 22239-2019）！选 B！']
-      },
-
-      // L7 (2题)
-      {
-        id: 'q16', lessonId: 'L7', chapter: 'ch3',
-        title: '传统 10Mbps 以太网采用曼彻斯特编码，其最大特点和编码效率分别是？',
-        options: ['自带时钟同步信息，编码效率 50%', '不带时钟同步，编码效率 100%', '编码效率 80%，无法同步', '编码效率 25%，仅用于光纤'], answer: 0,
-        steps: ['曼彻斯特编码在每个比特中间都跳变一次，既传数据又帮接收方对表同步，代价是 1 比特要跳 2 次，效率 50%！选 A！']
-      },
-      {
-        id: 'q17', lessonId: 'L7', chapter: 'ch3',
-        title: '某通信线路的码元速率（波特率）为 1200 Baud，采用 16 种不同电平（16-QAM）表示码元，则其数据速率（比特率）为？',
-        options: ['1200 bps', '2400 bps', '4800 bps', '19200 bps'], answer: 2,
-        steps: ['套用口诀：比特率 = 波特率 × log2(码元种类数)。', '16 = 2^4，所以 log2(16) = 4（每个码元顶 4 比特）；1200 × 4 = 4800 bps！选 C！']
-      },
-
-      // L8 (3题)
-      {
-        id: 'q18', lessonId: 'L8', chapter: 'ch3',
-        title: '已知一个“理想无噪声”信道的带宽为 4 kHz，采用 4 种离散电平传输信号，按奈奎斯特定理其最大数据速率为？',
-        options: ['8 kbps', '16 kbps', '32 kbps', '4 kbps'], answer: 1,
-        steps: ['看到“无噪声”立刻用奈奎斯特公式：C = 2 × W × log2(N)。', 'W = 4 kHz，N = 4（log2(4) = 2），所以 C = 2 × 4 × 2 = 16 kbps！选 B！']
-      },
-      {
-        id: 'q19', lessonId: 'L8', chapter: 'ch3',
-        title: '某“有噪声”电话信道带宽为 3 kHz，信噪比为 30 dB，根据香农定理，该信道的极限传输速率约为？',
-        options: ['3 kbps', '9 kbps', '30 kbps', '90 kbps'], answer: 2,
-        steps: ['看到“有噪声 + dB”立刻用香农定理：C = W × log2(1 + S/N)。', '30 dB 对应 S/N = 10^3 = 1000；1 + 1000 ≈ 1024 = 2^10，所以 log2 约等于 10！', '直接拿带宽 3 kHz × 10 = 30 kbps！考试几乎年年考这个数字！选 C！']
-      },
-      {
-        id: 'q20', lessonId: 'L8', chapter: 'ch3',
-        title: '信噪比 20 dB 换算成普通的信号功率与噪声功率比值（S/N），等于多少？',
-        options: ['20', '100', '200', '1000'], answer: 1,
-        steps: ['记住巧算：dB 除以 10 就是 10 的几次方！', '10 dB → 10^1 = 10；20 dB → 10^2 = 100；30 dB → 10^3 = 1000！选 B！']
-      },
-
-      // L9 (2题)
-      {
-        id: 'q21', lessonId: 'L9', chapter: 'ch3',
-        title: '为了在一根单模光纤里同时传输几十路不同颜色（波长）的激光信号以成倍扩大容量，应采用哪种复用技术？',
-        options: ['频分复用 FDM', '波分复用 WDM', '码分复用 CDMA', '空分复用 SDM'], answer: 1,
-        steps: ['看到“一根光纤 + 多波长光信号”直接锁定波分复用（WDM / DWDM）！选 B！']
-      },
-      {
-        id: 'q22', lessonId: 'L9', chapter: 'ch3',
-        title: '关于电路交换与分组交换的对比，以下说法正确的是？',
-        options: ['互联网采用电路交换，通话前不需建连', '分组交换把数据切包存储转发，线路利用率高，但存在一定排队时延', '电路交换线路利用率最高', '分组交换不能传网页'], answer: 1,
-        steps: ['传统电话用电路交换（独占线路、利用率低）；互联网用分组交换（切包混装、存储转发、利用率极高但有微小排队时延）。选 B！']
-      },
-
-      // L10 (3题)
-      {
-        id: 'q23', lessonId: 'L10', chapter: 'ch4',
-        title: '在 OSI 七层参考模型中，从下往上第 2 层、第 3 层、第 4 层对应的数据单元（PDU）依次是？',
-        options: ['比特、帧、包', '帧、分组(包)、数据段', '报文、段、包', '包、帧、比特'], answer: 1,
-        steps: ['背牢口诀：物(1)比、数(2)帧、网(3)包、传(4)段、应用报！所以第 2、3、4 层是帧、包、段，选 B！']
-      },
-      {
-        id: 'q24', lessonId: 'L10', chapter: 'ch4',
-        title: '标准以太网（IEEE 802.3）规定的最小帧长和最大数据载荷（MTU）分别是多少字节？',
-        options: ['64 字节 和 1500 字节', '32 字节 和 1024 字节', '128 字节 和 1518 字节', '48 字节 和 1500 字节'], answer: 0,
-        steps: ['硬性必背数字：以太网最小帧长 64 字节（保障冲突检测），最大数据载荷 MTU 1500 字节（加 18 字节头尾共 1518 字节）！选 A！']
-      },
-      {
-        id: 'q25', lessonId: 'L10', chapter: 'ch4',
-        title: '以太网网卡出厂烧录的物理地址（MAC 地址）长度是多少位？',
-        options: ['32 位', '48 位', '64 位', '128 位'], answer: 1,
-        steps: ['对比记最稳：IPv4 是 32 位，MAC 地址是 48 位（6 字节），IPv6 是 128 位！选 B！']
-      },
-
-      // L11 (3题)
-      {
-        id: 'q26', lessonId: 'L11', chapter: 'ch4',
-        title: '以下网络设备中，工作在数据链路层、能够隔离“冲突域”但默认不能隔离“广播域”的是？',
-        options: ['集线器（Hub）', '以太网交换机（Switch）', '路由器（Router）', '中继器（Repeater）'], answer: 1,
-        steps: ['集线器啥都不隔；交换机隔离冲突域但默认不隔广播域（配 VLAN 才隔）；路由器全都隔。选 B！']
-      },
-      {
-        id: 'q27', lessonId: 'L11', chapter: 'ch4',
-        title: '两栋相距 5 公里的办公楼之间需要铺设高速互联光缆，最适合选用哪种传输介质？',
-        options: ['超五类双绞线（UTP）', '单模光纤', '多模光纤', '电话双绞线'], answer: 1,
-        steps: ['双绞线最多跑 100 米；多模光纤跑几百米到 2 公里；5 公里长距离必须上激光光源的“单模光纤”！选 B！']
-      },
-      {
-        id: 'q28', lessonId: 'L11', chapter: 'ch4',
-        title: '传统共享式以太网中，用于解决多台主机同时发数据产生冲突的介质访问控制协议是？',
-        options: ['CSMA/CD', 'CSMA/CA', 'OSPF', 'SNMP'], answer: 0,
-        steps: ['有线以太网用 CSMA/CD（冲突检测：先听后发、边发边听、冲突停发）；无线 Wi-Fi 才用 CSMA/CA（冲突避免）！选 A！']
-      },
-
-      // L12 (3题)
-      {
-        id: 'q29', lessonId: 'L12', chapter: 'ch4',
-        title: '快速生成树协议 RSTP（IEEE 802.1w）将交换机端口状态精简为哪三种？',
-        options: ['Blocking、Listening、Forwarding', 'Discarding、Learning、Forwarding', 'Init、Master、Backup', 'Down、Up、Trunk'], answer: 1,
-        steps: ['RSTP 精简三状态口诀：丢（Discarding）、学（Learning）、转（Forwarding）！选 B！']
-      },
-      {
-        id: 'q30', lessonId: 'L12', chapter: 'ch4',
-        title: '在生成树协议（STP）选举出根桥（Root Bridge）并收敛稳定后，根桥上的所有端口处于什么角色？',
-        options: ['全都是根端口（RP）', '全都是指定端口（DP）', '全都是阻塞端口（AP）', '一半根端口一半阻塞端口'], answer: 1,
-        steps: ['根桥是整个网络的“老大”，数据从老大往外发不能堵住，所以根桥上的所有端口全都是指定端口（DP，转发状态）！选 B！']
-      },
-      {
-        id: 'q31', lessonId: 'L12', chapter: 'ch4',
-        title: '管理员把两台核心交换机之间的 2 条千兆光纤捆绑成 1 条逻辑链路，以实现双倍带宽和断线冗余，该技术是？',
-        options: ['VLAN 划分', 'Eth-Trunk 链路聚合', 'ARP 代理', 'NAT 转换'], answer: 1,
-        steps: ['把多根网线/光纤捆绑成一根逻辑粗管子，在华为交换机里叫 Eth-Trunk 链路聚合！选 B！']
-      },
-
-      // L13 (2题)
-      {
-        id: 'q32', lessonId: 'L13', chapter: 'ch5',
-        title: '【2025/2026高频】Wi-Fi 6（IEEE 802.11ax）相比 Wi-Fi 5 引入了哪项多址技术，让高密度场景下多部手机能同时收发数据？',
-        options: ['OFDMA（正交频分多址）', 'CSMA/CD', 'PPP 封装', 'FDDI 令牌'], answer: 0,
-        steps: ['Wi-Fi 6 的灵魂特性：OFDMA（多用户并发）、1024-QAM（高阶提速）、TWT（目标唤醒省电）！选 A！']
-      },
-      {
-        id: 'q33', lessonId: 'L13', chapter: 'ch5',
-        title: '无线局域网（WLAN）为了避免信号碰撞并解决“隐藏终端”问题，采用的核心访问控制机制是？',
-        options: ['CSMA/CD', 'CSMA/CA（配合 RTS/CTS）', 'Token Ring', 'STP 生成树'], answer: 1,
-        steps: ['无线空中听不见撞车，所以必须用 CSMA/CA（碰撞避免），并通过 RTS/CTS 握手提前预约信道解决隐藏终端问题！选 B！']
-      },
-
-      // L14 (2题)
-      {
-        id: 'q34', lessonId: 'L14', chapter: 'ch5',
-        title: '企业大楼部署几十个瘦 AP（Fit AP）由无线控制器（AC）统一管理时，AP 与 AC 之间建立的控制与数据隧道协议是？',
-        options: ['CAPWAP 隧道', 'Telnet 隧道', 'FTP 协议', 'SNMP Trap'], answer: 0,
-        steps: ['企业瘦 AP + AC 组网必考词：CAPWAP 隧道（UDP 5246 控制 / 5247 数据），并且常由 PoE 交换机一根网线供电！选 A！']
-      },
-      {
-        id: 'q35', lessonId: 'L14', chapter: 'ch5',
-        title: '在 2.4GHz 无线频段部署多个相邻 AP 时，为了避免同频互相干扰，通常规划哪三个互不重叠的信道？',
-        options: ['1、2、3', '1、6、11', '2、5、8', '3、7、13'], answer: 1,
-        steps: ['无线网规必背黄金数字：2.4GHz 互不重叠的 3 个信道是 1、6、11！选 B！']
-      },
-
-      // L15 (3题)
-      {
-        id: 'q36', lessonId: 'L15', chapter: 'ch6',
-        title: '以下哪一组 IP 地址全部属于 RFC1918 规定的“私有地址”（不能直接在公网上路由）？',
-        options: ['10.1.1.1、172.20.1.1、192.168.5.1', '10.1.1.1、172.32.1.1、192.168.5.1', '11.1.1.1、172.16.1.1、192.168.1.1', '192.169.1.1、10.0.0.1、172.16.0.1'], answer: 0,
-        steps: ['私网三兄弟：10.x.x.x、172.16~31.x.x（注意 172.32 是公网！）、192.168.x.x。只有 A 全部合规！']
-      },
-      {
-        id: 'q37', lessonId: 'L15', chapter: 'ch6',
-        title: '同网段内主机 A 知道主机 B 的 IP 但不知其 MAC 地址。主机 A 发 ARP 请求和主机 B 回 ARP 应答的方式分别是？',
-        options: ['广播请求，广播应答', '单播请求，广播应答', '广播请求，单播应答', '组播请求，单播应答'], answer: 2,
-        steps: ['ARP 找 MAC 口诀：广播问（全屋大喊谁是老王）、单播答（老王私下回复工位号）！选 C！']
-      },
-      {
-        id: 'q38', lessonId: 'L15', chapter: 'ch6',
-        title: '办公室电脑设为自动获取 IP，开机后查到自己的 IP 是 169.254.18.66，无法上网，这说明发生了什么？',
-        options: ['DHCP 服务器正常分配了公网 IP', '电脑没有收到 DHCP 服务器响应，系统自动分配了 APIPA 私有地址', '电脑中了勒索病毒', '这是 DNS 服务器的 IP'], answer: 1,
-        steps: ['一看到 169.254.x.x 立刻条件反射：电脑找 DHCP 要 IP 失败了，Windows 自己胡乱配了个临时私网号！检查网线或 DHCP 服务！选 B！']
-      },
-
-      // L16 (3题)
-      {
-        id: 'q39', lessonId: 'L16', chapter: 'ch6',
-        title: '某公司分配到一个子网 192.168.10.0/26，该子网中最多可以分配给电脑主机使用的有效 IP 地址有多少个？',
-        options: ['64 个', '62 个', '30 个', '126 个'], answer: 1,
-        steps: ['主机位 = 32 - 26 = 6 位；总地址 = 2^6 = 64 个；掐头去尾减 2（网络号和广播地址）= 62 个！选 B！']
-      },
-      {
-        id: 'q40', lessonId: 'L16', chapter: 'ch6',
-        title: '已知一台电脑的 IP 是 192.168.1.70/26，它所在子网的“网络号”和“广播地址”分别是多少？',
-        options: ['192.168.1.0 和 192.168.1.63', '192.168.1.64 和 192.168.1.127', '192.168.1.64 和 192.168.1.126', '192.168.1.0 和 192.168.1.255'], answer: 1,
-        steps: ['/26 掩码尾数是 192，步长 = 256 - 192 = 64，网段切片：0~63、64~127、128~191、192~255。', '.70 落在 64~127 之间，所以开头 .64 是网络号，结尾 .127 是广播地址！选 B！']
-      },
-      {
-        id: 'q41', lessonId: 'L16', chapter: 'ch6',
-        title: '将 192.168.16.0/24、192.168.17.0/24、192.168.18.0/24、192.168.19.0/24 这 4 个连续网段做 CIDR 路由汇聚，结果是？',
-        options: ['192.168.16.0/22', '192.168.16.0/23', '192.168.16.0/21', '192.168.0.0/16'], answer: 0,
-        steps: ['连续 4 个 /24 网段且开头 16 是 4 的倍数；口诀：4 合减 2（24 - 2 = 22），结果为 192.168.16.0/22！选 A！']
-      },
-
-      // L17 (3题)
-      {
-        id: 'q42', lessonId: 'L17', chapter: 'ch6',
-        title: 'TCP 建立连接经过“三次握手”，第二次握手服务器发给客户端的报文段中，哪两个标志位为 1？',
-        options: ['仅 SYN', 'SYN 和 ACK', 'FIN 和 ACK', 'RST 和 SYN'], answer: 1,
-        steps: ['第 1 次客户问（SYN=1），第 2 次服务器回答听见了并反问（ACK=1 且 SYN=1），第 3 次客户确认（ACK=1）。选 B！']
-      },
-      {
-        id: 'q43', lessonId: 'L17', chapter: 'ch6',
-        title: '管理员为了“安全加密地”远程登录管理路由器，避免密码明文泄露，应选用哪种协议和默认 TCP 端口？',
-        options: ['Telnet，端口 23', 'SSH，端口 22', 'FTP，端口 21', 'SMTP，端口 25'], answer: 1,
-        steps: ['Telnet（23）是明文传输；SSH（22）全程加密！记住“22 安全登，23 明文奔”。选 B！']
-      },
-      {
-        id: 'q44', lessonId: 'L17', chapter: 'ch6',
-        title: 'TCP 协议中，接收方通过通告“滑动窗口（Window）”大小来限制发送方的发送速率，这属于什么控制？',
-        options: ['流量控制', '域名解析', '路由聚合', '物理层编码'], answer: 0,
-        steps: ['滑动窗口防止接收方缓存被撑爆，是端到端的“流量控制”；而慢开始/拥塞避免/快重传则是防止全网堵车的“拥塞控制”！选 A！']
-      },
-
-      // L18 (3题)
-      {
-        id: 'q45', lessonId: 'L18', chapter: 'ch6',
-        title: '华为路由器同时学到去往同一目标网段的两条路由：一条 OSPF，一条手动静态路由（均默认优先级），路由器优先选哪条？',
-        options: ['静态路由（优先级 60）', 'OSPF 路由（优先级 10）', 'RIP 路由（优先级 100）', '两条随机选'], answer: 1,
-        steps: ['华为默认路由优先级“越小越优先”：直连 0、OSPF 10、静态 60、RIP 100。10 < 60，所以优先选 OSPF！选 B！']
-      },
-      {
-        id: 'q46', lessonId: 'L18', chapter: 'ch6',
-        title: '【2025/2026高频】网关热备协议 VRRP 的 IP 协议号、组播地址和默认优先级（Master 选举规则）分别是？',
-        options: ['协议号 89、224.0.0.5、越小越优先', '协议号 112、224.0.0.18、默认 100 越大越优先', 'UDP 520、224.0.0.9、跳数越少越优先', 'TCP 179、单播、AS 号越小越优先'], answer: 1,
-        steps: ['死记 VRRP 铁三角：IP 协议号 112，组播 224.0.0.18，默认优先级 100，越大越当 Master！选 B！']
-      },
-      {
-        id: 'q47', lessonId: 'L18', chapter: 'ch6',
-        title: '【2025/2026高频】外部网关协议 BGP 基于传输层哪项协议与端口？靠什么属性防环？报错断连发什么报文？',
-        options: ['TCP 179、AS_PATH、Notification', 'UDP 520、跳数、Update', 'IP 89、Cost、Hello', 'TCP 22、TTL、Open'], answer: 0,
-        steps: ['BGP 必背三件套：走 TCP 179 端口、靠 AS_PATH 防止自治系统间环路、报错断连发送 Notification 报文！选 A！']
-      },
-
-      // L19 (2题)
-      {
-        id: 'q48', lessonId: 'L19', chapter: 'ch7',
-        title: 'IPv6 地址 2001:0db8:0000:0000:0000:ff00:0042:8329 的规范最简压缩写法是？',
-        options: ['2001:db8::ff00:42:8329', '2001:db8::ff:42:8329', '2001:0db8::ff00:0042:8329', '2001:db8:0:0:0:ff00:42:8329'], answer: 0,
-        steps: ['砍每组前导 0（0db8→db8，0042→42，ff00 末尾 0 不能砍！），连续三组 0000 压成 ::，得 2001:db8::ff00:42:8329！选 A！']
-      },
-      {
-        id: 'q49', lessonId: 'L19', chapter: 'ch7',
-        title: '关于 IPv6 地址类型，以下说法正确的是？',
-        options: ['IPv6 取消了广播地址，改用组播（FF00::/8）和任播', 'IPv6 的本地环回地址是 127.0.0.1', 'FE80::/10 是全球公网单播地址', 'IPv6 长度是 64 位'], answer: 0,
-        steps: ['IPv6 长 128 位，取消了广播地址；环回地址是 ::1；FE80::/10 是链路本地单播地址；FF 开头是组播。只有 A 正确！']
-      },
-
-      // L20 (2题)
-      {
-        id: 'q50', lessonId: 'L20', chapter: 'ch7',
-        title: '在 IPv6 网络中，取代 IPv4 的 ARP 协议、负责地址解析与无状态地址自动配置（SLAAC）的是？',
-        options: ['NDP（邻居发现协议，基于 ICMPv6）', 'RIP 协议', 'RARP 协议', 'SNMP 协议'], answer: 0,
-        steps: ['IPv6 里没有 ARP 了，全面由基于 ICMPv6 的邻居发现协议 NDP（NS/NA/RS/RA）接管！选 A！']
-      },
-      {
-        id: 'q51', lessonId: 'L20', chapter: 'ch7',
-        title: '两个纯 IPv6 园区网之间隔着一段老旧的纯 IPv4 互联网，想让两个 IPv6 园区互通，最适合采用哪种过渡技术？',
-        options: ['隧道技术（将 IPv6 包封装在 IPv4 包中穿越）', '把网线剪断重接', '降低网卡速率', '关闭路由器'], answer: 0,
-        steps: ['IPv4→IPv6 三大过渡法：双栈、隧道、翻译（NAT64）。跨越中间老 IPv4 网络连通两头 IPv6 岛，标准方案就是“隧道技术”！选 A！']
-      },
-
-      // L21 (3题)
-      {
-        id: 'q52', lessonId: 'L21', chapter: 'ch8',
-        title: '【2025/2026高频】我国商用密码（国密）算法中，属于“非对称加密/签名”、“杂凑哈希(256位)”和“对称分组加密(128位)”的依次是？',
-        options: ['SM2、SM3、SM4', 'SM4、SM3、SM2', 'SM3、SM2、SM4', 'SM9、SM4、SM3'], answer: 0,
-        steps: ['背牢国密三剑客顺序：SM2 非对称（替 RSA）、SM3 哈希摘要（替 MD5）、SM4 对称加密（替 AES）！选 A！']
-      },
-      {
-        id: 'q53', lessonId: 'L21', chapter: 'ch8',
-        title: '老张通过网络给老李发重要合同，为证明合同确实是老张本人发出（不可抵赖）且途中未被篡改，老张制作“数字签名”时应使用？',
-        options: ['老张的公钥', '老张的私钥', '老李的公钥', '老李的私钥'], answer: 1,
-        steps: ['保密加密用对方公钥，数字签名像盖私人印章，必须用发送方自己独有的“老张私钥”！选 B！']
-      },
-      {
-        id: 'q54', lessonId: 'L21', chapter: 'ch8',
-        title: '在 PKI 公钥基础设施中，权威数字证书认证机构（CA）颁发的数字证书，核心作用是证明什么？并用哪把密钥签发？',
-        options: ['证明某公钥确实归属某实体，用 CA 的私钥签发', '用来加快下载速度，用用户密码签发', '用来替代 IP 地址，用路由器签发', '证明网线是六类线'], answer: 0,
-        steps: ['CA 就像发身份证的公安局，用 CA 自己的私钥盖章签发证书，浏览器用内置的 CA 公钥一验证，就知道网站公钥是真的！选 A！']
-      },
-
-      // L22 (3题)
-      {
-        id: 'q55', lessonId: 'L22', chapter: 'ch8',
-        title: '企业部署硬件防火墙后，对外提供互联网访问的公司官网 Web 服务器和邮件服务器应当放在哪个安全区域？',
-        options: ['Trust（信任区，85）', 'Untrust（非信任区，5）', 'DMZ（非军事化区，50）', 'Local（本地区，100）'], answer: 2,
-        steps: ['DMZ 像公司前台接待厅（50分），既让外客访问官网，又和内部核心办公区（Trust 85）隔离开！选 C！']
-      },
-      {
-        id: 'q56', lessonId: 'L22', chapter: 'ch8',
-        title: '在华为路由器上禁止财务电脑（192.168.10.5）访问外网网页服务（TCP 80 端口），允许其他业务，应配哪类 ACL？',
-        options: ['基本 ACL（2000~2999）', '高级 ACL（3000~3999）', '二层 ACL（4000~4999）', '标准编号 1000'], answer: 1,
-        steps: ['2000 基本 ACL 只看源 IP 管不了端口；要精准管到 TCP 80 端口必须用 3000~3999 高级 ACL！选 B！']
-      },
-      {
-        id: 'q57', lessonId: 'L22', chapter: 'ch8',
-        title: '总部与分部网关之间搭建 IPSec VPN，要求数据既保密加密又防篡改，且保护整个内网原 IP 数据包，应选哪种组合？',
-        options: ['AH 协议 + 传输模式', 'ESP 协议 + 隧道模式', 'AH 协议 + 隧道模式', 'Telnet + 传输模式'], answer: 1,
-        steps: ['AH 不加密，要加密必选 ESP；网关对网关保护整个原 IP 包必选隧道模式！选 B！']
-      },
-
-      // L23 (2题)
-      {
-        id: 'q58', lessonId: 'L23', chapter: 'ch8',
-        title: '【2025/2026高频】根据等保 2.0 标准，除“安全通用要求”外，还针对云计算、移动互联、物联网和工控系统制定了什么？',
-        options: ['安全扩展要求', '硬件降配要求', '临时豁免要求', '免测条款'], answer: 0,
-        steps: ['等保 2.0 框架：安全通用要求 + 安全扩展要求（云移物工），一个中心三重防护！选 A！']
-      },
-      {
-        id: 'q59', lessonId: 'L23', chapter: 'ch8',
-        title: '为了有效防范黑客在公司网站输入框中发起“SQL 注入”和“XSS 跨站脚本”攻击，最对口的安全防护设备是？',
-        options: ['WAF（Web 应用防火墙）配合代码参数化查询', '集线器', '多模光纤', 'RAID 0 磁盘阵列'], answer: 0,
-        steps: ['传统防火墙只看 IP 和端口，看懂网页里的 SQL 注入/XSS 攻击代码必须上 WAF（Web 应用防火墙）+ 规范代码！选 A！']
-      },
-
-      // L24 (3题)
-      {
-        id: 'q60', lessonId: 'L24', chapter: 'ch9',
-        title: '在 DNS 域名解析过程中，用户电脑向本地 DNS 服务器查询，以及本地 DNS 服务器向根/顶级域名服务器查询，通常分别采用？',
-        options: ['递归查询、迭代查询', '迭代查询、递归查询', '全部广播查询', '全部 ARP 查询'], answer: 0,
-        steps: ['口诀：主机查本地用“递归”（让秘书包办到底），本地查外网用“迭代”（根服务器指路让本地接着问）！选 A！']
-      },
-      {
-        id: 'q61', lessonId: 'L24', chapter: 'ch9',
-        title: 'DNS 服务器中，将域名映射到 IPv4 地址、映射到 IPv6 地址、以及指明企业邮件服务器的资源记录类型依次是？',
-        options: ['A、AAAA、MX', 'MX、A、PTR', 'CNAME、NS、A', 'PTR、MX、AAAA'], answer: 0,
-        steps: ['A 记录对应 IPv4，四个 A（AAAA）对应 IPv6（长度是 v4 的 4 倍！），MX（Mail eXchanger）指明邮件服务器！选 A！']
-      },
-      {
-        id: 'q62', lessonId: 'L24', chapter: 'ch9',
-        title: '电脑通过 DHCP 自动获取 IP 的四步交互顺序是？当租期过半（50%）时如何续租？',
-        options: [
-          'Discover→Offer→Request→ACK；50% 时单播向原服务器续租',
-          'Offer→Discover→ACK→Request；50% 时广播续租',
-          'Request→Offer→Discover→ACK；到期才续租',
-          'Discover→Request→Offer→ACK；不续租'
-        ], answer: 0,
-        steps: ['牢记 DORA 四步走，50%（T1）单播悄悄续租，87.5%（T2）联系不上原服务器才广播续租！选 A！']
-      },
-
-      // L25 (2题)
-      {
-        id: 'q63', lessonId: 'L25', chapter: 'ch9',
-        title: '打开网页时浏览器提示 HTTP 状态码 404 和 502，分别表示？',
-        options: ['网页未找到 / 网关或上游服务器错误', '请求成功 / 永久跳转', '密码正确 / 网络极快', '禁止访问 / 请求成功'], answer: 0,
-        steps: ['200 成功、301/302 跳转、403 无权、404 找不到网页、5xx 都是服务器端/网关出故障！选 A！']
-      },
-      {
-        id: 'q64', lessonId: 'L25', chapter: 'ch9',
-        title: '电子邮件系统中，用于“发送邮件”和“多终端双向同步收取邮件”的标准协议及默认端口分别是？',
-        options: ['SMTP（25）和 IMAP（143）', 'POP3（110）和 FTP（21）', 'HTTP（80）和 DNS（53）', 'SNMP（161）和 SSH（22）'], answer: 0,
-        steps: ['发信一律用 SMTP（25）；收信有 POP3（110，单向下载）和 IMAP（143，手机电脑多端双向同步）！选 A！']
-      },
-
-      // L26 (2题)
-      {
-        id: 'q65', lessonId: 'L26', chapter: 'ch9',
-        title: '在 Linux 系统中，执行命令 chmod 754 backup.sh 后，该文件所有者(u)、所属组(g)、其他人(o)的权限分别是？',
-        options: ['rwx、r-x、r--', 'rwx、rwx、r--', 'r-x、r--、---', 'rw-、r--、r--'], answer: 0,
-        steps: ['权限钞票口诀：r=4、w=2、x=1。7 = 4+2+1 = rwx；5 = 4+1 = r-x；4 = r--！合起来就是 rwx、r-x、r--！选 A！']
-      },
-      {
-        id: 'q66', lessonId: 'L26', chapter: 'ch9',
-        title: '在 Linux 服务器中，查看本机所有网卡 IP 地址以及追踪到达目标主机的路由路径，常用的命令组合是？',
-        options: ['ip addr（或 ifconfig）和 traceroute', 'ipconfig 和 dir', 'cls 和 md', 'format 和 attrib'], answer: 0,
-        steps: ['Windows 用 ipconfig 和 tracert；Linux 用 ip addr / ifconfig 和全拼 traceroute！选 A！']
-      },
-
-      // L27 (3题)
-      {
-        id: 'q67', lessonId: 'L27', chapter: 'ch9',
-        title: '在华为交换机上把 G0/0/24 设为 Trunk 模式并放行 VLAN 10 和 20，正确命令组合是？',
-        options: [
-          'port link-type trunk 和 port trunk allow-pass vlan 10 20',
-          'switchport mode trunk 和 vlan batch 10 20',
-          'port link-type access 和 port default vlan 10 20',
-          'port trunk vlan 10 20'
-        ], answer: 0,
-        steps: ['华为交换机统一用 port 开头（switchport 是思科的），Trunk 放行固定句式 port trunk allow-pass vlan 10 20！选 A！']
-      },
-      {
-        id: 'q68', lessonId: 'L27', chapter: 'ch9',
-        title: '在华为路由器 OSPF 区域 0 中宣告网段 192.168.10.0/24（掩码 255.255.255.0），network 命令后应跟什么反掩码？',
-        options: ['255.255.255.0', '0.0.0.255', '0.0.255.255', '255.255.255.255'], answer: 1,
-        steps: ['华为 OSPF network 必须写反掩码：255.255.255.255 减 255.255.255.0 = 0.0.0.255！选 B！']
-      },
-      {
-        id: 'q69', lessonId: 'L27', chapter: 'ch9',
-        title: '在华为设备上配置完路由与接口后，为防止断电重启配置丢失，必须在用户视图 <Huawei> 下执行？',
-        options: ['save', 'commit', 'display ip routing-table', 'undo shutdown'], answer: 0,
-        steps: ['切记退回尖括号用户视图 <Huawei> 敲 save 并按 y 确认存盘！选 A！']
-      },
-
-      // L28 (2题)
-      {
-        id: 'q70', lessonId: 'L28', chapter: 'ch10',
-        title: '网管系统使用 SNMP 主动查询设备状态，以及设备异常时主动发 Trap 告警，分别使用的 UDP 端口号是？',
-        options: ['20 和 21', '67 和 68', '161 和 162', '80 和 443'], answer: 2,
-        steps: ['背牢 SNMP 口诀：物业查岗 161，保安主动告警 Trap 162，全走 UDP，要加密选 SNMPv3！选 C！']
-      },
-      {
-        id: 'q71', lessonId: 'L28', chapter: 'ch10',
-        title: 'Windows 排错中，想要查看本机所有正在监听的 TCP/UDP 端口号与当前活跃网络连接，应运行哪条命令？',
-        options: ['netstat -an', 'arp -d', 'nslookup', 'cls'], answer: 0,
-        steps: ['排错命令分工：ping 测连通，tracert 查路径，nslookup 测 DNS，netstat -an 查端口与连接！选 A！']
-      },
-
-      // L29 (2题)
-      {
-        id: 'q72', lessonId: 'L29', chapter: 'ch10',
-        title: '某服务器配了 4 块 2TB 硬盘，要求坏任意 1 块盘数据不丢且可用容量最大，应选哪种 RAID？可用容量为多少？',
-        options: ['RAID 0，8TB', 'RAID 1，2TB', 'RAID 5，6TB', 'RAID 10，4TB'], answer: 2,
-        steps: ['RAID 5 允许坏 1 块且只用 1 块盘做校验，可用空间 = (4 - 1) × 2TB = 6TB，性价比与容量双赢！选 C！']
-      },
-      {
-        id: 'q73', lessonId: 'L29', chapter: 'ch10',
-        title: '综合布线系统中，连接楼层配线间（弱电井）与办公桌信息插座的是哪个子系统？其双绞线最大长度一般不超多少米？',
-        options: ['水平（配线）子系统，90 米', '垂直干线子系统，500 米', '建筑群子系统，1000 米', '设备间子系统，15 米'], answer: 0,
-        steps: ['同一楼层从弱电井拉到工位插座叫“水平子系统”，规范永久链路不超 90 米（加跳线总长不超 100 米）！选 A！']
-      },
-
-      // L30 (2题 - 专业英语真题风格)
-      {
-        id: 'q74', lessonId: 'L30', chapter: 'ch10',
-        title: '【专业英语】In a computer network, a ____ is a security device that monitors and filters incoming and outgoing network traffic based on security policies.',
-        options: ['Firewall（防火墙）', 'Repeater（中继器）', 'Keyboard（键盘）', 'Printer（打印机）'], answer: 0,
-        steps: ['抓关键词 security device（安全设备）+ filters traffic（过滤流量）+ security policies（安全策略）→ 一眼认出 Firewall（防火墙）！选 A！']
-      },
+        "id": "q1",
+        "lessonId": "L1",
+        "chapter": "ch1",
+        "title": "软考中级《网络工程师》机考连考包含“基础知识”和“应用技术”两科，每科满分和国家合格分数线分别是？",
+        "options": [
+          "满分 100 分，60 分及格",
+          "满分 75 分，45 分及格",
+          "满分 150 分，90 分及格",
+          "满分 75 分，50 分及格"
+        ],
+        "answer": 1,
+        "steps": [
+          "软考中级两科满分均为 75 分，国家统一合格标准为满分的 60%，即 45 分及格！",
+          "同一次考试两科同时 ≥ 45 分即拿国家级中级职称证，单科不保留。"
+        ]
+      },
+      {
+        "id": "q2",
+        "lessonId": "L1",
+        "chapter": "ch1",
+        "title": "从逻辑功能上看，计算机网络可以划分为“通信子网”和“资源子网”。以下全部属于“通信子网”组成部分的是？",
+        "options": [
+          "路由器、交换机、光纤传输线路",
+          "办公电脑、Web 网站服务器、打印机",
+          "Excel 软件、数据库文件、显示器",
+          "键盘、鼠标、U盘"
+        ],
+        "answer": 0,
+        "steps": [
+          "通信子网负责“数据搬运与转发”（路由器、交换机、网线/光纤）；",
+          "资源子网负责“提供信息服务和资源共享”（电脑主机、服务器、打印机）。所以选 A！"
+        ]
+      },
+      {
+        "id": "q3",
+        "lessonId": "L1",
+        "chapter": "ch1",
+        "title": "某公司有 40 台办公电脑需要组成高速内部局域网互传文件，同时需要统一接入电信宽带上外网，最合理的硬件分工是？",
+        "options": [
+          "全插在光猫上直接连 40 台电脑",
+          "用交换机连接 40 台内网电脑，用路由器连接外网并转发",
+          "只用集线器连接外网",
+          "给每台电脑单独拉一根光纤"
+        ],
+        "answer": 1,
+        "steps": [
+          "光猫只管光电转换；交换机像“多孔高速插线板”负责连接内部几十台电脑；路由器负责跨网段指路连接互联网！选 B！"
+        ]
+      },
+      {
+        "id": "q4",
+        "lessonId": "L2",
+        "chapter": "ch1",
+        "title": "8 位无符号二进制数 11000000 和 11100000 转换成十进制，依次是？",
+        "options": [
+          "128 和 192",
+          "192 和 224",
+          "224 和 240",
+          "192 和 240"
+        ],
+        "answer": 1,
+        "steps": [
+          "回忆 8 盏灯权值：128、64、32、16、8、4、2、1。",
+          "11000000 亮前 2 盏：128 + 64 = 192；11100000 亮前 3 盏：128 + 64 + 32 = 224！选 B！"
+        ]
+      },
+      {
+        "id": "q5",
+        "lessonId": "L2",
+        "chapter": "ch1",
+        "title": "十六进制数 0x2F 转换成十进制和 8 位二进制，结果分别是？",
+        "options": [
+          "47 和 00101111",
+          "35 和 00101011",
+          "45 和 00101101",
+          "52 和 00110100"
+        ],
+        "answer": 0,
+        "steps": [
+          "十六进制 A=10...F=15，所以 2F = 2 × 16 + 15 = 47！",
+          "转二进制直接每位拆 4 位：2 = 0010，F(15) = 1111，拼起来就是 00101111！选 A！"
+        ]
+      },
+      {
+        "id": "q6",
+        "lessonId": "L2",
+        "chapter": "ch1",
+        "title": "家庭办理了一条 200 Mbps（200 兆）光纤宽带，在理想满速状态下，用电脑下载大文件时软件显示的理论最高下载速度约为？",
+        "options": [
+          "200 MB/s",
+          "100 MB/s",
+          "25 MB/s",
+          "12.5 MB/s"
+        ],
+        "answer": 2,
+        "steps": [
+          "记住铁律：1 字节（大写 B）= 8 比特（小写 b）！",
+          "运营商宣传的 200 Mbps 是比特，换成电脑下载显示的字节 MB/s 要除以 8：200 ÷ 8 = 25 MB/s！选 C！"
+        ]
+      },
       {
-        id: 'q75', lessonId: 'L30', chapter: 'ch10',
-        title: '【专业英语】To achieve high availability and prevent a single point of failure, VRRP provides gateway ____ by grouping multiple routers into one virtual router.',
-        options: ['Redundancy（冗余/热备）', 'Latency（延迟）', 'Congestion（拥塞）', 'Collision（冲突）'], answer: 0,
-        steps: ['抓关键词 high availability（高可用）、prevent single point of failure（防止单点故障）、VRRP → 网关“冗余热备” Redundancy！选 A！']
+        "id": "q7",
+        "lessonId": "L3",
+        "chapter": "ch1",
+        "title": "某公司核心机房有 5 台核心路由器，为了实现最高可靠性，计划两两之间全部直连组成“全网状拓扑”，一共需要拉多少条互联专线？",
+        "options": [
+          "5 条",
+          "10 条",
+          "15 条",
+          "20 条"
+        ],
+        "answer": 1,
+        "steps": [
+          "全网状拓扑链路数公式：n × (n - 1) ÷ 2。",
+          "代入 n = 5：5 × 4 ÷ 2 = 10 条！如果问 4 台设备就是 4×3÷2 = 6 条！选 B！"
+        ]
+      },
+      {
+        "id": "q8",
+        "lessonId": "L3",
+        "chapter": "ch1",
+        "title": "将一条连接上海与北京（距离约 1200 公里）的光纤链路带宽从 100 Mbps 升级为 1000 Mbps，以下关于时延变化的说法正确的是？",
+        "options": [
+          "发送时延大大缩短，但传播时延保持不变（约 6 ms）",
+          "传播时延缩短为原来的十分之一",
+          "发送时延和传播时延都不变",
+          "传播时延会变长"
+        ],
+        "answer": 0,
+        "steps": [
+          "提高带宽（把收费口拓宽）只能缩短“发送时延（数据长度÷带宽）”；",
+          "“传播时延”只取决于物理距离 ÷ 光速（200 公里约 1 毫秒，1200 公里约 6 毫秒），光速不变所以传播时延不变！选 A！"
+        ]
+      },
+      {
+        "id": "q9",
+        "lessonId": "L3",
+        "chapter": "ch1",
+        "title": "办公室电脑能正常 ping 通外网 IP（如 114.114.114.114），但浏览器输入任何网址域名（如 www.baidu.com）都打不开，最可能是四大网络参数中哪一项出错？",
+        "options": [
+          "IP 地址冲突",
+          "子网掩码填错",
+          "DNS 服务器地址配置错误或故障",
+          "默认网关填错"
+        ],
+        "answer": 2,
+        "steps": [
+          "能通外网 IP 说明本机 IP、子网掩码、默认网关和网线全部正常工作！",
+          "唯一失灵的是把英文网址翻译成数字 IP 的“电话簿” DNS！选 C！"
+        ]
+      },
+      {
+        "id": "q10",
+        "lessonId": "L4",
+        "chapter": "ch1",
+        "title": "在 OSI 七层参考模型中，从下往上第 2 层、第 3 层、第 4 层对应的数据单元（PDU）依次是？",
+        "options": [
+          "比特、帧、包",
+          "帧、分组(包)、数据段",
+          "报文、段、包",
+          "包、帧、比特"
+        ],
+        "answer": 1,
+        "steps": [
+          "背牢口诀：物(1)比、数(2)帧、网(3)包、传(4)段、应用报！",
+          "所以第 2、3、4 层依次是帧、分组(包)、数据段，选 B！"
+        ]
+      },
+      {
+        "id": "q11",
+        "lessonId": "L4",
+        "chapter": "ch1",
+        "title": "在 OSI 七层参考模型中，负责数据“加密与解密、压缩与解压缩、代码格式转换”的是哪一层？",
+        "options": [
+          "网络层",
+          "传输层",
+          "表示层",
+          "会话层"
+        ],
+        "answer": 2,
+        "steps": [
+          "很多考生容易误选应用层！记住第 6 层“表示层”专管数据怎么表示（加密解密、压缩解压、编码格式转换）！选 C！"
+        ]
+      },
+      {
+        "id": "q12",
+        "lessonId": "L4",
+        "chapter": "ch1",
+        "title": "以下网络设备与 OSI 七层参考模型的对应关系，完全正确的一组是？",
+        "options": [
+          "集线器-物理层，二层交换机-数据链路层，路由器-网络层",
+          "集线器-网络层，交换机-物理层，路由器-传输层",
+          "路由器-数据链路层，交换机-应用层，网线-网络层",
+          "中继器-传输层，网卡-应用层，路由器-物理层"
+        ],
+        "answer": 0,
+        "steps": [
+          "记住设备层次口诀：中继器/集线器在物理层（第1层），网卡/网桥/二层交换机在数据链路层（第2层），路由器在网络层（第3层）！选 A！"
+        ]
+      },
+      {
+        "id": "q13",
+        "lessonId": "L5",
+        "chapter": "ch1",
+        "title": "以下关于计算机存储层次的说法，完全正确的是？",
+        "options": [
+          "存取速度从快到慢：寄存器 > Cache(SRAM) > 内存(DRAM) > 硬盘",
+          "存取速度从快到慢：硬盘 > 内存 > Cache > 寄存器",
+          "Cache 采用需要定时刷新的 DRAM 制造，容量比硬盘大",
+          "内存断电后里面保存的数据永久不会丢失"
+        ],
+        "answer": 0,
+        "steps": [
+          "离 CPU 越近越快：寄存器最快 > Cache（极快静态 SRAM，无需刷新）> 内存（动态 DRAM，断电清空）> 硬盘（断电不丢但最慢）。选 A！"
+        ]
+      },
+      {
+        "id": "q14",
+        "lessonId": "L5",
+        "chapter": "ch1",
+        "title": "某指令流水线分为取指(2ns)、分析(3ns)、执行(1ns)三段，连续执行 100 条指令总共需要多少时间？",
+        "options": [
+          "600 ns",
+          "303 ns",
+          "203 ns",
+          "306 ns"
+        ],
+        "answer": 1,
+        "steps": [
+          "套流水线口诀：第 1 条走全套 + 剩下 (n-1) 条 × 最慢一段！",
+          "第 1 条 = 2+3+1 = 6 ns；最慢一段 = 3 ns；剩下 99 条 × 3 = 297 ns；合计 6 + 297 = 303 ns！选 B！"
+        ]
+      },
+      {
+        "id": "q15",
+        "lessonId": "L5",
+        "chapter": "ch1",
+        "title": "某系统由两台可靠性均为 0.9 的防火墙先“并联”热备，再与一台可靠性为 0.9 的核心交换机“串联”，则整个系统的总可靠性为？",
+        "options": [
+          "0.729",
+          "0.891",
+          "0.990",
+          "0.900"
+        ],
+        "answer": 1,
+        "steps": [
+          "第 1 步先算并联：1 - (1 - 0.9)×(1 - 0.9) = 1 - 0.01 = 0.99；",
+          "第 2 步再与后面串联相乘：0.99 × 0.9 = 0.891！选 B！"
+        ]
+      },
+      {
+        "id": "q16",
+        "lessonId": "L6",
+        "chapter": "ch1",
+        "title": "甲公司出资委托乙软件公司开发一套企业网管系统，双方在合同中【没有约定】该软件的著作权归属。根据我国著作权法，该软件著作权应归谁所有？",
+        "options": [
+          "归出资的甲公司所有",
+          "归实际开发的乙软件公司（受托方）所有",
+          "归甲乙双方各占 50%",
+          "归国家版权局所有"
+        ],
+        "answer": 1,
+        "steps": [
+          "软考法律题头号必避坑！委托开发作品若合同未明确约定，著作权归干活的“受托方（乙公司）”所有（甲公司可在约定范围内免费使用）！选 B！"
+        ]
+      },
+      {
+        "id": "q17",
+        "lessonId": "L6",
+        "chapter": "ch1",
+        "title": "两家科技公司各自独立研发出同一项新型网络加速技术并申请发明专利，根据我国专利法，专利权应授予？",
+        "options": [
+          "最先开始研发的那家公司",
+          "最先向专利局提交专利申请的那家公司（先申请原则）",
+          "公司规模更大的那家",
+          "两家公司共同拥有"
+        ],
+        "answer": 1,
+        "steps": [
+          "我国专利权实行“先申请原则”，不管谁先造出来，谁先去专利局递交申请就归谁；发明专利保护期为申请日起 20 年！选 B！"
+        ]
+      },
+      {
+        "id": "q18",
+        "lessonId": "L6",
+        "chapter": "ch1",
+        "title": "以下标准代号中，分别表示“推荐性国家标准”和“互联网工程任务组（IETF）发布的互联网技术标准文档”的是？",
+        "options": [
+          "GB/T 和 RFC",
+          "GB 和 ISO",
+          "IEEE 和 YD",
+          "ISO 和 GB"
+        ],
+        "answer": 0,
+        "steps": [
+          "GB 是强制国标，带 /T（推荐 Tui）的 GB/T 是推荐国标；互联网协议（如 IP/TCP/OSPF/HTTP）的标准文档统一叫 RFC！选 A！"
+        ]
+      },
+      {
+        "id": "q19",
+        "lessonId": "L7",
+        "chapter": "ch2",
+        "title": "传统 10Mbps 以太网采用曼彻斯特编码，其最大特点和编码效率分别是？",
+        "options": [
+          "自带时钟同步信息，编码效率 50%",
+          "不带时钟同步，编码效率 100%",
+          "编码效率 80%，无法同步",
+          "编码效率 25%，仅用于光纤"
+        ],
+        "answer": 0,
+        "steps": [
+          "曼彻斯特编码在每个比特中间都跳变一次，既传数据又帮接收方对表同步，代价是 1 比特要跳 2 次，效率 50%！选 A！"
+        ]
+      },
+      {
+        "id": "q20",
+        "lessonId": "L7",
+        "chapter": "ch2",
+        "title": "某通信线路的码元速率（波特率）为 1200 Baud，采用 16 种不同电平（16-QAM）表示码元，则其数据速率（比特率）为？",
+        "options": [
+          "1200 bps",
+          "2400 bps",
+          "4800 bps",
+          "19200 bps"
+        ],
+        "answer": 2,
+        "steps": [
+          "套用口诀：比特率 = 波特率 × log2(码元种类数)。",
+          "16 = 2^4，所以 log2(16) = 4（每个码元顶 4 比特）；1200 × 4 = 4800 bps！选 C！"
+        ]
+      },
+      {
+        "id": "q21",
+        "lessonId": "L8",
+        "chapter": "ch2",
+        "title": "已知一个“理想无噪声”信道的带宽为 4 kHz，采用 4 种离散电平传输信号，按奈奎斯特定理其最大数据速率为？",
+        "options": [
+          "8 kbps",
+          "16 kbps",
+          "32 kbps",
+          "4 kbps"
+        ],
+        "answer": 1,
+        "steps": [
+          "看到“无噪声”立刻用奈奎斯特公式：C = 2 × W × log2(N)。",
+          "W = 4 kHz，N = 4（log2(4) = 2），所以 C = 2 × 4 × 2 = 16 kbps！选 B！"
+        ]
+      },
+      {
+        "id": "q22",
+        "lessonId": "L8",
+        "chapter": "ch2",
+        "title": "某“有噪声”电话信道带宽为 3 kHz，信噪比为 30 dB，根据香农定理，该信道的极限传输速率约为？",
+        "options": [
+          "3 kbps",
+          "9 kbps",
+          "30 kbps",
+          "90 kbps"
+        ],
+        "answer": 2,
+        "steps": [
+          "看到“有噪声 + dB”立刻用香农定理：C = W × log2(1 + S/N)。",
+          "30 dB 对应 S/N = 10^3 = 1000；1 + 1000 ≈ 1024 = 2^10，所以 log2 约等于 10！",
+          "直接拿带宽 3 kHz × 10 = 30 kbps！考试几乎年年考这个数字！选 C！"
+        ]
+      },
+      {
+        "id": "q23",
+        "lessonId": "L8",
+        "chapter": "ch2",
+        "title": "信噪比 20 dB 换算成普通的信号功率与噪声功率比值（S/N），等于多少？",
+        "options": [
+          "20",
+          "100",
+          "200",
+          "1000"
+        ],
+        "answer": 1,
+        "steps": [
+          "记住巧算：dB 除以 10 就是 10 的几次方！",
+          "10 dB → 10^1 = 10；20 dB → 10^2 = 100；30 dB → 10^3 = 1000！选 B！"
+        ]
+      },
+      {
+        "id": "q24",
+        "lessonId": "L9",
+        "chapter": "ch2",
+        "title": "为了在一根单模光纤里同时传输几十路不同颜色（波长）的激光信号以成倍扩大容量，应采用哪种复用技术？",
+        "options": [
+          "频分复用 FDM",
+          "波分复用 WDM",
+          "码分复用 CDMA",
+          "空分复用 SDM"
+        ],
+        "answer": 1,
+        "steps": [
+          "看到“一根光纤 + 多波长光信号”直接锁定波分复用（WDM / DWDM）！选 B！"
+        ]
+      },
+      {
+        "id": "q25",
+        "lessonId": "L9",
+        "chapter": "ch2",
+        "title": "关于电路交换与分组交换的对比，以下说法正确的是？",
+        "options": [
+          "互联网采用电路交换，通话前不需建连",
+          "分组交换把数据切包存储转发，线路利用率高，但存在一定排队时延",
+          "电路交换线路利用率最高",
+          "分组交换不能传网页"
+        ],
+        "answer": 1,
+        "steps": [
+          "传统电话用电路交换（独占线路、利用率低）；互联网用分组交换（切包混装、存储转发、利用率极高但有微小排队时延）。选 B！"
+        ]
+      },
+      {
+        "id": "q26",
+        "lessonId": "L10",
+        "chapter": "ch3",
+        "title": "标准以太网（IEEE 802.3）规定的最小帧长和最大数据载荷（MTU）分别是多少字节？",
+        "options": [
+          "64 字节 和 1500 字节",
+          "32 字节 和 1024 字节",
+          "128 字节 和 1518 字节",
+          "48 字节 和 1500 字节"
+        ],
+        "answer": 0,
+        "steps": [
+          "硬性必背数字：以太网最小帧长 64 字节（保障冲突检测），最大数据载荷 MTU 1500 字节（加 18 字节头尾共 1518 字节）！选 A！"
+        ]
+      },
+      {
+        "id": "q27",
+        "lessonId": "L10",
+        "chapter": "ch3",
+        "title": "以太网网卡出厂烧录的物理地址（MAC 地址）长度是多少位？",
+        "options": [
+          "32 位",
+          "48 位",
+          "64 位",
+          "128 位"
+        ],
+        "answer": 1,
+        "steps": [
+          "对比记最稳：IPv4 是 32 位，MAC 地址是 48 位（6 字节），IPv6 是 128 位！选 B！"
+        ]
+      },
+      {
+        "id": "q28",
+        "lessonId": "L11",
+        "chapter": "ch3",
+        "title": "以下网络设备中，工作在数据链路层、能够隔离“冲突域”但默认不能隔离“广播域”的是？",
+        "options": [
+          "集线器（Hub）",
+          "以太网交换机（Switch）",
+          "路由器（Router）",
+          "中继器（Repeater）"
+        ],
+        "answer": 1,
+        "steps": [
+          "集线器啥都不隔；交换机隔离冲突域但默认不隔广播域（配 VLAN 才隔）；路由器全都隔。选 B！"
+        ]
+      },
+      {
+        "id": "q29",
+        "lessonId": "L11",
+        "chapter": "ch3",
+        "title": "两栋相距 5 公里的办公楼之间需要铺设高速互联光缆，最适合选用哪种传输介质？",
+        "options": [
+          "超五类双绞线（UTP）",
+          "单模光纤",
+          "多模光纤",
+          "电话双绞线"
+        ],
+        "answer": 1,
+        "steps": [
+          "双绞线最多跑 100 米；多模光纤跑几百米到 2 公里；5 公里长距离必须上激光光源的“单模光纤”！选 B！"
+        ]
+      },
+      {
+        "id": "q30",
+        "lessonId": "L11",
+        "chapter": "ch3",
+        "title": "传统共享式以太网中，用于解决多台主机同时发数据产生冲突的介质访问控制协议是？",
+        "options": [
+          "CSMA/CD",
+          "CSMA/CA",
+          "OSPF",
+          "SNMP"
+        ],
+        "answer": 0,
+        "steps": [
+          "有线以太网用 CSMA/CD（冲突检测：先听后发、边发边听、冲突停发）；无线 Wi-Fi 才用 CSMA/CA（冲突避免）！选 A！"
+        ]
+      },
+      {
+        "id": "q31",
+        "lessonId": "L12",
+        "chapter": "ch3",
+        "title": "快速生成树协议 RSTP（IEEE 802.1w）将交换机端口状态精简为哪三种？",
+        "options": [
+          "Blocking、Listening、Forwarding",
+          "Discarding、Learning、Forwarding",
+          "Init、Master、Backup",
+          "Down、Up、Trunk"
+        ],
+        "answer": 1,
+        "steps": [
+          "RSTP 精简三状态口诀：丢（Discarding）、学（Learning）、转（Forwarding）！选 B！"
+        ]
+      },
+      {
+        "id": "q32",
+        "lessonId": "L12",
+        "chapter": "ch3",
+        "title": "在生成树协议（STP）选举出根桥（Root Bridge）并收敛稳定后，根桥上的所有端口处于什么角色？",
+        "options": [
+          "全都是根端口（RP）",
+          "全都是指定端口（DP）",
+          "全都是阻塞端口（AP）",
+          "一半根端口一半阻塞端口"
+        ],
+        "answer": 1,
+        "steps": [
+          "根桥是整个网络的“老大”，数据从老大往外发不能堵住，所以根桥上的所有端口全都是指定端口（DP，转发状态）！选 B！"
+        ]
+      },
+      {
+        "id": "q33",
+        "lessonId": "L12",
+        "chapter": "ch3",
+        "title": "管理员把两台核心交换机之间的 2 条千兆光纤捆绑成 1 条逻辑链路，以实现双倍带宽和断线冗余，该技术是？",
+        "options": [
+          "VLAN 划分",
+          "Eth-Trunk 链路聚合",
+          "ARP 代理",
+          "NAT 转换"
+        ],
+        "answer": 1,
+        "steps": [
+          "把多根网线/光纤捆绑成一根逻辑粗管子，在华为交换机里叫 Eth-Trunk 链路聚合！选 B！"
+        ]
+      },
+      {
+        "id": "q34",
+        "lessonId": "L13",
+        "chapter": "ch4",
+        "title": "【2025/2026高频】Wi-Fi 6（IEEE 802.11ax）相比 Wi-Fi 5 引入了哪项多址技术，让高密度场景下多部手机能同时收发数据？",
+        "options": [
+          "OFDMA（正交频分多址）",
+          "CSMA/CD",
+          "PPP 封装",
+          "FDDI 令牌"
+        ],
+        "answer": 0,
+        "steps": [
+          "Wi-Fi 6 的灵魂特性：OFDMA（多用户并发）、1024-QAM（高阶提速）、TWT（目标唤醒省电）！选 A！"
+        ]
+      },
+      {
+        "id": "q35",
+        "lessonId": "L13",
+        "chapter": "ch4",
+        "title": "无线局域网（WLAN）为了避免信号碰撞并解决“隐藏终端”问题，采用的核心访问控制机制是？",
+        "options": [
+          "CSMA/CD",
+          "CSMA/CA（配合 RTS/CTS）",
+          "Token Ring",
+          "STP 生成树"
+        ],
+        "answer": 1,
+        "steps": [
+          "无线空中听不见撞车，所以必须用 CSMA/CA（碰撞避免），并通过 RTS/CTS 握手提前预约信道解决隐藏终端问题！选 B！"
+        ]
+      },
+      {
+        "id": "q36",
+        "lessonId": "L14",
+        "chapter": "ch4",
+        "title": "企业大楼部署几十个瘦 AP（Fit AP）由无线控制器（AC）统一管理时，AP 与 AC 之间建立的控制与数据隧道协议是？",
+        "options": [
+          "CAPWAP 隧道",
+          "Telnet 隧道",
+          "FTP 协议",
+          "SNMP Trap"
+        ],
+        "answer": 0,
+        "steps": [
+          "企业瘦 AP + AC 组网必考词：CAPWAP 隧道（UDP 5246 控制 / 5247 数据），并且常由 PoE 交换机一根网线供电！选 A！"
+        ]
+      },
+      {
+        "id": "q37",
+        "lessonId": "L14",
+        "chapter": "ch4",
+        "title": "在 2.4GHz 无线频段部署多个相邻 AP 时，为了避免同频互相干扰，通常规划哪三个互不重叠的信道？",
+        "options": [
+          "1、2、3",
+          "1、6、11",
+          "2、5、8",
+          "3、7、13"
+        ],
+        "answer": 1,
+        "steps": [
+          "无线网规必背黄金数字：2.4GHz 互不重叠的 3 个信道是 1、6、11！选 B！"
+        ]
+      },
+      {
+        "id": "q38",
+        "lessonId": "L15",
+        "chapter": "ch5",
+        "title": "以下哪一组 IP 地址全部属于 RFC1918 规定的“私有地址”（不能直接在公网上路由）？",
+        "options": [
+          "10.1.1.1、172.20.1.1、192.168.5.1",
+          "10.1.1.1、172.32.1.1、192.168.5.1",
+          "11.1.1.1、172.16.1.1、192.168.1.1",
+          "192.169.1.1、10.0.0.1、172.16.0.1"
+        ],
+        "answer": 0,
+        "steps": [
+          "私网三兄弟：10.x.x.x、172.16~31.x.x（注意 172.32 是公网！）、192.168.x.x。只有 A 全部合规！"
+        ]
+      },
+      {
+        "id": "q39",
+        "lessonId": "L15",
+        "chapter": "ch5",
+        "title": "同网段内主机 A 知道主机 B 的 IP 但不知其 MAC 地址。主机 A 发 ARP 请求和主机 B 回 ARP 应答的方式分别是？",
+        "options": [
+          "广播请求，广播应答",
+          "单播请求，广播应答",
+          "广播请求，单播应答",
+          "组播请求，单播应答"
+        ],
+        "answer": 2,
+        "steps": [
+          "ARP 找 MAC 口诀：广播问（全屋大喊谁是老王）、单播答（老王私下回复工位号）！选 C！"
+        ]
+      },
+      {
+        "id": "q40",
+        "lessonId": "L15",
+        "chapter": "ch5",
+        "title": "办公室电脑设为自动获取 IP，开机后查到自己的 IP 是 169.254.18.66，无法上网，这说明发生了什么？",
+        "options": [
+          "DHCP 服务器正常分配了公网 IP",
+          "电脑没有收到 DHCP 服务器响应，系统自动分配了 APIPA 私有地址",
+          "电脑中了勒索病毒",
+          "这是 DNS 服务器的 IP"
+        ],
+        "answer": 1,
+        "steps": [
+          "一看到 169.254.x.x 立刻条件反射：电脑找 DHCP 要 IP 失败了，Windows 自己胡乱配了个临时私网号！检查网线或 DHCP 服务！选 B！"
+        ]
+      },
+      {
+        "id": "q41",
+        "lessonId": "L16",
+        "chapter": "ch5",
+        "title": "某公司分配到一个子网 192.168.10.0/26，该子网中最多可以分配给电脑主机使用的有效 IP 地址有多少个？",
+        "options": [
+          "64 个",
+          "62 个",
+          "30 个",
+          "126 个"
+        ],
+        "answer": 1,
+        "steps": [
+          "主机位 = 32 - 26 = 6 位；总地址 = 2^6 = 64 个；掐头去尾减 2（网络号和广播地址）= 62 个！选 B！"
+        ]
+      },
+      {
+        "id": "q42",
+        "lessonId": "L16",
+        "chapter": "ch5",
+        "title": "已知一台电脑的 IP 是 192.168.1.70/26，它所在子网的“网络号”和“广播地址”分别是多少？",
+        "options": [
+          "192.168.1.0 和 192.168.1.63",
+          "192.168.1.64 和 192.168.1.127",
+          "192.168.1.64 和 192.168.1.126",
+          "192.168.1.0 和 192.168.1.255"
+        ],
+        "answer": 1,
+        "steps": [
+          "/26 掩码尾数是 192，步长 = 256 - 192 = 64，网段切片：0~63、64~127、128~191、192~255。",
+          ".70 落在 64~127 之间，所以开头 .64 是网络号，结尾 .127 是广播地址！选 B！"
+        ]
+      },
+      {
+        "id": "q43",
+        "lessonId": "L16",
+        "chapter": "ch5",
+        "title": "将 192.168.16.0/24、192.168.17.0/24、192.168.18.0/24、192.168.19.0/24 这 4 个连续网段做 CIDR 路由汇聚，结果是？",
+        "options": [
+          "192.168.16.0/22",
+          "192.168.16.0/23",
+          "192.168.16.0/21",
+          "192.168.0.0/16"
+        ],
+        "answer": 0,
+        "steps": [
+          "连续 4 个 /24 网段且开头 16 是 4 的倍数；口诀：4 合减 2（24 - 2 = 22），结果为 192.168.16.0/22！选 A！"
+        ]
+      },
+      {
+        "id": "q44",
+        "lessonId": "L17",
+        "chapter": "ch5",
+        "title": "TCP 建立连接经过“三次握手”，第二次握手服务器发给客户端的报文段中，哪两个标志位为 1？",
+        "options": [
+          "仅 SYN",
+          "SYN 和 ACK",
+          "FIN 和 ACK",
+          "RST 和 SYN"
+        ],
+        "answer": 1,
+        "steps": [
+          "第 1 次客户问（SYN=1），第 2 次服务器回答听见了并反问（ACK=1 且 SYN=1），第 3 次客户确认（ACK=1）。选 B！"
+        ]
+      },
+      {
+        "id": "q45",
+        "lessonId": "L17",
+        "chapter": "ch5",
+        "title": "管理员为了“安全加密地”远程登录管理路由器，避免密码明文泄露，应选用哪种协议和默认 TCP 端口？",
+        "options": [
+          "Telnet，端口 23",
+          "SSH，端口 22",
+          "FTP，端口 21",
+          "SMTP，端口 25"
+        ],
+        "answer": 1,
+        "steps": [
+          "Telnet（23）是明文传输；SSH（22）全程加密！记住“22 安全登，23 明文奔”。选 B！"
+        ]
+      },
+      {
+        "id": "q46",
+        "lessonId": "L17",
+        "chapter": "ch5",
+        "title": "TCP 协议中，接收方通过通告“滑动窗口（Window）”大小来限制发送方的发送速率，这属于什么控制？",
+        "options": [
+          "流量控制",
+          "域名解析",
+          "路由聚合",
+          "物理层编码"
+        ],
+        "answer": 0,
+        "steps": [
+          "滑动窗口防止接收方缓存被撑爆，是端到端的“流量控制”；而慢开始/拥塞避免/快重传则是防止全网堵车的“拥塞控制”！选 A！"
+        ]
+      },
+      {
+        "id": "q47",
+        "lessonId": "L18",
+        "chapter": "ch5",
+        "title": "华为路由器同时学到去往同一目标网段的两条路由：一条 OSPF，一条手动静态路由（均默认优先级），路由器优先选哪条？",
+        "options": [
+          "静态路由（优先级 60）",
+          "OSPF 路由（优先级 10）",
+          "RIP 路由（优先级 100）",
+          "两条随机选"
+        ],
+        "answer": 1,
+        "steps": [
+          "华为默认路由优先级“越小越优先”：直连 0、OSPF 10、静态 60、RIP 100。10 < 60，所以优先选 OSPF！选 B！"
+        ]
+      },
+      {
+        "id": "q48",
+        "lessonId": "L18",
+        "chapter": "ch5",
+        "title": "【2025/2026高频】网关热备协议 VRRP 的 IP 协议号、组播地址和默认优先级（Master 选举规则）分别是？",
+        "options": [
+          "协议号 89、224.0.0.5、越小越优先",
+          "协议号 112、224.0.0.18、默认 100 越大越优先",
+          "UDP 520、224.0.0.9、跳数越少越优先",
+          "TCP 179、单播、AS 号越小越优先"
+        ],
+        "answer": 1,
+        "steps": [
+          "死记 VRRP 铁三角：IP 协议号 112，组播 224.0.0.18，默认优先级 100，越大越当 Master！选 B！"
+        ]
+      },
+      {
+        "id": "q49",
+        "lessonId": "L18",
+        "chapter": "ch5",
+        "title": "【2025/2026高频】外部网关协议 BGP 基于传输层哪项协议与端口？靠什么属性防环？报错断连发什么报文？",
+        "options": [
+          "TCP 179、AS_PATH、Notification",
+          "UDP 520、跳数、Update",
+          "IP 89、Cost、Hello",
+          "TCP 22、TTL、Open"
+        ],
+        "answer": 0,
+        "steps": [
+          "BGP 必背三件套：走 TCP 179 端口、靠 AS_PATH 防止自治系统间环路、报错断连发送 Notification 报文！选 A！"
+        ]
+      },
+      {
+        "id": "q50",
+        "lessonId": "L19",
+        "chapter": "ch5",
+        "title": "IPv6 地址 2001:0db8:0000:0000:0000:ff00:0042:8329 的规范最简压缩写法是？",
+        "options": [
+          "2001:db8::ff00:42:8329",
+          "2001:db8::ff:42:8329",
+          "2001:0db8::ff00:0042:8329",
+          "2001:db8:0:0:0:ff00:42:8329"
+        ],
+        "answer": 0,
+        "steps": [
+          "砍每组前导 0（0db8→db8，0042→42，ff00 末尾 0 不能砍！），连续三组 0000 压成 ::，得 2001:db8::ff00:42:8329！选 A！"
+        ]
+      },
+      {
+        "id": "q51",
+        "lessonId": "L19",
+        "chapter": "ch5",
+        "title": "关于 IPv6 地址类型，以下说法正确的是？",
+        "options": [
+          "IPv6 取消了广播地址，改用组播（FF00::/8）和任播",
+          "IPv6 的本地环回地址是 127.0.0.1",
+          "FE80::/10 是全球公网单播地址",
+          "IPv6 长度是 64 位"
+        ],
+        "answer": 0,
+        "steps": [
+          "IPv6 长 128 位，取消了广播地址；环回地址是 ::1；FE80::/10 是链路本地单播地址；FF 开头是组播。只有 A 正确！"
+        ]
+      },
+      {
+        "id": "q52",
+        "lessonId": "L20",
+        "chapter": "ch5",
+        "title": "在 IPv6 网络中，取代 IPv4 的 ARP 协议、负责地址解析与无状态地址自动配置（SLAAC）的是？",
+        "options": [
+          "NDP（邻居发现协议，基于 ICMPv6）",
+          "RIP 协议",
+          "RARP 协议",
+          "SNMP 协议"
+        ],
+        "answer": 0,
+        "steps": [
+          "IPv6 里没有 ARP 了，全面由基于 ICMPv6 的邻居发现协议 NDP（NS/NA/RS/RA）接管！选 A！"
+        ]
+      },
+      {
+        "id": "q53",
+        "lessonId": "L20",
+        "chapter": "ch5",
+        "title": "两个纯 IPv6 园区网之间隔着一段老旧的纯 IPv4 互联网，想让两个 IPv6 园区互通，最适合采用哪种过渡技术？",
+        "options": [
+          "隧道技术（将 IPv6 包封装在 IPv4 包中穿越）",
+          "把网线剪断重接",
+          "降低网卡速率",
+          "关闭路由器"
+        ],
+        "answer": 0,
+        "steps": [
+          "IPv4→IPv6 三大过渡法：双栈、隧道、翻译（NAT64）。跨越中间老 IPv4 网络连通两头 IPv6 岛，标准方案就是“隧道技术”！选 A！"
+        ]
+      },
+      {
+        "id": "q54",
+        "lessonId": "L21",
+        "chapter": "ch6",
+        "title": "【2025/2026高频】我国商用密码（国密）算法中，属于“非对称加密/签名”、“杂凑哈希(256位)”和“对称分组加密(128位)”的依次是？",
+        "options": [
+          "SM2、SM3、SM4",
+          "SM4、SM3、SM2",
+          "SM3、SM2、SM4",
+          "SM9、SM4、SM3"
+        ],
+        "answer": 0,
+        "steps": [
+          "背牢国密三剑客顺序：SM2 非对称（替 RSA）、SM3 哈希摘要（替 MD5）、SM4 对称加密（替 AES）！选 A！"
+        ]
+      },
+      {
+        "id": "q55",
+        "lessonId": "L21",
+        "chapter": "ch6",
+        "title": "老张通过网络给老李发重要合同，为证明合同确实是老张本人发出（不可抵赖）且途中未被篡改，老张制作“数字签名”时应使用？",
+        "options": [
+          "老张的公钥",
+          "老张的私钥",
+          "老李的公钥",
+          "老李的私钥"
+        ],
+        "answer": 1,
+        "steps": [
+          "保密加密用对方公钥，数字签名像盖私人印章，必须用发送方自己独有的“老张私钥”！选 B！"
+        ]
+      },
+      {
+        "id": "q56",
+        "lessonId": "L21",
+        "chapter": "ch6",
+        "title": "在 PKI 公钥基础设施中，权威数字证书认证机构（CA）颁发的数字证书，核心作用是证明什么？并用哪把密钥签发？",
+        "options": [
+          "证明某公钥确实归属某实体，用 CA 的私钥签发",
+          "用来加快下载速度，用用户密码签发",
+          "用来替代 IP 地址，用路由器签发",
+          "证明网线是六类线"
+        ],
+        "answer": 0,
+        "steps": [
+          "CA 就像发身份证的公安局，用 CA 自己的私钥盖章签发证书，浏览器用内置的 CA 公钥一验证，就知道网站公钥是真的！选 A！"
+        ]
+      },
+      {
+        "id": "q57",
+        "lessonId": "L22",
+        "chapter": "ch6",
+        "title": "企业部署硬件防火墙后，对外提供互联网访问的公司官网 Web 服务器和邮件服务器应当放在哪个安全区域？",
+        "options": [
+          "Trust（信任区，85）",
+          "Untrust（非信任区，5）",
+          "DMZ（非军事化区，50）",
+          "Local（本地区，100）"
+        ],
+        "answer": 2,
+        "steps": [
+          "DMZ 像公司前台接待厅（50分），既让外客访问官网，又和内部核心办公区（Trust 85）隔离开！选 C！"
+        ]
+      },
+      {
+        "id": "q58",
+        "lessonId": "L22",
+        "chapter": "ch6",
+        "title": "在华为路由器上禁止财务电脑（192.168.10.5）访问外网网页服务（TCP 80 端口），允许其他业务，应配哪类 ACL？",
+        "options": [
+          "基本 ACL（2000~2999）",
+          "高级 ACL（3000~3999）",
+          "二层 ACL（4000~4999）",
+          "标准编号 1000"
+        ],
+        "answer": 1,
+        "steps": [
+          "2000 基本 ACL 只看源 IP 管不了端口；要精准管到 TCP 80 端口必须用 3000~3999 高级 ACL！选 B！"
+        ]
+      },
+      {
+        "id": "q59",
+        "lessonId": "L22",
+        "chapter": "ch6",
+        "title": "总部与分部网关之间搭建 IPSec VPN，要求数据既保密加密又防篡改，且保护整个内网原 IP 数据包，应选哪种组合？",
+        "options": [
+          "AH 协议 + 传输模式",
+          "ESP 协议 + 隧道模式",
+          "AH 协议 + 隧道模式",
+          "Telnet + 传输模式"
+        ],
+        "answer": 1,
+        "steps": [
+          "AH 不加密，要加密必选 ESP；网关对网关保护整个原 IP 包必选隧道模式！选 B！"
+        ]
+      },
+      {
+        "id": "q60",
+        "lessonId": "L23",
+        "chapter": "ch6",
+        "title": "【2025/2026高频】根据等保 2.0 标准，除“安全通用要求”外，还针对云计算、移动互联、物联网和工控系统制定了什么？",
+        "options": [
+          "安全扩展要求",
+          "硬件降配要求",
+          "临时豁免要求",
+          "免测条款"
+        ],
+        "answer": 0,
+        "steps": [
+          "等保 2.0 框架：安全通用要求 + 安全扩展要求（云移物工），一个中心三重防护！选 A！"
+        ]
+      },
+      {
+        "id": "q61",
+        "lessonId": "L23",
+        "chapter": "ch6",
+        "title": "为了有效防范黑客在公司网站输入框中发起“SQL 注入”和“XSS 跨站脚本”攻击，最对口的安全防护设备是？",
+        "options": [
+          "WAF（Web 应用防火墙）配合代码参数化查询",
+          "集线器",
+          "多模光纤",
+          "RAID 0 磁盘阵列"
+        ],
+        "answer": 0,
+        "steps": [
+          "传统防火墙只看 IP 和端口，看懂网页里的 SQL 注入/XSS 攻击代码必须上 WAF（Web 应用防火墙）+ 规范代码！选 A！"
+        ]
+      },
+      {
+        "id": "q62",
+        "lessonId": "L24",
+        "chapter": "ch7",
+        "title": "在 DNS 域名解析过程中，用户电脑向本地 DNS 服务器查询，以及本地 DNS 服务器向根/顶级域名服务器查询，通常分别采用？",
+        "options": [
+          "递归查询、迭代查询",
+          "迭代查询、递归查询",
+          "全部广播查询",
+          "全部 ARP 查询"
+        ],
+        "answer": 0,
+        "steps": [
+          "口诀：主机查本地用“递归”（让秘书包办到底），本地查外网用“迭代”（根服务器指路让本地接着问）！选 A！"
+        ]
+      },
+      {
+        "id": "q63",
+        "lessonId": "L24",
+        "chapter": "ch7",
+        "title": "DNS 服务器中，将域名映射到 IPv4 地址、映射到 IPv6 地址、以及指明企业邮件服务器的资源记录类型依次是？",
+        "options": [
+          "A、AAAA、MX",
+          "MX、A、PTR",
+          "CNAME、NS、A",
+          "PTR、MX、AAAA"
+        ],
+        "answer": 0,
+        "steps": [
+          "A 记录对应 IPv4，四个 A（AAAA）对应 IPv6（长度是 v4 的 4 倍！），MX（Mail eXchanger）指明邮件服务器！选 A！"
+        ]
+      },
+      {
+        "id": "q64",
+        "lessonId": "L24",
+        "chapter": "ch7",
+        "title": "电脑通过 DHCP 自动获取 IP 的四步交互顺序是？当租期过半（50%）时如何续租？",
+        "options": [
+          "Discover→Offer→Request→ACK；50% 时单播向原服务器续租",
+          "Offer→Discover→ACK→Request；50% 时广播续租",
+          "Request→Offer→Discover→ACK；到期才续租",
+          "Discover→Request→Offer→ACK；不续租"
+        ],
+        "answer": 0,
+        "steps": [
+          "牢记 DORA 四步走，50%（T1）单播悄悄续租，87.5%（T2）联系不上原服务器才广播续租！选 A！"
+        ]
+      },
+      {
+        "id": "q65",
+        "lessonId": "L25",
+        "chapter": "ch7",
+        "title": "打开网页时浏览器提示 HTTP 状态码 404 和 502，分别表示？",
+        "options": [
+          "网页未找到 / 网关或上游服务器错误",
+          "请求成功 / 永久跳转",
+          "密码正确 / 网络极快",
+          "禁止访问 / 请求成功"
+        ],
+        "answer": 0,
+        "steps": [
+          "200 成功、301/302 跳转、403 无权、404 找不到网页、5xx 都是服务器端/网关出故障！选 A！"
+        ]
+      },
+      {
+        "id": "q66",
+        "lessonId": "L25",
+        "chapter": "ch7",
+        "title": "电子邮件系统中，用于“发送邮件”和“多终端双向同步收取邮件”的标准协议及默认端口分别是？",
+        "options": [
+          "SMTP（25）和 IMAP（143）",
+          "POP3（110）和 FTP（21）",
+          "HTTP（80）和 DNS（53）",
+          "SNMP（161）和 SSH（22）"
+        ],
+        "answer": 0,
+        "steps": [
+          "发信一律用 SMTP（25）；收信有 POP3（110，单向下载）和 IMAP（143，手机电脑多端双向同步）！选 A！"
+        ]
+      },
+      {
+        "id": "q67",
+        "lessonId": "L26",
+        "chapter": "ch7",
+        "title": "在 Linux 系统中，执行命令 chmod 754 backup.sh 后，该文件所有者(u)、所属组(g)、其他人(o)的权限分别是？",
+        "options": [
+          "rwx、r-x、r--",
+          "rwx、rwx、r--",
+          "r-x、r--、---",
+          "rw-、r--、r--"
+        ],
+        "answer": 0,
+        "steps": [
+          "权限钞票口诀：r=4、w=2、x=1。7 = 4+2+1 = rwx；5 = 4+1 = r-x；4 = r--！合起来就是 rwx、r-x、r--！选 A！"
+        ]
+      },
+      {
+        "id": "q68",
+        "lessonId": "L26",
+        "chapter": "ch7",
+        "title": "在 Linux 服务器中，查看本机所有网卡 IP 地址以及追踪到达目标主机的路由路径，常用的命令组合是？",
+        "options": [
+          "ip addr（或 ifconfig）和 traceroute",
+          "ipconfig 和 dir",
+          "cls 和 md",
+          "format 和 attrib"
+        ],
+        "answer": 0,
+        "steps": [
+          "Windows 用 ipconfig 和 tracert；Linux 用 ip addr / ifconfig 和全拼 traceroute！选 A！"
+        ]
+      },
+      {
+        "id": "q69",
+        "lessonId": "L27",
+        "chapter": "ch8",
+        "title": "在华为交换机上把 G0/0/24 设为 Trunk 模式并放行 VLAN 10 和 20，正确命令组合是？",
+        "options": [
+          "port link-type trunk 和 port trunk allow-pass vlan 10 20",
+          "switchport mode trunk 和 vlan batch 10 20",
+          "port link-type access 和 port default vlan 10 20",
+          "port trunk vlan 10 20"
+        ],
+        "answer": 0,
+        "steps": [
+          "华为交换机统一用 port 开头（switchport 是思科的），Trunk 放行固定句式 port trunk allow-pass vlan 10 20！选 A！"
+        ]
+      },
+      {
+        "id": "q70",
+        "lessonId": "L27",
+        "chapter": "ch8",
+        "title": "在华为路由器 OSPF 区域 0 中宣告网段 192.168.10.0/24（掩码 255.255.255.0），network 命令后应跟什么反掩码？",
+        "options": [
+          "255.255.255.0",
+          "0.0.0.255",
+          "0.0.255.255",
+          "255.255.255.255"
+        ],
+        "answer": 1,
+        "steps": [
+          "华为 OSPF network 必须写反掩码：255.255.255.255 减 255.255.255.0 = 0.0.0.255！选 B！"
+        ]
+      },
+      {
+        "id": "q71",
+        "lessonId": "L27",
+        "chapter": "ch8",
+        "title": "在华为设备上配置完路由与接口后，为防止断电重启配置丢失，必须在用户视图 <Huawei> 下执行？",
+        "options": [
+          "save",
+          "commit",
+          "display ip routing-table",
+          "undo shutdown"
+        ],
+        "answer": 0,
+        "steps": [
+          "切记退回尖括号用户视图 <Huawei> 敲 save 并按 y 确认存盘！选 A！"
+        ]
+      },
+      {
+        "id": "q72",
+        "lessonId": "L28",
+        "chapter": "ch9",
+        "title": "网管系统使用 SNMP 主动查询设备状态，以及设备异常时主动发 Trap 告警，分别使用的 UDP 端口号是？",
+        "options": [
+          "20 和 21",
+          "67 和 68",
+          "161 和 162",
+          "80 和 443"
+        ],
+        "answer": 2,
+        "steps": [
+          "背牢 SNMP 口诀：物业查岗 161，保安主动告警 Trap 162，全走 UDP，要加密选 SNMPv3！选 C！"
+        ]
+      },
+      {
+        "id": "q73",
+        "lessonId": "L28",
+        "chapter": "ch9",
+        "title": "Windows 排错中，想要查看本机所有正在监听的 TCP/UDP 端口号与当前活跃网络连接，应运行哪条命令？",
+        "options": [
+          "netstat -an",
+          "arp -d",
+          "nslookup",
+          "cls"
+        ],
+        "answer": 0,
+        "steps": [
+          "排错命令分工：ping 测连通，tracert 查路径，nslookup 测 DNS，netstat -an 查端口与连接！选 A！"
+        ]
+      },
+      {
+        "id": "q74",
+        "lessonId": "L29",
+        "chapter": "ch10",
+        "title": "某服务器配了 4 块 2TB 硬盘，要求坏任意 1 块盘数据不丢且可用容量最大，应选哪种 RAID？可用容量为多少？",
+        "options": [
+          "RAID 0，8TB",
+          "RAID 1，2TB",
+          "RAID 5，6TB",
+          "RAID 10，4TB"
+        ],
+        "answer": 2,
+        "steps": [
+          "RAID 5 允许坏 1 块且只用 1 块盘做校验，可用空间 = (4 - 1) × 2TB = 6TB，性价比与容量双赢！选 C！"
+        ]
+      },
+      {
+        "id": "q75",
+        "lessonId": "L29",
+        "chapter": "ch10",
+        "title": "综合布线系统中，连接楼层配线间（弱电井）与办公桌信息插座的是哪个子系统？其双绞线最大长度一般不超多少米？",
+        "options": [
+          "水平（配线）子系统，90 米",
+          "垂直干线子系统，500 米",
+          "建筑群子系统，1000 米",
+          "设备间子系统，15 米"
+        ],
+        "answer": 0,
+        "steps": [
+          "同一楼层从弱电井拉到工位插座叫“水平子系统”，规范永久链路不超 90 米（加跳线总长不超 100 米）！选 A！"
+        ]
+      },
+      {
+        "id": "q76",
+        "lessonId": "L30",
+        "chapter": "ch10",
+        "title": "【专业英语】In a computer network, a ____ is a security device that monitors and filters incoming and outgoing network traffic based on security policies.",
+        "options": [
+          "Firewall（防火墙）",
+          "Repeater（中继器）",
+          "Keyboard（键盘）",
+          "Printer（打印机）"
+        ],
+        "answer": 0,
+        "steps": [
+          "抓关键词 security device（安全设备）+ filters traffic（过滤流量）+ security policies（安全策略）→ 一眼认出 Firewall（防火墙）！选 A！"
+        ]
+      },
+      {
+        "id": "q77",
+        "lessonId": "L30",
+        "chapter": "ch10",
+        "title": "【专业英语】To achieve high availability and prevent a single point of failure, VRRP provides gateway ____ by grouping multiple routers into one virtual router.",
+        "options": [
+          "Redundancy（冗余/热备）",
+          "Latency（延迟）",
+          "Congestion（拥塞）",
+          "Collision（冲突）"
+        ],
+        "answer": 0,
+        "steps": [
+          "抓关键词 high availability（高可用）、prevent single point of failure（防止单点故障）、VRRP → 网关“冗余热备” Redundancy！选 A！"
+        ]
       }
     ];
 
