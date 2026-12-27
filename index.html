@@ -1465,7 +1465,7 @@ D. 关闭交换机电源
       },
       {
         "id": "ch5",
-        "name": "第5章 网络互连（IP/子网/TCP/路由/广域网/IPv6）",
+        "name": "第5章 网络互连（第6版完整精讲 · 12讲全通关）",
         "short": "第5章 网络互连"
       },
       {
@@ -1874,41 +1874,78 @@ D. 关闭交换机电源
         "id": "L18",
         "num": 31,
         "chapter": "ch5",
-        "duration": "16分钟",
-        "title": "静态路由、RIP、OSPF、BGP 与 VRRP 核心对比",
-        "official": "路由器查表原则：先“最长掩码匹配”，掩码相同时比“路由优先级”（华为默认：直连 0、OSPF 10、静态 60、RIP 100，越小越优先）。RIP 距离矢量(UDP 520，最大 15 跳)；OSPF 链路状态(IP 协议号 89，骨干区域 Area 0，按带宽算 Cost，宣告用反掩码)；BGP 路径矢量(TCP 179，AS_PATH 防环，Open/Keepalive/Update/Notification 四报文)；VRRP 网关热备(IP 协议号 112，组播 224.0.0.18，默认优先 100 越大越当 Master)。",
-        "plain": "这是整本书分值最重的一讲！把这 4 个协议当成 4 种交通方式，瞬间就不乱了：<br/>• <strong>RIP（老式问路）</strong>：只数经过几个红绿灯（跳数），不管路是土路还是高速，最多走 15 步，16 步就放弃（只适合小公司）。<br/>• <strong>OSPF（全城高德地图）</strong>：大中型企业最爱！每台路由器手里都有全公司地图，自动算带宽最快路线，大网络分区时所有区必须连着“市中心（Area 0）”。<br/>• <strong>BGP（跨国航班调度）</strong>：专门用在电信、联通、移动等大型运营商（自治系统 AS）之间！走最稳的 TCP 179，每条路线盖上经过的 AS 编号戳（AS_PATH），看到自己编号就拒收防死循环！<br/>• <strong>VRRP（网关替补保镖）</strong>：安排两台路由器一主（Master）一备（Backup）共用一个虚拟网关 IP，平时老大干活，老大死机保镖 3 秒无缝顶上！",
-        "example": "<strong>一张表彻底搞定 4 大协议对比（必看！）：</strong><br/>• <strong>RIP</strong>：UDP 520 · 看跳数(最大15) · 华为优先 100<br/>• <strong>OSPF</strong>：IP 协议号 89 · 看带宽 · 骨干 Area 0 · 华为优先 10<br/>• <strong>BGP</strong>：TCP 179 · 跨 AS · AS_PATH 防环 · 报错发 Notification<br/>• <strong>VRRP</strong>：IP 协议号 112 · 组播 224.0.0.18 · 优先默认 100（<strong>越大越当主！</strong>）",
-        "pitfall": "头号易错坑：华为路由器里 <strong>OSPF 优先级（10）比手动配的静态路由（60）更高</strong>（数字越小越优先）；而 <strong>VRRP 选举 Master 则是数字越大越优先</strong>！",
-        "mnemonic": "华为优先：直0、O10、静60、R100（越小越听话）；OSPF(89/Area0)，BGP(TCP179/AS_PATH)，VRRP(112/224.0.0.18/大当主)！"
+        "duration": "22分钟",
+        "title": "第5章第7讲：路由优先级全景、静态/默认/浮动路由、黑洞路由与 PBR 策略路由",
+        "official": "<strong>【一、华为路由器默认协议优先级（AD，数值越小越优先！上下午必背！）】</strong><br/>当路由器通过多种途径学到<strong>目的网段和掩码长度完全相同</strong>的路由时，按协议优先级（Preference）决胜负：<br/>• <strong>直连路由（Direct）</strong>：<strong>0</strong>（最高，不可修改）<br/>• <strong>OSPF 内部路由</strong>：<strong>10</strong><br/>• <strong>IS-IS</strong>：<strong>15</strong><br/>• <strong>静态路由（Static）</strong>：<strong>60</strong><br/>• <strong>RIP</strong>：<strong>100</strong><br/>• <strong>OSPF 外部引入路由（ASE / NSSA）</strong>：<strong>150</strong><br/>• <strong>BGP（IBGP / EBGP）</strong>：<strong>255</strong><br/><br/><strong>【二、四大必考静态路由实战应用（下午华为配置高频填空！）】</strong><br/>1. <strong>普通静态路由</strong>：由管理员手工指定目标网段、掩码和下一跳 IP（或出接口），不占路由器 CPU 和带宽，适合小型稳定网络。<br/>   华为命令：<span class=\"mono\">ip route-static 192.168.20.0 255.255.255.0 10.0.0.2</span><br/>2. <strong>默认路由（缺省路由，0.0.0.0/0）</strong>：所有明细路由都查不到时的“万能兜底出口”，必配在企业网出口路由器或末节三层交换机上！<br/>   华为命令：<span class=\"mono\">ip route-static 0.0.0.0 0.0.0.0 202.96.1.1</span><br/>3. <strong>浮动静态路由（主备双专线自动切换，下午案例超级高频！）</strong>：企业同时租了电信主专线和联通备用专线。主专线保持默认优先级 <strong>60</strong>，给联通备用专线手工把优先级调大（如设为 <strong>70 或 80</strong>）！平时只走主专线，一旦主专线中断，备用静态路由立刻自动“浮”进路由表接管流量！<br/>   华为命令：<span class=\"mono\">ip route-static 0.0.0.0 0 218.2.1.1 preference 80</span><br/>4. <strong>等价多路径负载分担（ECMP）与黑洞路由（Null0）</strong>：<br/>   • 若两条同目标静态路由优先级相同（都是 60），则同时进入路由表实现<strong>负载分担</strong>；<br/>   • 配汇总路由时，为防找不到明细的子网数据包在默认路由间来回踢皮球成环，加配一条指向回收站的黑洞路由：<span class=\"mono\">ip route-static 192.168.0.0 22 NULL 0</span>！<br/><br/><strong>【三、PBR 策略路由（Policy-Based Routing，下午高阶案例热点！）】</strong><br/>普通路由表<strong>死板只看“目的 IP 地址”</strong>选路；而 <strong>PBR 策略路由</strong>允许管理员打破常规，依据<strong>源 IP 地址（如财务部走电信、研发部走联通）、协议类型、端口号或数据包长度</strong>强行指定下一跳！<br/><em>铁律</em>：<strong>策略路由（PBR）的执行优先级高于普通 IP 路由表！</strong>若策略路由匹配失败，再回退查普通路由表。",
+        "plain": "如果把路由器想成一位“交通总调度员”，这一讲教您 4 招调度员天天用的指路绝活：<br/><br/><strong>1. 协议优先级（AD）= 谁的话最可信？（数字越小官越大！）</strong><br/>同时收到三条去往“上海浦东”的指路条：<br/>• 自己亲眼看到的门口直连路（<strong>直连 0</strong>）最可信；<br/>• 精密地图导航（<strong>OSPF 10</strong>）第二可信；<br/>• 调度员自己手写的固定牌子（<strong>静态 60</strong>）第三；<br/>• 听路人传话（<strong>RIP 100</strong>）排后面；<br/>• 跨省大系统外线（<strong>OSPF 外部 150、BGP 255</strong>）垫底！<br/><br/><strong>2. 浮动静态路由 = “正牌主路 + 隐身备胎”</strong><br/>公司花钱拉了两条宽带：电信主线（60分）+ 联通备线（故意改低成 80 分）。<br/>平时电信稳稳排第一，联通安静躲在幕后不占道；哪天马路施工把电信光纤挖断了，60 分主线消失，80 分的联通备胎瞬间“浮”出水面自动顶上，全公司照常上班不耽误！<br/><br/><strong>3. 黑洞路由 Null0 = 防踢皮球的“垃圾桶”</strong><br/>汇总路由容易把“根本没建楼的空号”揽进公司，结果公司里查不到又顺着默认路由踢回运营商，运营商又踢回公司，来回踢死循环！放一个黑洞垃圾桶 `NULL 0`，凡是来找空号的直接扔进垃圾桶，彻底杜绝环路！<br/><br/><strong>4. PBR 策略路由 = “按身份走 VIP 通道”</strong><br/>普通路由器只看“您要去哪（目的 IP）”，不管“您是谁（源 IP）”。但老板要求“财务部电脑上外网走高价电信专线，车间电脑上外网走便宜联通宽带”——普通静态路由干不了，必须请出 <strong>PBR 策略路由</strong>，先按源 IP 分流，它的权力比普通路由表还大！",
+        "example": "<strong>【手把手看懂 1 道下午华为浮动静态路由 + BFD 联动标准考题！】</strong><br/>需求：企业出口路由器 R1 有两条外网专线：主链电信下一跳 `202.1.1.1`，备链联通下一跳 `218.2.2.1`。要求平时全走电信，电信断线自动切联通：<br/>• 主路由（保持默认优先级 60）：<span class=\"mono\">ip route-static 0.0.0.0 0.0.0.0 202.1.1.1</span><br/>• 备用浮动路由（优先级改大为 80）：<span class=\"mono\">ip route-static 0.0.0.0 0.0.0.0 218.2.2.1 preference 80</span><br/><em>进阶提问：如果 R1 和电信之间隔着一台运营商光猫，光纤远端断了但 R1 网口灯还是绿的（UP），静态路由感测不到故障切不过去怎么办？</em><br/>→ 答：把主静态路由与 <strong>BFD（双向转发检测）或 NQA 探测</strong>联动（`track bfd-session ...`），远端一断毫秒级自动撤销主路由、立刻切换联通备线！",
+        "pitfall": "<strong>【考场 4 大超级高频坑！】</strong><br/>1. <strong>华为协议优先级与思科不同！软考全部考华为数值！</strong>背死华为：<strong>直连 0、OSPF 内 10、静态 60、RIP 100、OSPF 外 150、BGP 255</strong>（别拿思科的静态 1、OSPF 110、RIP 120 来答华为题！）。<br/>2. <strong>浮动静态路由是把备用路由的优先级数值改“大”（如从 60 改成 70/80），不是改小！</strong>因为优先级数值越小越优先！<br/>3. <strong>配置静态路由时必须考虑“往返双向路由”！</strong>只配了去程静态路由、忘了在对端路由器配回程路由，ping 包有去无回照样不通！<br/>4. <strong>策略路由（PBR）优先级高于普通路由表</strong>，专门用于按源 IP、业务类型灵活选路！",
+        "mnemonic": "华为优先级小为王：直连 0、OSPF 内 10、静态 60、RIP 100、OSPF 外 150、BGP 255；默认路由全零兜底；浮动备份调大数（70/80）；黑洞 Null0 防汇总环；策略路由 PBR 按源分流权力大！"
+      },
+      {
+        "id": "L5_8",
+        "num": 32,
+        "chapter": "ch5",
+        "duration": "20分钟",
+        "title": "第5章第8讲：RIP 距离矢量路由协议（v1 vs v2、15 跳上限、4 大防环与计时器）",
+        "official": "<strong>【一、RIP（路由信息协议）核心定位与原理】</strong><br/>1. <strong>协议类型</strong>：典型的内部网关协议（IGP）、<strong>距离矢量路由协议</strong>（基于 Bellman-Ford 算法，路由器只和直连邻居交换整张路由表，“传话式”学习）。<br/>2. <strong>封装与优先级</strong>：封装在 <strong>UDP 520 端口</strong>；华为默认协议优先级 <strong>100</strong>。<br/>3. <strong>度量值（Metric）与规模限制</strong>：唯一度量值是<strong>跳数（Hop Count）</strong>，每经过一台路由器跳数加 1（<strong>完全不考虑链路带宽快慢！</strong>1 条 10M 慢线跳数 1 竟能打败 2 条万兆光纤跳数 2！）。<br/>• <strong>最大有效跳数 = 15 跳</strong>，<strong>16 跳代表网络不可达（无穷大）</strong>！因此 RIP 仅适用于小型简单网络。<br/><br/><strong>【二、RIPv1 vs RIPv2 全方位对比（上午年年必考 1 题！）】</strong><br/>• <strong>RIPv1（古老有类）</strong>：报文<strong>不携带子网掩码</strong>，不支持 VLSM 和 CIDR（无法识别变长子网！）；使用 <strong>广播（255.255.255.255）</strong>发更新；<strong>不支持身份认证</strong>；自动主类汇总且不能关闭。<br/>• <strong>RIPv2（现代无类）</strong>：报文<strong>携带子网掩码</strong>，完美支持 VLSM 与 CIDR；使用 <strong>组播（224.0.0.9）</strong>发更新（减少对非 RIP 主机干扰）；支持<strong>明文和 MD5 密文认证</strong>；支持关闭自动汇总（<span class=\"mono\">undo summary</span>）与手动汇总。<br/><br/><strong>【三、RIP 四大经典防环机制（必背！）】</strong><br/>距离矢量协议“坏消息传得慢”，容易产生路由环路（计数到无穷大），靠 4 招防止：<br/>1. <strong>最大跳数限制（16 跳不可达）</strong>：防止数据包无限绕圈，跳到 16 强行终止；<br/>2. <strong>水平分割（Split Horizon）</strong>：<strong>从某个接口学到的路由，绝对不再从该接口发回去</strong>（华为默认开启）；<br/>3. <strong>毒性逆转（Poison Reverse）</strong>：从某口学到的路由，<strong>故意把跳数标成 16（毒死）再从该口发回去</strong>，主动告知邻居“别走我这条路”！（注意：水平分割和毒性逆转同时开启时，<strong>毒性逆转优先生效</strong>）；<br/>4. <strong>触发更新（Triggered Update）</strong>：链路故障时不等 30 秒周期，立刻发送更新通告邻居。<br/><br/><strong>【四、RIP 四大计时器（高频原数！）】</strong><br/>• <strong>更新计时器（Update）</strong>：每 <strong>30 秒</strong>周期性向邻居广播/组播整张路由表；<br/>• <strong>老化/无效计时器（Age / Invalid）</strong>：<strong>180 秒</strong>没收到某条路由更新，将其跳数标为 16（不可达）；<br/>• <strong>垃圾收集计时器（Garbage-Collect）</strong>：标为 16 后再过 <strong>120 秒</strong>仍未恢复，才从路由表彻底删除（总计 300 秒）。<br/><br/><strong>【五、华为 RIPv2 必背配置】</strong><br/><span class=\"mono\">rip 1</span> → <span class=\"mono\">version 2</span> → <span class=\"mono\">undo summary</span>（关闭自动汇总！）→ <span class=\"mono\">network 192.168.10.0</span>（注意：RIP 的 network 只能宣告主类自然网段！）",
+        "plain": "RIP 是动态路由协议里的“老爷爷”，虽然现在大企业早改用 OSPF 了，但软考上午几乎每次都要拿 RIP 来考对比题，3 分钟用大白话全拿下：<br/><br/><strong>1. RIP 为什么叫“传话筒（距离矢量）”，而且傻傻分不清快慢？</strong><br/>RIP 路由器压根不知道全网地图长啥样，它每隔 <strong>30 秒</strong>就把自己的小本本（路由表）念给邻居听：“喂，从我这走去北京要 2 站（2 跳）！”邻居记下来加 1 变成 3 站再传给下一个人。<br/>• <strong>致命傻气</strong>：它只数“过几个路口（跳数）”，不管马路是泥巴小道还是 10 车道高速！就算两条万兆光纤绕 2 跳只要 1 毫秒，它也偏偏去挤 1 跳的古老 10M 慢网线！<br/>• <strong>规模上限</strong>：最多只认 <strong>15 跳</strong>，超过 15 跳（第 16 跳）就两手一摊喊“太远了走不到！”<br/><br/><strong>2. 水平分割 vs 毒性逆转（防传谣言的绝招！）</strong><br/>张三从李四嘴里听说“学校放假了”，结果张三又跑回来告诉李四“听说学校放假了”——万一后来没放假，俩人互相转述谣言能绕死循环！<br/>• <strong>水平分割</strong>：从李四口里听来的消息，<strong>打死也不再回头念给李四听！</strong><br/>• <strong>毒性逆转</strong>：更狠一招——回头告诉李四：“从你那听来的路我已经标成 16 跳废路（毒死了），你千万别走我这去！”",
+        "example": "<strong>【手把手秒杀 2 道上午 RIP 高频原题】</strong><br/>1. <strong>某公司使用变长子网掩码 VLSM（同时有 `/26` 和 `/30` 网段）且要求路由更新支持 MD5 安全认证，运行 RIP 时必须做哪两项配置？</strong><br/>   → 必须启用 <strong>RIPv2（`version 2`）</strong>并关闭自动汇总（<strong>`undo summary`</strong>），因为 RIPv1 不带掩码也不支持认证！<br/>2. <strong>RIP 组播地址是多少？OSPF 组播地址是多少？千万别混！</strong><br/>   → <strong>RIPv2 = `224.0.0.9`</strong>（记住“九 RIP 久老矣”）；<strong>OSPF = `224.0.0.5 / 224.0.0.6`</strong>；<strong>VRRP = `224.0.0.18`</strong>！",
+        "pitfall": "<strong>【考场 4 大超级防坑！】</strong><br/>1. <strong>RIP 最大有效跳数是 15 跳，16 跳表示“不可达”！</strong>审题看清问“最大有效跳数（15）”还是“代表不可达的跳数（16）”！<br/>2. <strong>RIP 跑在传输层 UDP 520 端口上！</strong>（OSPF 跑在网络层 IP 协议号 89，BGP 跑在 TCP 179，三大路由协议封装层各不相同，上午超爱混考！）。<br/>3. <strong>华为 RIP 命令 `network` 后面不带掩码且必须写主类自然网段</strong>（比如接口是 `10.1.1.1/24`，宣告必须敲 `network 10.0.0.0`！）。<br/>4. <strong>RIPv1 发广播 `255.255.255.255`，RIPv2 发组播 `224.0.0.9`！</strong>",
+        "mnemonic": "RIP 距离矢量 UDP 520，华为优先级 100；只数跳数不看宽，最大 15、16 断；v1 广播无掩码，v2 组播 224.0.0.9 带掩码支持 MD5 认证；防环水平分割加毒逆，计时 30 更、180 老化、120 删！"
+      },
+      {
+        "id": "L5_9",
+        "num": 33,
+        "chapter": "ch5",
+        "duration": "28分钟",
+        "title": "第5章第9讲：OSPF 链路状态路由全套通关（Area 0、5 报文、DR/BDR、Cost、LSA 与华为配置）",
+        "official": "<strong>【一、OSPF（开放最短路径优先）核心特性（上下午绝对王牌！）】</strong><br/>1. <strong>算法与封装</strong>：采用 <strong>链路状态（Dijkstra SPF 最短路径优先算法）</strong>，每台路由器汇总全区 <strong>LSDB（链路状态数据库）</strong>独立算无环最短路径树；<strong>直接封装在 IP 报文中，IP 协议号 = 89！</strong><br/>2. <strong>华为默认优先级</strong>：OSPF 内部路由 <strong>10</strong>，引入的外部路由（ASE/NSSA）<strong>150</strong>。<br/>3. <strong>度量值 Cost（开销）计算</strong>：<strong>Cost = 参考带宽（默认 100 Mbps）÷ 接口带宽</strong>（小于 1 一律取 1）。<br/>   <em>隐患与调优</em>：默认 100M 参考带宽下，100M、1000M 和 10G 光口的 Cost 全是 <strong>1</strong>（分不清千兆和百兆！），生产网需用 <span class=\"mono\">bandwidth-reference 10000</span> 调大参考带宽！<br/>4. <strong>层次化区域设计（防环与缩减 LSDB）</strong>：<br/>• <strong>Area 0（骨干区域）</strong>：整个 OSPF 自治系统的心脏！<strong>铁律：所有非骨干区域（Area 1/2…）必须直接与 Area 0 相连！</strong>（否则需配虚连接 Virtual-Link 临时补救）；<br/>• <strong>ABR（区域边界路由器）</strong>：同时连接 Area 0 和非骨干区域的路由器；<br/>• <strong>ASBR（自治系统边界路由器）</strong>：负责把外部路由（静态、RIP、BGP）引入（`import-route`）OSPF 的路由器。<br/><br/><strong>【二、OSPF 5 种协议报文与邻接建立（高频必考！）】</strong><br/>• ① <strong>Hello</strong>：发现与维持邻居关系（广播网默认 <strong>Hello 10s / Dead 40s</strong>；点对点同为 10s/40s；NBMA 为 30s/120s），选举 DR/BDR；<br/>• ② <strong>DD（数据库描述）</strong>：交换各自 LSDB 的摘要目录（只发目录不发全文，并选主从 Master/Slave）；<br/>• ③ <strong>LSR（链路状态请求）</strong>：向对方索要自己缺的那几页详细地图；<br/>• ④ <strong>LSU（链路状态更新）</strong>：真正携带详细 <strong>LSA</strong> 地图数据的包裹；<br/>• ⑤ <strong>LSAck（链路状态确认）</strong>：收到 LSU 后回复确认，保证可靠传输！<br/><em>最终稳定态</em>：邻接建立完成为 <strong>Full</strong> 状态（DRother 之间停在 <strong>2-Way</strong> 邻居状态，不交换完整 LSDB！）。<br/><br/><strong>【三、DR / BDR 选举规则（广播以太网必考！）】</strong><br/>在多台路由器连在同一台交换机的广播网段中，为避免两两建邻造成 n(n-1)/2 份重复地图爆炸，选出 1 位班长（<strong>DR</strong>）和 1 位副班长（<strong>BDR</strong>），其他小弟（DRother）只跟 DR/BDR 同步地图：<br/>• <strong>选举规则（与 STP 相反，OSPF 是“越大越优”！）</strong>：① 先比接口 <strong>DR 优先级（默认 1，范围 0~255，越大越优！设为 0 表示放弃参选！）</strong>→ ② 优先级相同比 <strong>Router ID（越大越优！）</strong>。<br/>• <strong>核心铁律：DR/BDR 绝不抢占！</strong>后接入的高优先级路由器只能乖乖当小弟，除非重启 OSPF 进程或原 DR 宕机！<br/>• <strong>两大组播地址</strong>：<strong>224.0.0.5</strong>（所有 OSPF 路由器监听）；<strong>224.0.0.6</strong>（仅 DR 和 BDR 监听）！<br/><br/><strong>【四、必背前 5 类 LSA 速查表】</strong><br/>• <strong>1 类（Router LSA）</strong>：每台路由器产生，描述本机直连链路状态，<strong>仅在本区域内泛洪</strong>；<br/>• <strong>2 类（Network LSA）</strong>：由 <strong>DR</strong> 产生，描述广播网段成员，仅在本区域内泛洪；<br/>• <strong>3 类（Network Summary LSA）</strong>：由 <strong>ABR</strong> 产生，负责把一个区域的网段汇总后通告到其他区域；<br/>• <strong>4 类（ASBR Summary LSA）</strong>：由 ABR 产生，告诉其他区域“ASBR 住在哪”；<br/>• <strong>5 类（AS External LSA）</strong>：由 <strong>ASBR</strong> 产生，携带引入的外部路由（静态/RIP），<strong>泛洪到整个 OSPF 自治系统（除 Stub/NSSA 特殊区域外）</strong>！<br/><br/><strong>【五、华为 OSPF 必背配置命令（下午案例年年必考！）】</strong><br/><span class=\"mono\">ospf 1 router-id 1.1.1.1</span><br/>→ <span class=\"mono\">area 0</span><br/>→ <span class=\"mono\">network 192.168.10.0 0.0.0.255</span>（<strong>注意：后面必须跟反掩码/通配符 = 255.255.255.255 减掩码！</strong>）<br/>→ 引入静态路由：<span class=\"mono\">import-route static</span>；下发默认路由：<span class=\"mono\">default-route-advertise always</span>",
+        "plain": "如果说 RIP 是“闭着眼听邻居传话”，那 <strong>OSPF</strong> 就是<strong>“全班同学一起拼出一张 100% 高清中国地图（LSDB），每人拿高德导航（SPF 算法）自己算最快高速路线”</strong>！这是整个网络工程师考试<strong>含金量最高</strong>的动态路由协议！<br/><br/><strong>1. OSPF 建邻 5 种报文 = 两位同学互换复习资料</strong><br/>• ① <strong>Hello</strong>：“哥们你在吗？咱俩区域号、密码、10秒心跳都对得上，交个朋友吧！”<br/>• ② <strong>DD</strong>：“这是我笔记本的目录（只有标题），你对比一下缺哪几页？”<br/>• ③ <strong>LSR</strong>：“哎呀，我缺第 5 页和第 8 页，发给我！”<br/>• ④ <strong>LSU</strong>：“拿去，这是完整的第 5 页和第 8 页（LSA）！”<br/>• ⑤ <strong>LSAck</strong>：“收到啦，谢谢！”→ 双方地图一模一样，进入 <strong>Full</strong> 状态！<br/><br/><strong>2. 为什么要选 DR（班长）和 BDR（副班长）？</strong><br/>10 台路由器接在同一台交换机上，如果每人互相跟另外 9 人单独交换地图，要建 45 条关系线太乱了！干脆选 1 个班长（<strong>DR</strong>）和 1 个副班长（<strong>BDR</strong>），其他 8 个同学（DRother）有变动只向班长汇报（发给 <strong>224.0.0.6</strong>），再由班长统一冲全班广播通知（发给 <strong>224.0.0.5</strong>）！<br/>• <strong>记住两条反直觉铁律</strong>：① OSPF 选班长跟 STP 选老大正好相反——OSPF 是<strong>优先级越大越优、Router ID 越大越优</strong>（优先级设为 0 就是直接举白旗放弃竞选！）；② <strong>班长选完绝不搞政变抢占！</strong>新来个优先级 255 的大佬也得乖乖等老班长退休（宕机）才能上台！<br/><br/><strong>3. 华为 OSPF 宣告网段最爱考的“反掩码（通配符）”怎么 2 秒心算？</strong><br/>拿 <strong>255.255.255.255 减去正常子网掩码</strong>即可！<br/>• `/24`（`255.255.255.0`）→ 反掩码 = <strong>`0.0.0.255`</strong><br/>• `/26`（`255.255.255.192`）→ 255-192=63 → 反掩码 = <strong>`0.0.0.63`</strong><br/>• `/30`（`255.255.255.252`）→ 255-252=3 → 反掩码 = <strong>`0.0.0.3`</strong><br/>• 精准宣告单个接口 IP（`/32`）→ 反掩码 = <strong>`0.0.0.0`</strong>（下午案例特别爱用！）",
+        "example": "<strong>【手把手排查 1 道下午必考 OSPF 邻居起不来（卡在 Init/ExStart）故障清单！】</strong><br/>两台直连路由器配完 OSPF 却死活建不起 Full 邻居，按顺序查这 6 项，一查一个准：<br/>1. <strong>Area 区域 ID 是否一致？</strong>（一端 Area 0、一端 Area 1 绝对起不来！）；<br/>2. <strong>Hello / Dead 计时器是否一致？</strong>（默认 10s / 40s 必须两端相同）；<br/>3. <strong>Router ID 是否冲突？</strong>（两台路由器绝不能配成同一个 Router ID！）；<br/>4. <strong>认证密码与加密方式是否一致？</strong>；<br/>5. <strong>网段掩码和 MTU 是否一致？</strong>（MTU 不匹配会经典卡死在 <strong>ExStart / Exchange</strong> 状态！）；<br/>6. <strong>两端接口优先级是否全被设成了 0？</strong>（全 0 选不出 DR，会卡在 2-Way！）。",
+        "pitfall": "<strong>【考场 5 大超级高频坑！】</strong><br/>1. <strong>OSPF 直接封装在 IP 里，协议号 89（没有 TCP/UDP 端口号！）</strong>。<br/>2. <strong>OSPF 选 DR/BDR 是“越大越优”，且“非抢占”！</strong>（别和 STP 的越小越优、VRRP 的默认抢占搞混！）。<br/>3. <strong>两个非骨干区域（如 Area 1 和 Area 2）绝对不能直接互连而不经过 Area 0！</strong>所有跨区流量必须经由 Area 0 中转！<br/>4. <strong>DRother 与 DRother 之间最终稳定停留在 `2-Way` 状态就是完全正常的！</strong>只有跟 DR/BDR 才需要达到 `Full` 状态！<br/>5. <strong>`network` 后必须跟“反掩码”！</strong>如果题目给网段 `10.1.1.0/26`，千万别敲成 `255.255.255.192`，必须敲 `0.0.0.63`！",
+        "mnemonic": "OSPF 链路状态 IP 89，内 10 外 150、Cost 按带宽算；Area 0 是核心、非骨干必相连；Hello(10/40)→DD→LSR→LSU→LSAck 达 Full；DR 选大不抢占（0 不参选），组播 .5 全员 .6 班长；宣告记得用反掩码！"
+      },
+      {
+        "id": "L5_10",
+        "num": 34,
+        "chapter": "ch5",
+        "duration": "24分钟",
+        "title": "第5章第10讲：BGP 边界网关协议（EBGP/IBGP/选路属性）+ VRRP 网关热备 + BFD 毫秒联动",
+        "diagramSvg": "<svg viewBox=\"0 0 740 178\" width=\"740\" height=\"178\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"370\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">VRRP 双网关热备实战架构（主 Master 优先级 120 + 备 Backup 默认 100）</text><rect x=\"24\" y=\"42\" width=\"172\" height=\"76\" rx=\"10\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#115232\">核心 SW1 (Master 主)</text><text x=\"110\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" fill=\"#186A42\">真实 IP: .252 | 优先级 120</text><text x=\"110\" y=\"105\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#115232\">Track 上行断降 30 → 90</text><rect x=\"258\" y=\"46\" width=\"224\" height=\"68\" rx=\"12\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2.2\" stroke-dasharray=\"6 3\"/><text x=\"370\" y=\"72\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#7D3B06\">虚拟网关 VIP: 192.168.10.254</text><text x=\"370\" y=\"94\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#A6510A\">虚拟 MAC: 00-00-5E-00-01-{VRID}</text><rect x=\"544\" y=\"42\" width=\"172\" height=\"76\" rx=\"10\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2.2\"/><text x=\"630\" y=\"68\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#14365C\">核心 SW2 (Backup 备)</text><text x=\"630\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1D4A7A\">真实 IP: .253 | 优先级 100</text><text x=\"630\" y=\"105\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1D4A7A\">SW1 降到 90 后立刻抢主!</text><line x1=\"196\" y1=\"80\" x2=\"258\" y2=\"80\" stroke=\"#186A42\" stroke-width=\"2.5\"/><line x1=\"482\" y1=\"80\" x2=\"544\" y2=\"80\" stroke=\"#1D4A7A\" stroke-width=\"2.5\"/><rect x=\"190\" y=\"134\" width=\"360\" height=\"34\" rx=\"8\" fill=\"#F1F5F9\" stroke=\"#64748B\" stroke-width=\"1.6\"/><text x=\"370\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#14365C\">所有员工电脑默认网关全填虚拟 IP：192.168.10.254（主坏无感秒切！）</text></svg>",
+        "official": "<strong>【一、BGP（边界网关协议，互联网自治系统 AS 间唯一标准 EGP！）】</strong><br/>1. <strong>本质与封装</strong>：<strong>路径矢量（Path-Vector）</strong>路由协议，负责在不同自治系统（AS，如电信 AS4134、联通 AS4837、大企业数据中心）之间交换海量路由；<strong>运行在 TCP 179 端口上</strong>（靠 TCP 保证可靠，无需自己做重传！）；华为默认协议优先级 <strong>255</strong>；心跳 Keepalive <strong>60s</strong> / 保持时间 Hold <strong>180s</strong>。<br/>2. <strong>EBGP vs IBGP 邻居对比（高频！）</strong>：<br/>• <strong>EBGP（外部 BGP）</strong>：建在<strong>不同 AS</strong> 之间，默认 TTL = 1（要求直连物理口建邻，若用 Loopback 建邻需敲 `ebgp-max-hop`）；<br/>• <strong>IBGP（内部 BGP）</strong>：建在<strong>同一 AS 内部</strong>，强烈建议用 <strong>Loopback 环回口</strong>建邻（高可靠，需配 `connect-interface LoopBack0`）。<br/>• <strong>IBGP 水平分割防环铁律</strong>：从一台 IBGP 邻居学来的路由，<strong>绝对不再转发给其他 IBGP 邻居！</strong>（因此 AS 内需配置 IBGP 全互联，或使用<strong>路由反射器 RR</strong> / 联盟打破限制！）。<br/>3. <strong>BGP 核心路径属性与选路顺序（上午必考前 6 强！）</strong>：<br/>• ① <strong>Preferred-Value（华为私有首选值）</strong>：仅本机有效，默认 0，<strong>越大越优</strong>；<br/>• ② <strong>Local_Preference（本地优先级）</strong>：仅在本 AS 内传播，默认 100，<strong>越大越优</strong> → <strong>专门用来控制流量“离开”本 AS 走哪条出口！</strong><br/>• ③ 本地始发路由优先（手动聚合 > 自动聚合 > network > import）；<br/>• ④ <strong>AS_Path（AS 路径列表）</strong>：记录路由沿途经过的所有 AS 号，<strong>越短（经过 AS 越少）越优！</strong>且若收到包含自己 AS 号的路由立刻丢弃（<strong>BGP 跨 AS 防环核心！</strong>）；<br/>• ⑤ <strong>Origin（起源属性）</strong>：<strong>IGP(`i`) &gt; EGP(`e`) &gt; Incomplete(`?`)</strong>；<br/>• ⑥ <strong>MED（多出口鉴别器）</strong>：默认 0，<strong>越小越优</strong> → 传给相邻 AS，用来引导外部流量<strong>“进入”</strong>本 AS 时优先走哪个入口！<br/><br/><strong>【二、VRRP（虚拟路由冗余协议，下午双核心网关热备必考！）】</strong><br/>1. <strong>核心作用</strong>：把 2 台物理核心交换机/路由器虚拟成 <strong>1 台逻辑虚拟网关</strong>（共享 1 个虚拟 IP 和 1 个虚拟 MAC：<strong><span class=\"mono\">00-00-5E-00-01-{VRID}</span></strong>），员工电脑默认网关全指虚拟 IP；主网关（Master）宕机后，备用网关（Backup）秒级接管并发送免费 ARP 刷新交换机，业务无感切换！<br/>2. <strong>协议参数与选举规则</strong>：直接封装在 IP（协议号 <strong>112</strong>），组播地址 <strong>224.0.0.18</strong>；优先级范围 <strong>1~254（默认 100，越大越优！</strong>0 表示主动退位，255 仅归真实 IP 拥有者）；<strong>默认开启抢占模式！</strong><br/>3. <strong>VRRP + Track 上行口联动（下午配置必背！）</strong>：若 Master 只是连外网的上行光纤断了但自身没断电，靠 <span class=\"mono\">vrrp vrid 10 track interface G0/0/24 reduced 30</span> 让主网关优先级从 120 自动减 30 变成 <strong>90（小于备机 100）</strong>，立刻让备机抢占成主！<br/>4. <strong>VRRP 负载分担</strong>：在双核心上建 2 个 VRRP 组——VLAN 10 以 SW1 为 Master、SW2 为 Backup；VLAN 20 反过来以 SW2 为 Master、SW1 为 Backup，两台核心同时干活又互为热备！<br/><br/><strong>【三、BFD（双向转发检测，毫秒级感知故障）】</strong><br/>OSPF 默认 40 秒、VRRP 默认 3 秒才感知断网，太慢了！<strong>BFD</strong> 通过极轻量的高频探测包，能在 <strong>30 ~ 50 毫秒</strong>内瞬间发现光纤中断，并立刻通知静态路由、OSPF、BGP 或 VRRP 毫秒级切换备线，语音视频完全不掉线！",
+        "plain": "这一讲专治“大型企业跨省互联（BGP）”和“双核心防断网（VRRP + BFD）”，用 2 个生活故事一次讲透：<br/><br/><strong>1. BGP 选路属性 = 外贸公司挑港口发货</strong><br/>咱们公司（一个自治系统 AS）连着电信和联通两个出海港口，怎么指挥货轮走哪边？<br/>• <strong>Local_Preference（越大越优）</strong> = 公司内部老板下命令：“出去的货（<strong>出方向</strong>），给电信港打 200 分、联通港打 100 分，全走电信港！”<br/>• <strong>AS_Path（越短越优）</strong> = 护照上的入境盖章：如果盖章里发现盖过自己国家（自己 AS 号），说明绕了一圈回老家了，立刻丢掉防环路；两条路都能到美国，选盖章少、转机少的！<br/>• <strong>MED（越小越优）</strong> = 相当于“路费/过路费”，寄给国外合作商看，劝国外寄回来的货（<strong>入方向</strong>）挑路费便宜（MED 小）的港口进来！<br/><br/><strong>2. VRRP 虚拟网关 + Track 联动 = “共用一个座机号的主副两位经理”</strong><br/>公司员工电脑里只能填 1 个默认网关 IP（总不能电脑上填俩网关吧？）。如果核心交换机 SW1 突然烧电源了，全公司断网！<br/>部署 <strong>VRRP</strong> 后，SW1（主经理，120 分）和 SW2（副经理，100 分）对外共用一个<strong>虚拟座机号（192.168.10.254）</strong>！<br/>• 平时 SW1 接电话干活，每秒向 SW2 报一次平安（224.0.0.18）；<br/>• 如果 SW1 自己倒下了，或者 SW1 盯着的外网大门断了（<strong>Track 上行口自动扣 30 分变成 90 分！</strong>），100 分的 SW2 立刻抓起虚拟座机号顶上，员工电脑连网关 IP 都不用改，完全感觉不到断过网！",
+        "example": "<strong>【手把手背熟 4 行下午华为 VRRP 必考配置模板！】</strong><br/>在核心三层交换机 SW1 的 `Vlanif 10` 下（作为主网关，真实 IP `.252`，虚拟网关 `.254`，监控上行口 `G0/0/24`）：<br/>1. <span class=\"mono\">interface Vlanif 10</span><br/>2. <span class=\"mono\">ip address 192.168.10.252 24</span><br/>3. <span class=\"mono\">vrrp vrid 10 virtual-ip 192.168.10.254</span>（创建备份组 10 并配虚拟网关 IP）<br/>4. <span class=\"mono\">vrrp vrid 10 priority 120</span>（把优先级从默认 100 调高到 120 当 Master！）<br/>5. <span class=\"mono\">vrrp vrid 10 track interface G0/0/24 reduced 30</span>（上行口断自动降 30 变 90，让 100 的备机接管！）",
+        "pitfall": "<strong>【考场 5 大超级高频坑！】</strong><br/>1. <strong>BGP 封装在 TCP 179 端口（唯一用 TCP 的路由协议！），RIP 用 UDP 520，OSPF 用 IP 89！</strong><br/>2. <strong>BGP 选路谁大优、谁小优千万别记反！</strong><br/>   • <strong>越大越优</strong>：Preferred-Value、<strong>Local_Preference</strong>；<br/>   • <strong>越短/越小越优</strong>：<strong>AS_Path</strong>（越短）、<strong>MED</strong>（越小）！<br/>3. <strong>VRRP 优先级默认 100、越大越优、默认开启抢占！</strong>（别和 STP 越小越优、OSPF DR 不抢占搞混！）。<br/>4. <strong>VRRP 虚拟 MAC 固定格式：`00-00-5E-00-01-{VRID十六进制}`</strong>（例如 VRID = 16 → `00-00-5E-00-01-10`！上午出过原题！）。<br/>5. <strong>VRRP 扣减值（`reduced`）必须保证“主优先级 - 扣减值 &lt; 备机优先级”！</strong>比如主 120、备 100，若只扣 15 剩 105 仍大于 100，就死活切不过去！必须扣 25 或 30 以上！",
+        "mnemonic": "BGP 跑 TCP 179 管 AS 间，防环靠 AS_Path；选路首值大、本优大（管出）、路径短、MED 小（管入）；IBGP 水平分割靠全连或 RR；VRRP 虚拟网关 224.0.0.18，默认 100 大优可抢占，Track 上行扣分切，BFD 毫秒级护航！"
       },
       {
         "id": "L19",
-        "num": 32,
+        "num": 35,
         "chapter": "ch5",
-        "duration": "10分钟",
-        "title": "IPv6 128 位地址格式、最简压缩与地址类型",
-        "official": "IPv6 地址长 128 位，分为 8 组 16 位十六进制数，用冒号分隔。简写规则：① 每组开头的“前导 0”可省略（末尾 0 绝不可省）；② 连续全 0 组可用“::”压缩，全地址中“::”最多出现一次。地址类型：单播（全球单播 2000::/3、链路本地 FE80::/10、环回 ::1）、组播（FF00::/8）、任播（IPv6 彻底取消了广播地址）。",
-        "plain": "以前的 IPv4 只有 43 亿个地址，早就分完了；所以国际推出 128 位的 IPv6，号称“给地球上每一粒沙子发一个 IP 都用不完”！<br/>因为写出来太长（足足 8 组字母数字），规定了两条“偷懒简写规矩”：<br/>• <strong>规矩一：砍头不砍尾</strong>。比如 <span class=\"mono\">0db8</span> 开头的 0 可以砍成 <span class=\"mono\">db8</span>；但 <span class=\"mono\">ff00</span> 后面两个 0 绝对不能砍，就像 100 块砍掉后面两个 0 变成 1 块，钱就缩水了！<br/>• <strong>规矩二：双冒号 :: 只用一次</strong>。把连续几组全 0 缩成一个 <span class=\"mono\">::</span>；如果用两次，别人就猜不出两边各省了多少组 0 了！",
-        "example": "<strong>手把手压缩真题：</strong><span class=\"mono\">2001:0db8:0000:0000:0000:ff00:0042:8329</span><br/>① 砍每组前导 0 → <span class=\"mono\">2001:db8:0:0:0:ff00:42:8329</span>（注意 ff00 没动！）<br/>② 把连续 3 个 0 压成 :: → <span class=\"mono\"><strong>2001:db8::ff00:42:8329</strong></span>！",
-        "pitfall": "软考最爱考的判断题：<strong>IPv6 里有没有广播地址？没有！</strong>IPv6 彻底取消了广播，改用组播（FF 开头）和任播！环回测试地址也从 127.0.0.1 变成了 <strong>::1</strong>！",
-        "mnemonic": "128位八组冒号分，前导零可砍末尾零别动，双冒号仅一次；无广播，FE80本地链路，FF组播，::1环回！"
+        "duration": "22分钟",
+        "title": "第5章第11讲：广域网互连技术——PPP（PAP/CHAP 认证）、PPPoE 拨号、HDLC 与 MPLS VPN",
+        "official": "<strong>【一、广域网二层封装：HDLC vs PPP（点对点协议）】</strong><br/>1. <strong>HDLC（高级数据链路控制）</strong>：同步串行链路协议，但各厂商（如华为/思科）私有扩展互不兼容，且<strong>不支持身份认证</strong>。<br/>2. <strong>PPP（点对点协议，广域网公有开放标准！）</strong>：支持同步与异步链路、支持多网络层协议（IPv4/IPv6），由三大核心组件构成：<br/>• <strong>封装机制</strong>（帧定界标志 <span class=\"mono\">0x7E</span>）；<br/>• <strong>LCP（链路控制协议）</strong>：负责建立、配置和测试数据链路连接，协商 MRU 和认证方式；<br/>• <strong>NCP（网络控制协议，如 IPCP）</strong>：负责协商网络层参数（动态给拨号客户端自动分配 IP 地址和 DNS！）。<br/><br/><strong>【二、PPP 两种身份认证机制对比（上午高频必考！）】</strong><br/>• <strong>PAP（密码认证协议）</strong>：<strong>两次握手</strong>！客户端直接把“用户名 + 密码”以<strong>明文</strong>发给服务端验证 → 极易被抓包窃听、怕重放攻击，安全性低！<br/>• <strong>CHAP（质询握手认证协议，推荐！）</strong>：<strong>三次握手</strong>！① 服务端发一个随机数（Challenge 质询码）；② 客户端把“随机数 + 密码”一起做 <strong>MD5 哈希单向运算</strong>后回传摘要；③ 服务端本地同样计算比对一致即通过！<strong>全程绝不在网络上传输密码明文</strong>，安全且防重放！<br/><br/><strong>【三、PPPoE（以太网上的 PPP，家庭/企业宽带拨号核心）】</strong><br/>把 PPP 的账号认证计费能力搬到以太网光猫上：<br/>1. <strong>两大阶段</strong>：① <strong>发现阶段（Discovery，4 步）</strong>：客户端广播 <strong>PADI</strong> → 服务端回 <strong>PADO</strong> → 客户端选定发 <strong>PADR</strong> → 服务端分配会话 ID 回 <strong>PADS</strong>；② <strong>会话阶段（Session）</strong>：跑标准 PPP（LCP → PAP/CHAP 认证 → IPCP 拿公网 IP）！<br/>2. <strong>必背 MTU 原数</strong>：标准以太网 MTU = 1500 字节，PPPoE 头部占 <strong>6 字节</strong> + PPP 协议头 <strong>2 字节</strong> = 共占 <strong>8 字节</strong> → 因此 <strong>PPPoE 拨号链路最大 MTU = 1500 - 8 = 1492 字节！</strong><br/><br/><strong>【四、MPLS（多协议标签交换）与 MPLS BGP VPN（运营商政企专线主力！）】</strong><br/>1. <strong>2.5 层定位</strong>：在二层帧头和三层 IP 头之间插入一个短小定长的 <strong>4 字节（32 bit）MPLS 标签</strong>（含 20 bit Label 标签值 + 3 bit EXP 优先级 QoS + 1 bit S 栈底标志 + 8 bit TTL 防环）！<br/>2. <strong>核心设备分工</strong>：<br/>• <strong>LER（标签边缘路由器 / PE）</strong>：位于运营商边界，入口负责查路由表并压入标签（Push），出口负责弹出标签（Pop）；<br/>• <strong>LSR（标签交换路由器 / P）</strong>：位于运营商骨干核心，<strong>根本不查庞大 IP 路由表，只看 20 位标签号高速查 LFIB 交换转发（Swap）</strong>，速度飞快！<br/>3. <strong>MPLS VPN（政企跨省专网）</strong>：运营商靠双层标签（外层公网隧道标签 + 内层私网 VPN 标签）配合 MP-BGP，在同一张物理骨干网上为成千上万家企业提供<strong>逻辑完全隔离、允许私网 IP 地址重叠</strong>的跨省高速专网！",
+        "plain": "前面学的以太网和 Wi-Fi 都是在自己公司大楼里跑，一旦公司要把北京总部、上海分部、广州分部跨省连起来，就要靠运营商的<strong>广域网（WAN）</strong>技术！<br/><br/><strong>1. PAP vs CHAP 认证 = 亮密码条 vs 对暗号</strong><br/>您去机密大院找老战友（拨号认证）：<br/>• <strong>PAP（两次握手，明文）</strong>：您直接隔着大铁门喊：“我是张三，密码 123456！”（门外小偷听得一清二楚，明天直接冒充您进去！）；<br/>• <strong>CHAP（三次握手，加密摘要）</strong>：门卫先喊一个随机暗号“今天数字 887！（Challenge）”；您心里把“887 + 密码”按秘密公式（MD5）算出一串乱码报回去；门卫自己也拿“887 + 您密码”算一遍，完全对得上就开门！<strong>全程密码一个字都没说出口，而且明天随机暗号换成 529，昨天偷听的乱码彻底作废！</strong><br/><br/><strong>2. 家里宽带拨号为啥是 PPPoE？MTU 为啥是 1492？</strong><br/>电信宽带走的是以太网光纤，但以太网本身没法像老电话线那样靠账号密码按月计费停机！于是运营商把 PPP 塞进了以太网帧里，叫 <strong>PPPoE</strong>！因为多套了一层 <strong>8 字节</strong>的 PPPoE 外套，本来能装 1500 字节的快递箱，现在最多只能装 <strong>1500 - 8 = 1492 字节</strong>！<br/><br/><strong>3. MPLS（2.5 层标签交换）= 机场 VIP 登机牌绿色通道</strong><br/>传统路由器像每次转机都要重新查一遍厚厚的护照和全球签证（查百万条 IP 路由表）；<strong>MPLS</strong> 在入口机场（<strong>LER</strong>）查完一次护照，直接给您贴一张彩色编号贴纸（<strong>4 字节标签</strong>），沿途所有中转站（<strong>LSR</strong>）根本不翻护照，瞄一眼贴纸颜色编号 0.01 秒就放行，到了终点机场再把贴纸撕掉！",
+        "example": "<strong>【手把手分辨 2 道广域网高频真题】</strong><br/>1. <strong>某企业路由器通过 PPPoE 拨号上网，发现普通小网页能打开，但打开图片多的网站或登录网银经常卡死打不开，抓包发现大包分片异常。应该把拨号口 MTU 或 TCP MSS 调整为多少？</strong><br/>   → PPPoE 接口 <strong>MTU = 1492 字节</strong>（1500 - 8），对应的 TCP <strong>MSS = 1492 - 20(IP头) - 20(TCP头) = 1452 字节</strong>（工程上常调到 1400~1452）！<br/>2. <strong>MPLS 标签头里的 S 位（栈底标志）为 1 代表什么？</strong><br/>   → MPLS 支持多层标签嵌套（如 MPLS VPN 用两层标签），<strong>S = 1 表示这是最底层的最后一层标签</strong>（后面紧跟着就是 IP 包头），S = 0 表示下面还有内层标签！",
+        "pitfall": "<strong>【考场 4 大超级易错点！】</strong><br/>1. <strong>PAP 是“两次握手 + 明文”，CHAP 是“三次握手 + MD5 密文摘要（绝不传密码明文）”！</strong><br/>2. <strong>PPP 中管链路建立和认证的是 LCP，管自动分配 IP 地址的是 NCP（IPCP）！</strong><br/>3. <strong>PPPoE 的最大 MTU 是 1492 字节（不是 1500 字节）！</strong><br/>4. <strong>MPLS 被称为“2.5 层协议”</strong>，标签插在二层和三层之间，长度 <strong>4 字节（32 比特）</strong>，其中标签值 Label 占 20 比特！",
+        "mnemonic": "广域标准用 PPP，LCP 建链 NCP 配 IP；认证 PAP 两次明文弱，CHAP 三次挑战 MD5 强；PPPoE 拨号四步发现（I/O/R/S），扣八字节 MTU 一四九二；MPLS 两点五层四字节标，边缘 LER 压弹、核心 LSR 极速换！"
       },
       {
         "id": "L20",
-        "num": 33,
+        "num": 36,
         "chapter": "ch5",
-        "duration": "10分钟",
-        "title": "IPv6 邻居发现（NDP）与 IPv4→IPv6 三大过渡技术",
-        "official": "IPv6 取消了 ARP，改用基于 ICMPv6 的邻居发现协议（NDP，含 NS/NA/RS/RA 报文）完成地址解析和无状态地址自动配置（SLAAC）。IPv4 向 IPv6 演进的三大过渡技术：① 双协议栈（设备同时支持 v4 与 v6）；② 隧道技术（把 IPv6 包封装进 IPv4 包穿越 IPv4 网络）；③ 地址翻译技术（NAT64 / DNS64）。",
-        "plain": "全世界几十亿台老电脑、老路由器不可能一夜之间全扔掉换成 IPv6，所以必须平滑过渡，一共就 3 招：<br/>• <strong>第 1 招（双协议栈）</strong>：像一个人同时会说普通话（IPv4）和英语（IPv6），碰见谁就说哪种话。<br/>• <strong>第 2 招（隧道技术）</strong>：两座新建的 IPv6 园区之间隔着一段老旧的 IPv4 马路，怎么办？把 IPv6 快递盒整个塞进一个 IPv4 装甲箱里运过去，到了对面再拆开！<br/>• <strong>第 3 招（NAT64 翻译）</strong>：纯 IPv6 新手机想看纯 IPv4 老网站，中间站个翻译官把两边地址互相翻译！<br/>另外记住：IPv6 里不再用 ARP 找人，改用 <strong>NDP（邻居发现协议）</strong>，电脑插上网线还能自己生成 IP！",
-        "example": "<strong>考场对号入座：</strong>题目出现“两个 IPv6 孤岛跨越中间 IPv4 骨干网互通”，立刻选<strong>隧道技术</strong>；问“取代 ARP 的协议”，立刻选 <strong>NDP</strong>！",
-        "pitfall": "NDP 不是独立的新传输协议，它底层封装在 <strong>ICMPv6</strong> 报文里！",
-        "mnemonic": "IPv6 没 ARP 用 NDP（基于ICMPv6）；过渡三板斧：双协议栈、隧道封装、NAT64翻译！"
+        "duration": "26分钟",
+        "title": "第5章第12讲：IPv6 全套通关（128 位最简压缩、FE80/FF00 地址、EUI-64、NDP 与三大过渡）",
+        "official": "<strong>【一、IPv6 核心革新与固定 40 字节基本首部】</strong><br/>1. <strong>地址长度</strong>：<strong>128 比特（16 字节）</strong>，写成 8 组、每组 4 位十六进制，用冒号分隔（如 <span class=\"mono\">2001:0DB8:0000:0000:0000:0000:0000:0001</span>）。<br/>2. <strong>基本首部固定 40 字节（精简提速！）</strong>：与 IPv4 相比，IPv6 <strong>取消了首部校验和</strong>、<strong>取消了中间路由器分片</strong>（仅由源主机通过 PMTUD 分片！）、将原 TTL 改名为 <strong>跳数限制（Hop Limit）</strong>、将选项移至链式<strong>扩展首部</strong>中，大幅提升核心路由器转发性能！<br/><br/><strong>【二、IPv6 地址最简压缩两条铁律（上午几乎年年考 1 题！）】</strong><br/>• <strong>铁律①（删每组前导 0）</strong>：每组十六进制最左边的 0 全部省略（如 `0DB8` → `DB8`，`0001` → `1`，全 0 组 `0000` 必须至少留一个 `0`）；<strong>严禁删末尾 0</strong>（`0100` 只能写成 `100`，绝不能写成 `1`！）。<br/>• <strong>铁律②（双冒号 `::` 只能用 1 次！）</strong>：可以把一处或多组连续的 `0` 压缩成一个 `::`；但<strong>整个 IPv6 地址中 `::` 最多只能出现一次！</strong>（若出现两处连续全 0 组，习惯压缩更长的那一段）。<br/><br/><strong>【三、IPv6 必背地址类型（彻底取消广播，只有单播、组播、任播！）】</strong><br/>• <strong>全球单播地址（GUA，相当于公网 IP）</strong>：前缀 <strong><span class=\"mono\">2000::/3</span></strong>（即十六进制 `2` 或 `3` 开头，常见 `2001:`、`2408:`、`2409:`）；<br/>• <strong>唯一本地地址（ULA，相当于私网 IP）</strong>：前缀 <strong><span class=\"mono\">FC00::/7</span></strong>（常用 `FD00::/8`）；<br/>• <strong>链路本地地址（Link-Local，必考！）</strong>：前缀 <strong><span class=\"mono\">FE80::/10</span></strong>（接口启用 IPv6 自动生成，仅本链路有效，<strong>路由器绝不转发</strong>，用于 NDP 和 OSPFv3 下一跳！）；<br/>• <strong>组播地址（Multicast）</strong>：前缀 <strong><span class=\"mono\">FF00::/8</span></strong>（如 `FF02::1` 链路所有节点、`FF02::2` 链路所有路由器）；<br/>• <strong>任播地址（Anycast）</strong>：与单播格式相同，分配给多台服务器，路由自动送到拓扑“最近”的那一台！<br/>• <strong>特殊地址</strong>：本地环回地址 <strong><span class=\"mono\">::1/128</span></strong>（对应 IPv4 `127.0.0.1`）；未指定/默认路由 <strong><span class=\"mono\">::/0</span></strong>！<br/>• <strong>EUI-64 生成 64 位接口 ID（高频手算！）</strong>：将 48 位 MAC 地址从正中间拆开成前 24 位和后 24 位，中间塞入 <strong><span class=\"mono\">FFFE</span></strong>，再把第 1 字节的<strong>第 7 位（从左往右数第 7 bit，即 U/L 位）取反（0 变 1、1 变 0）</strong>！<br/><br/><strong>【四、NDP（邻居发现协议，基于 ICMPv6）与 SLAAC】</strong><br/>IPv6 彻底废除了 IPv4 的 ARP！改用基于 ICMPv6 的 <strong>NDP 协议</strong>（5 种核心报文）：<br/>• <strong>NS（邻居请求）与 NA（邻居通告）</strong>：替代 ARP 解析 MAC 地址，并实现 <strong>DAD（重复地址检测，类似免费 ARP）</strong>；<br/>• <strong>RS（路由器请求）与 RA（路由器通告）</strong>：主机一开机发 RS，网关回 RA 告之前缀，主机拼上自己的接口 ID 自动生成全球 IPv6 地址，即 <strong>SLAAC（无状态地址自动配置，无需 DHCPv6 服务器也能自动上网！）</strong>。<br/><br/><strong>【五、IPv4 → IPv6 三大过渡技术（上午必考！】</strong><br/>1. <strong>双协议栈（Dual Stack）</strong>：设备同时跑 IPv4 和 IPv6 两套协议（最直接、部署最广泛）；<br/>2. <strong>隧道技术（Tunneling：手动隧道、6to4、ISATAP、GRE、6RD）</strong>：把 IPv6 包封装在 IPv4 包里穿过 IPv4 骨干网（“车装船过海”，解决 IPv6 孤岛互联）；<br/>3. <strong>地址翻译技术（NAT64 / DNS64）</strong>：把 IPv6 报文头和 IPv4 报文头直接互相翻译，解决<strong>纯 IPv6 主机访问纯 IPv4 网站</strong>的跨协议互通难题！",
+        "plain": "IPv6 在第 6 版教材和最新国家政策里地位极高，上午固定考 2~3 分！其实它比 IPv4 更规整、更简单，记住这 4 个生活窍门全秒杀：<br/><br/><strong>1. 双冒号 `::` 为什么全场只能用 1 次？</strong><br/>IPv6 一共固定 <strong>8 组</strong>。如果写成 `2001::1`，您一看就知道中间漏了 6 组 `0000`（唯一还原！）；但如果贪心写成 `2001::5::1`，谁知道左边是 2 组 0、右边是 3 组 0，还是左边 3 组、右边 2 组？彻底还原不出来了！所以规定：<strong>`::` 最多只准用 1 次，而且绝不能把数字屁股后面的 0 删掉！</strong><br/><br/><strong>2. 一眼认出 5 大 IPv6 地址（背开头字母秒杀！）</strong><br/>• <strong>2 或 3 开头（`2000::/3`）</strong> = 公网全球地址（就像手机号 13/15/18 开头）；<br/>• <strong>FC / FD 开头</strong> = 公司私网地址（就像 `192.168`）；<br/>• <strong>FE80 开头</strong> = 本屋链路本地地址（绝对出不了家门路由器，插上网线自动生成！）；<br/>• <strong>FF 开头</strong> = 组播群发地址（IPv6 <strong>彻底消灭了广播</strong>，全改用 `FF` 组播！）；<br/>• <strong>`::1`</strong> = 自己照镜子的环回地址（相当于 `127.0.0.1`）！<br/><br/><strong>3. EUI-64 改第 7 位怎么 3 秒口算？</strong><br/>比如 MAC 地址是 `00-1A-2B-3C-4D-5E`：<br/>• ① 中间劈开塞 `FFFE` → `001A:2BFF:FE3C:4D5E`；<br/>• ② 盯住最前面第 1 字节 `00`（二进制 `0000 0000`），把<strong>倒数第 2 位（即第 7 位，权值正好是 2！）取反</strong>：原本 0 变 1 → `+2` 变成 <strong>`02`</strong>！（原本是 1 就 `-2`！）→ 立刻得出 <strong>`021A:2BFF:FE3C:4D5E`</strong>！是不是 3 秒搞定？<br/><br/><strong>4. 三大过渡技术 = 两代语言怎么交流</strong><br/>• <strong>双栈</strong> = 您既会说中文（IPv4）又会说英文（IPv6）；<br/>• <strong>隧道</strong> = 两个说英文的村子中间隔着中文大海，把英文信封塞进中文信封寄过去；<br/>• <strong>NAT64 翻译</strong> = 一个只会英文、一个只会中文，中间请个同声传译直接互译！",
+        "example": "<strong>【手把手练 2 道上午几乎必考原题！】</strong><br/><strong>例 1（IPv6 最简压缩）：将 `2001:0DB8:0000:0000:0010:0000:0000:0001` 压缩成最简合法形式？</strong><br/>• 第 1 步（去每组前导 0，小心 `0010` 留末尾 0！）：`2001:DB8:0:0:10:0:0:1`；<br/>• 第 2 步（两处都是 2 组 0，只准把其中一处变 `::`，通常压左边那处）：<strong>`2001:DB8::10:0:0:1`</strong>（绝不能写成 `2001:DB8::10::1`！）<br/><br/><strong>例 2（MAC 转 EUI-64 接口 ID）：已知网卡 MAC 为 `54-89-98-11-22-33`，用 EUI-64 生成的 64 位接口 ID 是？</strong><br/>• 中间插 `FFFE` 得 `5489:98FF:FE11:2233`；<br/>• 看第 1 字节 `54`（`5` = `0101`，`4` = `0100`，第 7 位是 0 → 加 2 变成 `6`！）→ <strong>`5689:98FF:FE11:2233`</strong>！",
+        "pitfall": "<strong>【考场 5 大超级高频坑！】</strong><br/>1. <strong>IPv6 中完全没有“广播地址”！</strong>遇到选项说“IPv6 广播地址是 FFFF::FFFF”立刻判错！IPv6 用组播 `FF02::1` 替代了广播！<br/>2. <strong>双冒号 `::` 整个地址只能用一次，且只能去前导 0，绝不能去末尾 0！</strong>（`0100` 缩成 `1` 是致命错误！）。<br/>3. <strong>IPv6 基本首部固定 40 字节、没有首部校验和、中间路由器不进行分片！</strong>（跟 IPv4 恰好全部相反，超爱考对比！）。<br/>4. <strong>IPv6 没有 ARP 协议！</strong>解析 MAC 靠的是基于 ICMPv6 的 <strong>NDP（NS/NA 报文）</strong>！<br/>5. <strong>“纯 IPv6 主机访问纯 IPv4 服务器”必须用 NAT64/DNS64 翻译技术</strong>，隧道技术只能连“IPv6 孤岛 ↔ IPv6 孤岛”，不能让纯 IPv6 和纯 IPv4 直接对话！",
+        "mnemonic": "IPv6 一二八位头四十，去校验、中间不分片、无广播；压缩去头零、`::` 仅一次；2/3 全球、FC/FD 私网、FE80 链路本地、FF 组播、`::1` 环回；EUI-64 中插 FFFE、第七位取反；NDP 代 ARP（NS/NA/RS/RA）；过渡三招双栈、隧道与 NAT64！"
       },
       {
         "id": "L21",
-        "num": 34,
+        "num": 37,
         "chapter": "ch6",
         "duration": "14分钟",
         "title": "加密体制、数字签名、PKI 证书与国密 SM2/3/4/9",
@@ -1920,7 +1957,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L22",
-        "num": 35,
+        "num": 38,
         "chapter": "ch6",
         "duration": "14分钟",
         "title": "防火墙安全区域、ACL 过滤、NAT 与 IPSec VPN",
@@ -1933,7 +1970,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L23",
-        "num": 36,
+        "num": 39,
         "chapter": "ch6",
         "duration": "10分钟",
         "title": "等保 2.0 核心框架与常见网络攻击防御（DDoS/SQL/XSS）",
@@ -1945,7 +1982,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L24",
-        "num": 37,
+        "num": 40,
         "chapter": "ch7",
         "duration": "12分钟",
         "title": "DNS 递归/迭代解析、记录类型与 DHCP 四步/中继",
@@ -1957,7 +1994,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L25",
-        "num": 38,
+        "num": 41,
         "chapter": "ch7",
         "duration": "10分钟",
         "title": "HTTP/HTTPS 状态码与电子邮件协议（SMTP/POP3/IMAP）",
@@ -1969,7 +2006,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L26",
-        "num": 39,
+        "num": 42,
         "chapter": "ch7",
         "duration": "10分钟",
         "title": "Linux 服务器高频运维命令与文件权限数字速算",
@@ -1981,7 +2018,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L27",
-        "num": 40,
+        "num": 43,
         "chapter": "ch8",
         "duration": "15分钟",
         "title": "华为 VRP 核心命令体系与下午案例排错三步法",
@@ -1993,7 +2030,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L28",
-        "num": 41,
+        "num": 44,
         "chapter": "ch9",
         "duration": "10分钟",
         "title": "SNMP 网管协议、Windows 排错命令与网络分层定位",
@@ -2005,7 +2042,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L29",
-        "num": 42,
+        "num": 45,
         "chapter": "ch10",
         "duration": "12分钟",
         "title": "RAID 阵列、SAN/NAS 存储架构与综合布线六大子系统",
@@ -2017,7 +2054,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L30",
-        "num": 43,
+        "num": 46,
         "chapter": "ch10",
         "duration": "12分钟",
         "title": "软考上午最后 5 分：高频网络专业英语 30 词速背表",
@@ -5034,115 +5071,603 @@ D. 关闭交换机电源
         ]
       },
       {
-        "id": "q47",
+        "id": "q5_7_1",
         "lessonId": "L18",
         "chapter": "ch5",
-        "title": "华为路由器同时学到去往同一目标网段的两条路由：一条 OSPF，一条手动静态路由（均默认优先级），路由器优先选哪条？",
+        "title": "【第5章第7讲·真题1】在华为 VRP 路由器中，若同时通过直连、OSPF 内部、静态路由、RIP 和 BGP 学到了目的网段与掩码完全相同的路由，按默认协议优先级（Preference）从高到低（数值从小到大）排序正确的是？",
         "options": [
-          "静态路由（优先级 60）",
-          "OSPF 路由（优先级 10）",
-          "RIP 路由（优先级 100）",
-          "两条随机选"
+          "直连(0) > 静态(1) > OSPF(110) > RIP(120) > BGP(200)",
+          "直连(0) > OSPF内部(10) > 静态(60) > RIP(100) > BGP(255)",
+          "静态(0) > 直连(10) > OSPF内部(60) > RIP(100) > BGP(150)",
+          "直连(0) > RIP(10) > OSPF内部(60) > 静态(100) > BGP(255)"
         ],
         "answer": 1,
         "steps": [
-          "华为默认路由优先级“越小越优先”：直连 0、OSPF 10、静态 60、RIP 100。10 < 60，所以优先选 OSPF！选 B！"
+          "✅ 为什么选 B：背死华为设备默认协议优先级（数值越小越优先）：直连 0 > OSPF 内部 10 > IS-IS 15 > 静态 60 > RIP 100 > OSPF 外部 150 > BGP 255！",
+          "❌ 其他选项错在哪：",
+          "• A 错：静态 1、OSPF 110、RIP 120 是思科（Cisco）设备的管理距离 AD，题干明确问的是“华为 VRP 路由器”！",
+          "• C 错：直连优先级永远最高为 0（不可改），绝不会排在静态后面。",
+          "• D 错：把 OSPF、静态和 RIP 的优先级数值全写乱了，OSPF 内部是 10、静态是 60、RIP 才是 100。"
         ]
       },
       {
-        "id": "q48",
+        "id": "q5_7_2",
         "lessonId": "L18",
         "chapter": "ch5",
-        "title": "【2025/2026高频】网关热备协议 VRRP 的 IP 协议号、组播地址和默认优先级（Master 选举规则）分别是？",
+        "title": "【第5章第7讲·真题2】某企业出口路由器同时接入电信（主专线，下一跳 1.1.1.1）和联通（备用专线，下一跳 2.2.2.2）。网管希望配置“浮动静态路由”，实现平时全部走电信、电信故障自动切换联通。华为配置正确的是？",
         "options": [
-          "协议号 89、224.0.0.5、越小越优先",
-          "协议号 112、224.0.0.18、默认 100 越大越优先",
-          "UDP 520、224.0.0.9、跳数越少越优先",
-          "TCP 179、单播、AS 号越小越优先"
+          "ip route-static 0.0.0.0 0 1.1.1.1 和 ip route-static 0.0.0.0 0 2.2.2.2",
+          "ip route-static 0.0.0.0 0 1.1.1.1 和 ip route-static 0.0.0.0 0 2.2.2.2 preference 80",
+          "ip route-static 0.0.0.0 0 1.1.1.1 和 ip route-static 0.0.0.0 0 2.2.2.2 preference 40",
+          "ip route-static 0.0.0.0 0 1.1.1.1 preference 80 和 ip route-static 0.0.0.0 0 2.2.2.2 preference 60"
         ],
         "answer": 1,
         "steps": [
-          "死记 VRRP 铁三角：IP 协议号 112，组播 224.0.0.18，默认优先级 100，越大越当 Master！选 B！"
+          "✅ 为什么选 B：华为静态路由默认优先级为 60，数值越小越优先！主线（电信 1.1.1.1）保持默认 60，把备线（联通 2.2.2.2）的优先级数值改大为 80（比 60 劣），平时只走电信，主线断时 80 自动浮出接管！",
+          "❌ 其他选项错在哪：",
+          "• A 错：两条都是默认优先级 60，会形成“等价负载分担（ECMP）”同时走两条线，而不是主备切换。",
+          "• C 错：把联通备线设为 40（小于主线 60），结果反而导致平时全走联通、电信成了备胎！",
+          "• D 错：把电信主线改成 80 反而低于联通 60，主备完全配反了！"
         ]
       },
       {
-        "id": "q49",
+        "id": "q5_7_3",
         "lessonId": "L18",
         "chapter": "ch5",
-        "title": "【2025/2026高频】外部网关协议 BGP 基于传输层哪项协议与端口？靠什么属性防环？报错断连发什么报文？",
+        "title": "【第5章第7讲·真题3】某企业希望实现：财务部（源网段 192.168.10.0/24）访问互联网走高带宽电信出口，访客区（源网段 192.168.99.0/24）访问同一互联网目标走低价联通出口。能够打破常规只看“目的 IP”限制、按“源 IP”强行指定出口的技术是？",
         "options": [
-          "TCP 179、AS_PATH、Notification",
-          "UDP 520、跳数、Update",
-          "IP 89、Cost、Hello",
-          "TCP 22、TTL、Open"
+          "普通默认静态路由",
+          "PBR（策略路由）",
+          "RIPv2 距离矢量路由",
+          "黑洞路由 Null0"
         ],
-        "answer": 0,
+        "answer": 1,
         "steps": [
-          "BGP 必背三件套：走 TCP 179 端口、靠 AS_PATH 防止自治系统间环路、报错断连发送 Notification 报文！选 A！"
+          "✅ 为什么选 B：普通路由表（静态/RIP/OSPF）全部只看数据包的“目的 IP”转发；唯独 PBR（策略路由）可以按源 IP、协议、端口或包长灵活指定下一跳，且执行优先级高于普通路由表！",
+          "❌ 其他选项错在哪：",
+          "• A 错：普通默认静态路由只能根据目的地址转发，无法区分源网段是财务还是访客。",
+          "• C 错：RIPv2 动态路由同样只依据目的 IP 选路。",
+          "• D 错：黑洞路由 Null0 是把数据包直接丢弃防环路用的，不是做多出口策略分流的。"
         ]
       },
       {
-        "id": "q50",
+        "id": "q5_7_4",
+        "lessonId": "L18",
+        "chapter": "ch5",
+        "title": "【第5章第7讲·真题4】在企业网边界路由器做路由汇总（如把 `192.168.0.0/22` 宣告出去，但内部实际只用了其中 3 个 `/24` 子网）时，工程师经常补充一条 `ip route-static 192.168.0.0 22 NULL 0` 黑洞路由，其核心目的是？",
+        "options": [
+          "把内部流量全部免费加速",
+          "当外部发来访问那 1 个未分配空子网的数据包时直接丢弃，防止它在边界路由器与上行默认路由之间无限来回踢皮球产生路由环路",
+          "强制开启该网段的 NAT 地址转换",
+          "自动删除所有明细静态路由"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：汇总路由覆盖了未实际使用的空子网！若外部发来访问空子网的包，边界路由器查不到明细路由就会匹配默认路由 `0.0.0.0/0` 又踢回上行运营商，上行再踢回来形成死环！配一条同前缀 `/22` 指向 `NULL 0`（依据最长前缀匹配打败 `/0` 默认路由，又输给真实存在的 `/24` 明细路由），精准把空子网流量扔进黑洞，完美破环！",
+          "❌ 其他选项错在哪：",
+          "• A 错：NULL 0 是逻辑回收站（丢弃接口），不会加速任何正常流量。",
+          "• C 错：NULL 0 黑洞路由与 NAT 地址转换毫无关系。",
+          "• D 错：依据最长前缀匹配，真实存在的 `/24` 明细路由依然正常生效，绝不会被 `/22` 黑洞路由删除。"
+        ]
+      },
+      {
+        "id": "q5_7_5",
+        "lessonId": "L18",
+        "chapter": "ch5",
+        "title": "【第5章第7讲·真题5】关于企业出口的“默认路由（0.0.0.0/0）”，以下说法完全正确的是？",
+        "options": [
+          "默认路由的匹配优先级最高，只要配了默认路由，所有数据包都无条件走默认路由",
+          "默认路由的前缀长度为 0，依据最长前缀匹配原则，仅当路由表中没有任何更具体明细路由匹配时才使用它作为兜底转发出口",
+          "两台互连的路由器可以互相把默认路由指向对方而不产生任何环路",
+          "默认路由只能通过 BGP 协议学习，不能手工静态配置"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：默认路由 `0.0.0.0/0` 前缀最短（长度 0），只在所有具体网段路由全部匹配失败时起“兜底”作用，极大简化了末节路由器去往整个互联网的路由表！",
+          "❌ 其他选项错在哪：",
+          "• A 错：正好说反！默认路由前缀最短，匹配顺序排在所有明细路由的最末尾。",
+          "• C 错：A 的默认路由指 B、B 的默认路由又指 A，一旦收到未知目的包立刻在 A 和 B 之间死循环直到 TTL 耗尽！",
+          "• D 错：最常用的正是手工配置静态默认路由 `ip route-static 0.0.0.0 0.0.0.0 下一跳`。"
+        ]
+      },
+      {
+        "id": "q5_8_1",
+        "lessonId": "L5_8",
+        "chapter": "ch5",
+        "title": "【第5章第8讲·真题1】关于路由信息协议 RIP 的封装方式、度量值以及网络规模限制，下列说法完全正确的是？",
+        "options": [
+          "RIP 封装在 TCP 520 端口，以链路带宽为度量值，无跳数限制",
+          "RIP 封装在 UDP 520 端口，以跳数为唯一度量值，最大有效跳数为 15 跳，16 跳表示不可达",
+          "RIP 直接封装在 IP 协议号 89 中，最大有效跳数为 16 跳",
+          "RIP 封装在 UDP 179 端口，最大有效跳数为 255 跳"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：背死 RIP 四要素——距离矢量算法、UDP 520 端口封装、只看跳数（不看带宽）、最大有效跳数 15 跳（16 跳即无穷大不可达）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：RIP 走的是 UDP 520 不是 TCP，度量值是跳数不是带宽，且有严格的 15 跳上限。",
+          "• C 错：IP 协议号 89 是 OSPF 不是 RIP；且 16 跳是“不可达”，最大有效跳数是 15 跳！",
+          "• D 错：179 端口是 TCP BGP 用的，不是 UDP RIP。"
+        ]
+      },
+      {
+        "id": "q5_8_2",
+        "lessonId": "L5_8",
+        "chapter": "ch5",
+        "title": "【第5章第8讲·真题2】与古老的 RIPv1 相比，RIPv2 做出了一系列关键改进。以下哪一项“不属于” RIPv2 的特性？",
+        "options": [
+          "路由更新报文中携带子网掩码，支持 VLSM 变长子网与 CIDR 超网",
+          "使用组播地址 224.0.0.9 发送路由更新，取代广播 255.255.255.255",
+          "支持明文与 MD5 密文身份认证",
+          "取消了 15 跳的最大网络直径限制，支持超大型骨干网"
+        ],
+        "answer": 3,
+        "steps": [
+          "✅ 为什么选 D（选“不属于”的项！）：尽管 RIPv2 增加了掩码支持、组播 224.0.0.9 和 MD5 认证，但它底层依然是距离矢量协议，依然死守“最大 15 跳、16 跳不可达”的限制，绝不能用于超大型骨干网！",
+          "❌ 其他选项错在哪（A/B/C 均为 RIPv2 正确改进）：",
+          "• A 正确：RIPv2 是无类路由协议，携带掩码完美支持 VLSM/CIDR。",
+          "• B 正确：RIPv2 改用 D 类组播 224.0.0.9，避免打扰网络里不跑 RIP 的电脑。",
+          "• C 正确：RIPv2 新增了明文和 MD5 报文认证防恶意注入假路由。"
+        ]
+      },
+      {
+        "id": "q5_8_3",
+        "lessonId": "L5_8",
+        "chapter": "ch5",
+        "title": "【第5章第8讲·真题3】在 RIP 协议防环机制中，“路由器从某个接口学习到的路由信息，绝不再从同一个接口发回给邻居”和“将从该接口学到的路由度量值故意标为 16 跳再发回该接口”，分别称为？",
+        "options": [
+          "触发更新 和 最大跳数限制",
+          "水平分割（Split Horizon）和 毒性逆转（Poison Reverse）",
+          "毒性逆转 和 水平分割",
+          "区域划分 和 DR 选举"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：“从哪学绝不发回哪”叫水平分割（Split Horizon）；“故意标成 16 跳毒死再发回去明确告诉邻居别走我”叫毒性逆转（Poison Reverse）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：触发更新是指拓扑一变不等 30 秒立刻发更新，与是否发回原接口无关。",
+          "• C 错：把两个定义完全颠倒了。",
+          "• D 错：区域划分（Area 0）和 DR 选举是 OSPF 链路状态协议的机制，与 RIP 无关。"
+        ]
+      },
+      {
+        "id": "q5_8_4",
+        "lessonId": "L5_8",
+        "chapter": "ch5",
+        "title": "【第5章第8讲·真题4】在默认参数下，RIP 路由器每隔多少秒向邻居周期性发送一次路由更新？如果超过多少秒仍未收到某条路由的更新，会先将其标记为不可达（16 跳）？",
+        "options": [
+          "10 秒；40 秒",
+          "30 秒；180 秒",
+          "2 秒；20 秒",
+          "60 秒；180 秒"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：背死 RIP 三大计时器——更新计时器 30 秒、老化（无效）计时器 180 秒（6 次没收到更新即标为 16 跳不可达）、垃圾收集计时器 120 秒（再等 120 秒彻底删除）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：10 秒 / 40 秒是 OSPF 广播网的 Hello / Dead 计时器！",
+          "• C 错：2 秒 / 20 秒是 STP 生成树的 Hello / Max Age 计时器！",
+          "• D 错：60 秒 / 180 秒是 BGP 的 Keepalive / Hold 计时器！考场超级喜欢拿这 4 组计时器混考！"
+        ]
+      },
+      {
+        "id": "q5_8_5",
+        "lessonId": "L5_8",
+        "chapter": "ch5",
+        "title": "【第5章第8讲·真题5】在华为路由器上部署 RIPv2 连接多个不连续的 `172.16.x.0/24` 变长子网时，为防止路由器把它们自动汇总成粗略的 `172.16.0.0/16` 导致路由黑洞，必须在 RIP 视图下敲入哪条关键命令？",
+        "options": [
+          "version 1",
+          "undo summary",
+          "stp disable",
+          "silent-interface all"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：RIPv2 虽然支持变长子网，但默认依然开启了“自动主类汇总”！在不连续子网拓扑中，必须手动敲入 `undo summary` 关闭自动汇总，路由更新才会携带精确的 `/24` 子网掩码！",
+          "❌ 其他选项错在哪：",
+          "• A 错：切回 version 1 会直接彻底丧失携带掩码的能力，问题更严重。",
+          "• C 错：`stp disable` 是交换机关生成树的命令，跟 RIP 无关。",
+          "• D 错：`silent-interface all` 会禁止所有接口发送 RIP 更新报文，直接导致所有邻居全断。"
+        ]
+      },
+      {
+        "id": "q5_9_1",
+        "lessonId": "L5_9",
+        "chapter": "ch5",
+        "title": "【第5章第9讲·真题1】关于 OSPF 动态路由协议的基础特性，以下说法完全正确的是？",
+        "options": [
+          "OSPF 属于距离矢量协议，封装在 UDP 89 端口，最大跳数 15 跳",
+          "OSPF 属于链路状态协议（SPF 算法），直接封装在 IP 协议号 89 中，华为默认内部路由优先级为 10，无跳数限制",
+          "OSPF 中两个非骨干区域（Area 1 和 Area 2）可以直接互连转发路由而无需经过 Area 0",
+          "OSPF 默认参考带宽 100 Mbps 下，千兆接口的 Cost 值为 10"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：OSPF 采用 Dijkstra SPF 链路状态算法、直接封装在 IP 报文内（协议号 89，不走 TCP/UDP）、华为默认内部优先级 10（外部 150）、没有 15 跳限制，完全准确！",
+          "❌ 其他选项错在哪：",
+          "• A 错：距离矢量和 15 跳限制是 RIP 的特点，且 OSPF 直接走 IP 89 不走 UDP。",
+          "• C 错：OSPF 防区域间环路的铁律要求“所有非骨干区域必须直接连接骨干区域 Area 0”，Area 1 和 Area 2 绝不能绕开 Area 0 直接互通。",
+          "• D 错：Cost = 100 Mbps ÷ 1000 Mbps = 0.1，OSPF 规定小于 1 一律取 1，所以默认参考带宽下千兆口 Cost 是 1（不是 10）。"
+        ]
+      },
+      {
+        "id": "q5_9_2",
+        "lessonId": "L5_9",
+        "chapter": "ch5",
+        "title": "【第5章第9讲·真题2】在多台 OSPF 路由器相连的以太网广播网段中，关于 DR（指定路由器）和 BDR（备份指定路由器）的选举规则，说法完全正确的是？",
+        "options": [
+          "接口 DR 优先级越小越优，默认优先级为 32768",
+          "接口 DR 优先级越大越优（默认 1，设为 0 不参选），相同则比 Router ID 越大越优；且 DR/BDR 具有非抢占性",
+          "新接入一台接口优先级为 255 的路由器后，它会立刻抢占成为新的 DR 导致全网重算",
+          "DR 和 BDR 专门监听组播地址 224.0.0.9"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：OSPF 选 DR/BDR 牢记三大要点——① 接口优先级默认 1，越大越优（设为 0 直接弃权）；② 相同比 Router ID 越大越优；③ 选完绝不抢占，保证全网稳定！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把 STP 生成树（32768、越小越优）的规则错安到了 OSPF 头上！",
+          "• C 错：OSPF 的 DR/BDR 是非抢占的，新来 255 的设备不会立刻踢走现役 DR。",
+          "• D 错：224.0.0.9 是 RIPv2 的组播地址；OSPF 的 DR/BDR 专用监听组播地址是 224.0.0.6（所有 OSPF 路由器监听 224.0.0.5）！"
+        ]
+      },
+      {
+        "id": "q5_9_3",
+        "lessonId": "L5_9",
+        "chapter": "ch5",
+        "title": "【第5章第9讲·真题3】OSPF 在建立邻接关系和同步链路状态数据库（LSDB）的过程中，用来发现维护邻居的报文、用来交换 LSDB 摘要目录的报文、以及真正携带详细 LSA 信息的报文，依次是？",
+        "options": [
+          "Hello、DD、LSU",
+          "DD、Hello、LSR",
+          "Hello、LSR、LSAck",
+          "LSU、DD、Hello"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：熟记 OSPF 5 大报文分工——① Hello（发现维护邻居）；② DD（数据库描述，交换摘要目录）；③ LSR（请求缺失的 LSA）；④ LSU（真正发送详细 LSA 内容）；⑤ LSAck（确认收到 LSU）！",
+          "❌ 其他选项错在哪：",
+          "• B 错：顺序完全写反了，先发 Hello 建邻再发 DD 换目录，LSR 只是请求报文不携带详细 LSA。",
+          "• C 错：LSR 是请求、LSAck 是确认，都不负责摘要目录和发送详细 LSA。",
+          "• D 错：顺序全乱。"
+        ]
+      },
+      {
+        "id": "q5_9_4",
+        "lessonId": "L5_9",
+        "chapter": "ch5",
+        "title": "【第5章第9讲·真题4】在华为路由器 OSPF 配置中，工程师需要把接口所属的 `192.168.10.64/26` 子网精准宣告进 OSPF 的 Area 0，以下哪条 `network` 命令语法完全正确？",
+        "options": [
+          "network 192.168.10.64 255.255.255.192",
+          "network 192.168.10.64 0.0.0.63",
+          "network 192.168.10.64 0.0.0.255",
+          "network 192.168.10.64 26"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：OSPF 的 `network` 命令后面必须跟“反掩码（通配符）”！`/26` 正常掩码是 `255.255.255.192`，用 `255.255.255.255` 减去它得到 `0.0.0.63`（255-192=63），所以必须敲 `network 192.168.10.64 0.0.0.63`！",
+          "❌ 其他选项错在哪：",
+          "• A 错：下午考场头号手滑错！把正常子网掩码直接填进 OSPF 的 network 命令里了，必须换成反掩码！",
+          "• C 错：0.0.0.255 对应的是 `/24` 网段，会把整个 192.168.10.0/24 全部宣告进去，不够精准。",
+          "• D 错：华为 OSPF `network` 命令不支持直接写 `/26` 或数字 `26`，必须写点分十进制反掩码。"
+        ]
+      },
+      {
+        "id": "q5_9_5",
+        "lessonId": "L5_9",
+        "chapter": "ch5",
+        "title": "【第5章第9讲·真题5】在 OSPF 的前 5 类 LSA（链路状态通告）中，由 ABR（区域边界路由器）产生用于区域间路由汇总通告的 LSA，以及由 ASBR 产生用于把外部静态/RIP 路由泛洪至全自治系统的 LSA，依次是？",
+        "options": [
+          "1 类 LSA 和 2 类 LSA",
+          "3 类 LSA 和 5 类 LSA",
+          "2 类 LSA 和 4 类 LSA",
+          "5 类 LSA 和 3 类 LSA"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：牢记 1~5 类 LSA 生产厂家——1 类（每台路由器，本区）、2 类（DR，本区）、3 类（ABR，跨区域汇总通告）、4 类（ABR，指明 ASBR 位置）、5 类（ASBR，外部引入路由全网泛洪）！因此依次为 3 类和 5 类！",
+          "❌ 其他选项错在哪：",
+          "• A 错：1 类和 2 类 LSA 严格限制在“本区域内部”泛洪，绝不跨过 ABR 传到其他区域。",
+          "• C 错：2 类是 DR 发的，4 类只是告诉别人 ASBR 住在哪，并不直接携带外部网段路由本身。",
+          "• D 错：把 3 类（ABR 跨区）和 5 类（ASBR 外部）顺序说反了。"
+        ]
+      },
+      {
+        "id": "q5_10_1",
+        "lessonId": "L5_10",
+        "chapter": "ch5",
+        "title": "【第5章第10讲·真题1】关于边界网关协议 BGP 的底层传输、邻居建立和防环机制，下列说法完全正确的是？",
+        "options": [
+          "BGP 封装在 UDP 179 端口，属于链路状态路由协议",
+          "BGP 封装在 TCP 179 端口，属于路径矢量协议；跨 AS 防环依靠检查 AS_Path 属性中是否包含本自治系统号，同 AS 内部依靠 IBGP 水平分割防环",
+          "EBGP 邻居建在同一个自治系统内部，IBGP 邻居建在不同自治系统之间",
+          "BGP 每隔 30 秒周期性地向全球互联网发送全量路由表"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：BGP 是互联网 AS 间唯一标准路径矢量协议，基于 TCP 179 可靠传输；跨 AS 靠 AS_Path 绝不接收带自己 AS 号的路由防环，AS 内部靠 IBGP 水平分割（从 IBGP 学来的不传给其他 IBGP）防环！",
+          "❌ 其他选项错在哪：",
+          "• A 错：BGP 走 TCP 179 不是 UDP，且属于路径矢量协议不是链路状态协议。",
+          "• C 错：把 EBGP（不同 AS 间）和 IBGP（同 AS 内）彻底说反了！",
+          "• D 错：全球 BGP 路由表超百万条，BGP 只在刚建邻时发全量，之后采用“增量触发更新”，绝不会每 30 秒发一次全量（那是 RIP 的做法）。"
+        ]
+      },
+      {
+        "id": "q5_10_2",
+        "lessonId": "L5_10",
+        "chapter": "ch5",
+        "title": "【第5章第10讲·真题2】在 BGP 路由选路中，当企业希望控制“本自治系统（AS）发往外部的出方向流量”优先走某条高带宽出口时，通常调大哪个属性？而当希望引导“外部 AS 发往本 AS 的入方向流量”优先走某个入口时，通常调小哪个属性？",
+        "options": [
+          "调大 Local_Preference（本地优先级，越大越优）；调小 MED（多出口鉴别器，越小越优）",
+          "调小 Local_Preference；调大 MED",
+          "调大 AS_Path 长度；调小 Preferred-Value",
+          "调小 Router ID；调大跳数"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：背死 BGP 流量工程黄金口诀——“出方向调大 Local_Preference（仅 AS 内传，越大越优），入方向调小 MED（传给相邻 AS，越小越优）”！",
+          "❌ 其他选项错在哪：",
+          "• B 错：把大优和小优完全记反了！Local_Preference 是越大越优，MED 是越小越优。",
+          "• C 错：AS_Path 是“越短越优”（人为加长 AS_Path 是为了劝退流量不走这条路），华为 Preferred-Value 是越大越优。",
+          "• D 错：BGP 不以跳数为度量值，且操控出入口流量主要靠 Local_Preference 和 MED。"
+        ]
+      },
+      {
+        "id": "q5_10_3",
+        "lessonId": "L5_10",
+        "chapter": "ch5",
+        "title": "【第5章第10讲·真题3】在华为双核心交换机上部署 VRRP（备份组号 VRID = 10，虚拟网关 IP 为 `192.168.10.254`），SW1 优先级设为 120，SW2 保持默认优先级。以下关于 VRRP 选举、抢占及虚拟 MAC 的说法完全正确的是？",
+        "options": [
+          "SW2 成为 Master 主网关（因为默认优先级 100 小于 120）",
+          "SW1 成为 Master 主网关（优先级 120 越大越优），默认开启抢占，虚拟 MAC 地址为 `00-00-5E-00-01-0A`",
+          "VRRP 使用组播地址 224.0.0.5，且默认关闭抢占模式",
+          "员工电脑的默认网关应填写 SW1 的真实物理接口 IP，不能填写虚拟 IP"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：VRRP 优先级默认 100、越大越优（120 > 100 所以 SW1 是 Master）、默认开启抢占；虚拟 MAC 格式固定 `00-00-5E-00-01-{VRID十六进制}`，十进制 10 转十六进制为 `0A`，即 `00-00-5E-00-01-0A`！",
+          "❌ 其他选项错在哪：",
+          "• A 错：VRRP 是优先级“越大越优”，不是越小越优！",
+          "• C 错：224.0.0.5 是 OSPF 组播地址，VRRP 组播地址是 224.0.0.18，且 VRRP 默认开启抢占！",
+          "• D 错：员工电脑网关必须统一填虚拟 IP（.254），如果填 SW1 真实 IP，SW1 一坏就彻底断网，VRRP 白配了！"
+        ]
+      },
+      {
+        "id": "q5_10_4",
+        "lessonId": "L5_10",
+        "chapter": "ch5",
+        "title": "【第5章第10讲·真题4】承上题，SW1（Master，优先级 120）与 SW2（Backup，默认优先级 100）组成 VRRP。为了在 SW1 连接外网路由器的上行口 G0/0/24 断开时，自动让 SW2 接管主网关，工程师在 SW1 上配置了 `vrrp vrid 10 track interface G0/0/24 reduced X`。参数 X 至少应设为多少才能触发切换？",
+        "options": [
+          "10（降为 110）",
+          "20（降为 100）",
+          "30（降为 90，明确低于备机 100）",
+          "5（降为 115）"
+        ],
+        "answer": 2,
+        "steps": [
+          "✅ 为什么选 C：触发 VRRP 主备切换的核心条件是“主机扣分后的新优先级必须严格小于备机优先级（100）”！120 - 30 = 90 < 100，立刻无缝切换给 SW2！",
+          "❌ 其他选项错在哪：",
+          "• A 错：120 - 10 = 110，依然大于 SW2 的 100，根本不会切换，全网流量继续冲向断掉的 SW1 形成黑洞！",
+          "• B 错：120 - 20 = 100，与 SW2 优先级打平（平局比真实接口 IP 大小），极不稳妥，工程与考试标准必须降到严格低于 100！",
+          "• D 错：120 - 5 = 115 > 100，完全无法切换。"
+        ]
+      },
+      {
+        "id": "q5_10_5",
+        "lessonId": "L5_10",
+        "chapter": "ch5",
+        "title": "【第5章第10讲·真题5】在核心金融网络中，为了在主光纤中断后实现 50 毫秒内的极速故障检测，并联动 OSPF、静态路由或 VRRP 瞬间完成倒换（避免等待 OSPF 40 秒或 VRRP 3 秒超时），通常部署哪项协议？",
+        "options": [
+          "SNMP 简单网络管理协议",
+          "BFD（双向转发检测）",
+          "Telnet 远程登录协议",
+          "ARP 代理协议"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：BFD（Bidirectional Forwarding Detection，双向转发检测）专门提供统一、与介质无关的“毫秒级（30~50ms）”链路故障快速检测，并与静态路由/OSPF/BGP/VRRP 联动实现业务零感知秒切！",
+          "❌ 其他选项错在哪：",
+          "• A 错：SNMP 是网管平台几分钟轮询一次监控设备 CPU/流量的协议，不能做毫秒级路由倒换。",
+          "• C 错：Telnet 是给管理员敲命令行登录设备用的，跟链路检测无关。",
+          "• D 错：ARP 代理是帮主机代答 MAC 的，不能做毫秒级广域/核心链路心跳检测。"
+        ]
+      },
+      {
+        "id": "q5_11_1",
         "lessonId": "L19",
         "chapter": "ch5",
-        "title": "IPv6 地址 2001:0db8:0000:0000:0000:ff00:0042:8329 的规范最简压缩写法是？",
+        "title": "【第5章第11讲·真题1】在广域网 PPP 协议的两种身份认证方式 PAP 和 CHAP 中，下列说法完全正确的是？",
         "options": [
-          "2001:db8::ff00:42:8329",
-          "2001:db8::ff:42:8329",
-          "2001:0db8::ff00:0042:8329",
-          "2001:db8:0:0:0:ff00:42:8329"
+          "PAP 采用三次握手加密认证，安全性高于 CHAP",
+          "PAP 采用两次握手、以明文传输用户名和密码；CHAP 采用三次握手，传输“随机质询码 + 密码”的 MD5 哈希摘要，全程不传密码明文，安全性高",
+          "CHAP 是思科私有协议，无法在华为路由器上使用",
+          "PAP 和 CHAP 都属于 NCP（网络控制协议）负责分配 IP 地址的阶段"
         ],
-        "answer": 0,
+        "answer": 1,
         "steps": [
-          "砍每组前导 0（0db8→db8，0042→42，ff00 末尾 0 不能砍！），连续三组 0000 压成 ::，得 2001:db8::ff00:42:8329！选 A！"
+          "✅ 为什么选 B：背死 PPP 双认证对比——PAP 是两次握手明文传密码（极易被抓包泄密）；CHAP 是三次握手（发挑战码 → 回 MD5 摘要 → 验证通过），密码绝不上网线，安全且防重放攻击！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把 PAP 和 CHAP 的安全性与握手次数完全说反了！",
+          "• C 错：PPP、PAP、CHAP 全都是国际公有开放标准（RFC 1994），华为/思科/新华三全面互通。",
+          "• D 错：PPP 身份认证发生在 LCP 链路建立之后、NCP（IPCP 分配 IP）之前，认证方式由 LCP 协商决定。"
         ]
       },
       {
-        "id": "q51",
+        "id": "q5_11_2",
         "lessonId": "L19",
         "chapter": "ch5",
-        "title": "关于 IPv6 地址类型，以下说法正确的是？",
+        "title": "【第5章第11讲·真题2】在企业宽带接入中，采用 PPPoE（以太网上的 PPP）拨号上网时，由于额外增加了 6 字节 PPPoE 头部和 2 字节 PPP 协议头，标准以太网接口下 PPPoE 拨号链路的最大传输单元（MTU）应设为多少字节？",
         "options": [
-          "IPv6 取消了广播地址，改用组播（FF00::/8）和任播",
-          "IPv6 的本地环回地址是 127.0.0.1",
-          "FE80::/10 是全球公网单播地址",
-          "IPv6 长度是 64 位"
+          "1500 字节",
+          "1492 字节",
+          "1518 字节",
+          "576 字节"
         ],
-        "answer": 0,
+        "answer": 1,
         "steps": [
-          "IPv6 长 128 位，取消了广播地址；环回地址是 ::1；FE80::/10 是链路本地单播地址；FF 开头是组播。只有 A 正确！"
+          "✅ 为什么选 B：标准以太网最大载荷 MTU = 1500 字节，减去 PPPoE（6B）+ PPP（2B）共 8 字节封装开销，得到 PPPoE 链路标准 MTU = 1500 - 8 = 1492 字节！",
+          "❌ 其他选项错在哪：",
+          "• A 错：1500 字节是普通无 PPPoE 封装的纯以太网 MTU。",
+          "• C 错：1518 字节是整个以太网帧的最大总长度（含 18B 帧头帧尾），不是 MTU。",
+          "• D 错：576 字节是 IPv4 规定全网主机必须能接收的最小重组缓冲区大小，不是 PPPoE 的 MTU。"
         ]
       },
       {
-        "id": "q52",
-        "lessonId": "L20",
+        "id": "q5_11_3",
+        "lessonId": "L19",
         "chapter": "ch5",
-        "title": "在 IPv6 网络中，取代 IPv4 的 ARP 协议、负责地址解析与无状态地址自动配置（SLAAC）的是？",
+        "title": "【第5章第11讲·真题3】在 PPP 协议簇中，负责建立链路、协商 MRU 和认证方式的协议，以及负责在认证通过后动态给拨号主机分配 IPv4 地址的协议，依次是？",
         "options": [
-          "NDP（邻居发现协议，基于 ICMPv6）",
-          "RIP 协议",
-          "RARP 协议",
-          "SNMP 协议"
+          "IPCP 和 LCP",
+          "LCP（链路控制协议）和 NCP/IPCP（网络控制协议）",
+          "PAP 和 CHAP",
+          "ARP 和 ICMP"
         ],
-        "answer": 0,
+        "answer": 1,
         "steps": [
-          "IPv6 里没有 ARP 了，全面由基于 ICMPv6 的邻居发现协议 NDP（NS/NA/RS/RA）接管！选 A！"
+          "✅ 为什么选 B：PPP 经典两步分工——先由 LCP（Link Control Protocol，链路控制协议）建链并协商参数与认证方式；认证通过后再由 NCP（针对 IPv4 具体叫 IPCP）协商并分配 IP 地址与 DNS！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把 LCP 和 IPCP 的职责顺序写颠倒了！",
+          "• C 错：PAP 和 CHAP 只是认证协议，不负责链路参数协商也不负责分配 IP 地址。",
+          "• D 错：ARP 和 ICMP 是以太网/IP 层辅助协议，不属于 PPP 协议簇组件。"
         ]
       },
       {
-        "id": "q53",
+        "id": "q5_11_4",
+        "lessonId": "L19",
+        "chapter": "ch5",
+        "title": "【第5章第11讲·真题4】关于 MPLS（多协议标签交换）的技术定位、标签格式以及骨干设备分工，以下说法完全正确的是？",
+        "options": [
+          "MPLS 属于第 7 层应用层协议，标签长达 40 字节",
+          "MPLS 被称为 2.5 层技术，4 字节标签插在二层帧头与三层 IP 头之间；边缘 LER 负责压入/弹出标签，核心 LSR 只根据短小标签高速查表交换而无需查庞大 IP 路由表",
+          "MPLS 仅能承载 IPv4 数据包，无法承载 IPv6 或企业 VPN 流量",
+          "MPLS 标签中不包含 TTL 字段，因此完全无法防止转发环路"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：MPLS 之所以叫“多协议标签交换（2.5 层）”，就是因为它在 2 层和 3 层之间插入定长 4 字节（32 位）标签：入口 LER 查路由压标签（Push），骨干 LSR 纯靠标签极速交换（Swap），出口 LER 撕标签（Pop）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：MPLS 介于二三层之间（2.5 层），标签只有 4 字节（40 字节是 IPv6 基本首部）。",
+          "• C 错：MPLS 中的 M = Multi-Protocol（多协议），既可承载 IPv4/IPv6，更是政企 MPLS BGP VPN 的绝对主力！",
+          "• D 错：4 字节 MPLS 标签里明确包含 8 bit 的 TTL 字段，用于防止标签转发环路。"
+        ]
+      },
+      {
+        "id": "q5_11_5",
+        "lessonId": "L19",
+        "chapter": "ch5",
+        "title": "【第5章第11讲·真题5】在 PPPoE 宽带拨号的发现（Discovery）阶段，客户端广播寻找接入服务器（BRAS）、服务器响应、客户端请求建立会话、服务器确认并分配 Session ID，这 4 个报文按先后顺序依次是？",
+        "options": [
+          "SYN → SYN+ACK → ACK → FIN",
+          "PADI → PADO → PADR → PADS",
+          "Discover → Offer → Request → ACK",
+          "Hello → DD → LSR → LSU"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：PPPoE 发现阶段四步曲——PADI（初始化广播）→ PADO（提供响应）→ PADR（请求）→ PADS（会话确认，分配 Session ID），随后进入 PPP 会话认证阶段（挂断时发 PADT）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：这是 TCP 三次握手与四次挥手的标志位。",
+          "• C 错：这是 DHCP 自动分配 IP 的经典 DORA 四步报文（Discover/Offer/Request/ACK）！",
+          "• D 错：这是 OSPF 链路状态路由协议建邻交换地图的报文。"
+        ]
+      },
+      {
+        "id": "q5_12_1",
         "lessonId": "L20",
         "chapter": "ch5",
-        "title": "两个纯 IPv6 园区网之间隔着一段老旧的纯 IPv4 互联网，想让两个 IPv6 园区互通，最适合采用哪种过渡技术？",
+        "title": "【第5章第12讲·真题1】将完整的 128 位 IPv6 地址 `2001:0DB8:0000:0000:0100:0000:0000:0001` 压缩为合法的最简形式，下列完全正确的是？",
         "options": [
-          "隧道技术（将 IPv6 包封装在 IPv4 包中穿越）",
-          "把网线剪断重接",
-          "降低网卡速率",
-          "关闭路由器"
+          "2001:DB8::100::1",
+          "2001:DB8::1:0:0:1",
+          "2001:DB8::100:0:0:1",
+          "2001:0DB8:0:0:100::1"
         ],
-        "answer": 0,
+        "answer": 2,
         "steps": [
-          "IPv4→IPv6 三大过渡法：双栈、隧道、翻译（NAT64）。跨越中间老 IPv4 网络连通两头 IPv6 岛，标准方案就是“隧道技术”！选 A！"
+          "✅ 为什么选 C：严格执行两条压缩铁律！① 去每组前导 0（`0100` 只能去开头的 0 变成 `100`，绝不能删末尾两个 0！）；② `::` 全场最多只准用 1 次！所以把第一段连续 0 压成 `::`，后面留 `0:0`，得 `2001:DB8::100:0:0:1`！",
+          "❌ 其他选项错在哪：",
+          "• A 错：头号考场陷阱！整个地址里出现了两次双冒号 `::`，无法唯一还原，彻底非法！",
+          "• B 错：把 `0100` 末尾的两个 0 给删掉了错写成 `1`（其实 `1` 代表的是 `0001`！）。",
+          "• D 错：虽然语法合法，但 `0DB8` 的前导 0 没删掉，不符合题目要求的“最简形式”。"
+        ]
+      },
+      {
+        "id": "q5_12_2",
+        "lessonId": "L20",
+        "chapter": "ch5",
+        "title": "【第5章第12讲·真题2】在 IPv6 地址分类中，接口开启 IPv6 后自动生成、仅在本链路有效且路由器绝不转发的“链路本地地址”前缀，以及 IPv6 组播地址前缀、本地环回地址，依次是？",
+        "options": [
+          "2000::/3、FC00::/7、::0",
+          "FE80::/10、FF00::/8、::1",
+          "FC00::/7、FE80::/10、127::1",
+          "FF00::/8、FE80::/10、::1"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：背死 IPv6 地址黄金前缀——链路本地地址 = `FE80::/10`（永不跨路由器）；组播地址 = `FF00::/8`（取代了广播）；本地环回地址 = `::1`（相当于 IPv4 的 127.0.0.1）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：2000::/3 是全球单播（公网）地址，FC00::/7 是唯一本地（私网）地址，::0 是未指定地址。",
+          "• C 错：把私网地址和链路本地搞混了，且 IPv6 环回地址是 ::1 不是 127::1。",
+          "• D 错：把链路本地（FE80）和组播（FF00）顺序写反了！"
+        ]
+      },
+      {
+        "id": "q5_12_3",
+        "lessonId": "L20",
+        "chapter": "ch5",
+        "title": "【第5章第12讲·真题3】某台主机网卡的 48 位 MAC 地址为 `00-1A-2B-3C-4D-5E`，采用 IPv6 无状态自动配置（SLAAC）的 EUI-64 规范生成的 64 位接口标识符（Interface ID）是？",
+        "options": [
+          "001A:2BFF:FE3C:4D5E",
+          "021A:2BFF:FE3C:4D5E",
+          "001A:2BFE:FF3C:4D5E",
+          "021A:2B3C:FFFE:4D5E"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：EUI-64 两步 3 秒秒杀！① 把 48 位 MAC 从正中间劈开，插入 `FFFE` → `001A:2BFF:FE3C:4D5E`；② 把第 1 字节（`00` = `0000 0000`）从左往右第 7 位（U/L 位，权值 2）取反 → 0 变 1（`0000 0010` = `02`）→ 得出 `021A:2BFF:FE3C:4D5E`！",
+          "❌ 其他选项错在哪：",
+          "• A 错：头号考场坑！插对了 FFFE，但忘了把第 1 字节第 7 位取反（00 没变成 02）！",
+          "• C 错：把插入的固定值 FFFE 写反成了 FEFF，且忘了第 7 位取反。",
+          "• D 错：插错位置了，必须在 6 字节 MAC 的第 3 字节与第 4 字节正中间插入 FFFE。"
+        ]
+      },
+      {
+        "id": "q5_12_4",
+        "lessonId": "L20",
+        "chapter": "ch5",
+        "title": "【第5章第12讲·真题4】与 IPv4 相比，关于 IPv6 基本首部和底层机制的变化，下列说法完全正确的是？",
+        "options": [
+          "IPv6 基本首部长度可变（20~60 字节），每跳路由器必须重算首部校验和",
+          "IPv6 取消了广播地址、取消了 ARP 协议（改用基于 ICMPv6 的 NDP），基本首部固定 40 字节且删掉了首部校验和，中间路由器不再分片",
+          "IPv6 必须部署 DHCPv6 服务器才能给终端自动分配 IP 地址，无法无状态自动配置",
+          "IPv6 保留了 255.255.255.255 式的全网广播机制"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：一句话囊括 IPv6 全部核心革新——固定 40 字节基本首部、去掉首部校验和、中间路由器不分片（只由源主机分片）、彻底取消广播改用组播/任播、用基于 ICMPv6 的 NDP 彻底取代 ARP！",
+          "❌ 其他选项错在哪：",
+          "• A 错：20~60 字节可变首部和每跳重算首部校验和是老旧 IPv4 的特点，IPv6 全给优化掉了！",
+          "• C 错：IPv6 强大的 SLAAC（靠 NDP 的 RS/RA 路由器通告）让主机无需 DHCPv6 也能即插即用自动配地址！",
+          "• D 错：IPv6 已彻底取消广播地址，用链路所有节点组播 `FF02::1` 取代。"
+        ]
+      },
+      {
+        "id": "q5_12_5",
+        "lessonId": "L20",
+        "chapter": "ch5",
+        "title": "【第5章第12讲·真题5】在 IPv4 向 IPv6 演进过渡的三大技术中，如果某校园网内部终端已经全部升级为“纯 IPv6 主机”，但仍需访问互联网上大量尚未改造的“纯 IPv4 老网站”，最必须采用的过渡技术是？",
+        "options": [
+          "纯 6to4 隧道技术",
+          "ISATAP 隧道技术",
+          "NAT64 / DNS64 地址协议翻译技术",
+          "纯静态路由"
+        ],
+        "answer": 2,
+        "steps": [
+          "✅ 为什么选 C：抓紧三大过渡技术边界——隧道技术（6to4/ISATAP/GRE）只能把两个 IPv6 孤岛跨过 IPv4 骨干网连起来（两端都必须是 IPv6）；唯独“纯 IPv6 ↔ 纯 IPv4”跨协议互访，必须使用 NAT64 + DNS64 协议地址翻译技术！",
+          "❌ 其他选项错在哪：",
+          "• A 错：6to4 隧道只解决 IPv6 孤岛之间穿越 IPv4 网络的问题，无法让纯 IPv6 直接对话纯 IPv4 网站。",
+          "• B 错：ISATAP 同样是把 IPv6 封装进 IPv4 的隧道技术，不具备 IPv6 与 IPv4 报文互相翻译能力。",
+          "• D 错：纯静态路由无法跨越 IPv4 和 IPv6 两套完全不兼容的报文头格式。"
         ]
       },
       {
