@@ -1490,7 +1490,7 @@ D. 关闭交换机电源
       },
       {
         "id": "ch10",
-        "name": "第10章 网络规划和设计（含存储与英语）",
+        "name": "第10章 网络规划和设计（第6版完整精讲 · 含存储与英语）",
         "short": "第10章 规划英语"
       }
     ];
@@ -2025,7 +2025,7 @@ D. 关闭交换机电源
         "title": "第6章第7讲：常见网络攻击原理与精准防御大全（DDoS/SQL注入/XSS/CSRF/勒索蠕虫）",
         "official": "<strong>【一、拒绝服务攻击（DoS / DDoS，破坏可用性！）】</strong><br/>1. <strong>SYN Flood（半连接泛洪）</strong>：伪造海量源 IP 发 TCP SYN 不回 ACK，耗尽服务器半连接队列 → 防御：<strong>SYN Cookie</strong>、防火墙 SYN 代理。<br/>2. <strong>Smurf 攻击（ICMP 广播放大）</strong>：伪造<strong>受害者 IP 作为源 IP</strong>，向一个网段的定向广播地址发 ICMP Echo 请求，诱使该网段上百台主机同时把海量回显砸向受害者！→ 防御：路由器关闭定向广播转发。<br/>3. <strong>Land 攻击（自环攻击）</strong>：故意把 TCP SYN 包的<strong>源 IP 和目的 IP（及端口）全伪造成受害者自己</strong>，诱使老旧系统自我无限回应死机！<br/>4. <strong>DNS / NTP 反射放大攻击 & CC 攻击</strong>：利用开放 DNS/NTP 服务器的“小请求换大响应”放大流量轰炸；<strong>CC 攻击</strong>模拟海量正常浏览器高频刷新动态网页/数据库搜索框，打瘫 Web 应用服务器！<br/><br/><strong>【二、内网二/三层欺骗与窃听攻击】</strong><br/>• <strong>ARP 欺骗 / 中间人攻击（MITM）</strong>：黑客向受害者伪造“我是网关”、向网关伪造“我是受害者”，窃听甚至篡改双向流量 → 防御：静态 ARP 绑定 + 交换机 <strong>DHCP Snooping + DAI（动态 ARP 检测）</strong>。<br/>• <strong>MAC 地址表泛洪攻击</strong>：黑客每秒发几万个伪造源 MAC 撑爆交换机 MAC 表，迫使交换机退化成集线器全网泛洪便于嗅探 → 防御：交换机开启<strong>端口安全（Port Security）</strong>限制单口最大学习 MAC 数！<br/>• <strong>DNS 缓存投毒 / 劫持</strong>：篡改 DNS 解析记录把银行域名指到假冒钓鱼 IP → 防御：<strong>DNSSEC</strong> 数字签名校验。<br/><br/><strong>【三、Web 应用层三大头号漏洞（OWASP Top 10，上午年年必考！）】</strong><br/>1. <strong>SQL 注入（SQL Injection）</strong>：黑客在登录框或 URL 参数里输入恶意 SQL 语句（如 <span class=\"mono\">' OR '1'='1' --</span>），骗过后台拼接进数据库查询，直接绕过密码登录甚至拖库删表！<br/>   → <strong>治本防御</strong>：后台代码严格采用<strong>参数化查询（预编译语句 PreparedStatement）</strong> + 输入校验 + 前端部署 <strong>WAF（Web 应用防火墙）</strong>！<br/>2. <strong>XSS（跨站脚本攻击，Cross-Site Scripting）</strong>：黑客把恶意 JavaScript 脚本（如 <span class=\"mono\">&lt;script&gt;偷Cookie&lt;/script&gt;</span>）写进网页评论区或链接，当其他正常用户在浏览器打开该页面时脚本自动运行，盗取用户登录态 Cookie！<br/>   → <strong>防御</strong>：对所有用户输入做 <strong>HTML 实体转义编码</strong> + Cookie 开启 <strong>HttpOnly</strong> 属性禁止 JS 读取 + CSP 内容安全策略。<br/>3. <strong>CSRF（跨站请求伪造）</strong>：受害者先登录了网银（浏览器存着有效 Cookie），未退出时误点了黑客发来的钓鱼网页链接，钓鱼网页悄悄借用浏览器自动附带的网银 Cookie 冒名发起转账请求！<br/>   → <strong>防御</strong>：敏感表单加入不可预测的随机 <strong>CSRF Token</strong> 校验 + 校验 HTTP `Referer` 来源 + 关键操作二次短信/密码验证！<br/><br/><strong>【四、四大恶意代码与漏洞概念对比（必考分辨！）】</strong><br/>• <strong>病毒（Virus）</strong>：必须寄生在正常宿主程序/文档中，靠用户运行或拷贝传播；<br/>• <strong>蠕虫（Worm）</strong>：<strong>独立程序，无需宿主文件！</strong>主动扫描网络系统漏洞（如 WannaCry 勒索蠕虫利用 Windows <strong>445 端口 SMB 永恒之蓝漏洞</strong>）自动疯狂感染全网！<br/>• <strong>木马（Trojan）</strong>：伪装成破解工具/美女图片诱骗下载，悄悄在后台开后门听黑客遥控，<strong>不主动自我复制传播</strong>；<br/>• <strong>勒索软件（Ransomware）</strong>：把受害者电脑/服务器所有文件高强度加密索要赎金 → <strong>终极防线：定期 3-2-1 离线异地备份 + 及时打补丁 + 边界封禁 445/135/139/3389 高危端口！</strong><br/>• <strong>零日漏洞（0-Day）</strong>：已被黑客发现利用、但软件官方尚未发布修复补丁的未知高危漏洞（最具杀伤力！）。",
         "plain": "黑客的花招名字听着五花八门，其实全跟生活里的骗术一模一样！看懂下面这 5 个比方，上午安全攻防题 100% 拿满分：<br/><br/><strong>1. 三种经典 DDoS 捣乱法</strong><br/>• <strong>SYN Flood</strong> = 10 万个骗子同时给餐厅打电话订座说“我马上到”，结果一个都不来，把座位全占满让真顾客吃不上饭；<br/>• <strong>Smurf 攻击</strong> = 骗子故意冒用您的电话号码（伪造源 IP）给全城 500 家外卖店群发“回电确认”，500 家店同时把电话打爆您的手机！<br/>• <strong>Land 攻击</strong> = 骗子给您发一条源号码和目的号码<strong>全写成您自己号码</strong>的怪包，老式手机自己给自己打电话直接死机！<br/><br/><strong>2. Web 三大漏洞一秒分清（绝不混淆！）</strong><br/>• <strong>SQL 注入</strong> = 骗的是<strong>后台数据库</strong>！（往登录框塞一段数据库命令 `' OR '1'='1`，把门卫骗晕直接放进金库！治本靠“预编译参数化查询”+ WAF）；<br/>• <strong>XSS（跨站脚本）</strong> = 骗的是<strong>受害者浏览器</strong>！（黑客在论坛贴一段坏 JS 代码，谁点开帖子谁的浏览器就自动运行坏代码，把登录 Cookie 悄悄寄给黑客！）；<br/>• <strong>CSRF（跨站请求伪造）</strong> = <strong>冒名顶替签字！</strong>（您刚登录完网银没点退出，顺手点了黑客发来的中奖链接，黑客借着您浏览器里还没失效的网银通行证，悄悄替您点了“确认转账”！防它靠每次交易带一张随机一次性暗号 <strong>CSRF Token</strong>！）。<br/><br/><strong>3. 蠕虫 vs 木马 vs 勒索软件</strong><br/>• <strong>蠕虫（Worm）</strong> = 不用您点鼠标，自己顺着网线和 <strong>445 端口漏洞</strong>钻进全公司 100 台电脑自动传染（像“永恒之蓝”！）；<br/>• <strong>木马（Trojan）</strong> = 穿羊皮的狼，伪装成“免费修图软件”骗您亲自双击安装，进屋后悄悄给黑客留后门，但<strong>它不自己乱传染</strong>；<br/>• <strong>勒索软件</strong> = 把您电脑里全部图纸文件锁进黑客的加密保险箱逼您交赎金——一旦中招基本解不开，<strong>唯一救命稻草就是提前做好“离线冷备份”！</strong>",
-        "example": "<strong>【手把手分辨 2 道上午高频攻防原题】</strong><br/>1. <strong>Windows 电脑中了“永恒之蓝（WannaCry）”勒索蠕虫，第一时间应急处置应立刻在边界防火墙和内网交换机封禁哪个高危 TCP 端口？</strong><br/>   → 立刻封禁 <strong>TCP 445（SMB 文件共享端口）</strong>（以及 135/137/138/139）！同时立刻拔网线隔离受感染机器防止横向扩散！<br/>2. <strong>看到“偷 Cookie / 注入 `<script>` 脚本”立刻选 XSS；看到“`' OR 1=1` / 窃取数据库表”立刻选 SQL 注入；看到“已登录状态点钓鱼链接被冒名操作 / 用 Token 防御”立刻选 CSRF！</strong>",
+        "example": "<strong>【手把手分辨 2 道上午高频攻防原题】</strong><br/>1. <strong>Windows 电脑中了“永恒之蓝（WannaCry）”勒索蠕虫，第一时间应急处置应立刻在边界防火墙和内网交换机封禁哪个高危 TCP 端口？</strong><br/>   → 立刻封禁 <strong>TCP 445（SMB 文件共享端口）</strong>（以及 135/137/138/139）！同时立刻拔网线隔离受感染机器防止横向扩散！<br/>2. <strong>看到“偷 Cookie / 注入 `&lt;script&gt;` 脚本”立刻选 XSS；看到“`' OR 1=1` / 窃取数据库表”立刻选 SQL 注入；看到“已登录状态点钓鱼链接被冒名操作 / 用 Token 防御”立刻选 CSRF！</strong>",
         "pitfall": "<strong>【考场 4 大超级易混坑！】</strong><br/>1. <strong>蠕虫 vs 病毒 vs 木马</strong>：<strong>无需宿主、主动靠网络漏洞自传播 = 蠕虫</strong>；必须寄生宿主文件 = 病毒；伪装留后门、不自我复制 = 木马！<br/>2. <strong>SQL 注入攻的是“数据库服务器”，XSS 攻的是“浏览网页的客户端浏览器”</strong>，两者别搞反！<br/>3. <strong>防 SQL 注入最治本的方法是“参数化查询（预编译语句）”</strong>，不是把数据库改成加密传输！<br/>4. <strong>Land 攻击特征是“源 IP = 目的 IP 且源端口 = 目的端口”</strong>；<strong>Smurf 攻击特征是“伪造受害者源 IP 向定向广播地址发 ICMP Echo 请求”</strong>！",
         "mnemonic": "SYN 占半连、Smurf 借广播砸 ICMP、Land 源目全是自己；SQL 注入骗库靠预编译+WAF，XSS 藏脚本偷 Cookie 靠转义，CSRF 冒名转账靠 Token；蠕虫无宿主扫 445 自传播，木马伪装留后门不复制，勒索防不胜防唯靠离线备！"
       },
@@ -2266,25 +2266,76 @@ D. 关闭交换机电源
         "id": "L29",
         "num": 63,
         "chapter": "ch10",
-        "duration": "12分钟",
-        "title": "RAID 阵列、SAN/NAS 存储架构与综合布线六大子系统",
-        "official": "RAID 0（条带化，最快无容错，利用率 100%）；RAID 1（镜像，坏 1 块不丢，利用率 50%）；RAID 5（分布式校验，至少 3 块盘，坏 1 块不丢，利用率 (N-1)/N）；RAID 10（先镜像再条带，至少 4 块盘，利用率 50%，兼顾速度与高可靠）。存储：NAS 为文件级网络共享（NFS/SMB），SAN 为块级高速存储（FC-SAN/iSCSI）。综合布线六大子系统：工作区、水平（不超 90 米）、垂直干线、设备间、管理间、建筑群。",
-        "plain": "<strong>1. 四种 RAID 磁盘阵列（把多块硬盘拼一块用）：</strong><br/>• <strong>RAID 0</strong>：两手同时搬砖，速度最快、容量一点不浪费，但摔碎 1 块盘数据全完蛋！<br/>• <strong>RAID 1</strong>：重要合同原样复印两份，坏 1 块还有备份，但花两倍钱只用一半容量（50%）！<br/>• <strong>RAID 5（企业最爱）</strong>：至少 3 块盘凑份子买保险，只拿 1 块盘的空间存校验码，坏任意 1 块都能算回来！（比如 4 块 2TB 盘，可用 3×2=<strong>6TB</strong>！）<br/>• <strong>RAID 10</strong>：至少 4 块盘，又快又稳的土豪方案。<br/><strong>2. NAS vs SAN：</strong>NAS 像公司共享文件夹（按文件存，便宜方便）；SAN 像给数据库服务器直挂了一块超高速大硬盘（按数据块读写，性能顶天）！<br/><strong>3. 综合布线看写字楼：</strong>工位墙口到电脑是<strong>工作区</strong>；同楼层吊顶拉到弱电井是<strong>水平子系统（不超 90 米）</strong>；弱电井上下贯通楼层是<strong>垂直干线</strong>；两栋楼之间连光缆是<strong>建筑群</strong>！",
-        "example": "<strong>真题秒算：</strong>服务器装了 5 块 4TB 硬盘做 RAID 5，最多允许坏几块？实际可用多大空间？<br/>答：RAID 5 永远只允许坏 <strong>1 块</strong>；可用空间 = (5 - 1) × 4TB = <strong>16 TB</strong>！",
-        "pitfall": "综合布线长度两个数字别记混：水平子系统永久链路（墙面插座到弱电间配线架）最大 <strong>90 米</strong>；加上两端跳线（共 10 米）总信道长度最大 <strong>100 米</strong>！",
-        "mnemonic": "RAID 0快1稳5三块10四块；文件共享 NAS、高速块级 SAN；水平布线 90 米，总长不超 100 米！"
+        "duration": "22分钟",
+        "title": "第10章第1讲：网络规划生命周期、三层分层架构（核心/汇聚/接入）、流量模型与叶脊架构",
+        "diagramSvg": "<svg viewBox=\"0 0 740 192\" width=\"740\" height=\"192\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"370\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">企业园区网经典三层分层架构（各司其职，核心绝不做复杂 ACL 过滤！）</text><rect x=\"130\" y=\"34\" width=\"480\" height=\"42\" rx=\"9\" fill=\"#FCE8E8\" stroke=\"#B42318\" stroke-width=\"2.2\"/><text x=\"370\" y=\"52\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#912018\">① 核心层 (Core Layer)：高速无阻塞数据主干</text><text x=\"370\" y=\"69\" text-anchor=\"middle\" font-size=\"11\" fill=\"#912018\">追求极速转发 + 双机堆叠冗余；严禁做复杂 ACL 过滤或直接接普通电脑！</text><line x1=\"240\" y1=\"76\" x2=\"240\" y2=\"90\" stroke=\"#1D4A7A\" stroke-width=\"2.5\"/><line x1=\"500\" y1=\"76\" x2=\"500\" y2=\"90\" stroke=\"#1D4A7A\" stroke-width=\"2.5\"/><rect x=\"80\" y=\"90\" width=\"580\" height=\"42\" rx=\"9\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2.2\"/><text x=\"370\" y=\"108\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#7D3B06\">② 汇聚层 (Distribution Layer)：策略控制与路由边界</text><text x=\"370\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" fill=\"#7D3B06\">负责 VLAN 间路由、路由汇总、ACL 访问控制、QoS 限速、广播域边界隔离</text><line x1=\"180\" y1=\"132\" x2=\"180\" y2=\"146\" stroke=\"#186A42\" stroke-width=\"2.5\"/><line x1=\"370\" y1=\"132\" x2=\"370\" y2=\"146\" stroke=\"#186A42\" stroke-width=\"2.5\"/><line x1=\"560\" y1=\"132\" x2=\"560\" y2=\"146\" stroke=\"#186A42\" stroke-width=\"2.5\"/><rect x=\"30\" y=\"146\" width=\"680\" height=\"40\" rx=\"9\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.2\"/><text x=\"370\" y=\"164\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#115232\">③ 接入层 (Access Layer)：终端高密接入第一道防线</text><text x=\"370\" y=\"180\" text-anchor=\"middle\" font-size=\"11\" fill=\"#186A42\">连 PC/AP/摄像头；负责 VLAN 划分、PoE 供电、802.1X 准入、端口安全、DHCP Snooping</text></svg>",
+        "official": "<strong>【一、网络规划设计 5 阶段生命周期（上午必考顺序与产出物！）】</strong><br/>1. <strong>需求分析</strong>：调研用户规模、业务类型、预算与安全合规要求 → 产出《需求规范书》；<br/>2. <strong>通信规范分析</strong>：分析现有网络拓扑、流量分布、瓶颈与高峰带宽估算 → 产出《通信规范》；<br/>3. <strong>逻辑网络设计</strong>：决定逻辑拓扑结构、<strong>IP 地址与 VLAN 规划、路由协议选型（OSPF/BGP）、安全策略架构</strong>（不涉及具体买哪家型号的机器！）→ 产出《逻辑设计文档》；<br/>4. <strong>物理网络设计</strong>：落到实物——<strong>确定交换机/路由器具体品牌型号、综合布线介质、机房电源 UPS 与空调选型</strong> → 产出《物理设计文档》；<br/>5. <strong>实施部署、测试验收与运维</strong>。<br/><br/><strong>【二、经典三层分层网络架构（核心 / 汇聚 / 接入，上下午必考！】</strong><br/>• <strong>核心层（Core）</strong>：高速骨干交换层，唯一使命是<strong>尽可能快地转发数据包</strong>；必须具备极高冗余（双核心堆叠/CSS、双电源双主控引擎），<strong>绝不在核心层做消耗 CPU 的复杂 ACL 包过滤、NAT 或直接接入终端电脑！</strong><br/>• <strong>汇聚层（Distribution）</strong>：逻辑策略控制核心！负责<strong>汇聚多台接入交换机、VLAN 间三层路由、路由汇总、精细 ACL 安全控制、QoS 流量调度及广播域边界控制</strong>。<br/>• <strong>接入层（Access）</strong>：面向最终用户的第一道门户！负责<strong>提供高密度终端网口、划分 VLAN、PoE 给无线 AP/IP 电话供电、端口安全、802.1X 准入认证、DHCP Snooping 防私接</strong>。<br/><em>注：中小型企业规模不大时，常将核心层与汇聚层合并，采用<strong>“大核心 + 接入”扁平化二层架构</strong>省钱提效！</em><br/><br/><strong>【三、流量模型演变与数据中心叶脊架构（Spine-Leaf）】</strong><br/>1. <strong>传统 80/20 规则 vs 现代 20/80 规则</strong>：<br/>• 老式局域网（<strong>80/20</strong>）：80% 流量留在部门内部互访，只有 20% 跨核心出去；<br/>• 现代云计算/数据中心网（<strong>20/80</strong>）：所有 ERP/邮件/OA 服务器全集中进了中心机房或云端，<strong>80% 的员工流量都要跨核心直奔数据中心或互联网</strong> → 要求上行链路和核心层具备极高无阻塞吞吐量！<br/>2. <strong>数据中心现代新宠：叶脊架构（Spine-Leaf，第 6 版重点！）</strong>：<br/>• 传统树形架构针对“南北向流量（用户↔服务器）”设计，面对现代云数据中心海量的<strong>“东西向流量（服务器↔服务器微服务互调）”</strong>容易在核心形成瓶颈且 STP 浪费一半带宽；<br/>• <strong>Spine-Leaf（脊-叶）两层全互联架构</strong>：底排每台 <strong>Leaf（叶交换机，接服务器）</strong>都与顶排所有 <strong>Spine（脊交换机）</strong>全网状直连，配合 ECMP 等价多路径路由——<strong>任意两台服务器之间永远只需 2 跳（Leaf→Spine→Leaf）、超低固定时延、无 STP 阻塞、极易横向扩容！</strong>",
+        "plain": "盖一栋 30 层办公楼得先画建筑图纸再买砖头水泥，建企业网也一样！记住这 3 个生活比方，第 10 章第 1 讲 100% 拿满分：<br/><br/><strong>1. 逻辑设计 vs 物理设计 = “画户型图” vs “逛建材城买砖买门”</strong><br/>• <strong>逻辑网络设计</strong>：只管软规划——规划几室几厅（划几个 VLAN、怎么分 IP 网段、跑 OSPF 还是静态路由、在哪加防火墙策略）；<br/>• <strong>物理网络设计</strong>：真金白银选硬件——买华为还是新华三、买几台 48 口千兆交换机、铺六类网线还是单模光纤、机房配多大空调 UPS！<br/><br/><strong>2. 三层架构 = “国家级高铁网”</strong><br/>• <strong>核心层（高铁正干线）</strong>：只管风驰电掣全速跑，<strong>绝不设红绿灯和安检岗（不做复杂 ACL 和终端接入！）</strong>，万一主线坏了还有并行复线（双核心堆叠）；<br/>• <strong>汇聚层（省会大枢纽站）</strong>：负责分流换乘（VLAN 间路由、汇总路由）、查票安检（ACL/QoS）；<br/>• <strong>接入层（小区公交站）</strong>：家门口直接接客（接电脑、给天花板 AP 供 PoE 电、刷门禁卡 802.1X）！<br/><br/><strong>3. 为什么现代大厂机房改用“叶脊架构（Spine-Leaf）”？</strong><br/>以前数据多是“外网手机 ↔ 机房服务器”上下跑（南北向）；现在云计算里几千台服务器之间互相狂传数据（东西向）！叶脊架构把上面一排脊交换机和下面一排叶交换机<strong>全拉直线交叉连满</strong>，任何两台服务器通信永远只需“上去一跳、下来一跳”，既不用生成树封口，又不怕以后再买新机柜扩容！",
+        "example": "<strong>【手把手分辨 2 道上午高频规划原题！】</strong><br/>1. <strong>判断下列 4 项工作哪些属于“逻辑网络设计”，哪些属于“物理网络设计”？</strong><br/>   • ① 规划 IP 地址与子网掩码方案 → <strong>逻辑设计</strong>；<br/>   • ② 选择 OSPF 作为内部动态路由协议 → <strong>逻辑设计</strong>；<br/>   • ③ 确定选用超六类双绞线与室外 12 芯单模光缆 → <strong>物理设计</strong>；<br/>   • ④ 决定核心层采购 2 台某型号框式交换机 → <strong>物理设计</strong>！<br/>2. <strong>如果考试问“为了避免在核心层引入性能瓶颈，复杂的 ACL 过滤和用户接入控制应该下移到哪两层？”</strong><br/>   → 安全 ACL/路由策略放<strong>汇聚层</strong>，用户端口安全与 802.1X 放<strong>接入层</strong>！",
+        "pitfall": "<strong>【考场 4 大超级高频坑！】</strong><br/>1. <strong>核心层严禁直接连接普通用户终端、严禁部署复杂的 ACL 过滤和繁重策略！</strong>核心层只干一件事：极致高速转发！<br/>2. <strong>逻辑网络设计（IP/VLAN/路由协议/安全架构）在物理网络设计（选具体设备型号/布线/机房）之前！</strong>千万别把阶段顺序排反！<br/>3. <strong>现代数据中心流量符合“20/80 规则”（80% 流量跨出本地子网流向中心服务器或东西向交互）</strong>，别还用老皇历 80/20！<br/>4. <strong>叶脊（Spine-Leaf）架构主打的是数据中心海量“东西向流量（服务器间横向通信）”</strong>，且用三层 ECMP 取代二层 STP！",
+        "mnemonic": "规划五步：需求→通信→逻辑(软方案IP/路由)→物理(买设备/布线)→实施；三层架构：核心极速莫滤包、汇聚路由加策略、接入高密 PoE 配 802.1X；现代流量二八开，云机房东西向必选叶脊 Spine-Leaf！"
+      },
+      {
+        "id": "L10_2",
+        "num": 64,
+        "chapter": "ch10",
+        "duration": "22分钟",
+        "title": "第10章第2讲：综合布线六大子系统（GB 50311）与数据中心机房规范（PUE/冷热通道/UPS/消防）",
+        "diagramSvg": "<svg viewBox=\"0 0 740 186\" width=\"740\" height=\"186\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"370\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">国家标准 GB 50311 综合布线六大子系统大楼全景图（上午必考辨析！）</text><rect x=\"14\" y=\"36\" width=\"164\" height=\"60\" rx=\"9\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><text x=\"96\" y=\"60\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#14365C\">① 工作区子系统</text><text x=\"96\" y=\"80\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">墙面插座到电脑(≤5m)</text><line x1=\"178\" y1=\"66\" x2=\"268\" y2=\"66\" stroke=\"#1D4A7A\" stroke-width=\"3\"/><text x=\"223\" y=\"54\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#1D4A7A\">② 水平子系统</text><text x=\"223\" y=\"84\" text-anchor=\"middle\" font-size=\"10\" fill=\"#B42318\">双绞线 ≤90m(总≤100m)</text><rect x=\"268\" y=\"36\" width=\"176\" height=\"60\" rx=\"9\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2\"/><text x=\"356\" y=\"60\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7D3B06\">④ 管理子系统 (FD)</text><text x=\"356\" y=\"80\" text-anchor=\"middle\" font-size=\"11\" fill=\"#A6510A\">楼层弱电间配线架/跳线</text><line x1=\"356\" y1=\"96\" x2=\"356\" y2=\"126\" stroke=\"#186A42\" stroke-width=\"4\"/><text x=\"452\" y=\"116\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#186A42\">③ 干线(垂直)子系统：楼层间光纤大动脉</text><rect x=\"246\" y=\"126\" width=\"220\" height=\"50\" rx=\"9\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.2\"/><text x=\"356\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#115232\">⑤ 设备间子系统 (BD 中心机房)</text><text x=\"356\" y=\"166\" text-anchor=\"middle\" font-size=\"11\" fill=\"#186A42\">核心交换机 / 服务器 / 防火墙</text><line x1=\"466\" y1=\"151\" x2=\"556\" y2=\"151\" stroke=\"#4338CA\" stroke-width=\"3.5\" stroke-dasharray=\"6 3\"/><rect x=\"556\" y=\"122\" width=\"172\" height=\"56\" rx=\"9\" fill=\"#EEF2FF\" stroke=\"#4338CA\" stroke-width=\"2\"/><text x=\"642\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#312E81\">⑥ 建筑群子系统</text><text x=\"642\" y=\"166\" text-anchor=\"middle\" font-size=\"11\" fill=\"#4338CA\">跨栋室外单模光缆</text></svg>",
+        "official": "<strong>【一、综合布线系统六大子系统（国标 GB 50311，上午必考 1~2 分！）】</strong><br/>1. <strong>工作区子系统</strong>：从办公室墙面/地面 <strong>RJ-45 信息插座</strong>连接到用户终端（电脑、IP 电话）的软跳线区域（跳线长度一般 <strong>≤ 5 米</strong>）。<br/>2. <strong>水平子系统（配线子系统）</strong>：在同一楼层内，从信息插座经吊顶/桥架拉到本楼层弱电井配线架的永久水平线缆；<strong>严格铁律：双绞线永久链路 ≤ 90 米，加上两端跳线（共 ≤ 10 米），信道总长严禁超过 100 米！</strong><br/>3. <strong>干线子系统（垂直子系统）</strong>：在大楼弱电竖井内，垂直连接各楼层配线间（FD）与中心主设备间（BD）的高速主干线缆（现代主力全部使用<strong>多模/单模光纤</strong>！）。<br/>4. <strong>管理子系统</strong>：位于各楼层配线间和设备间内的<strong>配线架、理线架、跳线与色标标签标识系统</strong>，负责灵活跳接改线与日常维护管理。<br/>5. <strong>设备间子系统</strong>：大楼核心中心机房，安放核心交换机、路由器、防火墙、服务器机柜及主配线架。<br/>6. <strong>建筑群子系统</strong>：连接校园或企业园区内<strong>多栋独立建筑物</strong>之间的室外通信线路（地下管道/直埋/架空，主力使用<strong>室外铠装单模光缆</strong>，并做好防雷击浪涌保护！）。<br/><em>补充：新国标常增加“进线间子系统”（运营商光缆接入大楼的入口过渡间）。</em><br/><br/><strong>【二、数据中心机房工程 5 大必考规范（GB 50174）】</strong><br/>1. <strong>机柜摆放与冷热通道隔离</strong>：服务器机柜必须采用<strong>“面对面（形成冷通道，地板出冷风进机柜正面）、背靠背（形成热通道，机柜背面统一排热风）”</strong>布局，严禁头尾相接把前排热风吹进后排进风口！<br/>2. <strong>绿色节能指标 PUE（Power Usage Effectiveness，高频！）</strong>：<br/>   • <strong>公式：PUE = 数据中心总耗电量 ÷ IT 设备（服务器/网络/存储）耗电量</strong>；<br/>   • 理论理想极限为 <strong>1.0</strong>，实际值永远 <strong>&gt; 1.0</strong>，<strong>数值越接近 1.0 说明空调/供电等额外损耗越少、机房越绿色节能！</strong>（国家“东数西算”要求大型新建数据中心 PUE 降至 1.25~1.3 以下！）。<br/>3. <strong>供电与 UPS（不间断电源）</strong>：核心机房必须双路市电 + <strong>在线式 UPS（零毫秒切换！）</strong> + 柴油发电机；标准机柜高度单位为 <strong>1U = 44.45 mm（1.75 英寸）</strong>，常见标准机柜为 <strong>42U</strong>。<br/>4. <strong>消防灭火铁律（必考送分！）</strong>：电子信息机房严禁使用水喷淋灭火（水会彻底毁坏带电精密设备！），必须采用洁净<strong>气体灭火系统（如七氟丙烷、IG541）</strong>！<br/>5. <strong>温湿度与防静电</strong>：机房冷通道标准温度 <strong>18~27℃</strong>，相对湿度 40%~60%（过干极易产生高压静电击穿主板芯片，过湿凝露短路！），铺设防静电架空地板并做良好等电位接地。",
+        "plain": "综合布线和机房规范全都是看得见摸得着的工程常识，记这 3 个生活场景，考试白捡 2~3 分：<br/><br/><strong>1. 六大子系统 = 一栋写字楼的供水管道网</strong><br/>• <strong>工作区</strong> = 办公室饮水机到您水杯的那一段（≤ 5 米桌面网线）；<br/>• <strong>水平子系统</strong> = 同一层楼天花板里通往各办公室的支管（<strong>永久段 ≤ 90 米，总长铁死 ≤ 100 米！</strong>）；<br/>• <strong>干线（垂直）子系统</strong> = 贯通 1 楼到 20 楼弱电井的大立管（光纤）；<br/>• <strong>管理子系统</strong> = 每层楼水井里的分水阀门和编号贴纸（配线架）；<br/>• <strong>设备间</strong> = 1 楼总水泵房（核心机房）；<br/>• <strong>建筑群</strong> = 园区里 A 栋楼连到 B 栋楼的室外地下主管道（室外铠装单模光缆）！<br/><br/><strong>2. 机房里为什么要“面对面、背靠背（冷热通道）”？</strong><br/>服务器就像吹风机：<strong>前面吸凉风、屁股排滚烫热风</strong>！如果两排机柜像教室课桌一样全朝前排，前排屁股吹出来的 40℃ 热风直接灌进后排服务器的嘴巴里，后排服务器立刻过热死机！让两排机柜<strong>面对面站着一起吸中间地板吹出来的冷气（冷通道），背靠背把热风集中排进热通道抽走</strong>，又省电又凉快！<br/><br/><strong>3. 机房指标 PUE = “花多少电费才养活 1 度服务器电”</strong><br/>假如机房总共交了 150 度电费，其中服务器自己用了 100 度、空调照明浪费了 50 度 → <strong>PUE = 150 ÷ 100 = 1.5</strong>！显然 <strong>PUE 越接近 1.0 越省电越牛</strong>（绝不可能小于 1.0，因为空调不可能倒发电！）。",
+        "example": "<strong>【手把手练 2 道上午高频原题！】</strong><br/>1. <strong>某大型数据中心某月总耗电量为 260 万度，其中服务器、存储和网络 IT 设备耗电量为 200 万度，请问该数据中心的 PUE 是多少？</strong><br/>   → 套公式 PUE = 260 ÷ 200 = <strong>1.30</strong>！（属于非常优秀的绿色节能数据中心！）。<br/>2. <strong>某综合布线验收测试发现 5 楼最角落的办公工位网速频繁掉百兆且丢包，仪测该双绞线从墙面插座到楼层配线架长度达到了 108 米。违反了哪个子系统的距离标准？如何整改？</strong><br/>   → 违反了<strong>水平子系统（永久链路 ≤ 90 米、总信道 ≤ 100 米）</strong>标准！整改方案：就近增设子配线间（中间加小交换机），或改用光纤到桌面（FTTD）！",
+        "pitfall": "<strong>【考场 4 大超级高频坑！】</strong><br/>1. <strong>水平子系统永久链路上限 90 米 + 两端跳线 10 米 = 信道总长 100 米！</strong>审题看清问的是“永久链路（90m）”还是“总信道（100m）”！<br/>2. <strong>机房灭火必须用洁净气体灭火（如七氟丙烷），绝对禁用普通自动喷水灭火系统！</strong><br/>3. <strong>PUE 永远大于 1.0，且数值越小（越接近 1.0）代表机房越节能！</strong>别记成越大越好！<br/>4. <strong>连接“不同建筑物大楼”之间的室外线路叫“建筑群子系统”，连接“同一栋楼不同楼层”的叫“干线（垂直）子系统”</strong>，千万别选混！",
+        "mnemonic": "综合布线六系统：工作区桌面五米内、水平九十总一百、干线垂直连楼层、管理配线贴标签、设备间里核心房、建筑群光缆连多栋；机房冷热面对面，PUE 越近 1 越省电，UPS 在线零切换，气体七氟丙烷严禁水！"
+      },
+      {
+        "id": "L10_3",
+        "num": 65,
+        "chapter": "ch10",
+        "duration": "22分钟",
+        "title": "第10章第3讲：磁盘阵列 RAID 全通关（RAID 0/1/5/6/10 容错、性能与可用容量手算公式）",
+        "diagramSvg": "<svg viewBox=\"0 0 740 184\" width=\"740\" height=\"184\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"370\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">五大高频 RAID 磁盘阵列核心指标对比黄金表（设共 N 块容量相同的盘）</text><rect x=\"12\" y=\"34\" width=\"716\" height=\"28\" rx=\"6\" fill=\"#1D4A7A\"/><text x=\"74\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#FFF\">级别</text><text x=\"164\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#FFF\">最少盘数</text><text x=\"288\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#FFF\">可用容量公式</text><text x=\"424\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#FFF\">最大容错坏盘</text><text x=\"602\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#FFF\">核心定位与考场场景</text><rect x=\"12\" y=\"64\" width=\"716\" height=\"22\" fill=\"#FCE8E8\"/><text x=\"74\" y=\"79\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#912018\">RAID 0</text><text x=\"164\" y=\"79\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">2 块</text><text x=\"288\" y=\"79\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#186A42\">N 块 (100%)</text><text x=\"424\" y=\"79\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#B42318\">0 块 (坏1全毁!)</text><text x=\"602\" y=\"79\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">读写最快、零冗余（临时缓存）</text><rect x=\"12\" y=\"86\" width=\"716\" height=\"22\" fill=\"#FFF\"/><text x=\"74\" y=\"101\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#14365C\">RAID 1</text><text x=\"164\" y=\"101\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">2 块</text><text x=\"288\" y=\"101\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#A6510A\">N / 2 (50%)</text><text x=\"424\" y=\"101\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#186A42\">1 块 (镜像备份)</text><text x=\"602\" y=\"101\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">100% 镜像，装系统盘最稳</text><rect x=\"12\" y=\"108\" width=\"716\" height=\"22\" fill=\"#E8F6EE\"/><text x=\"74\" y=\"123\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#115232\">RAID 5 ★</text><text x=\"164\" y=\"123\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">3 块</text><text x=\"288\" y=\"123\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#186A42\">(N - 1) 块</text><text x=\"424\" y=\"123\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#186A42\">任意 1 块</text><text x=\"602\" y=\"123\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#115232\">分布式奇偶校验，性价比之王！</text><rect x=\"12\" y=\"130\" width=\"716\" height=\"22\" fill=\"#FFF\"/><text x=\"74\" y=\"145\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#14365C\">RAID 6</text><text x=\"164\" y=\"145\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">4 块</text><text x=\"288\" y=\"145\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1D4A7A\">(N - 2) 块</text><text x=\"424\" y=\"145\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#186A42\">任意 2 块</text><text x=\"602\" y=\"145\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">双校验，大容量盘高安归档</text><rect x=\"12\" y=\"152\" width=\"716\" height=\"24\" rx=\"4\" fill=\"#FEF5E6\"/><text x=\"74\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7D3B06\">RAID 10 ★</text><text x=\"164\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#7D3B06\">4 块(偶)</text><text x=\"288\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#A6510A\">N / 2 (50%)</text><text x=\"424\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#186A42\">每组可坏 1 块</text><text x=\"602\" y=\"168\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#7D3B06\">先镜像后条带，高并发数据库首选！</text></svg>",
+        "official": "<strong>【一、RAID（独立磁盘冗余阵列）核心目标】</strong><br/>将多块物理硬盘通过硬件 RAID 卡或软件组合成一个逻辑大硬盘，以同时追求三个指标的平衡：<strong>读写速度（IOPS）、磁盘空间利用率、故障容错可靠性</strong>！<br/><br/><strong>【二、五大常考 RAID 级别深度拆解（上午+下午几乎年年必考！）】</strong><br/>设共有 <strong>N 块</strong>容量相同的硬盘（单盘容量 C；若各盘容量不同，一律按<strong>最小那块盘的容量</strong>对齐计算！）：<br/>1. <strong>RAID 0（条带化 Striping，至少 2 块盘）</strong>：<br/>• 把数据切片并发写入所有盘，<strong>读写速度最快、空间利用率 100%（总容量 = N×C）</strong>；<br/>• <strong>无任何冗余！坏任意 1 块盘全部数据瞬间彻底丢失！</strong><br/>2. <strong>RAID 1（磁盘镜像 Mirroring，至少 2 块盘）</strong>：<br/>• 两块盘写一模一样的数据互为完整替身，<strong>空间利用率仅 50%（总容量 = C）</strong>，允许坏 1 块盘，读性能提升、写性能无提升；最常用来安装服务器<strong>操作系统盘</strong>。<br/>3. <strong>RAID 5（分布式奇偶校验，至少 3 块盘，综合性价比之王！）</strong>：<br/>• 不再用固定 1 块专职校验盘（克服了 RAID 3/4 校验盘写瓶颈），把奇偶校验块轮流分散存在每块盘中；<br/>• <strong>可用容量 = (N - 1) × C</strong>（利用率 `(N-1)/N`），<strong>允许任意 1 块盘损坏不丢数据！</strong>读极快，但随机小写入需重新算校验略慢（存在“写惩罚”）。<br/>4. <strong>RAID 6（双分布式奇偶校验，至少 4 块盘）</strong>：<br/>• 每条带生成两套独立校验码，<strong>可用容量 = (N - 2) × C</strong>，<strong>允许同时损坏任意 2 块盘仍不丢数据！</strong>非常适合动辄 12TB/16TB 的海量归档硬盘（防重建耗时几天期间又坏第二块盘！）。<br/>5. <strong>RAID 10（RAID 1+0，先两两镜像、再把各组做成条带，至少 4 块偶数盘！）</strong>：<br/>• <strong>可用容量 = (N / 2) × C（利用率 50%）</strong>；无需计算奇偶校验，<strong>随机读写 IOPS 性能极强且极度可靠</strong>（每组镜像里坏 1 块都照常运行，4 盘组最多可同时坏不同组的 2 块盘！），是<strong>银行/医院核心高频写入数据库（Oracle/MySQL）的绝对首选！</strong><br/><br/><strong>【三、热备盘（Hot Spare）计算陷阱！】</strong><br/>很多企业会额外在阵列里插 1 块<strong>热备盘</strong>待命（平时不存业务数据，一旦某块工作盘坏了自动接替重建）。<strong>算可用容量时，必须先把热备盘的块数从总盘数里减掉，再用剩下的工作盘套公式！</strong>",
+        "plain": "服务器硬盘随时可能坏掉，怎么把几块普通硬盘拼起来，做到“既跑得飞快，又坏了一两块盘数据丝毫不丢”？听个“写账本”的故事，1 分钟把 RAID 0/1/5/6/10 彻底刻进脑子里：<br/><br/>• <strong>RAID 0（双手同时抄账，零备份）</strong>：把一页账撕成两半，左手右手一起写，速度翻倍、纸张 100% 不浪费，但只要撕坏任意一半，整本账彻底废掉！<br/>• <strong>RAID 1（一式两份复写纸）</strong>：写一页自动复印一模一样的一页存着，极度安全，就是买 2 本纸只能当 1 本用（利用率 50%），最适合装系统盘！<br/>• <strong>RAID 5（3 个人记账加 1 列算总和，性价比冠军！）</strong>：4 块盘里相当于拿 3 块盘的量存账、1 块盘的量存“核对校验和”（轮流存在每块盘上）。坏了任意 1 块盘，拿剩下 3 块盘做减法立刻把坏掉那块的数据 100% 推算还原回来！<br/>• <strong>RAID 6（升级成双保险算两套校验和）</strong>：拿 2 块盘的容量做双保险，<strong>就算倒霉同时坏了 2 块盘</strong>，数据照样毫发无损！<br/>• <strong>RAID 10（富豪级顶配，核心数据库必选！）</strong>：既有 RAID 1 的双份保险（不用费劲算加减校验和，疯狂写数据库飞快！），又有 RAID 0 的多手并发加速！唯一缺点就是费钱（花一半买安全），但对银行、医院核心数据库来说，花这点钱保命太值了！",
+        "example": "<strong>【手把手算 3 道上午+下午必考 RAID 容量原题！】</strong><br/><strong>例 1（标准算容量）：</strong>某存储服务器插了 <strong>6 块 4 TB</strong> 硬盘，分别组建 RAID 0、RAID 5、RAID 6、RAID 10，可用容量各是多少？<br/>• RAID 0：6 × 4 = <strong>24 TB</strong>（坏 1 块全丢）；<br/>• RAID 5：(6 - 1) × 4 = <strong>20 TB</strong>（容坏 1 块）；<br/>• RAID 6：(6 - 2) × 4 = <strong>16 TB</strong>（容坏 2 块）；<br/>• RAID 10：(6 ÷ 2) × 4 = <strong>12 TB</strong>（每组容坏 1 块，读写极快）！<br/><br/><strong>例 2（含热备盘大坑题！）：</strong>服务器共有 <strong>6 块 2 TB</strong> 硬盘，配置为 <strong>RAID 5 + 1 块热备盘（Hot Spare）</strong>，实际可用容量是多少 TB？<br/>• 第 1 步（先扣掉 1 块热备盘！）：真正参与 RAID 5 的工作盘只有 6 - 1 = <strong>5 块</strong>；<br/>• 第 2 步（套 RAID 5 公式 N-1）：(5 - 1) × 2 TB = <strong>8 TB</strong>！（千万别直接按 6-1=5 算成 10 TB！）<br/><br/><strong>例 3（不同容量混插大坑题！）：</strong>拿 1 块 1 TB、1 块 2 TB、1 块 4 TB 共 3 块盘做 RAID 5，可用容量是多少？<br/>• 木桶短板效应：所有盘都按<strong>最小那块 1 TB</strong> 截齐 → (3 - 1) × 1 TB = <strong>2 TB</strong>！",
+        "pitfall": "<strong>【考场 4 大超级高频坑！】</strong><br/>1. <strong>遇到“+ 1 块热备盘”，务必先把热备盘剔除再套 RAID 公式！</strong>（RAID 5 + 1 热备的有效盘数 = 总盘数 - 2！）。<br/>2. <strong>最少盘数别记错</strong>：RAID 0（2 块）、RAID 1（2 块）、<strong>RAID 5（3 块）</strong>、<strong>RAID 6（4 块）</strong>、<strong>RAID 10（4 块偶数）</strong>！<br/>3. <strong>高频随机写入的核心数据库（MySQL/Oracle）首选 RAID 10</strong>（不是 RAID 5，因为 RAID 5 频繁随机写要不断重算奇偶校验拖慢速度！）。<br/>4. <strong>RAID 10 比 RAID 01 可靠性更高！</strong>因为 RAID 10 坏 1 块只影响自己那一对，其余组完好无损；而 RAID 01 坏 1 块会导致整个一半条带全部降级失效！",
+        "mnemonic": "RAID 0 满容最快坏一全毁；RAID 1 镜像半容最稳装系统；RAID 5 至少三盘 N 减一（坏一不丢性价比）；RAID 6 至少四盘 N 减二（容坏两盘）；RAID 10 至少四盘先镜后带（半容极速核心库）；遇到热备先扣除，混盘容量按最小算！"
+      },
+      {
+        "id": "L10_4",
+        "num": 66,
+        "chapter": "ch10",
+        "duration": "22分钟",
+        "title": "第10章第4讲：网络存储架构（DAS/NAS/FC-SAN/IP-SAN/超融合）与容灾备份（全/增/差 & RPO/RTO）",
+        "official": "<strong>【一、三大传统网络存储架构全对比（上午几乎年年考 1 题！）】</strong><br/>1. <strong>DAS（直连式存储，Direct Attached Storage）</strong>：<br/>• 存储磁盘柜通过 SCSI/SAS 线直接连在某台服务器内部或背后；<br/>• 特点：部署最简单、便宜，但<strong>只能归单台服务器独占、无法多机共享、扩展性差、形成存储孤岛</strong>。<br/>2. <strong>NAS（网络附加存储，Network Attached Storage）</strong>：<br/>• 带有独立简化操作系统和文件系统的专用存储盒子，直接插在企业普通以太网交换机上；<br/>• 特点：提供<strong>文件级（File-Level）共享访问</strong>，Windows 用 <strong>SMB / CIFS</strong> 协议，Linux 用 <strong>NFS</strong> 协议；部署灵活、跨平台共享办公文档/影音极方便，但性能受限于局域网带宽，不适合超高 IOPS 核心数据库。<br/>3. <strong>SAN（存储区域网络，Storage Area Network，高性能企业核心！）</strong>：<br/>• 独立于普通办公网之外的专用高速存储网络，提供<strong>块级（Block-Level）原始磁盘空间</strong>（服务器把它映射成自己的本地裸硬盘使用，极致高速！）。分为两大类：<br/>  – <strong>FC-SAN（光纤通道 SAN）</strong>：走专用光纤通道协议（FC）、需昂贵的 <strong>FC 交换机和 HBA 光纤主机总线适配器卡</strong>，性能最高、零丢包、但成本极高（银行/证券核心库主力）；<br/>  – <strong>IP-SAN（基于 iSCSI 协议，TCP 3260）</strong>：将 SCSI 块级指令封装在标准 TCP/IP 以太网中传输，<strong>直接利用普通千兆/万兆以太网交换机和普通网卡即可搭建 SAN</strong>，性价比极高、易于运维！<br/>4. <strong>超融合架构（HCI）</strong>：将虚拟化计算服务器 + 软件定义分布式存储（SDS）整合在统一标准 x86 服务器节点集群中，彻底取消昂贵的传统集中式磁盘阵列，像搭积木一样横向弹性扩容！<br/><br/><strong>【二、三大数据备份方式核心对比（高频考恢复顺序与速度！）】</strong><br/>• <strong>完全备份（Full Backup）</strong>：每次拷贝全部数据 → <strong>备份最慢、占空间最大</strong>；<strong>恢复最快最简单（只需最近 1 份全备！）</strong>。<br/>• <strong>增量备份（Incremental Backup）</strong>：只备份“自<strong>上一次任意备份（全备或增量）</strong>以来”发生变化的数据 → <strong>每天备份最快、占空间最小</strong>；<strong>恢复最慢最脆弱（必须按时间顺序依次恢复：全备 + 增量1 + 增量2 + …，中间丢 1 份后面全废！）</strong>。<br/>• <strong>差异备份（Differential Backup）</strong>：每次都备份“自<strong>上一次完全备份</strong>以来”累计发生变化的全部数据 → 备份速度与空间居中；<strong>恢复极快且稳健（无论过了几天，只需恢复 2 份：上次全备 + 最新 1 份差异备份！）</strong>。<br/><br/><strong>【三、灾备建设两大核心衡量指标：RPO 与 RTO（必背！）】</strong><br/>• <strong>RPO（恢复点目标，Recovery Point Objective）</strong>：衡量灾难发生时<strong>“业务最多能容忍丢失多少时间的数据”</strong>（对应数据备份频率！RPO = 0 意味着绝对零数据丢失，需双活实时同步复制！）；<br/>• <strong>RTO（恢复时间目标，Recovery Time Objective）</strong>：衡量灾难发生后<strong>“系统最多允许中断停机多长时间必须恢复上线”</strong>（对应系统切换恢复速度！）。<br/>• <em>记忆原则</em>：<strong>RPO 和 RTO 两个数值越小，容灾等级越高、建设成本也越贵！</strong>",
+        "plain": "这一讲把大企业怎么存几十 TB 珍贵数据、万一机房着火怎么救回来，用 2 个大白话比方彻底讲明白：<br/><br/><strong>1. DAS / NAS / SAN = “自用大冰箱” vs “全屋共享零食柜” vs “专用高速冷链仓库”</strong><br/>• <strong>DAS</strong> = 摆在您自己房间里的私用小冰箱（只能您这 1 台服务器自己用，别人拿不到）；<br/>• <strong>NAS（文件级，SMB/NFS）</strong> = 放在公司茶水间的共享公共大冰箱，插上普通网线谁都能通过“网上邻居”存 Word/Excel 文件夹，简单好用；<br/>• <strong>SAN（块级）</strong> = 给核心大厨单独修了一条<strong>专用高速冷链隧道</strong>（<strong>FC-SAN</strong> 是纯金打造的专属光纤通道 + 专用 HBA 卡，贵但快到极致；<strong>IP-SAN / iSCSI</strong> 是借用普通万兆以太网马路跑专用冷链车，省钱又高速！）。<br/><br/><strong>2. 增量备份 vs 差异备份（周日全备，周四硬盘坏了怎么救？）</strong><br/>• <strong>增量备份</strong>（每天只记当天的新账）：周一记周一、周二记周二、周三记周三 → 每天下班 5 分钟搞定最省事；但周四出事时，您必须按顺序搬出<strong>周日全备 + 周一 + 周二 + 周三共 4 本账</strong>一本本抄回来，漏了一本就完蛋！<br/>• <strong>差异备份</strong>（每天都把周日至今所有新账重抄一遍）：周一抄 1 天、周二抄 2 天、周三抄 3 天 → 每天费点纸，但周四出事时，只要拿<strong>周日全备 + 周三最新差异共 2 本账</strong>立刻满血复活！<br/><br/><strong>3. RPO vs RTO（一字分清，永不混淆！）</strong><br/>• 看字母 <strong>P = Point（时间点）→ RPO 管“最多丢多少数据”</strong>（比如昨夜备份到今天中午断电，丢了半天数据，RPO=12 小时）；<br/>• 看字母 <strong>T = Time（时长）→ RTO 管“停机多久能修好”</strong>（比如停机 30 分钟切到灾备机房恢复营业，RTO=30 分钟）！",
+        "example": "<strong>【手把手秒杀 2 道上午高频存储与备份原题！】</strong><br/>1. <strong>某公司周日做完全备份，周一至周六每天做“差异备份”。若周五上午服务器硬盘彻底损坏，恢复全部最新数据需要依次用到哪几份备份磁带？</strong><br/>   → 仅需 <strong>2 份</strong>：先恢复<strong>周日的完全备份</strong>，再恢复<strong>周四（最新一份）的差异备份</strong>！<br/>2. <strong>若上题改成每天做“增量备份”，周五上午硬盘损坏需要恢复哪几份？</strong><br/>   → 需要 <strong>5 份</strong>：依次恢复<strong>周日全备 → 周一增 → 周二增 → 周三增 → 周四增</strong>！",
+        "pitfall": "<strong>【考场 4 大超级高频坑！】</strong><br/>1. <strong>NAS 提供的是“文件级”共享（CIFS/SMB、NFS），SAN 提供的是“块级”存储（FC / iSCSI）！</strong>这道核心区别上午考过无数次！<br/>2. <strong>FC-SAN 必须专用 FC 光纤交换机和 HBA 卡，IP-SAN（iSCSI，TCP 3260）直接走普通以太网交换机！</strong><br/>3. <strong>RPO（容忍丢多少数据）vs RTO（容忍停机多久恢复）绝对别记反！</strong>记住“P=Point 丢数据点、T=Time 停机恢复时长”！<br/>4. <strong>勒索软件终极备份法则：3-2-1 备份原则</strong>（至少 3 份数据副本、存放在 2 种不同介质上、至少 1 份离线异地存放！）。",
+        "mnemonic": "DAS 直连独享成孤岛；NAS 走以太、文件级共享(SMB/NFS)；SAN 走专网、块级高速（FC-SAN 配 HBA 贵快、IP-SAN 跑 iSCSI 省钱）；全备恢最快、增量备最快（全串着恢）、差异只恢全加新；RPO 丢数据、RTO 停机长，双数越小容灾强！"
+      },
+      {
+        "id": "L10_5",
+        "num": 67,
+        "chapter": "ch10",
+        "duration": "22分钟",
+        "title": "第10章第5讲：交换机性能指标手算（背板带宽/包转发率 Mpps）与信息化工程招投标法规",
+        "official": "<strong>【一、交换机两大核心性能选型手算公式（上午+下午选型高频计算！）】</strong><br/>在采购或评估一台交换机能否实现<strong>“全端口全双工无阻塞线速转发”</strong>时，必须验算两个硬指标：<br/>1. <strong>最小背板带宽（交换容量，单位 Gbps / Tbps）</strong>：<br/>   • <strong>公式：背板带宽 ≥ 所有端口速率总和 × 2（因为全双工同时收和发！）</strong><br/>   • 例：一台 24 个千兆口 + 4 个万兆口的交换机，线速所需最小背板带宽 = `(24×1G + 4×10G) × 2 = 64G × 2 = 128 Gbps`！<br/>2. <strong>最小包转发率（吞吐能力，单位 Mpps = 百万数据包/秒）</strong>：<br/>   • <strong>为什么 1 个全双工千兆口的线速包转发率恒为 `1.488 Mpps`？</strong><br/>     按最苛刻的以太网最小帧计算：64B（最小帧）+ 8B（前导码+SFD）+ 12B（帧间间隙 IFG）= <strong>84 字节 = 672 比特</strong>！<br/>     千兆口每秒最多发包数 = `1000 Mbps ÷ 672 bit ≈ 1.488 Mpps`！<br/>   • <strong>考场必背黄金换算常数（直接乘端口数秒算！）</strong>：<br/>     – 1 个百兆口 = <strong>0.1488 Mpps</strong>；<br/>     – 1 个千兆口 = <strong>1.488 Mpps</strong>；<br/>     – 1 个万兆口 = <strong>14.88 Mpps</strong>；<br/>     – 1 个 40G 口 = <strong>59.52 Mpps</strong>；1 个 100G 口 = <strong>148.8 Mpps</strong>！<br/>   • 例：24 千兆 + 4 万兆交换机所需最小包转发率 = `24 × 1.488 + 4 × 14.88 = 35.712 + 59.52 = 95.232 Mpps`！<br/><br/><strong>【二、网络工程项目招投标与监理必背法规（上午送分 1~2 分！）】</strong><br/>依据我国《招标投标法》与信息化工程监理规范：<br/>1. <strong>招标时间铁律</strong>：依法必须进行招标的项目，自招标文件开始发出之日起至投标人提交投标文件截止之日止，<strong>最短不得少于 20 日</strong>！<br/>2. <strong>评标委员会组成（必考数字！）</strong>：由招标人代表和有关技术、经济等方面的专家组成，成员人数为 <strong>5 人以上单数</strong>（如 5、7、9 人），其中技术、经济专家<strong>不得少于成员总数的 2/3</strong>！<br/>3. <strong>定标与签合同</strong>：招标人和中标人应当自中标通知书发出之日起 <strong>30 日内</strong>签订书面合同；投标有效期和投标保证金不得超过招标项目估算价的 <strong>2%</strong>。<br/>4. <strong>违法红线</strong>：严禁围标串标、严禁<strong>低于成本价</strong>恶性竞标、严禁将中标项目违法整体<strong>转包</strong>（非主体、非关键性工作经招标人同意可合法分包，且分包单位不得再次分包！）。<br/>5. <strong>信息系统工程监理核心内容</strong>：<strong>“四控、三管、一协调”</strong>——质量控制、进度控制、投资控制、变更控制；合同管理、信息管理、安全管理；组织协调！",
+        "plain": "去电脑城或做政府标书买一台几万块的交换机，厂家宣传单上印着“背板带宽 256 Gbps、包转发率 126 Mpps”——别被厂家忽悠，学会下面 2 个小学乘法，30 秒验明真假线速交换机：<br/><br/><strong>1. 验背板带宽 = “把所有网口速度加起来，乘以 2！”</strong><br/>为什么乘 2？因为现代交换机全是<strong>全双工</strong>（既要收、又要发，双向同时跑满）！<br/>比如 48 个千兆口（48G）+ 4 个万兆口（40G）= 88G，乘以 2 = <strong>176 Gbps</strong>！如果厂家吹牛的交换机背板带宽只有 100 Gbps，那就是缩水假线速，一忙起来必卡顿！<br/><br/><strong>2. 验包转发率 = “记住 1.488 这个神奇数字！”</strong><br/>• 1 个千兆口 = <strong>1.488 Mpps</strong>；<br/>• 1 个万兆口 = 小数点往右挪 1 位 = <strong>14.88 Mpps</strong>；<br/>• 1 个百兆口 = 小数点往左挪 1 位 = <strong>0.1488 Mpps</strong>！<br/>考场看到问“24 个千兆口加 2 个万兆口最小包转发率是多少”，直接算 `24×1.488 + 2×14.88 ≈ 35.7 + 29.8 = 65.5 Mpps`，4 个选项里一眼就锁定正确答案！<br/><br/><strong>3. 招投标法规记 4 个吉利数字：20、5(单)、2/3、30！</strong><br/>发标等投标至少 <strong>20 天</strong> → 评标组 <strong>5 人以上单数</strong>（防投票平局！）→ 专家占 <strong>2/3 以上</strong> → 中标后 <strong>30 天内</strong>签合同！严禁低于成本价报价和违法整体转包！",
+        "example": "<strong>【手把手算 1 道上午高频交换机线速选型原题！】</strong><br/>题目：某接入交换机提供 <strong>48 个 10/100/1000 Mbps 自适应电口</strong> 和 <strong>4 个 10 Gbps SFP+ 光口</strong>，要实现全部端口全双工线速无阻塞转发，其最小背板带宽和最小包转发率分别是？<br/>• ① <strong>最小背板带宽</strong> = `(48 × 1 + 4 × 10) × 2 = 88 × 2 =` <strong>176 Gbps</strong>；<br/>• ② <strong>最小包转发率</strong> = `48 × 1.488 + 4 × 14.88 = 71.424 + 59.52 =` <strong>130.944 Mpps（约 131 Mpps）</strong>！",
+        "pitfall": "<strong>【考场 4 大超级高频坑！】</strong><br/>1. <strong>算背板带宽千万别忘了最后“× 2”（全双工收发双向）！</strong><br/>2. <strong>算千兆口包转发率是 `1.488 Mpps`，不是 `1.488 × 2`！</strong>（因为行业标准中单个全双工千兆口的线速转发率指标本身就定义为 1.488 Mpps，算总包转发率直接 `端口数 × 1.488` 即可，千万别再多乘 2！）。<br/>3. <strong>评标委员会是“5 人以上单数、专家 ≥ 2/3”</strong>，例如 5 人评标组里至少有 4 位专家（5×2/3=3.33 向上取整为 4 位！）。<br/>4. <strong>分包 ≠ 转包</strong>：主体关键工程绝对严禁分包，整个项目严禁整体转包；非关键工作经建设单位同意才可分包一次！",
+        "mnemonic": "线速背板总口乘二（全双工）；包转发率记一四八八（百兆 0.1488、千兆 1.488、万兆 14.88，直接乘口莫再乘二）；招标廿日、评委五单专家三分二、三十日内签合同、严禁低价与转包；监理四控三管一协调！"
       },
       {
         "id": "L30",
-        "num": 64,
+        "num": 68,
         "chapter": "ch10",
-        "duration": "12分钟",
-        "title": "软考上午最后 5 分：高频网络专业英语 30 词速背表",
-        "official": "上午综合知识最后 5 道题（第 71~75 题，共 5 分）为一段网络技术短文的完形填空，考查网络核心术语在语境中的含义，不考偏难语法。",
-        "plain": "很多 50 岁考生一见最后 5 道英文题就直接闭眼蒙 C，太可惜了！其实软考专业英语<strong>根本不是高考英语</strong>，文章讲的都是咱们前面 29 讲学过的防火墙、路由器、加密、带宽、冗余！只要把下面这 <strong>30 个高频核心词混个眼熟</strong>，抓句中关键词对号入座，这 5 分轻松白捡 3~4 分，关键时刻能救命过 45 分！",
-        "example": "<strong>考前必背 · 高频网络专业英语 30 词大字速查表：</strong>\n          <div style=\"display:grid; grid-template-columns:repeat(auto-fit, minmax(12.5rem, 1fr)); gap:0.45rem; margin-top:0.55rem; font-size:0.9rem;\">\n            <div><strong>1. Protocol</strong> — 协议</div>\n            <div><strong>2. Packet / Frame</strong> — 数据包 / 帧</div>\n            <div><strong>3. Router / Switch</strong> — 路由器 / 交换机</div>\n            <div><strong>4. Gateway</strong> — 网关</div>\n            <div><strong>5. Subnet / Mask</strong> — 子网 / 掩码</div>\n            <div><strong>6. Bandwidth</strong> — 带宽</div>\n            <div><strong>7. Latency / Delay</strong> — 延迟 / 时延</div>\n            <div><strong>8. Throughput</strong> — 吞吐量</div>\n            <div><strong>9. Congestion</strong> — 拥塞（堵车）</div>\n            <div><strong>10. Collision</strong> — 冲突 / 碰撞</div>\n            <div><strong>11. Broadcast</strong> — 广播</div>\n            <div><strong>12. Multicast / Unicast</strong> — 组播 / 单播</div>\n            <div><strong>13. Firewall</strong> — 防火墙</div>\n            <div><strong>14. Encryption</strong> — 加密</div>\n            <div><strong>15. Authentication</strong> — 身份认证</div>\n            <div><strong>16. Integrity</strong> — 完整性</div>\n            <div><strong>17. Availability</strong> — 可用性</div>\n            <div><strong>18. Vulnerability</strong> — 安全漏洞</div>\n            <div><strong>19. Redundancy</strong> — 冗余 / 热备</div>\n            <div><strong>20. Failover</strong> — 故障切换</div>\n            <div><strong>21. Topology</strong> — 网络拓扑</div>\n            <div><strong>22. Architecture</strong> — 架构</div>\n            <div><strong>23. Virtualization</strong> — 虚拟化</div>\n            <div><strong>24. Cloud Computing</strong> — 云计算</div>\n            <div><strong>25. Wireless / Wi-Fi</strong> — 无线网络</div>\n            <div><strong>26. Fiber Optic</strong> — 光纤</div>\n            <div><strong>27. Transmission</strong> — 传输</div>\n            <div><strong>28. Configuration</strong> — 配置</div>\n            <div><strong>29. Troubleshooting</strong> — 故障排查</div>\n            <div><strong>30. Performance</strong> — 性能</div>\n          </div>",
-        "pitfall": "做最后 5 道英语题时，<strong>不要逐词硬翻译整篇文章！</strong>直接看空格前后的熟悉名词（如看到 security device + filter traffic 就秒选 Firewall；看到 high availability + backup 就秒选 Redundancy）！",
-        "mnemonic": "Bandwidth带宽、Latency延迟、Encryption加密、Authentication认证、Congestion拥塞、Redundancy冗余——抓关键词稳拿分！"
+        "duration": "24分钟",
+        "title": "第10章第6讲：上午最后 5 题《专业英语》零基础秒杀攻略与必背 50 核心网工词表（全书大收官！）",
+        "official": "<strong>【一、软考《专业英语》题型真相（第 71~75 题，共 5 分，千万别全蒙！）】</strong><br/>上午卷最后 5 道单选是一篇约 200 词的网络技术英文短文完形填空（题材多出自 5G、IPv6、Wi-Fi 6、SDN、零信任安全、云计算、TCP/IP 等）。<strong>不考复杂英语语法，90% 的空直接靠“认识核心网工英文名词 + 中文网络常识”就能秒杀！</strong><br/><br/><strong>【二、全网最精炼：50 个覆盖历年真题 95% 考点的必背网工英语词汇表】</strong><br/><strong>① 基础与性能指标（13 词）</strong>：<br/>• <span class=\"mono\">bandwidth</span> 带宽 | <span class=\"mono\">throughput</span> 吞吐量 | <span class=\"mono\">latency / delay</span> 时延 | <span class=\"mono\">jitter</span> 抖动<br/>• <span class=\"mono\">packet</span> 分组/包 | <span class=\"mono\">frame</span> 帧 | <span class=\"mono\">segment</span> 数据段 | <span class=\"mono\">header</span> 首部 | <span class=\"mono\">payload</span> 载荷<br/>• <span class=\"mono\">encapsulation</span> 封装 | <span class=\"mono\">topology</span> 拓扑 | <span class=\"mono\">scalability</span> 可扩展性 | <span class=\"mono\">availability</span> 可用性<br/><br/><strong>② 交换、路由与传输（14 词）</strong>：<br/>• <span class=\"mono\">unicast / multicast / broadcast</span> 单播/组播/广播 | <span class=\"mono\">collision</span> 冲突 | <span class=\"mono\">congestion</span> 拥塞<br/>• <span class=\"mono\">routing / forwarding</span> 路由/转发 | <span class=\"mono\">next-hop</span> 下一跳 | <span class=\"mono\">prefix</span> 前缀 | <span class=\"mono\">subnet</span> 子网<br/>• <span class=\"mono\">fragmentation</span> 分片 | <span class=\"mono\">aggregation / trunk</span> 聚合/干道 | <span class=\"mono\">redundancy</span> 冗余 | <span class=\"mono\">failover</span> 故障切换<br/>• <span class=\"mono\">reliable / connection-oriented</span> 可靠/面向连接 | <span class=\"mono\">stateless</span> 无状态 | <span class=\"mono\">loop</span> 环路<br/><br/><strong>③ 网络安全与密码学（13 词）</strong>：<br/>• <span class=\"mono\">confidentiality</span> 机密性 | <span class=\"mono\">integrity</span> 完整性 | <span class=\"mono\">authentication</span> 身份认证 | <span class=\"mono\">authorization</span> 授权<br/>• <span class=\"mono\">encryption / decryption</span> 加密/解密 | <span class=\"mono\">symmetric / asymmetric</span> 对称/非对称 | <span class=\"mono\">digest / hash</span> 摘要/哈希<br/>• <span class=\"mono\">certificate</span> 证书 | <span class=\"mono\">signature</span> 签名 | <span class=\"mono\">vulnerability</span> 漏洞 | <span class=\"mono\">intrusion</span> 入侵<br/>• <span class=\"mono\">malicious / malware</span> 恶意的/恶意软件 | <span class=\"mono\">denial-of-service (DoS)</span> 拒绝服务 | <span class=\"mono\">zero-trust</span> 零信任<br/><br/><strong>④ 无线、云与前沿运维（10 词）</strong>：<br/>• <span class=\"mono\">wireless / spectrum</span> 无线/频谱 | <span class=\"mono\">interference</span> 干扰 | <span class=\"mono\">roaming</span> 漫游<br/>• <span class=\"mono\">virtualization</span> 虚拟化 | <span class=\"mono\">slicing</span> (5G网络)切片 | <span class=\"mono\">edge computing</span> 边缘计算<br/>• <span class=\"mono\">control plane / data plane</span> 控制平面/数据平面 | <span class=\"mono\">fault tolerance</span> 容错 | <span class=\"mono\">storage</span> 存储 | <span class=\"mono\">monitoring</span> 监控<br/><br/><strong>【三、50 岁考生考场“3 步扫词秒杀法”（零英语基础也能拿 3~5 分！）】</strong><br/>1. <strong>第一步：绝不逐字通读全篇！</strong>直接盯住第 71~75 题空号所在的<strong>那 1 句话</strong>；<br/>2. <strong>第二步：在句子里找“熟悉的中文老朋友（缩写/数字）”</strong>——如 `TCP`、`UDP`、`IPv6`、`5G`、`SDN`、`AES`、`VLAN`、`OSPF`、`128-bit`、`443`；<br/>3. <strong>第三步：扫 4 个选项里的专业词，用前 9 章学过的中文网工常识直接对号入座！</strong>",
+        "plain": "恭喜您一路坚持学到了<strong>全书最后一讲（第 68 讲）</strong>！！<br/>很多 50 岁大哥大姐备考时最愁这最后 5 道英语题，其实我帮您扒过近 10 年真题：<strong>出题老师根本不是在考您大学英语四六级，而是把您刚学会的网络常识换了件英文马甲！</strong><br/><br/><strong>不信您现在就亲自试 2 秒钟：</strong><br/>假如试卷印着这么一句看不懂的英文：<br/>`SDN separates the ( 71 ) plane from the data forwarding plane...`<br/>选项：`A. physical   B. control   C. application   D. storage`<br/>您甚至不用认识 `separates` 是啥意思！眼睛一扫看到 <strong>`SDN`</strong> 和 <strong>`data forwarding plane（数据转发平面）`</strong>，脑子里立刻蹦出咱们第 9 章背的口诀<strong>“SDN 控制平面与数据转发平面分离！”</strong>——直接闭眼秒选 <strong>`B. control`</strong>！<br/><br/>考前 1 周，每天花 5 分钟把上面这 <strong>50 个黄金词汇</strong>像认路牌一样混个脸熟，进考场这 5 分至少稳稳白捡 3~5 分！<br/><br/><strong>🎉 致敬坚持学完第 6 版全 10 章 68 讲的您！</strong><br/>您已经完整走完了从零基础扫盲到全套华为组网实战的整条通关之路！接下来按咱们的三轮计划稳步刷完错题、练熟子网计算器、把 8 套下午案例模板过两遍，放平心态走进机考考场——<strong>两科双过 45 分，国家级中级《网络工程师》证书稳稳到手！</strong>",
+        "example": "<strong>【手把手用“扫词秒杀法”实战演练 2 道原味英语空！】</strong><br/><strong>例 1：</strong>`Unlike IPv4, IPv6 uses a 128-bit address and eliminates ( 72 ) addresses, replacing them with multicast.`<br/>选项：`A. unicast   B. broadcast   C. anycast   D. loopback`<br/>• 扫关键词：`IPv6` + `eliminates（取消）` + `multicast（组播）` → 中文常识：IPv6 取消了<strong>广播（broadcast）</strong>地址改用组播！3 秒选 <strong>B</strong>！<br/><br/><strong>例 2：</strong>`Digital signatures use the sender's private key to ensure integrity and ( 73 ).`<br/>选项：`A. bandwidth   B. non-repudiation   C. latency   D. topology`<br/>• 扫关键词：`Digital signatures（数字签名）` + `sender's private key（发送方私钥）` + `integrity（完整性）` → 中文常识：数字签名保证完整性和<strong>不可否认性/抗抵赖（non-repudiation）</strong>！3 秒选 <strong>B</strong>！",
+        "pitfall": "<strong>【考场专业英语 3 大防坑建议！】</strong><br/>1. <strong>千万别在 5 道英语题上超过 6 分钟！</strong>会扫的 3 秒拿下，实在看不懂的先选最眼熟的专业词，省下时间留给下午案例题更划算！<br/>2. <strong>善用词根猜词</strong>：带 `un-/non-/in-` 开头常表否定（如 `unreliable` 不可靠、`non-repudiation` 不可抵赖）；带 `-less` 结尾表“无”（如 `connectionless` 无连接、`stateless` 无状态）；带 `re-` 表“重/再”（如 `retransmit` 重传、`redundancy` 冗余）！<br/>3. <strong>千万别交白卷空着！</strong>4 选 1 单选题哪怕真有一两道不认识，排除掉明显无关的词再选，中奖率极高！",
+        "mnemonic": "英语五题莫发慌，全靠网工中文帮；扫缩写、找熟词（control 控、broadcast 广、latency 时延、integrity 完整、encryption 加密、redundancy 冗余、congestion 拥塞）；less 表无、re 表重，混熟五十词稳拿分，全书六八讲喜通关！"
       }
     ];
 
@@ -8493,67 +8544,603 @@ D. 关闭交换机电源
         ]
       },
       {
-        "id": "q74",
+        "id": "q10_1_1",
         "lessonId": "L29",
         "chapter": "ch10",
-        "title": "某服务器配了 4 块 2TB 硬盘，要求坏任意 1 块盘数据不丢且可用容量最大，应选哪种 RAID？可用容量为多少？",
+        "title": "【第10章第1讲·真题1】在企业园区网经典的三层分层架构（核心层、汇聚层、接入层）设计中，关于各层次的核心职责划分，下列说法完全正确的是？",
         "options": [
-          "RAID 0，8TB",
-          "RAID 1，2TB",
-          "RAID 5，6TB",
-          "RAID 10，4TB"
+          "核心层应直接连接全部员工办公电脑，并配置最复杂的 ACL 包过滤策略",
+          "核心层专注高速无阻塞数据转发（不做复杂包过滤与终端接入）；汇聚层负责 VLAN 间路由、路由汇总、ACL 策略与 QoS；接入层负责高密度终端口、VLAN 划分、PoE 供电与 802.1X 准入",
+          "接入层负责跨省 BGP 骨干路由转发",
+          "汇聚层只负责提供物理网线接头，不做任何三层路由与策略控制"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：三层架构分工黄金铁律——核心求“极致快与高可靠”（严禁做复杂 ACL 拖慢转发），汇聚做“路由汇总与策略管控大脑”，接入做“高密终端接入口 + PoE + 802.1X/端口安全第一道门禁”！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把普通电脑插到昂贵核心层并做复杂包过滤，会瞬间拖垮整网骨干性能，是三层设计头号大忌！",
+          "• C 错：跨省 BGP 骨干路由位于边界出口或核心路由层，接入层通常是廉价二层交换机。",
+          "• D 错：三层路由与安全/QoS 策略控制恰恰是汇聚层的核心使命。"
+        ]
+      },
+      {
+        "id": "q10_1_2",
+        "lessonId": "L29",
+        "chapter": "ch10",
+        "title": "【第10章第1讲·真题2】在网络规划设计的五个标准生命周期阶段中，“制定 IP 地址与 VLSM 子网分配方案、选定 OSPF 动态路由协议”属于哪个阶段？而“确定核心交换机具体型号与室外单模光缆选型”属于哪个阶段？",
+        "options": [
+          "物理网络设计；逻辑网络设计",
+          "逻辑网络设计；物理网络设计",
+          "需求分析；运维验收",
+          "通信规范分析；需求分析"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：一秒区分两大设计阶段——不涉及具体硬件品牌型号的软规划（拓扑/IP/VLAN/路由协议/安全策略）归“逻辑网络设计”；落到具体买什么牌子型号设备、拉什么光纤、机房电源布线归“物理网络设计”！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把逻辑设计与物理设计的归属完全说颠倒了！",
+          "• C 错：需求分析只收集用户业务目标，还不画具体 IP 子网表和选具体设备型号。",
+          "• D 错：通信规范分析侧重测算流量模型与带宽瓶颈，顺序也颠倒了。"
+        ]
+      },
+      {
+        "id": "q10_1_3",
+        "lessonId": "L29",
+        "chapter": "ch10",
+        "title": "【第10章第1讲·真题3】在现代云计算数据中心中，由于分布式存储、虚拟化迁移与微服务调用产生了海量的“东西向流量（服务器与服务器之间的横向通信）”，最主流的新型扁平化两层全互联网络架构是？",
+        "options": [
+          "传统同轴总线型架构",
+          "叶脊架构（Spine-Leaf 架构）",
+          "单环令牌环架构",
+          "纯集线器星型级联架构"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：叶脊架构（Spine-Leaf）让下层每台叶交换机（Leaf）与上层所有脊交换机（Spine）全互联并跑三层 ECMP 负载分担，彻底告别传统三层树形瓶颈与 STP 端口阻塞，任意两台服务器永远固定极短跳数，完美支撑海量东西向流量！",
+          "❌ 其他选项错在哪：",
+          "• A 错：同轴总线早已淘汰，带宽极小、极易冲突。",
+          "• C 错：单环令牌环无法支撑大型云数据中心的高并发东西向带宽。",
+          "• D 错：集线器是共享冲突域的半双工古董设备，绝不能进数据中心。"
+        ]
+      },
+      {
+        "id": "q10_1_4",
+        "lessonId": "L29",
+        "chapter": "ch10",
+        "title": "【第10章第1讲·真题4】随着企业将 ERP、文件共享、财务、邮箱等全部服务器集中部署在中心机房或公有云端，如今园区网的流量分布从传统的“80/20 规则”演变成了“20/80 规则”，这直接意味着？",
+        "options": [
+          "80% 的网络流量需要跨越汇聚与核心层流向数据中心或互联网，因此必须重点保障上行链路与核心层的超大无阻塞带宽",
+          "80% 的网络流量全部留在本办公室两台电脑之间互传，核心层用百兆交换机就够了",
+          "公司每天只有 20% 的时间有网络流量",
+          "只有 20% 的员工被允许上网"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：现代“20/80 规则”指仅有约 20% 流量留在本工作组子网，高达 80% 流量必须穿过汇聚/核心层去访问中心机房服务器和互联网！因此网络规划必须把重兵砸在高速上行光纤和无阻塞核心层！",
+          "❌ 其他选项错在哪：",
+          "• B 错：80% 留在部门本地是几十年前没有集中服务器时的老“80/20 规则”。",
+          "• C 错：20/80 指的是内外流量空间占比，不是开机时间占比。",
+          "• D 错：与允许多少员工上网毫无关系。"
+        ]
+      },
+      {
+        "id": "q10_1_5",
+        "lessonId": "L29",
+        "chapter": "ch10",
+        "title": "【第10章第1讲·真题5】一家仅有 150 名员工、4 层楼的小型研发企业预算有限，需要建设高性价比办公网。在三层分层架构的基础上，最合理的务实剪裁方案是？",
+        "options": [
+          "取消接入层，把 150 台电脑直接拉网线插在出口路由器上",
+          "采用“核心与汇聚合一 + 接入层”的精简二层（折叠核心）架构，既保留高可靠与清晰隔离，又节省昂贵的独立汇聚层投资",
+          "把防火墙彻底省掉，让所有电脑裸奔连公网",
+          "用 10 台集线器串联替代交换机"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：三层架构并非死板教条！对于 100~300 人规模的中小企业，业界最标准的做法是“折叠核心（核心+汇聚合一）+ 楼层接入交换机”的扁平二层架构，省成本、降延迟、好维护！",
+          "❌ 其他选项错在哪：",
+          "• A 错：路由器端口极少（通常仅 2~8 个口），根本不可能直接接 150 台电脑。",
+          "• C 错：省掉出口防火墙会导致企业内网毫无边界防护，严重违反等保安全底线。",
+          "• D 错：集线器全网共享 1 个冲突域，150 人一开机立刻卡死瘫痪。"
+        ]
+      },
+      {
+        "id": "q10_2_1",
+        "lessonId": "L10_2",
+        "chapter": "ch10",
+        "title": "【第10章第2讲·真题1】根据国家综合布线工程设计规范（GB 50311），连接“同一楼层内员工工位信息插座与本楼层弱电间配线架”的子系统，以及连接“企业园区内 A 栋办公楼与 B 栋研发楼之间室外光缆”的子系统，依次是？",
+        "options": [
+          "干线子系统；工作区子系统",
+          "水平子系统（配线子系统）；建筑群子系统",
+          "管理子系统；设备间子系统",
+          "工作区子系统；干线子系统"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：精准对号入座综合布线六大子系统——同一楼层内信息插座到本层配线架是“水平子系统（双绞线永久链路 ≤ 90m）”；跨越不同建筑物之间的室外光缆是“建筑群子系统”！",
+          "❌ 其他选项错在哪：",
+          "• A 错：干线（垂直）子系统连的是“同一栋楼的不同楼层”，工作区只是插座到电脑那 ≤ 5 米桌面线。",
+          "• C 错：管理子系统是弱电间配线架/跳线，设备间是中心机房本身。",
+          "• D 错：两个对应关系全部错位。"
+        ]
+      },
+      {
+        "id": "q10_2_2",
+        "lessonId": "L10_2",
+        "chapter": "ch10",
+        "title": "【第10章第2讲·真题2】按照综合布线国标 GB 50311，采用超五类或六类双绞线（UTP）布放水平子系统时，从楼层配线架到墙面信息插座的“永久链路最大长度”，以及算上两端软跳线后的“总信道最大长度”分别是？",
+        "options": [
+          "50 米 和 60 米",
+          "90 米 和 100 米",
+          "100 米 和 150 米",
+          "500 米 和 550 米"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：背死综合布线最经典的 90/100 铁律——水平暗敷永久链路最长 90 米 + 墙面到电脑跳线及配线架跳线合计 ≤ 10 米 = 整个信道最长严格不得超过 100 米！",
+          "❌ 其他选项错在哪：",
+          "• A 错：50/60 米过短，标准允许永久 90 米、总长 100 米。",
+          "• C 错：铜质双绞线一旦超过 100 米衰减和串扰超标，绝不允许拉到 150 米。",
+          "• D 错：550 米是千兆多模光纤（1000BASE-SX）的距离上限，不是双绞线。"
+        ]
+      },
+      {
+        "id": "q10_2_3",
+        "lessonId": "L10_2",
+        "chapter": "ch10",
+        "title": "【第10章第2讲·真题3】某新建绿色数据中心机房每月总耗电量为 130 万千瓦时，其中服务器、存储和网络 IT 设备耗电量为 100 万千瓦时。关于该机房的能效指标 PUE，以下计算与评价完全正确的是？",
+        "options": [
+          "PUE = 0.77，数值越小越好",
+          "PUE = 1.30；PUE 永远大于 1.0，数值越接近 1.0 说明空调与供电损耗越低、机房越绿色节能",
+          "PUE = 1.30；PUE 数值越大说明机房越节能先进",
+          "PUE = 2.30，属于极高能耗落后机房"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：套用 PUE 公式 = 机房总耗电量 ÷ IT 设备耗电量 = 130 ÷ 100 = 1.30！因为机房总耗电永远包含 IT 设备 + 空调制冷/UPS 损耗，所以 PUE 必然 > 1.0，且越接近 1.0 越省电先进！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把分子和分母除反了（100 ÷ 130 = 0.77），PUE 绝对不可能小于 1！",
+          "• C 错：把评价方向说反了，PUE 越大代表空调浪费的电越多，越耗电越差。",
+          "• D 错：把 130 和 100 相加再除以 100 算成了 2.30，公式严重错误。"
+        ]
+      },
+      {
+        "id": "q10_2_4",
+        "lessonId": "L10_2",
+        "chapter": "ch10",
+        "title": "【第10章第2讲·真题4】在标准数据中心中心机房建设中，关于机柜气流组织与消防灭火系统的规范设计，完全正确的是？",
+        "options": [
+          "机柜全部同向朝前摆放，并安装普通自动喷水灭火系统以降低成本",
+          "机柜采用“面对面（冷通道进风）、背靠背（热通道排风）”隔离布局，并配备洁净气体灭火系统（如七氟丙烷），严禁使用水喷淋",
+          "机柜采用背靠背吸冷风，使用干粉灭火器直接喷洒精密服务器主板",
+          "机房应尽可能把湿度降到 5% 以下越干燥越好"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：机房建设两大铁律——① 机柜面对面冷通道进冷风、背靠背热通道排热风，严防冷热风混流降 PUE；② 精密带电设备严禁水喷淋和强腐蚀干粉，必须配无残留的洁净气体灭火系统（如七氟丙烷）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：同向摆放会把前排热风灌进后排吸风口，且水喷淋一旦触发几百万精密服务器瞬间报废！",
+          "• C 错：服务器都是前面进风、背面排热，且干粉会腐蚀覆盖精密电路板导致彻底报废。",
+          "• D 错：机房湿度过低（如 <20%）会产生极强静电，瞬间击穿芯片主板！标准湿度应控在 40%~60%。"
+        ]
+      },
+      {
+        "id": "q10_2_5",
+        "lessonId": "L10_2",
+        "chapter": "ch10",
+        "title": "【第10章第2讲·真题5】在机房供电保障体系中，能够实现市电突然中断时“零毫秒（0 ms）无缝切换”、同时持续净化市电电压波动、保护核心数据库服务器免遭断电宕机的 UPS 类型是？",
+        "options": [
+          "后备式 UPS",
+          "在线式 UPS（双变换在线式）",
+          "普通家用插线板",
+          "手动摇把发电机"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：在线式 UPS 平时就一直由逆变器向核心设备输出纯净稳定的交流电，市电一断电池毫秒零延迟（0 ms）无缝接管，是数据中心和企业核心机房的唯一标准选型！",
+          "❌ 其他选项错在哪：",
+          "• A 错：后备式 UPS 平时走市电直通，断电时存在 4~10 ms 机械继电器切换延迟，只适合普通办公 PC，不适合高敏精密核心服务器。",
+          "• C 错：插线板无电池，断电即黑屏。",
+          "• D 错：柴油/手动发电机启动需要数十秒，必须先靠在线式 UPS 顶住前期过渡供电。"
+        ]
+      },
+      {
+        "id": "q10_3_1",
+        "lessonId": "L10_3",
+        "chapter": "ch10",
+        "title": "【第10章第3讲·真题1】某企业核心文件服务器配备了 6 块单盘容量为 4 TB 的企业级硬盘，管理员将其中 5 块组成 RAID 5 阵列，另外 1 块配置为全局热备盘（Hot Spare）。则该阵列实际可供业务使用的逻辑存储容量是？",
+        "options": [
+          "24 TB",
+          "20 TB",
+          "16 TB",
+          "12 TB"
         ],
         "answer": 2,
         "steps": [
-          "RAID 5 允许坏 1 块且只用 1 块盘做校验，可用空间 = (4 - 1) × 2TB = 6TB，性价比与容量双赢！选 C！"
+          "✅ 为什么选 C：超级经典热备盘陷阱！6 块盘里先把 1 块热备盘扣除（热备盘平时待命不提供可用容量），真正组成 RAID 5 的工作盘只有 N = 5 块！再套 RAID 5 公式 `(N - 1) × C = (5 - 1) × 4 TB = 16 TB`！",
+          "❌ 其他选项错在哪：",
+          "• A 错：24 TB 是 6 块全做无冗余 RAID 0 的容量。",
+          "• B 错：头号坑！忘了先把 1 块热备盘减去，直接拿 (6-1)×4 算成了 20 TB！",
+          "• D 错：12 TB 是 6 块盘做 RAID 10（利用率 50%）的容量。"
         ]
       },
       {
-        "id": "q75",
-        "lessonId": "L29",
+        "id": "q10_3_2",
+        "lessonId": "L10_3",
         "chapter": "ch10",
-        "title": "综合布线系统中，连接楼层配线间（弱电井）与办公桌信息插座的是哪个子系统？其双绞线最大长度一般不超多少米？",
+        "title": "【第10章第3讲·真题2】医院核心 HIS 交易数据库（高并发频繁随机读写，对写入 IOPS 性能与数据安全性要求均极高，预算充足）准备配置 8 块 SSD 硬盘组建阵列，最应推荐的 RAID 级别及可用空间利用率是？",
         "options": [
-          "水平（配线）子系统，90 米",
-          "垂直干线子系统，500 米",
-          "建筑群子系统，1000 米",
-          "设备间子系统，15 米"
+          "RAID 0；利用率 100%",
+          "RAID 10（RAID 1+0）；利用率 50%",
+          "RAID 5；利用率 87.5%",
+          "RAID 6；利用率 75%"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：高频随机写入的核心交易数据库（HIS/银行/ERP）绝对首选 RAID 10（先两两镜像再条带）！它无需像 RAID 5/6 那样每次写一小条记录都要重新计算奇偶校验（零写惩罚），随机读写性能与可靠性双双拉满，空间利用率 50%！",
+          "❌ 其他选项错在哪：",
+          "• A 错：RAID 0 毫无冗余容错，坏 1 块盘全院病历收费数据彻底灰飞烟灭，严禁用于生产库！",
+          "• C 错：RAID 5 存在“写惩罚”（随机小写入性能明显弱于 RAID 10），更适合读多写少的文件/视频服务器。",
+          "• D 错：RAID 6 要算双份奇偶校验，随机写惩罚比 RAID 5 更重，适合大容量冷归档而非高频交易库。"
+        ]
+      },
+      {
+        "id": "q10_3_3",
+        "lessonId": "L10_3",
+        "chapter": "ch10",
+        "title": "【第10章第3讲·真题3】下列关于 RAID 5 与 RAID 6 磁盘阵列的最少硬盘数量和最大允许同时损坏硬盘数量的对比，完全正确的是？",
+        "options": [
+          "RAID 5 至少 2 块盘、容坏 1 块；RAID 6 至少 3 块盘、容坏 2 块",
+          "RAID 5 至少 3 块盘、容坏任意 1 块；RAID 6 至少 4 块盘、容坏任意 2 块",
+          "RAID 5 至少 4 块盘、容坏 2 块；RAID 6 至少 6 块盘、容坏 3 块",
+          "RAID 5 和 RAID 6 都无法容忍任何硬盘损坏"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：背死核心参数——RAID 5（单分布式奇偶校验）至少 3 块盘、可坏任意 1 块；RAID 6（双分布式奇偶校验）至少 4 块盘、可同时坏任意 2 块！",
+          "❌ 其他选项错在哪：",
+          "• A 错：2 块盘只能做 RAID 0 或 RAID 1，凑不够 RAID 5（至少 3 块）；3 块盘也做不了 RAID 6（至少 4 块）。",
+          "• C 错：最少盘数和容错数均记大了。",
+          "• D 错：零容错的是 RAID 0，RAID 5/6 都具备分布式奇偶校验容错能力。"
+        ]
+      },
+      {
+        "id": "q10_3_4",
+        "lessonId": "L10_3",
+        "chapter": "ch10",
+        "title": "【第10章第3讲·真题4】运维人员用 1 块 2 TB、1 块 4 TB、2 块 6 TB（共 4 块不同容量的硬盘）组建了一个 RAID 5 阵列，该阵列最终能提供的可用容量是多少？",
+        "options": [
+          "12 TB",
+          "6 TB",
+          "18 TB",
+          "8 TB"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：混插不同容量硬盘做标准 RAID 时，受木桶短板限制，所有硬盘的有效参与容量全部按“最小那块盘（2 TB）”截齐！因此 4 块盘做 RAID 5 的可用容量 = (4 - 1) × 2 TB = 6 TB！（生产中强烈建议同型号同容量硬盘组 RAID！）",
+          "❌ 其他选项错在哪：",
+          "• A 错：误按中间盘 4 TB 算成了 (4-1)×4 = 12 TB，忽略了 2 TB 最小盘的木桶截断。",
+          "• C 错：直接把四块盘全部相加 2+4+6+6=18 TB，既没按最小盘截断也没扣校验盘。",
+          "• D 错：4 × 2 = 8 TB 忘了减去 1 块校验盘容量。"
+        ]
+      },
+      {
+        "id": "q10_3_5",
+        "lessonId": "L10_3",
+        "chapter": "ch10",
+        "title": "【第10章第3讲·真题5】在 RAID 5 阵列中，其相比古老的 RAID 3 和 RAID 4 最大的架构改进是？",
+        "options": [
+          "取消了奇偶校验，不再保证数据安全",
+          "将奇偶校验信息轮流分散写入阵列中的每一块硬盘，彻底消除了固定单块专用校验盘引发的写入性能瓶颈",
+          "将空间利用率提高到了 100%",
+          "不需要任何 RAID 控制器或操作系统支持"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：RAID 3 和 RAID 4 都把所有校验数据死死塞在固定 1 块专用校验盘上，每次写数据全得排队挤那 1 块盘，成了致命瓶颈！RAID 5 聪明地把校验块“分布式轮流存进每块盘”，完美消除单盘写瓶颈！",
+          "❌ 其他选项错在哪：",
+          "• A 错：RAID 5 完整保留了奇偶校验容错能力（可坏任意 1 块盘）。",
+          "• C 错：RAID 5 依然消耗相当于 1 块盘的容量存校验，利用率是 `(N-1)/N`，不是 100%。",
+          "• D 错：RAID 5 同样依赖硬件 RAID 卡或软件 RAID 引擎计算异或校验。"
+        ]
+      },
+      {
+        "id": "q10_4_1",
+        "lessonId": "L10_4",
+        "chapter": "ch10",
+        "title": "【第10章第4讲·真题1】关于企业三大网络存储架构 DAS、NAS 和 SAN 的访问粒度及协议对比，下列说法完全正确的是？",
+        "options": [
+          "NAS 提供块级（Block-Level）存储，必须使用专用 FC 光纤交换机",
+          "NAS 接入普通以太网，提供文件级（File-Level）共享（SMB/CIFS、NFS）；SAN 提供块级（Block-Level）高速存储（FC-SAN 用专用 HBA 卡，IP-SAN 基于 iSCSI 走以太网）",
+          "DAS 支持数百台服务器通过互联网直接并发共享同一块硬盘",
+          "IP-SAN（iSCSI）无法使用普通千兆/万兆以太网交换机"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：背死网络存储核心区分——NAS = 以太网 + 文件级（SMB/NFS，即插即用共享文档）；SAN = 块级裸盘（FC-SAN 走专用光纤通道 + HBA 卡最贵最快，IP-SAN 走 iSCSI TCP 3260 复用以太网最省钱）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把 NAS（文件级、走普通以太网）和 FC-SAN（块级、走专用光纤通道）彻底说反了！",
+          "• C 错：DAS 是直连单台服务器的独占磁盘柜，天然存在存储孤岛、不能跨网共享。",
+          "• D 错：IP-SAN（iSCSI）最大的卖点正是可以直接复用普通千兆/万兆以太网交换机大幅降低成本！"
+        ]
+      },
+      {
+        "id": "q10_4_2",
+        "lessonId": "L10_4",
+        "chapter": "ch10",
+        "title": "【第10章第4讲·真题2】某财务系统制定了如下备份计划：每周日 23:00 执行一次【完全备份】，周一至周六每天 23:00 执行一次【增量备份】。若周四上午 10:00 服务器磁盘彻底损毁，要完整恢复到周三晚上的最新状态，需要依次使用哪几份备份？若改为每天【差异备份】又需要哪几份？",
+        "options": [
+          "增量需 2 份（周日全备 + 周三增）；差异需 4 份（周日全备 + 周一~周三差）",
+          "增量需 4 份（周日全备 + 周一增 + 周二增 + 周三增）；差异仅需 2 份（周日全备 + 周三最新差异）",
+          "两种方式都只需要周三最新 1 份即可",
+          "两种方式都只需要周日完全备份 1 份即可"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：牢记备份恢复规律——增量备份每天只记当天改动，恢复时必须像串珠子一样按顺序把“周日全备 + 周一增 + 周二增 + 周三增”共 4 份全倒回来；而差异备份每次都累计打包自周日以来的全部改动，因此只需“周日全备 + 周三最新差异”共 2 份瞬间搞定！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把增量备份和差异备份的恢复份数彻底颠倒了！",
+          "• C 错：无论是增量还是差异，都不包含周日之前没改过的基线文件，绝不能只靠周三 1 份恢复。",
+          "• D 错：只恢复周日全备会彻底丢掉周一到周三这 3 天新产生的全部财务账目！"
+        ]
+      },
+      {
+        "id": "q10_4_3",
+        "lessonId": "L10_4",
+        "chapter": "ch10",
+        "title": "【第10章第4讲·真题3】在金融数据中心容灾建设规划中，衡量“灾难发生后系统最多允许停机恢复的时长”和“灾难发生时最多能容忍丢失多少时间的数据”的两个核心指标依次是？",
+        "options": [
+          "RPO 和 RTO",
+          "RTO（恢复时间目标）和 RPO（恢复点目标）",
+          "PUE 和 MTU",
+          "TTL 和 RTT"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：抓英文字母 1 秒绝不混——RTO（Recovery Time Objective，T = Time 停机恢复时长）；RPO（Recovery Point Objective，P = Point 数据恢复时间点，衡量丢多少数据）！题目先问停机时长、后问丢多少数据，所以依次为 RTO 和 RPO！",
+          "❌ 其他选项错在哪：",
+          "• A 错：顺序正好写反了！千万审清题目两个问句的先后顺序！",
+          "• C 错：PUE 是机房节能指标，MTU 是最大传输单元。",
+          "• D 错：TTL 是 IP 生存跳数，RTT 是网络往返时延。"
+        ]
+      },
+      {
+        "id": "q10_4_4",
+        "lessonId": "L10_4",
+        "chapter": "ch10",
+        "title": "【第10章第4讲·真题4】在 IP-SAN 存储网络中，将标准块级 SCSI 存储命令封装进 TCP/IP 数据包中，使其能够直接在普通万兆以太网中高速传输的协议是？它默认使用的端口号是？",
+        "options": [
+          "NFS；UDP 2049",
+          "iSCSI；TCP 3260",
+          "SMB；TCP 445",
+          "FTP；TCP 21"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：iSCSI（Internet SCSI）正是 IP-SAN 的灵魂协议，默认监听 TCP 3260 端口，把服务器到本地硬盘的 SCSI 块指令搬上了廉价通用的以太网！",
+          "❌ 其他选项错在哪：",
+          "• A 错：NFS 是 Linux 下的文件级共享协议（用于 NAS），不是块级 IP-SAN。",
+          "• C 错：SMB（TCP 445）是 Windows 文件级共享协议（用于 NAS），不是块级 IP-SAN。",
+          "• D 错：FTP（TCP 21）是应用层文件传输协议，不是块级存储协议。"
+        ]
+      },
+      {
+        "id": "q10_4_5",
+        "lessonId": "L10_4",
+        "chapter": "ch10",
+        "title": "【第10章第4讲·真题5】为彻底防范勒索病毒同时加密生产服务器和在线备份盘，行业公认的“3-2-1 黄金备份原则”准确含义是？",
+        "options": [
+          "至少 3 份数据副本、保存在 2 种不同存储介质上、其中至少 1 份必须离线异地存放",
+          "每天备份 3 次、保留 2 天、只存在 1 台服务器上",
+          "用 3 台电脑、2 根网线、1 个 U 盘轮流拷",
+          "3 年全备一次、2 年增量一次、1 年恢复一次"
         ],
         "answer": 0,
         "steps": [
-          "同一楼层从弱电井拉到工位插座叫“水平子系统”，规范永久链路不超 90 米（加跳线总长不超 100 米）！选 A！"
+          "✅ 为什么选 A：“3-2-1”是全球防勒索与灾备的黄金准则——3 份副本（1 份生产 + 2 份备份）、2 种不同介质（如磁盘 + 磁带/光盘/云存储）、1 份离线异地（物理断网，让勒索蠕虫顺着网线绝对摸不到它！）！",
+          "❌ 其他选项错在哪：",
+          "• B 错：全存在 1 台服务器上一旦主板烧毁或中勒索病毒全军覆没。",
+          "• C 错：完全是望文生义编造的解释。",
+          "• D 错：3 年才备份一次 RPO 高达 3 年，毫无容灾意义。"
         ]
       },
       {
-        "id": "q76",
+        "id": "q10_5_1",
+        "lessonId": "L10_5",
+        "chapter": "ch10",
+        "title": "【第10章第5讲·真题1】某企业准备采购一台拥有 24 个全双工千兆电口和 4 个全双工万兆光口的汇聚交换机。为了保证所有端口同时全双工线速无阻塞转发，该交换机的背板带宽（交换容量）和包转发率至少分别应达到？",
+        "options": [
+          "64 Gbps 和 47.6 Mpps",
+          "128 Gbps 和 95.232 Mpps",
+          "128 Gbps 和 190.464 Mpps",
+          "256 Gbps 和 35.712 Mpps"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：套用两大选型硬公式秒算！① 背板带宽 = 总口速率 × 2（全双工）= (24×1G + 4×10G) × 2 = 64G × 2 = 128 Gbps！② 包转发率（1 个千兆口 = 1.488 Mpps，1 个万兆口 = 14.88 Mpps，直接乘口数不要再乘 2！）= 24 × 1.488 + 4 × 14.88 = 35.712 + 59.52 = 95.232 Mpps！",
+          "❌ 其他选项错在哪：",
+          "• A 错：算背板带宽忘了乘 2（半双工才 64G），且包转发率莫名其妙除以了 2。",
+          "• C 错：超级常见陷阱！包转发率本身已经按单口线速算好（1.488 Mpps），不能像背板带宽一样再额外乘 2！",
+          "• D 错：35.712 Mpps 只算了 24 个千兆口，完全漏算了 4 个万兆光口（59.52 Mpps）！"
+        ]
+      },
+      {
+        "id": "q10_5_2",
+        "lessonId": "L10_5",
+        "chapter": "ch10",
+        "title": "【第10章第5讲·真题2】根据我国《招标投标法》，依法必须进行公开招标的网络工程项目，自招标文件开始发出之日起至投标人提交投标文件截止之日止，最短不得少于多少日？评标委员会的组成要求是？",
+        "options": [
+          "10 日；3 人以上双数，专家不少于 1/2",
+          "20 日；5 人以上单数，技术与经济专家不得少于成员总数的 2/3",
+          "30 日；7 人以上任意人数，专家不少于 1/3",
+          "7 日；由建设单位领导一人直接决定"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：背死招投标黄金数字组合——发标到截标 ≥ 20 日；评标委员会为 5 人以上单数（防平票），且技术、经济专家占比 ≥ 2/3；中标通知书发出后 30 日内签书面合同！",
+          "❌ 其他选项错在哪：",
+          "• A 错：不得少于 20 日不是 10 日，评委必须 5 人以上单数（双数易出现平局）、专家 ≥ 2/3。",
+          "• C 错：30 日是签合同的期限，不是最短等标期（20 日），且专家比例需 ≥ 2/3。",
+          "• D 错：完全违反公开公平公正的《招标投标法》强制规定。"
+        ]
+      },
+      {
+        "id": "q10_5_3",
+        "lessonId": "L10_5",
+        "chapter": "ch10",
+        "title": "【第10章第5讲·真题3】在计算以太网交换机千兆端口的理论线速包转发率（1.488 Mpps）时，单个最小以太网数据包在物理线路上实际占用的总字节数（含前导码/SFD 与帧间间隙 IFG）是多少字节？",
+        "options": [
+          "64 字节",
+          "72 字节",
+          "84 字节（64B 最小帧 + 8B 前导/SFD + 12B 帧间间隙）",
+          "1518 字节"
+        ],
+        "answer": 2,
+        "steps": [
+          "✅ 为什么选 C：最苛刻的线速测试全发最小帧！物理线上每个最小以太网帧实际占据 64B（帧本体）+ 8B（7B前导码+1B SFD）+ 12B（帧间间隙 IFG）= 84 字节 = 672 比特 → `10^9 bps ÷ 672 bit = 1,488,095 pps ≈ 1.488 Mpps`！",
+          "❌ 其他选项错在哪：",
+          "• A 错：64 字节只算了数据链路层最小帧本身，漏算了物理层必须存在的 8B 前导定界和 12B 帧间间隙。",
+          "• B 错：72 字节漏算了 12 字节帧间间隙（IFG）。",
+          "• D 错：1518 字节是最大帧长，发大帧时每秒包数极少（约 0.08 Mpps），最考验交换机转发能力的是发 64B 最小帧！"
+        ]
+      },
+      {
+        "id": "q10_5_4",
+        "lessonId": "L10_5",
+        "chapter": "ch10",
+        "title": "【第10章第5讲·真题4】在信息系统网络工程项目建设中，第三方工程监理单位的核心职责概括为“四控、三管、一协调”。其中的“四控”准确是指？",
+        "options": [
+          "质量控制、进度控制、投资控制、变更控制",
+          "流量控制、拥塞控制、差错控制、访问控制",
+          "温度控制、湿度控制、静电控制、电压控制",
+          "病毒控制、木马控制、漏洞控制、端口控制"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：信息系统监理规范“四控三管一协调”——四控即质量控制、进度控制、投资（成本）控制、变更控制；三管即合同管理、信息管理、安全管理；一协调即组织沟通协调！",
+          "❌ 其他选项错在哪：",
+          "• B 错：流量/拥塞/差错/访问控制是计算机网络协议机制，不是工程监理管理“四控”。",
+          "• C 错：温湿度静电是机房环境指标。",
+          "• D 错：病毒木马漏洞属于信息安全运维防护范畴。"
+        ]
+      },
+      {
+        "id": "q10_5_5",
+        "lessonId": "L10_5",
+        "chapter": "ch10",
+        "title": "【第10章第5讲·真题5】关于网络工程中标后的合同签订与分包/转包法律规定，下列说法完全正确的是？",
+        "options": [
+          "中标人拿到项目后可以把整个工程全部加价转包给第三方施工队坐收差价",
+          "招标人和中标人应自中标通知书发出之日起 30 日内签订书面合同；严禁整体转包，仅允许经招标人同意将部分非主体、非关键性工作合法分包（且不得再次分包）",
+          "投标人为了中标可以故意报出远低于自身成本的价格恶意竞标",
+          "中标后双方口头约定开工即可，无需签订书面合同"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：《招标投标法》明文划定四大红线——30 日内签书面合同、严禁低于成本价恶意低价竞标、严禁整体转包或肢解转包、仅允许经甲方同意对非主体非关键工作做一次合规分包！",
+          "❌ 其他选项错在哪：",
+          "• A 错：整体转包属于严重违法行为，中标无效并面临巨额罚款。",
+          "• C 错：法律明确禁止投标人以低于成本的报价竞标（防止偷工减料烂尾工程）。",
+          "• D 错：依法招标项目必须签订正式书面合同，绝不能口头了事。"
+        ]
+      },
+      {
+        "id": "q10_6_1",
         "lessonId": "L30",
         "chapter": "ch10",
-        "title": "【专业英语】In a computer network, a ____ is a security device that monitors and filters incoming and outgoing network traffic based on security policies.",
+        "title": "【第10章第6讲·专业英语真题1】In Software-Defined Networking (SDN), the core principle is to decouple the (  ) plane from the data forwarding plane, enabling centralized and programmable network management.",
         "options": [
-          "Firewall（防火墙）",
-          "Repeater（中继器）",
-          "Keyboard（键盘）",
-          "Printer（打印机）"
+          "physical",
+          "control",
+          "storage",
+          "wireless"
         ],
-        "answer": 0,
+        "answer": 1,
         "steps": [
-          "抓关键词 security device（安全设备）+ filters traffic（过滤流量）+ security policies（安全策略）→ 一眼认出 Firewall（防火墙）！选 A！"
+          "✅ 为什么选 B（control 控制）：整句翻译——“在软件定义网络（SDN）中，核心原则是将【控制】平面与数据转发平面解耦分离，从而实现集中化、可编程的网络管理。”扫词秒杀：看到 SDN 和 data forwarding plane，立刻秒选 control！",
+          "❌ 其他选项错在哪：",
+          "• A 错：physical 意为“物理的”，SDN 不是分离物理平面。",
+          "• C 错：storage 意为“存储”，与 SDN 控转分离无关。",
+          "• D 错：wireless 意为“无线的”，SDN 既可用于有线数据中心也可用于广域网。"
         ]
       },
       {
-        "id": "q77",
+        "id": "q10_6_2",
         "lessonId": "L30",
         "chapter": "ch10",
-        "title": "【专业英语】To achieve high availability and prevent a single point of failure, VRRP provides gateway ____ by grouping multiple routers into one virtual router.",
+        "title": "【第10章第6讲·专业英语真题2】Unlike IPv4, IPv6 expands the address space to 128 bits and completely eliminates (  ) addresses, replacing that mechanism with multicast and anycast.",
         "options": [
-          "Redundancy（冗余/热备）",
-          "Latency（延迟）",
-          "Congestion（拥塞）",
-          "Collision（冲突）"
+          "unicast",
+          "broadcast",
+          "private",
+          "loopback"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B（broadcast 广播）：整句翻译——“与 IPv4 不同，IPv6 将地址空间扩展到 128 位并彻底取消了【广播】地址，改用组播和任播机制替代。”扫词秒杀：看到 IPv6 + eliminates（消除）+ multicast（组播），闭眼选 broadcast！",
+          "❌ 其他选项错在哪：",
+          "• A 错：unicast 意为“单播”，IPv6 完整保留了全球单播、链路本地单播等地址。",
+          "• C 错：private 意为“私有的”，IPv6 仍有类似私网的唯一本地地址 ULA（FC00::/7）。",
+          "• D 错：loopback 意为“环回”，IPv6 保留了环回地址 ::1。"
+        ]
+      },
+      {
+        "id": "q10_6_3",
+        "lessonId": "L30",
+        "chapter": "ch10",
+        "title": "【第10章第6讲·专业英语真题3】To guarantee both message integrity and (  ), the sender computes a hash digest of the document and encrypts it using the sender's own private key to create a digital signature.",
+        "options": [
+          "bandwidth",
+          "non-repudiation",
+          "fragmentation",
+          "interference"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B（non-repudiation 不可否认性/抗抵赖）：整句翻译——“为同时保证报文完整性与【不可否认性】，发送方计算文档的哈希摘要并用自己的私钥加密，从而生成数字签名。”记住词根 non- 表否定，non-repudiation 就是“不能抵赖”！",
+          "❌ 其他选项错在哪：",
+          "• A 错：bandwidth 意为“带宽”，数字签名无法增加网络带宽。",
+          "• C 错：fragmentation 意为“分片”，属于 IP 层数据包切分机制。",
+          "• D 错：interference 意为“干扰”，常用于无线频段电磁干扰场景。"
+        ]
+      },
+      {
+        "id": "q10_6_4",
+        "lessonId": "L30",
+        "chapter": "ch10",
+        "title": "【第10章第6讲·专业英语真题4】In 5G mobile networks, Ultra-Reliable Low-Latency Communications (uRLLC) is specifically designed for mission-critical applications such as autonomous driving that are extremely sensitive to (  ).",
+        "options": [
+          "latency (delay)",
+          "topology",
+          "backup",
+          "compression"
         ],
         "answer": 0,
         "steps": [
-          "抓关键词 high availability（高可用）、prevent single point of failure（防止单点故障）、VRRP → 网关“冗余热备” Redundancy！选 A！"
+          "✅ 为什么选 A（latency 时延）：整句翻译——“在 5G 移动网络中，超高可靠低时延通信（uRLLC）专门为自动驾驶等对【时延】极其敏感的关键任务应用而设计。”甚至题干前面已经直接给出了 Low-Latency 的原词提示，白送 1 分！",
+          "❌ 其他选项错在哪：",
+          "• B 错：topology 意为“拓扑结构”。",
+          "• C 错：backup 意为“备份”。",
+          "• D 错：compression 意为“压缩”。"
+        ]
+      },
+      {
+        "id": "q10_6_5",
+        "lessonId": "L30",
+        "chapter": "ch10",
+        "title": "【第10章第6讲·专业英语真题5】During TCP data transmission, if a sender receives three duplicate ACKs before the retransmission timer expires, it triggers Fast Retransmit and Fast Recovery to mitigate network (  ) without dropping cwnd back to 1.",
+        "options": [
+          "congestion",
+          "encryption",
+          "authentication",
+          "virtualization"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A（congestion 拥塞）：整句翻译——“在 TCP 数据传输中，若发送方在重传计时器超时前收到三个重复 ACK，将触发快重传与快恢复以缓解网络【拥塞】，而无需把拥塞窗口 cwnd 砍回 1。”扫到 TCP + three duplicate ACKs + cwnd，1 秒锁定 congestion！",
+          "❌ 其他选项错在哪：",
+          "• B 错：encryption 意为“加密”，TCP 拥塞控制不负责加密。",
+          "• C 错：authentication 意为“身份认证”。",
+          "• D 错：virtualization 意为“虚拟化”。"
         ]
       }
     ];
