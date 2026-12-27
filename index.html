@@ -2,7 +2,10 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>软考中级 · 网络工程师零基础三轮通关全套系统（第6版新考纲护眼版）</title>
   <style>
     /* ============================================================
@@ -729,7 +732,133 @@
       box-shadow: 0 6px 18px rgba(20, 54, 92, 0.28);
     }
 
+    /* ======================== 手机端底部原生导航栏（绝不挡屏！） ======================== */
+    .mobile-bottom-nav {
+      display: none;
+    }
+
     @media (max-width: 900px) {
+      /* 手机端彻底取消顶栏吸顶，防止任何时候霸占屏幕 */
+      .app-header {
+        position: static !important;
+        box-shadow: none;
+      }
+      .app-header .main-nav,
+      .app-header .nav-toggle-btn,
+      .app-header .brand-subtitle,
+      .app-header .streak-pill {
+        display: none !important;
+      }
+      .app-header .header-top {
+        padding: 10px 0 !important;
+        gap: 8px !important;
+        flex-wrap: nowrap;
+      }
+      .app-header .brand-group {
+        display: flex !important;
+        gap: 8px;
+        min-width: 0;
+      }
+      .app-header .brand-logo {
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 10px !important;
+      }
+      .app-header .brand-title {
+        font-size: 16px !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .app-header .header-controls {
+        width: auto !important;
+        flex-shrink: 0;
+      }
+      .font-control {
+        padding: 3px 5px;
+        gap: 4px;
+        border-radius: 10px;
+      }
+      .font-control-label { display: none; }
+      .font-btn {
+        font-size: 13px !important;
+        padding: 4px 8px !important;
+        min-height: 30px !important;
+      }
+      .font-current {
+        font-size: 12px !important;
+        min-width: 42px !important;
+      }
+
+      /* 底部固定精巧 6 格导航栏（固定像素高度，大字号也不变形不遮挡） */
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 55;
+        background: rgba(255, 253, 249, 0.98);
+        backdrop-filter: blur(10px);
+        border-top: 2px solid var(--border-soft);
+        box-shadow: 0 -4px 16px rgba(26, 36, 51, 0.08);
+        padding: 4px 4px calc(5px + env(safe-area-inset-bottom));
+      }
+      .mnav-btn {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        padding: 5px 2px;
+        border-radius: 10px;
+        color: var(--ink-secondary);
+        font-size: 12px !important;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+      .mnav-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+      .mnav-btn.active {
+        color: var(--brand);
+        background: var(--brand-soft);
+      }
+      .mnav-dot {
+        position: absolute;
+        top: 3px;
+        right: 18%;
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: #C52831;
+        color: #FFFFFF;
+        font-size: 10px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      body {
+        padding-bottom: calc(68px + env(safe-area-inset-bottom));
+      }
+      .back-top-btn {
+        bottom: calc(74px + env(safe-area-inset-bottom));
+        right: 12px;
+        font-size: 13px;
+        padding: 7px 12px;
+      }
+      .toast-bar {
+        bottom: calc(76px + env(safe-area-inset-bottom));
+        font-size: 14px;
+        padding: 10px 14px;
+      }
+
       .hero-grid { grid-template-columns: 1fr; }
       .countdown-card { max-width: 100%; width: 100%; }
       .pace-grid, .rounds-grid, .badges-grid { grid-template-columns: 1fr; }
@@ -737,29 +866,22 @@
       .subnet-input-grid, .octet-grid { grid-template-columns: 1fr; }
       .bulb-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .action-triple { grid-template-columns: 1fr; }
-      .main-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.42rem; }
-      .nav-btn { min-height: 2.55rem; padding: 0.48rem 0.4rem; font-size: 0.86rem; }
-      .font-control-label { display: none; }
     }
     @media (max-width: 640px) {
       .container { padding-left: 0.72rem; padding-right: 0.72rem; }
-      .main-wrap { padding-top: 0.85rem; padding-bottom: 2rem; }
-      .view-section { gap: 0.95rem; }
+      .main-wrap { padding-top: 0.75rem; padding-bottom: 1.5rem; }
+      .view-section { gap: 0.9rem; }
       .daily-quiz-grid, .action-pair { grid-template-columns: 1fr; }
-      .card { padding: 0.98rem 0.9rem; border-radius: 16px; }
-      .hero-banner { padding: 1.05rem 0.95rem; border-radius: 18px; }
-      .hero-title { font-size: 1.24rem; }
-      .section-title { font-size: 1.15rem; }
+      .card { padding: 0.95rem 0.88rem; border-radius: 16px; }
+      .hero-banner { padding: 1rem 0.92rem; border-radius: 18px; }
+      .hero-title { font-size: 1.2rem; }
+      .section-title { font-size: 1.12rem; }
       .calendar-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .app-header.nav-collapsed .brand-group { display: none; }
-      .app-header.nav-collapsed .header-controls { width: 100%; justify-content: space-between; }
-      .font-current { min-width: 3.1rem; font-size: 0.78rem; }
-      .font-btn { padding: 0.24rem 0.5rem; font-size: 0.8rem; min-height: 1.85rem; }
-      .countdown-days { font-size: 2.1rem; }
-      .goal-overview { padding: 0.8rem 0.85rem; gap: 0.8rem; }
-      .ring-wrap { width: 4rem; height: 4rem; }
-      .option-btn { padding: 0.8rem 0.88rem; gap: 0.65rem; font-size: 0.96rem; }
-      .option-letter { width: 1.95rem; height: 1.95rem; }
+      .countdown-days { font-size: 2.05rem; }
+      .goal-overview { padding: 0.78rem 0.82rem; gap: 0.75rem; }
+      .ring-wrap { width: 3.9rem; height: 3.9rem; }
+      .option-btn { padding: 0.78rem 0.85rem; gap: 0.62rem; font-size: 0.95rem; }
+      .option-letter { width: 1.9rem; height: 1.9rem; }
     }
   </style>
 </head>
@@ -1238,6 +1360,35 @@ D. 关闭交换机电源
       <div>每天按计划稳步学 1 讲 + 练对应真题，3 个月轻松过三遍。劳逸结合，保护眼睛，祝您顺利拿证！</div>
     </div>
   </footer>
+
+  <!-- ==================== 手机端底部精巧固定导航栏（绝不遮挡正文） ==================== -->
+  <nav class="mobile-bottom-nav" aria-label="手机底部导航">
+    <button onclick="switchTab('home')" id="mnav-home" class="mnav-btn active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span>今日</span>
+    </button>
+    <button onclick="switchTab('courses')" id="mnav-courses" class="mnav-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>30讲</span>
+    </button>
+    <button onclick="switchTab('quiz')" id="mnav-quiz" class="mnav-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>题库</span>
+    </button>
+    <button onclick="switchTab('review')" id="mnav-review" class="mnav-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span>复习</span>
+      <span id="mbadge-review" class="mnav-dot hidden">0</span>
+    </button>
+    <button onclick="switchTab('subnet')" id="mnav-subnet" class="mnav-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h8"/></svg>
+      <span>子网</span>
+    </button>
+    <button onclick="switchTab('stats')" id="mnav-stats" class="mnav-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      <span>记录</span>
+    </button>
+  </nav>
 
   <script>
     /*****************************************************************
@@ -2342,6 +2493,12 @@ D. 关闭交换机电源
       bRev.textContent = reviewTotal;
       bRev.classList.toggle('hidden', reviewTotal === 0);
 
+      const mbRev = document.getElementById('mbadge-review');
+      if (mbRev) {
+        mbRev.textContent = reviewTotal > 99 ? '99' : reviewTotal;
+        mbRev.classList.toggle('hidden', reviewTotal === 0);
+      }
+
       const rw = document.getElementById('rev-wrong-cnt');
       const rb = document.getElementById('rev-blurry-cnt');
       if (rw) rw.textContent = state.wrongBook.length;
@@ -2402,6 +2559,10 @@ D. 关闭交换机电源
       document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
       const activeBtn = document.getElementById(`nav-${tabId}`);
       if (activeBtn) activeBtn.classList.add('active');
+
+      document.querySelectorAll('.mnav-btn').forEach(btn => btn.classList.remove('active'));
+      const mActiveBtn = document.getElementById(`mnav-${tabId}`);
+      if (mActiveBtn) mActiveBtn.classList.add('active');
 
       // 手机/小屏设备切换完栏目后自动收起顶栏，把整块屏幕留给正文阅读
       if (window.innerWidth <= 900) {
