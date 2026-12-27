@@ -918,7 +918,7 @@
           </div>
           <div>
             <h1 class="brand-title">网络工程师 · 三轮通关学院</h1>
-            <div class="brand-subtitle">第6版全10章30讲 · 75题真题 + 8套案例 · 学完即练</div>
+            <div class="brand-subtitle" id="brand-subtitle-text">第6版全10章系统精讲 · 真题题库 + 下午案例 · 学完即练</div>
           </div>
         </div>
 
@@ -993,7 +993,7 @@
               <div class="hero-date-pill" id="home-date-text">今天也要稳稳前进</div>
               <h2 class="hero-title" id="home-encourage-title">按计划每天学一点，3 个月轻松过三遍！</h2>
               <p class="hero-sub" id="home-encourage-sub">
-                系统已按第 6 版新教材为您拆好全 10 章 30 讲。今天学哪讲，下面立刻出哪讲的专属真题，学练无缝衔接！
+                系统已按第 6 版新教材为您拆好全 10 章系统精讲。今天学哪讲，下面立刻出哪讲的专属真题，学练无缝衔接！
               </p>
               <div class="hero-metrics" id="home-hero-metrics"></div>
               <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.85rem;">
@@ -1141,7 +1141,7 @@
           <div class="card-header" style="margin-bottom:0.85rem;">
             <div>
               <h2 class="section-title">真题刷题、75 题全真模考 & 下午案例实战</h2>
-              <p class="section-sub">内置覆盖全部 30 讲的 75 道最新真题 + 8 套下午华为大题，还支持导入您的外部新题库！</p>
+              <p class="section-sub" id="quiz-section-sub">内置覆盖全书各讲的精讲真题 + 下午华为大题，还支持导入您的外部课程包与新题库！</p>
             </div>
 
             <div class="quiz-mode-bar">
@@ -1450,7 +1450,7 @@ D. 关闭交换机电源
       },
       {
         "id": "ch2",
-        "name": "第2章 数据通信基础",
+        "name": "第2章 数据通信基础（第6版完整精讲）",
         "short": "第2章 数据通信"
       },
       {
@@ -1576,41 +1576,79 @@ D. 关闭交换机电源
         "id": "L7",
         "num": 7,
         "chapter": "ch2",
-        "duration": "12分钟",
-        "title": "曼彻斯特编码与波特率/比特率换算",
-        "official": "传统 10M 以太网采用曼彻斯特编码：每个比特周期中间必发生一次电平跳变（既表示 0/1 又自带时钟同步），编码效率 50%（波特率 = 2 × 比特率）。百兆/千兆以太网采用 4B/5B（效率 80%）和 8B/10B。比特率（R，单位 bps）与波特率（B，单位 Baud）关系：R = B × log2(N)，N 为码元电平种类数。",
-        "plain": "很多零基础朋友看到“波特率、比特率、log2(N)”就头大。咱们用“交警打旗语”来彻底讲明白：<br/>• <strong>波特率（Baud）</strong>：交警<strong>每秒挥几次旗子</strong>（每秒变几次信号）。<br/>• <strong>比特率（bps）</strong>：每秒实际传递了<strong>多少个 0/1 信息</strong>。<br/>• 如果交警只有 2 种手势（举高=1、放下=0），挥 1 次旗只传 1 位信息；但如果规定了 <strong>16 种不同手势</strong>，每种手势就能一口气代表 <strong>4 位二进制</strong>（因为 2×2×2×2 = 16，也就是 4 个 2 相乘！），那么每秒挥 1200 次旗，就能传 1200 × 4 = 4800 比特！<br/>• <strong>曼彻斯特编码</strong>：就像发报员每发 1 个字必须敲两下桌子帮对方对表，好处是双方永远不会乱拍子（自带时钟同步），代价是效率打对折（只有 50%）！",
-        "example": "<strong>必备“几个 2 相乘”对照表（背熟 5 个数，不用懂对数 log！）：</strong><br/>• N = 2 → 乘 <strong>1</strong> &nbsp;|&nbsp; N = 4 → 乘 <strong>2</strong> &nbsp;|&nbsp; N = 8 → 乘 <strong>3</strong> &nbsp;|&nbsp; N = 16 → 乘 <strong>4</strong> &nbsp;|&nbsp; N = 64 → 乘 <strong>6</strong><br/><strong>真题演示：</strong>波特率 1200 Baud，采用 16 种电平（16-QAM），求比特率？查表 16 对应乘 4 → 1200 × 4 = <strong>4800 bps</strong>！",
-        "pitfall": "问“曼彻斯特编码传送 10Mbps 数据需要多大波特率”时，因为 1 比特要跳变 2 次，波特率是比特率的 2 倍，即 20M Baud！",
-        "mnemonic": "曼彻斯特自带时钟、效率50%（波特=2倍比特）；4B/5B效率80%；4乘2、8乘3、16乘4！"
+        "duration": "22分钟",
+        "title": "第2章第1讲：通信方式（单/半/全双工、同步异步）与传输介质（双绞线/单多模光纤）全对比",
+        "diagramSvg": "<svg viewBox=\"0 0 740 192\" width=\"740\" height=\"192\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"14\" width=\"232\" height=\"164\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><text x=\"126\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">双绞线 (网线 UTP/STP)</text><text x=\"126\" y=\"66\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">• 最大传输距离：100 米</text><text x=\"126\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">• 线序：T568B (白橙橙白绿蓝...)</text><text x=\"126\" y=\"110\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">• Cat5e/6(千兆) Cat6A(万兆)</text><text x=\"126\" y=\"132\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">• 直通线连异种 / 交叉连同种</text><text x=\"126\" y=\"158\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1D4A7A\">价格最便宜，桌面到交换机主力</text><rect x=\"254\" y=\"14\" width=\"232\" height=\"164\" rx=\"12\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2\"/><text x=\"370\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#7D3B06\">多模光纤 (MMF · 橙/水蓝)</text><text x=\"370\" y=\"66\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">• 纤芯较粗：50 / 62.5 μm</text><text x=\"370\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">• 光源：发光二极管 (LED)</text><text x=\"370\" y=\"110\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">• 波长：850 nm（多光线折射）</text><text x=\"370\" y=\"132\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">• 距离：几百米 ~ 2 公里</text><text x=\"370\" y=\"158\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#A6510A\">楼内机房/短距互联，性价比较高</text><rect x=\"498\" y=\"14\" width=\"232\" height=\"164\" rx=\"12\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2\"/><text x=\"614\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#115232\">单模光纤 (SMF · 黄色)</text><text x=\"614\" y=\"66\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">• 纤芯极细：9 μm（单光直走）</text><text x=\"614\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">• 光源：半导体激光器 (LD)</text><text x=\"614\" y=\"110\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">• 波长：1310 / 1550 nm</text><text x=\"614\" y=\"132\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">• 距离：几十 ~ 上百公里</text><text x=\"614\" y=\"158\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#186A42\">无模式色散，跨园区/城域骨干</text></svg>",
+        "official": "<strong>【一、数据通信基本概念与传输方式】</strong><br/>1. <strong>信号分类</strong>：<strong>模拟信号</strong>（连续变化，如人声、老式电话线波形）；<strong>数字信号</strong>（离散跳变，只有 0/1 电平）。<br/>2. <strong>基带传输 vs 频带传输</strong>：<strong>基带传输</strong>直接传数字方波信号（不经调制，适合短距局域网，如以太网）；<strong>频带传输</strong>把数字信号调制到高频模拟载波上传输（适合长距模拟信道，如光纤/无线/宽带）。<br/>3. <strong>三种双工方式（按方向）</strong>：<br/>• <strong>单工</strong>：永远只能单方向传（如广播电台、电视塔）；<br/>• <strong>半双工</strong>：双方都能收发，但<strong>同一时刻只能一方发</strong>（如对讲机、老式集线器总线）；<br/>• <strong>全双工</strong>：双方<strong>同一时刻可以同时收发</strong>（如打电话、现代交换机全双工端口，彻底消除冲突！）。<br/>4. <strong>串行 vs 并行、同步 vs 异步传输</strong>：<br/>• <strong>串行传输</strong>（1 根线逐位传，适合远距离网络通信）；<strong>并行传输</strong>（多根线同时传多位，适合电脑主板内部短距总线）。<br/>• <strong>异步传输</strong>：以<strong>单个字符（字节）</strong>为单位，前后加 1 位起始位、1~2 位停止位（可选校验位），收发时钟要求低，但<strong>开销大、效率低</strong>（如 1 起始 + 8 数据 + 1 停止 = 10 位，有效率 = 8/10 = 80%）。<br/>• <strong>同步传输</strong>：以<strong>数据帧/数据块</strong>为单位连续发送，只需首尾加同步标志，<strong>传输效率远高于异步</strong>，网络通信主力！<br/><br/><strong>【二、四大传输介质核心对比（上午每年必考 2~3 分！）】</strong><br/>1. <strong>双绞线（Twisted Pair，两根铜线绞合以抵消电磁串扰）</strong>：<br/>• <strong>UTP（非屏蔽双绞线）</strong>便宜好布线，办公最常用；<strong>STP（屏蔽双绞线）</strong>带金属箔屏蔽层，抗强电磁干扰但贵且必须良好接地。<br/>• <strong>最大标准传输距离：100 米！</strong>常见等级：Cat5e（超五类，支持千兆）、Cat6（六类，千兆/55m 万兆）、Cat6A（超六类，支持 100m 万兆）。<br/>• <strong>网线线序标准（EIA/TIA）</strong>：<strong>T568B</strong>（最常用）：白橙、橙、白绿、蓝、白蓝、绿、白棕、棕；<strong>T568A</strong>（把橙绿对调）：白绿、绿、白橙、蓝、白蓝、橙、白棕、棕。10/100M 以太网只用 <strong>1、2 发送，3、6 接收</strong>。<br/>• <strong>直通线（两端同为 568B）</strong>连<strong>不同类设备</strong>（电脑↔交换机、交换机↔路由器）；<strong>交叉线（一端 568A、一端 568B）</strong>连<strong>同类设备</strong>（电脑↔电脑、交换机↔交换机、电脑↔路由器！注：路由器与电脑归为同类！现代千兆网卡大多支持 Auto-MDIX 自动翻转，但软考仍考传统规则！）。<br/>2. <strong>光纤（利用光的全反射原理，完全不受电磁干扰、保密性极高）</strong>：<br/>• <strong>单模光纤（SMF，黄色外皮）</strong>：纤芯极细（约 <strong>9 μm</strong>），光源用<strong>激光二极管（LD）</strong>，波长 1310nm/1550nm，光沿轴线直线传播、<strong>无模式色散</strong>，带宽极大、可传几十上百公里，但光模块较贵。<br/>• <strong>多模光纤（MMF，橙色/水蓝色外皮）</strong>：纤芯较粗（<strong>50 / 62.5 μm</strong>），光源用<strong>发光二极管（LED）</strong>，波长 850nm，多束光在纤芯内反射路径不同导致<strong>模式色散（脉冲展宽）</strong>，传输距离短（几百米~2 公里），光模块便宜。<br/>• <strong>光纤接头</strong>：<strong>LC</strong>（小方口，交换机 SFP 光模块最常用）、<strong>SC</strong>（大方口，家用光猫常用）、<strong>FC</strong>（圆形带螺纹，机房配线架）、<strong>ST</strong>（圆形卡扣）。<br/>3. <strong>同轴电缆</strong>：50Ω 基带同轴（早期粗/细以太网，已淘汰）vs 75Ω 宽带同轴（有线电视 CATV）。<br/>4. <strong>无线介质</strong>：地面微波（直线视距传播，受地形雨雪影响）、同步地球卫星（轨道高 3.6 万公里，<strong>单程传播时延约 270 ms，往返 RTT 约 540 ms</strong>，广播覆盖面积极大）。",
+        "plain": "这一讲全是网络工程师每天在机房摸得到的实在东西，咱们用 4 个生活大白话一次记牢：<br/><br/><strong>1. 单工、半双工、全双工（一秒秒懂！）</strong><br/>• <strong>单工</strong> = 村口大喇叭广播，只能村长喊、村民听，村民没法冲着大喇叭回话；<br/>• <strong>半双工</strong> = 保安手里的<strong>对讲机</strong>，按住按钮说话“收到请回答，完毕”，松开手才能听对方讲，俩人同时按就串音；<br/>• <strong>全双工</strong> = 咱们平时<strong>打电话</strong>，您说着话的同时我也能插嘴，收发走独立车道，互不撞车！<br/><br/><strong>2. 网线为什么要把两根铜线像麻花一样拧在一起？</strong><br/>电线通电会产生磁场干扰隔壁的线。把一对线像麻花一样拧紧（双绞），外界电磁干扰砸过来时，两根线挨的干扰几乎一模一样，互相一抵消就清零了！记住：<strong>网线最长别超过 100 米</strong>，超过信号就衰减丢包，必须换光纤！<br/><br/><strong>3. 单模光纤 vs 多模光纤（“单车道高铁” vs “宽马路大巴”）</strong><br/>• <strong>单模光纤（黄色）</strong>：管道极细（9 微米，比头发丝细 8 倍！），用高能量<strong>激光（LD）</strong>直直射进去，只有一束光笔直往前飞，不碰壁、不掉队（无模式色散），一口气能飞 <strong>几十上百公里</strong>！跨城市、跨楼宇长距离必选单模！<br/>• <strong>多模光纤（橙色/水蓝色）</strong>：管道粗（50 微米），用便宜的<strong>小电筒 LED</strong> 往里照，好多束光像弹珠一样在管壁里弹来弹去——有的光走直线先到，有的光多弹了几次晚到，时间一长信号就糊成一团（这叫<strong>模式色散</strong>！），所以只能跑 <strong>几百米到 2 公里</strong>，适合同一栋大楼机房内部省钱用！<br/><br/><strong>4. 同步传输 vs 异步传输（货车拉货比方）</strong><br/>• <strong>异步传输</strong>：每寄 1 颗苹果（8 位数据）就单独装 1 个纸箱（加 1 个开头盖子 + 1 个结尾封条 = 10 位），纸箱白白浪费 20% 运费！<br/>• <strong>同步传输</strong>：把 1000 颗苹果装进一个大集装箱（一帧）一次性发走，只在车头车尾贴两个封条，运费最省、效率最高！",
+        "example": "<strong>【手把手演练 3 道上午高频原题计算与判断】</strong><br/><strong>例 1（异步传输有效速率计算，必考！）：采用异步串行通信，线路速率为 9600 bps，每个字符包含 1 位起始位、8 位数据位、1 位奇偶校验位、2 位停止位。求每秒最多能传输多少个有效字符？信道有效利用率是多少？</strong><br/>• ① 每个字符总位数 = 1 + 8 + 1 + 2 = <strong>12 位</strong>（其中有效数据只占 8 位）；<br/>• ② 每秒传的字符数 = 9600 ÷ 12 = <strong>800 个字符/秒</strong>；<br/>• ③ 有效数据速率 = 800 × 8 = 6400 bps；有效利用率 = 8 ÷ 12 = <strong>66.7%</strong>！<br/><br/><strong>例 2（直通线 vs 交叉线判断）：下列哪对设备互联应使用“交叉双绞线”？（电脑连交换机 / 交换机连路由器 / 电脑直连路由器 / 路由器连光猫）</strong><br/>• 牢记口诀：<strong>“电脑和路由器是亲兄弟（同类设备）！”</strong>所以 <strong>电脑直连路由器</strong>（以及电脑连电脑、交换机连交换机、路由器连路由器）全部用<strong>交叉线</strong>！电脑连交换机、交换机连路由器用<strong>直通线</strong>！<br/><br/><strong>例 3（单模 vs 多模选型）：某大学南北两个校区相距 8 公里，需要部署万兆骨干光纤，应选用哪种光纤及光源？</strong><br/>• 距离 8 公里远远超过多模的 2 公里上限 → 必须选<strong>单模光纤（SMF）+ 激光二极管（LD）光源</strong>！",
+        "pitfall": "<strong>【考场 4 大超级陷阱！】</strong><br/>1. <strong>电脑（PC）与路由器（Router）归为同类设备！</strong>传统规则下，PC 直连路由器网口必须用<strong>交叉线</strong>（一端 568A、一端 568B），不是直通线！<br/>2. <strong>单模纤芯“细”反而传得“远”！</strong>很多零基础考生凭直觉觉得“粗管子传得远”，恰好相反——<strong>单模芯细（9μm）用激光，跑得最远；多模芯粗（50μm）用 LED，反而跑得近！</strong><br/>3. <strong>同步地球卫星的时延别记错</strong>：地面到 3.6 万公里高空卫星再回地面，一个单程（地上→天上→地上）要跑 7.2 万公里 ÷ 30万公里/秒 ≈ <strong>240~270 ms</strong>，一来一回往返 RTT ≈ <strong>540 ms</strong>！<br/>4. <strong>UTP 非屏蔽 vs STP 屏蔽</strong>：虽然 STP 抗干扰强，但如果施工时<strong>屏蔽层接地不良，反而会变成一根大天线吸收干扰</strong>，效果还不如普通 UTP！",
+        "mnemonic": "单工喇叭、半双对讲、全双电话；双绞最长一百米，异直同交、PC路由算同类；单模黄细激光远（几十公里无色散），多模橙粗LED近（几百米内省钱用）；异步按字加头尾，同步成帧效率高！"
       },
       {
         "id": "L8",
         "num": 8,
         "chapter": "ch2",
-        "duration": "12分钟",
-        "title": "奈奎斯特定理（无噪声）与香农定理（有噪声）速算",
-        "official": "奈奎斯特定理（理想无噪声信道）：极限速率 C = 2 × W × log2(N)（W 为带宽 Hz，N 为电平数）。香农定理（有噪声信道）：极限速率 C = W × log2(1 + S/N)。信噪比换算：dB = 10 × log10(S/N)，即 10dB→10、20dB→100、30dB→1000。",
-        "plain": "这俩名字听着像天书，其实考场题型超级死板，全考两个送分套路！<br/>• <strong>什么时候用奈奎斯特？</strong>题目里出现“<strong>无噪声 / 理想信道</strong>”字样！算法：<strong>2 × 带宽 × (查表 N 对应几)</strong>。比如带宽 4kHz、4 种电平（查表 4 对应 2），答案 = 2 × 4 × 2 = 16 kbps！<br/>• <strong>什么时候用香农？</strong>题目里出现“<strong>有噪声 / 信噪比 XX dB</strong>”字样！最爱考的就是 <strong>30 dB</strong>！记住神奇结论：<br/>&nbsp;&nbsp;① 30 dB 意思是信号比噪声强 1000 倍（有几个 10 dB，1 后面就写几个 0：30dB 就是 1000）；<br/>&nbsp;&nbsp;② 1000 + 1 = 1001，约等于 <strong>1024</strong>；<br/>&nbsp;&nbsp;③ 几个 2 相乘等于 1024？正好 <strong>10 个 2</strong>！<br/>&nbsp;&nbsp;④ 所以只要题目给的是 <strong>30 dB</strong>，直接拿<strong>带宽 × 10</strong> 就是最终答案！（如 3kHz × 10 = 30 kbps！）",
-        "example": "<strong>香农信噪比考场万能速查表（直接背乘数！）：</strong><br/>• 信噪比 <strong>10 dB</strong> → S/N = 10 → 带宽 × <strong>3.46</strong><br/>• 信噪比 <strong>20 dB</strong> → S/N = 100 → 带宽 × <strong>6.66</strong><br/>• 信噪比 <strong>30 dB</strong> → S/N = 1000 → 带宽 × <strong>10</strong>（考率 80% 以上！）<br/><strong>真题：</strong>电话信道带宽 3kHz、信噪比 30dB，最大速率？3 × 10 = <strong>30 kbps</strong>，3 秒出答案！",
-        "pitfall": "千万分清两个公式前面有没有“2×”：无噪声奈奎斯特前面有 <strong>2 × W</strong>，有噪声香农前面只有 <strong>W</strong>（没有 2）！",
-        "mnemonic": "无噪奈奎斯特 2W·log2N；有噪香农 W·log2(1+S/N)；见到 30dB 别犹豫，带宽直接乘以 10！"
+        "duration": "22分钟",
+        "title": "第2章第2讲：信道极限容量——奈奎斯特定理、香农定理与分贝（dB）换算秒杀攻略",
+        "official": "<strong>【一、码元速率（波特率）与数据速率（比特率）】</strong><br/>1. <strong>码元（Symbol）</strong>：承载信息的基本信号波形单元（可以理解为一个“信号格子”）。<br/>2. <strong>波特率（码元速率 B，单位 Baud）</strong>：每秒传送的码元个数。<br/>3. <strong>比特率（数据速率 R，单位 bps）</strong>：每秒传送的二进制比特数。<br/>4. <strong>换算公式</strong>：若每个码元有 <strong>N</strong> 种离散状态（如 N 种电平或相位），则每个码元携带 <strong>log2(N)</strong> 比特信息：<strong>R = B × log2(N)</strong>。<br/><br/><strong>【二、奈奎斯特定理（Nyquist，理想无噪声低通信道）】</strong><br/>对于带宽为 <strong>W（Hz）</strong> 的理想无噪声信道：<br/>1. <strong>最高无码间串扰码元速率（极限波特率）</strong>：<strong>B_max = 2W</strong>（Baud）；<br/>2. <strong>极限数据速率（奈奎斯特公式）</strong>：<strong>C = 2W × log2(N)</strong>（bps）。<br/>*意义*：即使完全没有噪声，信道带宽有限也会限制最高码元速率为 2W；想要提速，要么加大带宽 W，要么增加每个码元的状态数 N。<br/><br/><strong>【三、香农定理（Shannon，有高斯白噪声的实际信道）】</strong><br/>对于带宽为 <strong>W（Hz）</strong>、信噪比为 <strong>S/N</strong> 的有噪信道：<br/>1. <strong>极限信息传输速率（香农公式）</strong>：<strong>C = W × log2(1 + S/N)</strong>（bps）。<br/>2. <strong>分贝（dB）与信噪比（S/N）的换算关系</strong>：<br/><strong>SNR(dB) = 10 × lg(S/N)</strong>，反推得 <strong>S/N = 10^(dB / 10)</strong>。<br/>• 考场必背 5 个黄金换算：<strong>0 dB → S/N = 1</strong>；<strong>3 dB → S/N ≈ 2</strong>；<strong>10 dB → S/N = 10</strong>；<strong>20 dB → S/N = 100</strong>；<strong>30 dB → S/N = 1000（1+1000 ≈ 1024 = 2^10 → log2(1001) ≈ 10！）</strong>；<strong>40 dB → S/N = 10000（log2 ≈ 13.3）</strong>。<br/>*意义*：只要有噪声，信道容量就有绝对物理天花板；哪怕把码元状态数 N 划成一万种，也绝不可能突破香农极限！<br/><br/><strong>【四、双定理联合考题铁律（木桶短板原则）】</strong><br/>当题目<strong>同时给出</strong>带宽 W、码元状态数 N 和信噪比 dB 时，分别算出奈奎斯特上限 C1 和香农上限 C2，实际可达最大数据速率 = <strong>min(C1, C2)</strong>（取两者较小值）！若题目问“至少需要多少种码元电平 N 才能达到香农极限”，则令 <strong>2W × log2(N) ≥ W × log2(1 + S/N)</strong> 求解 N！",
+        "plain": "很多 50 岁考生一看见公式里的 <strong>log2</strong> 和 <strong>dB</strong> 就想放弃——别怕！今天用大白话 3 分钟让您把这俩“纸老虎”变成稳拿 2~4 分的送分题！<br/><br/><strong>1. 先彻底消灭 log2(N)——其实就是“数 2 乘了几次”！</strong><br/>看到 <span class=\"mono\">log2(N)</span> 别被英文吓着，您就在心里默念一句：<strong>“几个 2 相乘等于 N？”</strong><br/>• N = 2 → 1 个 2 → <strong>log2(2) = 1</strong><br/>• N = 4 → 2×2 → <strong>log2(4) = 2</strong><br/>• N = 8 → 2×2×2 → <strong>log2(8) = 3</strong><br/>• N = 16 → 4 个 2 相乘 → <strong>log2(16) = 4</strong><br/>• N = 32 → 5 个 2 → <strong>5</strong>；N = 64 → <strong>6</strong>；N = 128 → <strong>7</strong>；N = 256 → <strong>8</strong>；N = 1024 → <strong>10</strong>！<br/>把上面这几个数背熟，整个软考的 log2 您全通杀！<br/><br/><strong>2. 再消灭分贝 dB——其实就是“数 1 后面有几个 0”！</strong><br/>题目给您“信噪比 30 dB”，千万别直接把 30 代进香农公式（这是头号大坑！）！<br/>记住口诀：<strong>“dB 除以 10，就是 1 后面写几个 0！”</strong><br/>• <strong>10 dB</strong> → 10÷10=1 个 0 → S/N = <strong>10</strong><br/>• <strong>20 dB</strong> → 20÷10=2 个 0 → S/N = <strong>100</strong><br/>• <strong>30 dB</strong> → 30÷10=3 个 0 → S/N = <strong>1000</strong>（出题老师最爱 30 dB！因为 1 + 1000 = 1001 ≈ 1024 = 2^10，所以 <strong>log2(1+1000) 直接约等于 10</strong>，口算都能出结果！）<br/><br/><strong>3. 奈奎斯特 vs 香农，用“菜市场大声说话”一秒分清！</strong><br/>• <strong>奈奎斯特（无噪声安静屋子）</strong>：屋里极其安静，您一秒钟嘴巴最多吐 2W 个字（码元），但如果每个字代表 4 位暗号（N=16 种手势），每秒传的信息量就是 <strong>2W × 4</strong>！<br/>• <strong>香农（吵闹菜市场）</strong>：旁边大妈砍价特别吵（有噪声！），您语速再快、手势分得再细（哪怕 N=256），对方也听不清、全糊了！所以菜市场里每秒最多传多少有效话，全看“您嗓门 S 比菜市场噪音 N 大多少倍”——这就是香农公式 <strong>W × log2(1 + S/N)</strong>！",
+        "example": "<strong>【手把手演练 3 道软考原题（考场直接照搬！）】</strong><br/><strong>例 1（纯奈奎斯特）：某无噪声理想信道带宽 W = 4 kHz，采用 16 种不同相位/电平（N = 16）传输，求最大码元速率和最大数据速率？</strong><br/>• 最大波特率 B = 2W = 2 × 4000 = <strong>8000 Baud</strong>；<br/>• log2(16) = 4（因为 2^4=16）→ 最大数据速率 C = 8000 × 4 = <strong>32000 bps（32 kbps）</strong>！<br/><br/><strong>例 2（纯香农 + 30 dB 黄金套路）：某电话信道带宽 W = 3.1 kHz（3100 Hz），信噪比为 30 dB，求该信道的极限数据传输速率？</strong><br/>• 第 1 步（把 30 dB 变 S/N）：30÷10 = 3 个 0 → <strong>S/N = 1000</strong>；<br/>• 第 2 步（算 log2）：1 + 1000 = 1001 ≈ 1024 = 2^10 → <strong>log2(1001) ≈ 10</strong>；<br/>• 第 3 步（乘带宽）：C = 3100 × 10 = <strong>31000 bps（约 31 kbps）</strong>！是不是 5 秒秒杀？<br/><br/><strong>例 3（双定理联考 + 求最少电平数）：某信道带宽 W = 4 kHz，信噪比 S/N = 15（注意：这里直接给了比值 15，不是 dB！）。若想达到香农极限速率，采用奈奎斯特传输时码元至少需要多少种状态 N？</strong><br/>• 第 1 步（算香农极限）：C = 4k × log2(1 + 15) = 4k × log2(16) = 4k × 4 = <strong>16 kbps</strong>；<br/>• 第 2 步（反推奈奎斯特）：2W × log2(N) = 16k → 8k × log2(N) = 16k → log2(N) = 2 → <strong>N = 2^2 = 4 种状态</strong>！",
+        "pitfall": "<strong>【考场 4 大头号扣分坑！】</strong><br/>1. <strong>千万别把 30 dB 直接当 S/N = 30 代进香农公式！</strong>看到单位带 <strong>dB</strong>，必须先转成 10^(dB/10)（30 dB = 1000）；如果题干直接写“信噪比 S/N = 31”（不带 dB），才直接代入 1+31=32！<br/>2. <strong>奈奎斯特公式前面有“2”（2W×log2N），香农公式前面没有“2”（W×log2(1+S/N)）！</strong>千万别记混！<br/>3. <strong>题目同时给 N 和 dB 时，别只算一个！</strong>两个公式都要算，选<strong>较小的那个</strong>作为最终答案（受限于短板）！<br/>4. <strong>分贝增加 3 dB ≈ 信号功率翻倍（×2）</strong>，增加 10 dB = 功率放大 10 倍，增加 20 dB = 放大 100 倍！",
+        "mnemonic": "无噪奈奎斯特 2W 乘 log2N，有噪香农 W 乘 log2(1+S/N)；dB 除十数几个零，30 dB 一千配十正好凑；两公式同出取较小，log2 就数几个二！"
       },
       {
         "id": "L9",
         "num": 9,
         "chapter": "ch2",
-        "duration": "10分钟",
-        "title": "多路复用（FDM/TDM/WDM）与电路交换 vs 分组交换",
-        "official": "多路复用让多路信号共享一根传输线：频分复用（FDM，按频率切分，如广播电视）、时分复用（TDM，按时间片轮流发，如 E1=2.048Mbps）、波分复用（WDM，光纤中同时传多束不同波长激光）。交换方式：电路交换先建独占物理通路（传统电话）；分组交换切包存储转发（互联网）。",
-        "plain": "<strong>1. 什么是多路复用？</strong>铺一根跨省光缆太贵了，怎么让成千上万人的数据挤在同一根线上又不串台？<br/>• <strong>FDM（频分）</strong>：像把大马路画成 10 条平行车道，各走各的频率（比如收音机调不同频道）；<br/>• <strong>TDM（时分）</strong>：像十字路口红绿灯，大家按毫秒轮流通过，快得您根本感觉不到停顿；<br/>• <strong>WDM（波分）</strong>：专门用在光纤里！把红、橙、黄、绿几十束不同颜色（波长）的激光同时打进一根细光纤，容量瞬间翻几十倍！<br/><strong>2. 电路交换 vs 分组交换：</strong><br/>• <strong>电路交换</strong>像老式包场打电话：拨通后这根线只归您俩独占，就算您俩半天不说话，别人也不能用（浪费但延迟极低）；<br/>• <strong>分组交换</strong>像现代发快递：把大文件切成一个个小包裹贴上地址扔进网里，大家混着装车，哪条路堵了路由器自动绕道（互联网用的就是它，利用率极高！）。",
-        "example": "<strong>考场常问：</strong>“为什么互联网不用电路交换而用分组交换？”——因为上网看网页时大部分时间在“看屏幕不发数据”，电路交换独占线路太浪费，分组交换按包动态共享线路，利用率最高！",
-        "pitfall": "记一个常见数字：欧洲和中国采用的 E1 信道速率是 <strong>2.048 Mbps</strong>（由 32 路 64kbps 时分复用组成），美国 T1 是 1.544 Mbps。",
-        "mnemonic": "光纤多波长用 WDM，电话独占是电路交换，互联网切包是分组交换，E1 速率 2.048M！"
+        "duration": "22分钟",
+        "title": "第2章第3讲：数字基带编码（曼彻斯特/差分曼彻斯特/4B5B/8B10B）与波特率效率全解",
+        "diagramSvg": "<svg viewBox=\"0 0 740 184\" width=\"740\" height=\"184\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"12\" width=\"352\" height=\"160\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><text x=\"186\" y=\"36\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">曼彻斯特编码 (IEEE 802.3 以太网)</text><text x=\"186\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">看每格“正中间”跳变方向（例：高→低=0，低→高=1）</text><line x1=\"34\" y1=\"122\" x2=\"340\" y2=\"122\" stroke=\"#94A3B8\" stroke-dasharray=\"4 3\"/><polyline points=\"40,82 78,82 78,122 116,122 116,122 154,122 154,82 192,82 192,122 230,122 230,82 268,82 268,82 306,82 306,122 334,122\" fill=\"none\" stroke=\"#1D4A7A\" stroke-width=\"3\"/><text x=\"78\" y=\"144\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1D4A7A\">0 (高→低)</text><text x=\"154\" y=\"144\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#186A42\">1 (低→高)</text><text x=\"230\" y=\"144\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#186A42\">1 (低→高)</text><text x=\"306\" y=\"144\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1D4A7A\">0 (高→低)</text><text x=\"186\" y=\"164\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#A6510A\">编码效率 = 50%（波特率 = 2 × 比特率）</text><rect x=\"378\" y=\"12\" width=\"352\" height=\"160\" rx=\"12\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2\"/><text x=\"554\" y=\"36\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#7D3B06\">差分曼彻斯特编码 (IEEE 802.5 令牌环)</text><text x=\"554\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">中间必跳(只做时钟) + 起始边界有跳=0、无跳=1</text><line x1=\"402\" y1=\"122\" x2=\"708\" y2=\"122\" stroke=\"#94A3B8\" stroke-dasharray=\"4 3\"/><polyline points=\"408,82 408,122 446,122 446,82 484,82 522,82 522,122 560,122 560,82 598,82 598,122 636,122 674,122 674,82 702,82\" fill=\"none\" stroke=\"#A6510A\" stroke-width=\"3\"/><text x=\"446\" y=\"144\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#A6510A\">0 (头有跳)</text><text x=\"522\" y=\"144\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#186A42\">1 (头无跳)</text><text x=\"598\" y=\"144\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#A6510A\">0 (头有跳)</text><text x=\"674\" y=\"144\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#186A42\">1 (头无跳)</text><text x=\"554\" y=\"164\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7D3B06\">抗极性反转更强，效率同样 50%</text></svg>",
+        "official": "<strong>【一、数字基带编码的核心难题：时钟同步】</strong><br/>如果直接用“高电平=1、低电平=0”的<strong>不归零码（NRZ）</strong>，遇到连续 100 个 0 或 100 个 1 时，电压是一条死直线，接收端根本数不清到底过去了几个 0（丢失同步）！为此发明了自带时钟同步的编码：<br/><br/><strong>【二、软考必背 5 大数字编码标准与效率对比表】</strong><br/>1. <strong>曼彻斯特编码（Manchester，用于传统 10 Mbps 以太网 IEEE 802.3）</strong>：<br/>• 规则：每 1 比特时间<strong>正中间必定有一次跳变</strong>（既传时钟又传数据：一种定义高→低=0、低→高=1；另一种教材相反，考题会给图例！）。<br/>• 特点：<strong>自带时钟同步</strong>、无直流分量；但 1 比特要占 2 个信号电平变化，<strong>编码效率只有 50%</strong>（波特率 = 2 × 比特率，即 10 Mbps 需要 20 MBaud！）。<br/>2. <strong>差分曼彻斯特编码（Differential Manchester，用于令牌环网 IEEE 802.5）</strong>：<br/>• 规则：每 1 比特<strong>正中间依然必跳变（纯用于时钟同步）</strong>；判别 0 和 1 看的是<strong>每个比特“起始边界”有没有跳变</strong>——<strong>有跳变代表 0，无跳变代表 1</strong>！<br/>• 特点：编码效率同样为 <strong>50%</strong>，但即使网线正负极接反也不影响数据判断，<strong>抗干扰/抗极性反转能力优于曼彻斯特</strong>！<br/>3. <strong>4B/5B 编码（用于 100BASE-TX 百兆快速以太网 + MLT-3）</strong>：<br/>• 规则：把每 4 位原始数据查表映射成 5 位编码发送（故意挑出不含过多连续 0 的码字，保证至少每 3 位就有跳变）。<br/>• 特点：<strong>编码效率 = 4/5 = 80%</strong>！100 Mbps 快速以太网所需波特率 = 100 ÷ 0.8 = <strong>125 MBaud</strong>！<br/>4. <strong>8B/10B 编码（用于千兆以太网 1000BASE-X 等）</strong>：每 8 位变 10 位，<strong>编码效率 = 8/10 = 80%</strong>（1 Gbps 需 1.25 GBaud）。<br/>5. <strong>64B/66B 编码（用于万兆以太网 10GBASE-R）</strong>：每 64 位加 2 位同步头，<strong>编码效率 = 64/66 ≈ 97%</strong>（开销极小，高速光口主力！）。<br/><br/><strong>【三、编码效率与波特率换算公式】</strong><br/><strong>所需波特率（码元速率）= 有效数据速率（比特率）÷ 编码效率</strong>；<br/>反过来：<strong>有效数据速率 = 波特率 × 编码效率</strong>！",
+        "plain": "为什么网线里不直接用“通电是 1、断电是 0”，非要搞出“曼彻斯特”、“4B/5B”这些怪名字？听个 30 秒比方就全懂了！<br/><br/><strong>1. 为什么不能用最简单的“高 1 低 0（NRZ）”？</strong><br/>想象您和朋友用手电筒发摩尔斯电码：如果亮着代表 1，我一直按着开关亮 10 秒不动——您根本不知道我发的是“5 个 1”还是“6 个 1”！为了帮您精准踩节拍，必须<strong>强迫信号不停闪烁（跳变）</strong>，这样您跟着闪光节奏就能一拍不差地数清楚！<br/><br/><strong>2. 曼彻斯特 vs 差分曼彻斯特（两兄弟一秒分清！）</strong><br/>• <strong>曼彻斯特（802.3 以太网）</strong>：规定<strong>每一拍正中间必须闪一下</strong>！从亮变暗代表 0，从暗变亮代表 1。但因为一拍里变了两次状态，花 2 份力气才送 1 比特数据，所以<strong>效率只有 50%</strong>（传 10M 数据要花 20M 波特率）！<br/>• <strong>差分曼彻斯特（802.5 令牌环）</strong>：同样每一拍正中间必闪一下（专门踩节拍），但看 0 和 1 不看中间，而是看<strong>“这一拍开头跟上一拍结尾接茬处”有没有跳</strong>！记住口诀：<strong>“开头有跳就是 0（像个圆圈拐弯），开头无跳就是 1（一条直线平着走）”</strong>！<br/><br/><strong>3. 为什么百兆/千兆/万兆以太网改用 4B/5B、8B/10B、64B/66B？</strong><br/>曼彻斯特浪费一半带宽（效率 50%），跑 10M 还行，跑百兆万兆太浪费了！工程师聪明地想出一招：<strong>4B/5B</strong>（每 4 块砖只多夹 1 块反光砖防走神），效率从 50% 飙升到 <strong>80%</strong>；到了万兆以太网用 <strong>64B/66B</strong>，64 块砖只多加 2 块，效率高达 <strong>97%</strong>！",
+        "example": "<strong>【手把手练 3 道考场超高频真题】</strong><br/><strong>例 1（波特率算比特率）：某局域网采用曼彻斯特编码，测得信号波特率为 40 MBaud，则该网络的数据传输速率是多少？</strong><br/>• 曼彻斯特效率 = 50% → 数据速率 = 40 MBaud × 50% = <strong>20 Mbps</strong>！<br/><br/><strong>例 2（百兆 4B/5B 算波特率）：100BASE-FX 百兆以太网采用 4B/5B 编码，发送 100 Mbps 数据时线路上的实际码元速率（波特率）是多少？</strong><br/>• 4B/5B 效率 = 4/5 = 80% → 所需波特率 = 100 ÷ 0.8 = <strong>125 MBaud</strong>！（注意：记住 <strong>100M 配 125M、1G 配 1.25G</strong>，软考直接出原数！）<br/><br/><strong>例 3（考场看图读差分曼彻斯特）：给你一段波形，每格中间都在跳变，怎么 5 秒读出二进制？</strong><br/>• 眼睛根本不用看格子中间！只盯住每格的<strong>最左边竖线（起始边界）</strong>：发现线条在这里“拐弯/上下跳了”就写 <strong>0</strong>；发现线条“平直穿过去没跳”就写 <strong>1</strong>！百发百中绝不看花眼！",
+        "pitfall": "<strong>【考场 4 大超级防坑！】</strong><br/>1. <strong>千万别把 802.3 和 802.5 对应反了！</strong>传统以太网 <strong>IEEE 802.3 → 曼彻斯特</strong>；令牌环网 <strong>IEEE 802.5 → 差分曼彻斯特</strong>！<br/>2. <strong>曼彻斯特和差分曼彻斯特的编码效率都是 50%！</strong>别误以为差分曼彻斯特效率更高——差分好在“抗极性反转/抗干扰更强”，效率一样是 50%！<br/>3. <strong>100BASE-TX 用的不是曼彻斯特，是 4B/5B（效率 80%）！</strong>只有老式 10 Mbps 以太网（10BASE-T/5/2）才用曼彻斯特编码！<br/>4. <strong>差分曼彻斯特判别口诀别背反</strong>：<strong>开头有跳 = 0，开头无跳 = 1</strong>（想想数字 1 是一根直棍平着走无跳变，数字 0 是个圈拐弯有跳变，一辈子忘不掉！）。",
+        "mnemonic": "以太 802.3 曼彻斯特，令牌 802.5 差分曼；俩兄弟效率全 50%，中间必跳保同步；差分看头不看中，有跳是 0 无跳 1；百兆 4B5B 八成率（125M），千兆 8B10B，万兆 64B66B 九十七！"
+      },
+      {
+        "id": "L2_4",
+        "num": 10,
+        "chapter": "ch2",
+        "duration": "22分钟",
+        "title": "第2章第4讲：数字调制解调（ASK/FSK/PSK/QAM）与 PCM 脉码调制（人声变数字）",
+        "official": "<strong>【一、数字数据 → 模拟信号：4 大载波调制技术（频带传输）】</strong><br/>数字信号想在电话线、无线电波、光纤等模拟信道上远传，必须“骑”在高频正弦载波上（调制），修改载波的三个参数（振幅、频率、相位）：<br/>1. <strong>ASK（振幅键控/调幅）</strong>：用载波振幅大小（有/无波）表示 1 和 0；实现最简单，但<strong>抗噪声干扰能力最差</strong>。<br/>2. <strong>FSK（频移键控/调频）</strong>：用两种不同频率（波密/波疏）表示 1 和 0；抗干扰强，但占用频带较宽。<br/>3. <strong>PSK / DPSK（相移键控/调相 & 差分调相）</strong>：用载波相位跳变表示数据。如 <strong>BPSK（2 相，1 bit/码元）</strong>、<strong>QPSK（4 相，2 bit/码元）</strong>、<strong>8-PSK（8 相，3 bit/码元）</strong>；抗干扰强、频谱利用率高。<br/>4. <strong>QAM（正交振幅调制 = 调幅 + 调相双剑合璧！）</strong>：同时改变载波的振幅和相位，极大提升单码元比特数！<br/>• <strong>16-QAM</strong>：log2(16) = <strong>4 bit/码元</strong>；<br/>• <strong>64-QAM</strong>：log2(64) = <strong>6 bit/码元</strong>；<br/>• <strong>256-QAM（Wi-Fi 5）</strong>：log2(256) = <strong>8 bit/码元</strong>；<br/>• <strong>1024-QAM（Wi-Fi 6 / 802.11ax）</strong>：log2(1024) = <strong>10 bit/码元</strong>！<br/><br/><strong>【二、模拟信号 → 数字数据：PCM 脉码调制（软考年年必考！）】</strong><br/>把连续模拟声音变成计算机能传的 0/1 比特流，必须严格按顺序经过 <strong>3 个步骤</strong>：<br/>• <strong>第 1 步：采样（抽样）</strong>——把时间上连续的波切成离散点。依据<strong>奈奎斯特采样定理</strong>，为不失真还原原信号，<strong>采样频率 f_s ≥ 2 × f_max</strong>（信号最高频率的 2 倍！）。<br/>• <strong>第 2 步：量化</strong>——把采样点的连续高度四舍五入归到有限个离散台阶（如 256 个台阶，即 8 位二进制）。<em>（注意：量化过程会产生不可逆的“量化噪声/误差”！）</em><br/>• <strong>第 3 步：编码</strong>——把每个台阶编号写成二进制 0/1 比特流。<br/><br/><strong>【三、一路标准数字话音信道速率（必背原数！）】</strong><br/>普通电话人声频率范围 300 ~ 3400 Hz（按最高 <strong>4 kHz</strong> 计）：<br/>• 最低采样频率 = 2 × 4000 Hz = <strong>8000 Hz</strong>（每秒采 8000 次，即每 <strong>125 μs</strong> 采 1 次）；<br/>• 采用 256 级量化 → 每次采样编成 <strong>log2(256) = 8 bit</strong>；<br/>• <strong>一路标准 PCM 话音速率 = 8000 × 8 bit = 64 kbps！</strong>",
+        "plain": "这一讲解决两个相反的问题：怎么把“0/1 数字”装上电波飞出去（<strong>调制</strong>）？又怎么把“您说的话”变成 0/1 存进电脑（<strong>PCM</strong>）？<br/><br/><strong>1. 四种调制技术 = 舞龙灯传暗号</strong><br/>想象您手里挥舞一根长丝带（高频载波）向山对面传暗号：<br/>• <strong>ASK（调幅）</strong>：使劲甩大圈代表 1，轻轻晃小圈代表 0——一刮风（噪声）就看不清大小了，<strong>最怕干扰</strong>！<br/>• <strong>FSK（调频）</strong>：甩得飞快代表 1，甩得慢悠悠代表 0——挺清楚，但累胳膊占地方（占带宽）。<br/>• <strong>PSK（调相）</strong>：突然反方向甩（转角度）代表数据，省地方又抗风！<br/>• <strong>QAM（正交振幅调制）</strong>：<strong>大小圈（调幅）+ 角度（调相）一起玩！</strong>就像把表盘画成 16 个、64 个甚至 1024 个格子（星座图），每挥一下丝带就能一次传 <strong>4~10 个比特</strong>！现在的 Wi-Fi 6 和 5G 速度飞快，头号功臣就是 <strong>1024-QAM</strong>！<br/><br/><strong>2. PCM 脉码调制（把歌声刻进手机）= 给水波拍快照</strong><br/>您唱一首歌，声波是一条弯弯曲曲的连续曲线，电脑只认 0 和 1，怎么办？三步搞定：<br/>• <strong>① 采样（拍连拍照片）</strong>：每隔 125 微秒（每秒拍 <strong>8000 张</strong>）给声波拍个快照，记住拍的速度必须至少是声音最高频率的 <strong>2 倍</strong>，拍慢了声音就变调失真！<br/>• <strong>② 量化（量身高取整）</strong>：把每张照片里声波的高度，拿一把 256 格的尺子四舍五入取个整数刻度（这一步会有一点点四舍五入误差，叫量化误差）；<br/>• <strong>③ 编码（写二进制）</strong>：把 0~255 的刻度写成 8 位二进制发出去！<br/>算一下账：每秒拍 8000 张 × 每张写 8 个比特 = <strong>64000 bps（64 kbps）</strong>——这就是全球通信界最著名的 <strong>64 kbps 标准电话信道</strong>！",
+        "example": "<strong>【手把手演练 3 道上午必考计算原题】</strong><br/><strong>例 1（QAM 算比特率）：某调制解调器采用 16-QAM 调制技术，波特率为 2400 Baud，求其数据传输速率？如果升级为 64-QAM，速率是多少？</strong><br/>• 16-QAM：log2(16) = 4 bit/码元 → R = 2400 × 4 = <strong>9600 bps</strong>；<br/>• 64-QAM：log2(64) = 6 bit/码元 → R = 2400 × 6 = <strong>14400 bps</strong>！<br/><br/><strong>例 2（PCM 变式计算）：某高保真音频信号最高频率为 20 kHz，采用 65536 级（16 位）量化进行双声道 PCM 数字化，所需比特率是多少？</strong><br/>• ① 采样频率 = 2 × 20 kHz = <strong>40 kHz</strong>（CD 标准为 44.1 kHz）；<br/>• ② 单声道速率 = 40000 × 16 = 640 kbps；<br/>• ③ 双声道 × 2 = <strong>1280 kbps（1.28 Mbps）</strong>！<br/><br/><strong>例 3（考场反推题）：某语音信道带宽 4 kHz，采用 128 级量化的 PCM 编码，其数据速率是多少？</strong><br/>• 采样频率 = 2 × 4 kHz = 8000 Hz；128 级量化 = log2(128) = <strong>7 bit</strong>；<br/>• 速率 = 8000 × 7 = <strong>56 kbps</strong>！（别一看见 PCM 就盲选 64 kbps，一定要看清题目是 256 级还是 128 级！）",
+        "pitfall": "<strong>【考场 4 大必避深坑！】</strong><br/>1. <strong>QAM 是“调幅（ASK）+ 调相（PSK）”的结合，不包含调频（FSK）！</strong>上午单选题经常把“调频+调相”混进选项坑人！<br/>2. <strong>PCM 三个步骤顺序绝对不能颠倒</strong>：必须是 <strong>采样 → 量化 → 编码</strong>！而且“量化噪声/失真”产生在<strong>量化</strong>这一步！<br/>3. <strong>采样频率是信号最高频率的 ≥ 2 倍</strong>（f_s ≥ 2 f_max），不是等于 f_max！<br/>4. <strong>看清 PCM 量化级数</strong>：256 级（8 bit）→ 64 kbps；128 级（7 bit）→ 56 kbps；16 级（4 bit）→ 32 kbps，别死背 64 不算题！",
+        "mnemonic": "ASK 调幅最怕噪，FSK 调频占宽道，PSK 调相效率高，QAM 调幅加调相（16四、64六、256八、1024十）；PCM 三步采样量化再编码，采样至少两倍频，八千乘八六十四！"
+      },
+      {
+        "id": "L2_5",
+        "num": 11,
+        "chapter": "ch2",
+        "duration": "24分钟",
+        "title": "第2章第5讲：多路复用（FDM/TDM/STDM/WDM/CDM）、E1/T1 载波与三大交换方式全对比",
+        "official": "<strong>【一、五大信道多路复用技术全对比（共享昂贵主干线！）】</strong><br/>1. <strong>FDM（频分多路复用）</strong>：把总频带切成多个互不重叠的子频带（中间留保护带），各路信号同时传、频率不同（如收音机 FM、有线电视、ADSL）；主要面向<strong>模拟信道</strong>。<br/>2. <strong>WDM / DWDM（波分 / 密集波分复用）</strong>：本质就是<strong>光纤领域的频分复用</strong>！在一根单模光纤里同时传输几十~上百种不同波长（颜色）的激光，极大倍增光纤总容量。<br/>3. <strong>TDM（同步时分复用）</strong>：把时间切成等长“帧”，每帧内给每个用户分配<strong>固定编号的时隙</strong>。优点：控制简单、时延恒定；缺点：<strong>某用户没发数据时其时隙白白空着，信道利用率低</strong>。<br/>4. <strong>STDM（统计/异步时分复用）</strong>：<strong>按需动态分配时隙</strong>，谁有数据才给谁分，极大提高利用率，但每个数据块必须附带<strong>用户地址标记</strong>以区分归属。<br/>5. <strong>CDM / CDMA（码分复用 / 码分多址）</strong>：所有用户<strong>同一时间、同一频段</strong>同时发送，靠各自<strong>两两正交（内积为 0）的码片序列</strong>区分！抗干扰极强、保密性好（3G 核心技术）。<br/><br/><strong>【二、数字多路复用标准：E1（中国/欧洲）vs T1（北美/日本）必背原数！】</strong><br/>• <strong>E1 载波（中国与欧洲标准，高频必考！）</strong>：每帧 <strong>32 个时隙</strong>（每时隙 8 bit，每秒 8000 帧 → 每时隙 64 kbps），<strong>总速率 = 32 × 64 kbps = 2.048 Mbps</strong>！<br/>  – 其中 <strong>CH0</strong> 传帧同步码，<strong>CH16</strong> 传控制信令，<strong>真正传用户话音/数据的只有 30 个时隙</strong> → 有效数据速率 = 30 × 64 kbps = <strong>1.92 Mbps</strong>！<br/>• <strong>T1 载波（北美/日本标准）</strong>：每帧 <strong>24 个话路</strong>（每路 8 bit + 全帧 1 位同步开销 = 193 bit/帧 × 8000 = <strong>1.544 Mbps</strong>）。<br/><br/><strong>【三、三大数据交换方式全对比（每年必考 1~2 分！）】</strong><br/>1. <strong>电路交换（Circuit Switching，如传统固定电话 PSTN）</strong>：<br/>• 三阶段：建立连接 → 独占物理电路通信 → 释放连接。<br/>• 特点：<strong>独占线路、时延小且恒定、无失序</strong>，适合实时语音；但建立连接慢、<strong>线路利用率极低</strong>、不适合计算机突发数据。<br/>2. <strong>报文交换（Message Switching）</strong>：<br/>• 存储-转发整个完整报文，不独占线路、利用率高；但报文太长导致<strong>中间节点缓存压力极大、转发时延极长</strong>。<br/>3. <strong>分组交换（Packet Switching，现代互联网核心！）</strong>：<br/>• 把长报文切成带头部的小包裹（分组），逐跳“存储-转发”！兼具高利用率与低时延！分为两类：<br/>  – <strong>数据报（Datagram，无连接，如 IP 协议）</strong>：每个分组独立查路由表选路，不同分组可能走不同路径、<strong>可能乱序到达</strong>，但某节点坏了可立刻绕行，容错极强！<br/>  – <strong>虚电路（Virtual Circuit，面向连接，如 ATM/帧中继/MPLS）</strong>：先建立一条逻辑通路（贴虚电路号 VCI），所有分组沿同一路径<strong>按顺序到达</strong>，但路径上某节点故障需重新建链！",
+        "plain": "城市之间拉一条光纤要花几百万元，怎么能让成千上万户人家同时挤在一根线上打电话、刷抖音还不串台？这就靠<strong>“多路复用”</strong>和<strong>“交换技术”</strong>！<br/><br/><strong>1. 五种复用技术 = 5 种让多个人同台讲话的办法</strong><br/>• <strong>FDM（频分复用）</strong>：把一条大马路画成 10 条平行车道，每人走自己车道（频率不同，比如 FM 88.7 交通台、FM 103.9 音乐台，互不打架）；<br/>• <strong>WDM（波分复用）</strong>：就是光纤里的“彩虹”——红橙黄绿青蓝紫几十种颜色的激光一起射进同一根玻璃丝，到终点拿三棱镜一分，一根光纤瞬间顶 80 根用！<br/>• <strong>TDM（同步时分复用）</strong>：10 个人坐一桌轮流发言，每人固定给 10 秒钟（不管您今天哑巴了没话说，这 10 秒大家也得干瞪眼等您过去，白白浪费！）；<br/>• <strong>STDM（统计时分复用）</strong>：改成“谁举手有话说，话筒就递给谁！”没人冷场、效率爆棚，就是每次发言得先报一下名字（加地址标记）！<br/>• <strong>CDMA（码分多址）</strong>：一个大厅里 10 对人同时开口讲话——一对说中文、一对说英语、一对说法语、一对说日语……语言彼此“正交”完全听不懂别人，但各聊各的清清楚楚，谁也不耽误谁！<br/><br/><strong>2. 三大交换方式 = 寄货 3 种玩法</strong><br/>• <strong>电路交换</strong> = 国家领导人出行，整条长安街提前清场封路（独占线路），开得飞快绝对不堵，但路边老百姓全得干等着，太浪费马路！<br/>• <strong>报文交换</strong> = 把一整套家具装进一辆 50 米长的超大卡车，每到一个驿站都要等整辆车卸完货再装车，堵得天昏地暗！<br/>• <strong>分组交换</strong> = 把家具拆成 20 个标准纸箱（分组），分批上普通货车，驿站随到随发！其中<strong>数据报</strong>是每个箱子各自导航找路（可能第 2 箱比第 1 箱先到，收件人按编号拼回去）；<strong>虚电路</strong>是提前画好固定一条路线，20 个箱子排成一列老老实实按顺序开过去！",
+        "example": "<strong>【手把手演练 3 道高频必考计算与实战题】</strong><br/><strong>例 1（E1 信道计算）：我国电信数字中继 E1 链路总速率是多少？若每路话音占 64 kbps，最多可同时打通几路电话？扣除同步与信令后净数据速率是多少？</strong><br/>• 死记硬背黄金三数：总时隙 <strong>32 个</strong> → 总速率 32 × 64 = <strong>2.048 Mbps</strong>；<br/>• CH0（同步）和 CH16（信令）不能打电话 → 最多同时通 <strong>30 路电话</strong>；<br/>• 有效净数据速率 = 30 × 64 = <strong>1.92 Mbps</strong>！<br/><br/><strong>例 2（CDMA 码片正交判断，软考经典小题！）：已知 A 站码片序列为 (+1, -1, -1, +1)，以下哪个码片与 A 正交，可以分配给 B 站？① (+1, +1, -1, -1)  ② (+1, -1, +1, -1)</strong><br/>• 算法超简单——<strong>对应位相乘再相加，结果等于 0 就是正交！</strong><br/>  – 算①：(+1)(+1) + (-1)(+1) + (-1)(-1) + (+1)(-1) = 1 - 1 + 1 - 1 = <strong>0</strong>（正交！选①！）<br/>  – 算②：(+1)(+1) + (-1)(-1) + (-1)(+1) + (+1)(-1) = 1 + 1 - 1 - 1 = <strong>0</strong>（其实②也正交！如果算出来不是 0 比如 +2 或 -4，就不正交不能用！考试 3 秒口算搞定！）<br/><br/><strong>例 3（数据报 vs 虚电路怎么选）：某应用要求必须保证所有数据包严格按发送顺序到达，且中间转发节点无需每次查庞大 IP 路由表，应选哪种分组交换？</strong><br/>• 选<strong>虚电路交换</strong>（面向连接、顺序到达、靠短小的虚电路号转发）！",
+        "pitfall": "<strong>【考场 4 大超级易混坑！】</strong><br/>1. <strong>WDM（波分复用）本质上是光域的 FDM（频分复用），不是 TDM（时分复用）！</strong>因为光速固定，不同波长就等于不同频率！<br/>2. <strong>E1 总速率 2.048 Mbps（32 时隙），但只有 30 个话路（1.92 Mbps）！</strong>审题一定看清问的是“总速率（2.048）”还是“有效用户速率（1.92）”！CH0 是同步，CH16 是信令！<br/>3. <strong>统计时分复用（STDM）必须带地址标志！</strong>因为时隙不固定，不贴名字接收端不知道这段数据归谁。<br/>4. <strong>虚电路不是“独占物理电路”！</strong>虚电路依然属于<strong>分组交换</strong>，一条物理光纤上可以同时复用成百上千条逻辑虚电路，只是逻辑上模拟了固定路径！",
+        "mnemonic": "频分车多道、波分是光频；同步时分固定等（浪费）、统计时分按需分（贴名）；码分内积零正交；E1 三十二隙两零四八、去零去十六剩三十路（1.92M）；T1 二十四路一五四四；电路独占利用率低，分组切片数据报无连接、虚电路保顺序！"
+      },
+      {
+        "id": "L2_6",
+        "num": 12,
+        "chapter": "ch2",
+        "duration": "26分钟",
+        "title": "第2章第6讲：差错控制全通关——码距公式、奇偶校验、CRC 模2除法手算与海明码纠错",
+        "official": "<strong>【一、差错控制基本原理与海明距离（码距 d）】</strong><br/>1. <strong>两类差错控制</strong>：①<strong>ARQ（自动重传请求，检错重发）</strong>：查出出错直接丢弃让发送方重发（如以太网 CRC、TCP 重传）；②<strong>FEC（前向纠错）</strong>：接收端利用冗余码直接把错位修好，无需重传（如海明码，适合单向/卫星高时延通信）。<br/>2. <strong>海明距离（码距 d）</strong>：编码集中任意两个合法码字之间不同二进制位的最小个数。<strong>必背双公式</strong>：<br/>• 要<strong>检出 e 位错</strong>，编码最小码距需满足：<strong>d ≥ e + 1</strong>；<br/>• 要<strong>纠正 t 位错</strong>，编码最小码距需满足：<strong>d ≥ 2t + 1</strong>！<br/>（例如：纠 1 位错需 d ≥ 3；检 2 位错需 d ≥ 3；同时纠 1 检 2 需 d ≥ 4）。<br/><br/><strong>【二、奇偶校验（最简单的检错码）】</strong><br/>在数据后加 1 位校验位，使整个码字中“1”的总数为奇数（奇校验）或偶数（偶校验）。<br/>• <strong>能力极限</strong>：码距 d = 2，<strong>只能检出奇数个比特错（1、3、5 位错）</strong>，对偶数位错（如 2 位同时翻转）完全无能为力；<strong>只能检错，不能纠错</strong>！<br/><br/><strong>【三、CRC 循环冗余校验（以太网 FCS 核心，上午必考手算！】</strong><br/>1. <strong>性质</strong>：<strong>只能检错，不能纠错</strong>，但检错能力极强（几乎漏不掉突发错误），硬件移位寄存器实现极快。<br/>2. <strong>标准 3 步手算法（模 2 除法 = 不进位、不借位、按位异或 XOR：同 0 异 1！）</strong>：<br/>• <strong>第 1 步（写除数 + 补 0）</strong>：将生成多项式 G(x) 转成二进制除数（有 x^k 项对应位写 1，缺项写 0！），记最高次幂为 <strong>r</strong>（除数位数 = r + 1），在原始数据末尾<strong>补上 r 个 0</strong>。<br/>• <strong>第 2 步（做模 2 除法求余数）</strong>：拿补 0 后的数据除以除数，每次只看当前最左位：最左是 1 就商 1 并与除数异或（同 0 异 1），最左是 0 就商 0 移位，一直除到最后剩下 <strong>r 位余数</strong>（即为 FCS 帧检验序列！注意余数必须凑足 r 位，高位不够补 0）。<br/>• <strong>第 3 步（拼接发送与验证）</strong>：把 r 位余数贴在原始数据尾巴发出去！接收端把收到的整串码再模 2 除以 G(x)，<strong>余数为 0 判定无错</strong>，余数非 0 则判定出错并丢弃！<br/><br/><strong>【四、海明码（Hamming Code，既检错又能纠 1 位错！必背公式！）】</strong><br/>1. <strong>校验位数 r 与数据位数 k 的核心不等式（软考年年考！）</strong>：<br/><strong>2^r ≥ k + r + 1</strong>（也可记作 <strong>2^r - 1 ≥ k + r</strong>）。<br/>• 考场秒查黄金表：<strong>k=4 → r=3</strong>；<strong>k=8 → r=4</strong>；<strong>k=16 → r=5</strong>；<strong>k=32 → r=6</strong>；<strong>k=64 → r=7</strong>！<br/>2. <strong>校验位摆放位置</strong>：校验位永远插在 <strong>2^i 位置</strong>（即第 <strong>1、2、4、8、16…</strong> 位），原始数据位按顺序填进其余位置（第 3、5、6、7、9、10…位）。<br/>3. <strong>定位纠错原理</strong>：接收端重新计算各组校验位异或值，拼出的二进制数<strong>直接就是出错比特的编号位置</strong>（如算得 0101 = 5，就把第 5 位取反立刻修好！）。",
+        "plain": "数据包在网线里跑几百公里，碰到打雷或电焊机干扰，万一里面有个 0 变成了 1 怎么办？这一讲的 3 种校验法，就像给快递包裹贴 3 种不同档次的防伪封条：<br/><br/><strong>1. 奇偶校验 = 最简陋的“单双数封条”</strong><br/>寄出去 7 个苹果，我故意凑成双数（偶校验）多塞 1 个变成 8 个。如果路上被偷了 1 个（剩 7 个单数），收件人一眼发现不对！但如果小偷精明，<strong>一口气偷了 2 个</strong>（剩 6 个还是双数），收件人就完全被蒙在鼓里了！所以奇偶校验<strong>只防奇数错、防不了偶数错，也修不好</strong>。<br/><br/><strong>2. CRC 循环冗余校验 = “银行验钞哈希封条”（手算其实比小学除法还简单！）</strong><br/>很多人怕 CRC 模 2 除法，其实它比小学除法简单 10 倍——因为<strong>永远不用借位、永远不会出现负数！</strong><br/>只要记住四个字：<strong>“同 0 异 1”</strong>（上下两位一样就写 0，不一样就写 1）！<br/>• 比如除数是 5 位（最高次幂 r = 4），先给原数据屁股后头贴 4 个 0；<br/>• 每次拿除数对齐最左边那个 1，上下两行“同 0 异 1”消掉，把下一位拉下来继续消；<br/>• 消到最后剩下不够 5 位（剩 4 位）的尾巴，就是 <strong>CRC 校验码</strong>！把它贴到原数据后头寄出去！<br/>• <strong>记住：CRC 查错准到 99.9999%，但查出坏了只能扔掉重发（不能自己修）！</strong><br/><br/><strong>3. 海明码 = “自带定位 GPS 的神奇纠错封条”</strong><br/>把所有比特按 1、2、3、4、5、6、7 排好队，故意在第 <strong>1、2、4、8</strong> 号位置安插“班长（校验位）”，每个班长交叉监督不同小组的同学。只要队伍里某一位同学（比如第 5 号）变错了，负责他的班长立刻举手报警——举手的班长号加起来（1 + 4 = 5），<strong>直接精准指认“第 5 号同学错了”</strong>，过去把他 0 变 1（或 1 变 0）就原地修好了！<br/>算需要几个班长 r，就试 <strong>2^r ≥ k + r + 1</strong>：比如有 16 位数据（k=16），试 r=4：2^4=16 &lt; 21（不够）；试 r=5：2^5=32 ≥ 16+5+1=22（够了！）→ <strong>5 位校验位</strong>！",
+        "example": "<strong>【手把手完整演示 1 道 CRC 模 2 除法真题 + 1 道海明码真题！】</strong><br/><strong>例 1（CRC 模 2 除法一步步手算）：原始数据为 <span class=\"mono\">10110</span>，生成多项式为 G(x) = x^3 + x + 1，求 CRC 校验码和最终发送的比特串！</strong><br/>• <strong>第 1 步（翻译除数 + 补 0）</strong>：G(x) = 1·x^3 + 0·x^2 + 1·x^1 + 1·x^0 → 二进制除数 = <span class=\"mono\">1011</span>（注意缺了 x^2 所以写 0！），最高次幂 <strong>r = 3</strong>；原数据后补 3 个 0 → 被除数 = <span class=\"mono\">10110000</span>。<br/>• <strong>第 2 步（逐行“同 0 异 1”消元）</strong>：<br/>  – 取前 4 位 <span class=\"mono\">1011</span> XOR 除数 <span class=\"mono\">1011</span> = <span class=\"mono\">0000</span>（全消光了！）；<br/>  – 把后面剩下的 <span class=\"mono\">0000</span> 拉下来，全都是 0，商 0，最后剩下 3 位余数 = <strong><span class=\"mono\">000</span></strong>！<br/>• <strong>再换一个有余数的经典原题：原数据 <span class=\"mono\">1101011011</span> 略长，用精简版 <span class=\"mono\">10101</span> 除以 <span class=\"mono\">1011</span>（r=3）</strong>：<br/>  – 补 3 个 0 得 <span class=\"mono\">10101000</span>；<br/>  – <span class=\"mono\">1010</span> XOR <span class=\"mono\">1011</span> = <span class=\"mono\">0001</span> → 落 1、0、0 得 <span class=\"mono\">1100</span>；<br/>  – <span class=\"mono\">1100</span> XOR <span class=\"mono\">1011</span> = <span class=\"mono\">0111</span> → 落最后一位 0 得 <span class=\"mono\">1110</span>；<br/>  – <span class=\"mono\">1110</span> XOR <span class=\"mono\">1011</span> = <span class=\"mono\">0101</span> → 剩下 3 位余数 = <strong><span class=\"mono\">101</span></strong>！最终发送：<span class=\"mono\">10101101</span>！<br/><br/><strong>例 2（海明码校验位数计算）：如果要对 20 位数据（k = 20）构造能纠正 1 位错的海明码，至少需要增加几位校验位 r？</strong><br/>• 试 r = 4：2^4 = 16，而 k + r + 1 = 20 + 4 + 1 = 25（16 &lt; 25，不够！）；<br/>• 试 r = 5：2^5 = 32，而 k + r + 1 = 20 + 5 + 1 = 26（32 ≥ 26，刚刚够！）→ 答案：<strong>至少需要 5 位</strong>！",
+        "pitfall": "<strong>【考场 5 大超级失分坑！】</strong><br/>1. <strong>生成多项式 G(x) 转二进制时，缺的次幂一定要补 0！</strong>比如 G(x) = x^4 + x + 1，缺了 x^3 和 x^2，必须写成 <span class=\"mono\">10011</span>（5 位），千万别写成 111！<br/>2. <strong>补几个 0 看的是“最高次幂 r”，不是除数总位数！</strong>除数有 5 位（如 10011），最高次幂是 4，原数据尾巴只补 <strong>4 个 0</strong>，余数也正好是 <strong>4 位</strong>！<br/>3. <strong>CRC 只能检错不能纠错！海明码既能检错又能纠 1 位错！</strong>这道概念对比题几乎隔年必考！<br/>4. <strong>海明码不等式里千万别漏了右边的 “+ r + 1”！</strong>是 <strong>2^r ≥ k + r + 1</strong>（很多粗心考生写成 2^r ≥ k，导致 k=16 时错选 r=4 而非 r=5！）。<br/>5. <strong>码距纠错公式是 2t + 1，不是 t + 1！</strong>纠 1 位错需码距 3，纠 2 位错需码距 5！",
+        "mnemonic": "检错码距 e+1，纠错码距 2t+1；奇偶只能检奇错；CRC 只检不纠错，多项缺项要补零，补 r 个零异或除（同0异1）；海明纠错 2^r ≥ k+r+1，校验位站 1、2、4、8、16！"
       },
       {
         "id": "L10",
-        "num": 10,
+        "num": 13,
         "chapter": "ch3",
         "duration": "12分钟",
         "title": "以太网帧结构（64字节最小帧 / MTU 1500）与 MAC 地址",
@@ -1622,7 +1660,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L11",
-        "num": 11,
+        "num": 14,
         "chapter": "ch3",
         "duration": "12分钟",
         "title": "CSMA/CD 协议、冲突域/广播域与双绞线/光纤介质",
@@ -1634,7 +1672,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L12",
-        "num": 12,
+        "num": 15,
         "chapter": "ch3",
         "duration": "14分钟",
         "title": "VLAN、Trunk、生成树（STP/RSTP/MSTP）与链路聚合",
@@ -1646,7 +1684,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L13",
-        "num": 13,
+        "num": 16,
         "chapter": "ch4",
         "duration": "10分钟",
         "title": "Wi-Fi 演进与 Wi-Fi 6（802.11ax）核心新技术",
@@ -1658,7 +1696,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L14",
-        "num": 14,
+        "num": 17,
         "chapter": "ch4",
         "duration": "10分钟",
         "title": "企业 WLAN 瘦 AP + AC 组网、CAPWAP 隧道与 WPA3",
@@ -1670,7 +1708,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L15",
-        "num": 15,
+        "num": 18,
         "chapter": "ch5",
         "duration": "12分钟",
         "title": "IPv4 分类、私有地址、ARP 与 ICMP 协议",
@@ -1682,7 +1720,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L16",
-        "num": 16,
+        "num": 19,
         "chapter": "ch5",
         "duration": "15分钟",
         "title": "子网划分“步长速算法”与 CIDR 超网聚合（必考大项）",
@@ -1694,7 +1732,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L17",
-        "num": 17,
+        "num": 20,
         "chapter": "ch5",
         "duration": "14分钟",
         "title": "TCP 三次握手/四次挥手、滑动窗口与必背端口大全",
@@ -1707,7 +1745,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L18",
-        "num": 18,
+        "num": 21,
         "chapter": "ch5",
         "duration": "16分钟",
         "title": "静态路由、RIP、OSPF、BGP 与 VRRP 核心对比",
@@ -1719,7 +1757,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L19",
-        "num": 19,
+        "num": 22,
         "chapter": "ch5",
         "duration": "10分钟",
         "title": "IPv6 128 位地址格式、最简压缩与地址类型",
@@ -1731,7 +1769,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L20",
-        "num": 20,
+        "num": 23,
         "chapter": "ch5",
         "duration": "10分钟",
         "title": "IPv6 邻居发现（NDP）与 IPv4→IPv6 三大过渡技术",
@@ -1743,7 +1781,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L21",
-        "num": 21,
+        "num": 24,
         "chapter": "ch6",
         "duration": "14分钟",
         "title": "加密体制、数字签名、PKI 证书与国密 SM2/3/4/9",
@@ -1755,7 +1793,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L22",
-        "num": 22,
+        "num": 25,
         "chapter": "ch6",
         "duration": "14分钟",
         "title": "防火墙安全区域、ACL 过滤、NAT 与 IPSec VPN",
@@ -1768,7 +1806,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L23",
-        "num": 23,
+        "num": 26,
         "chapter": "ch6",
         "duration": "10分钟",
         "title": "等保 2.0 核心框架与常见网络攻击防御（DDoS/SQL/XSS）",
@@ -1780,7 +1818,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L24",
-        "num": 24,
+        "num": 27,
         "chapter": "ch7",
         "duration": "12分钟",
         "title": "DNS 递归/迭代解析、记录类型与 DHCP 四步/中继",
@@ -1792,7 +1830,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L25",
-        "num": 25,
+        "num": 28,
         "chapter": "ch7",
         "duration": "10分钟",
         "title": "HTTP/HTTPS 状态码与电子邮件协议（SMTP/POP3/IMAP）",
@@ -1804,7 +1842,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L26",
-        "num": 26,
+        "num": 29,
         "chapter": "ch7",
         "duration": "10分钟",
         "title": "Linux 服务器高频运维命令与文件权限数字速算",
@@ -1816,7 +1854,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L27",
-        "num": 27,
+        "num": 30,
         "chapter": "ch8",
         "duration": "15分钟",
         "title": "华为 VRP 核心命令体系与下午案例排错三步法",
@@ -1828,7 +1866,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L28",
-        "num": 28,
+        "num": 31,
         "chapter": "ch9",
         "duration": "10分钟",
         "title": "SNMP 网管协议、Windows 排错命令与网络分层定位",
@@ -1840,7 +1878,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L29",
-        "num": 29,
+        "num": 32,
         "chapter": "ch10",
         "duration": "12分钟",
         "title": "RAID 阵列、SAN/NAS 存储架构与综合布线六大子系统",
@@ -1852,7 +1890,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L30",
-        "num": 30,
+        "num": 33,
         "chapter": "ch10",
         "duration": "12分钟",
         "title": "软考上午最后 5 分：高频网络专业英语 30 词速背表",
@@ -2469,120 +2507,603 @@ D. 关闭交换机电源
         ]
       },
       {
-        "id": "q19",
+        "id": "q2_1_1",
         "lessonId": "L7",
         "chapter": "ch2",
-        "title": "传统 10Mbps 以太网采用曼彻斯特编码，其最大特点和编码效率分别是？",
+        "title": "【第2章第1讲·真题1】某企业园区内相距 15 公里的总厂与分厂需要铺设万兆光缆骨干专线，应优先选用的光纤类型和配套光源分别是？",
         "options": [
-          "自带时钟同步信息，编码效率 50%",
-          "不带时钟同步，编码效率 100%",
-          "编码效率 80%，无法同步",
-          "编码效率 25%，仅用于光纤"
+          "多模光纤（MMF），发光二极管（LED）光源",
+          "单模光纤（SMF），半导体激光器（LD）光源",
+          "超六类非屏蔽双绞线（Cat6A），电信号直驱",
+          "多模光纤（MMF），半导体激光器（LD）光源"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：15 公里属于长距离传输！单模光纤（纤芯极细约 9 μm，黄色外皮）配合激光器（LD）光源，光束沿轴线直线传播、无模式色散，可轻松传输几十上百公里，是长距骨干唯一正解！",
+          "❌ 其他选项错在哪：",
+          "• A 错：多模光纤 + LED 光源存在严重的模式色散，有效传输距离一般仅几百米到 2 公里，15 公里根本不通。",
+          "• C 错：所有铜质双绞线（哪怕超六类万兆网线）的标准最大传输距离都只有 100 米，15 公里完全不可能用网线。",
+          "• D 错：多模光纤纤芯粗、天生存在模式色散，即使换激光光源也跑不到 15 公里万兆距离。"
+        ]
+      },
+      {
+        "id": "q2_1_2",
+        "lessonId": "L7",
+        "chapter": "ch2",
+        "title": "【第2章第1讲·真题2】按传统 EIA/TIA 568 标准制作网线时，以下哪一组设备互联需要使用“交叉双绞线”（一端 T568A、一端 T568B）？",
+        "options": [
+          "办公电脑（PC）连接二层交换机（Switch）",
+          "二层交换机（Switch）连接路由器（Router）",
+          "办公电脑（PC）直接连接路由器（Router）的以太网口",
+          "所有设备之间都必须使用交叉线"
+        ],
+        "answer": 2,
+        "steps": [
+          "✅ 为什么选 C：牢记传统布线口诀“异种直通、同种交叉，PC 与路由器算同类设备”！因此 PC 直连 Router 网口（以及 PC-PC、Switch-Switch、Router-Router）全部属于同类互联，需使用交叉线！",
+          "❌ 其他选项错在哪：",
+          "• A 错：电脑（PC）和交换机（Switch）属于异种设备，应使用两端均为 T568B 的直通线。",
+          "• B 错：交换机（Switch）和路由器（Router）属于异种设备，同样应使用直通线。",
+          "• D 错：日常办公室 95% 以上（电脑接墙面面板/交换机）用的都是直通线，不是全用交叉线。"
+        ]
+      },
+      {
+        "id": "q2_1_3",
+        "lessonId": "L7",
+        "chapter": "ch2",
+        "title": "【第2章第1讲·真题3】在异步串行通信中，线路比特率为 19200 bps，每个字符格式规定为：1 位起始位、8 位数据位、1 位偶校验位、2 位停止位。则该信道每秒最多能传送多少个有效字符？",
+        "options": [
+          "2400 个字符/秒",
+          "1920 个字符/秒",
+          "1600 个字符/秒",
+          "1200 个字符/秒"
+        ],
+        "answer": 2,
+        "steps": [
+          "✅ 为什么选 C：算清每个字符实际占用的总位数 = 1（起始位）+ 8（数据位）+ 1（校验位）+ 2（停止位）= 12 位！再用总比特率 19200 bps ÷ 12 位/字符 = 1600 个字符/秒！",
+          "❌ 其他选项错在哪：",
+          "• A 错：直接拿 19200 ÷ 8 = 2400，完全忘算起始位、校验位和停止位的额外开销！",
+          "• B 错：按 10 位/字符算成了 1920，漏算了 1 位校验位和第 2 位停止位。",
+          "• D 错：多除了数字（误按 16 位算成了 1200）。"
+        ]
+      },
+      {
+        "id": "q2_1_4",
+        "lessonId": "L7",
+        "chapter": "ch2",
+        "title": "【第2章第1讲·真题4】关于数据通信中的“单工、半双工、全双工”三种通信方式，下列生活与网络实例对应完全正确的是？",
+        "options": [
+          "广播电台属于全双工，对讲机属于半双工，传统集线器属于全双工",
+          "广播电视属于单工，对讲机和传统集线器属于半双工，现代交换机端口属于全双工",
+          "对讲机属于单工，打电话属于半双工",
+          "半双工通信允许通信双方在同一时刻同时发送和接收数据"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：广播电视只能单向播送（单工）；对讲机和共享总线的传统集线器同一时刻只能一方发（半双工）；现代双绞线/光纤交换机收发独立车道，同一时刻双向同时收发（全双工），完全正确！",
+          "❌ 其他选项错在哪：",
+          "• A 错：广播电台是单工（不是全双工），传统集线器是半双工共享冲突域（不是全双工）。",
+          "• C 错：对讲机双方轮流讲话是半双工（不是单工），打电话可以同时说话是全双工（不是半双工）。",
+          "• D 错：同一时刻同时收发是“全双工”的定义，半双工必须轮流交替发。"
+        ]
+      },
+      {
+        "id": "q2_1_5",
+        "lessonId": "L7",
+        "chapter": "ch2",
+        "title": "【第2章第1讲·真题5】同步地球通信卫星位于赤道上空约 36000 km 处，无线电波传播速度按 3×10^8 m/s 计算。地面 A 站经卫星向地面 B 站发一个数据包并收到 B 站确认，仅考虑传播时延，往返时间（RTT）大约是多少？",
+        "options": [
+          "54 ms",
+          "120 ms",
+          "240 ~ 270 ms",
+          "480 ~ 540 ms"
+        ],
+        "answer": 3,
+        "steps": [
+          "✅ 为什么选 D：仔细数一数电波飞了几个来回！A 站发给卫星（3.6万 km）→ 卫星发给 B 站（3.6万 km），单程已经 7.2 万 km（算斜距约 7.2~8.1 万 km，耗时约 240~270 ms）！题目问的是“往返时间 RTT（收到 B 站确认）”，还要再原路飞回一趟，所以 RTT ≈ 2 × 270 = 480 ~ 540 ms！",
+          "❌ 其他选项错在哪：",
+          "• A 错：小数点少算了一位（把 540 ms 错当成 54 ms）。",
+          "• B 错：只算了单趟地面到卫星的一半路程（36000 km ÷ 300 km/ms = 120 ms），连单程都没走完！",
+          "• C 错：240~270 ms 是“单程”传播时延，题目明确问的是“往返时间 RTT”，必须乘以 2！"
+        ]
+      },
+      {
+        "id": "q2_2_1",
+        "lessonId": "L8",
+        "chapter": "ch2",
+        "title": "【第2章第2讲·真题1】某理想无噪声信道的带宽为 4 kHz，若采用 8 种不同的离散电平（N = 8）进行传输，依据奈奎斯特定理，该信道的最大码元速率（波特率）和最大数据速率分别是？",
+        "options": [
+          "4000 Baud 和 12 kbps",
+          "8000 Baud 和 24 kbps",
+          "8000 Baud 和 64 kbps",
+          "16000 Baud 和 48 kbps"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：直接套奈奎斯特定理！① 最大码元速率 B_max = 2W = 2 × 4000 = 8000 Baud；② N = 8 → log2(8) = 3（因为 2×2×2=8）→ 最大数据速率 C = 8000 × 3 = 24000 bps = 24 kbps！",
+          "❌ 其他选项错在哪：",
+          "• A 错：忘了奈奎斯特定理里的系数“2”（算成了 W=4000 Baud 而不是 2W=8000 Baud）。",
+          "• C 错：没有取 log2(8)=3，而是直接拿 8000 × 8 = 64 kbps，大错特错！",
+          "• D 错：把 2W 错算成了 4W（16000 Baud）。"
+        ]
+      },
+      {
+        "id": "q2_2_2",
+        "lessonId": "L8",
+        "chapter": "ch2",
+        "title": "【第2章第2讲·真题2】某模拟电话信道的频带宽度 W = 3 kHz，信道信噪比为 30 dB。根据香农定理，该信道能够达到的理论极限数据速率约为？",
+        "options": [
+          "15 kbps",
+          "30 kbps",
+          "60 kbps",
+          "90 kbps"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：三步秒杀香农 30 dB 经典题！① 30 dB 换算成信噪比 S/N = 10^(30/10) = 1000（30÷10=3个0）；② log2(1 + 1000) = log2(1001) ≈ log2(1024) = 10；③ C = W × 10 = 3 kHz × 10 = 30 kbps！",
+          "❌ 其他选项错在哪：",
+          "• A 错：错把 30 dB 当成 S/N = 30 直接代入（1+30=31≈32=2^5 → 3k × 5 = 15 kbps），这是软考设计得最阴险的经典错项！",
+          "• C 错：误在香农公式前面多乘了一个“2”（把奈奎斯特的 2W 套到了香农公式里，算成 60 kbps）。",
+          "• D 错：直接拿 3 kHz × 30 = 90 kbps，完全没按香农对数公式算。"
+        ]
+      },
+      {
+        "id": "q2_2_3",
+        "lessonId": "L8",
+        "chapter": "ch2",
+        "title": "【第2章第2讲·真题3】某信道带宽为 4 kHz，信噪比 S/N = 15（直接给定功率比值，非分贝），同时规定采用 16 种离散电平（N = 16）进行编码传输。综合奈奎斯特定理与香农定理，该信道实际能达到的最大无差错数据速率是？",
+        "options": [
+          "32 kbps",
+          "16 kbps",
+          "8 kbps",
+          "64 kbps"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：双定理联考牢记“两把尺子都量，取较小的短板”！① 奈奎斯特上限 C1 = 2W × log2(16) = 8k × 4 = 32 kbps；② 香农上限 C2 = W × log2(1 + 15) = 4k × log2(16) = 4k × 4 = 16 kbps！因为有噪声限制，实际绝对突破不了香农的 16 kbps，取 min(32, 16) = 16 kbps！",
+          "❌ 其他选项错在哪：",
+          "• A 错：只算了理想无噪声的奈奎斯特速率 32 kbps，忽略了噪声把天花板压死在 16 kbps！",
+          "• C 错：香农公式算成 4k × 2 = 8 kbps，把 log2(16)=4 算成了 2。",
+          "• D 错：把两个公式乘错或系数翻倍了。"
+        ]
+      },
+      {
+        "id": "q2_2_4",
+        "lessonId": "L8",
+        "chapter": "ch2",
+        "title": "【第2章第2讲·真题4】某无线信道带宽为 4 kHz，测得其信噪比 S/N = 63（无单位比值）。为了充分利用该信道达到香农极限速率，发送端采用的每个码元至少应包含多少种离散状态（N）？",
+        "options": [
+          "4 种",
+          "8 种",
+          "16 种",
+          "64 种"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：① 先算香农极限：C = 4k × log2(1 + 63) = 4k × log2(64) = 4k × 6 = 24 kbps；② 再让奈奎斯特速率追平它：2W × log2(N) = 8k × log2(N) = 24k → log2(N) = 3 → N = 2^3 = 8 种状态！",
+          "❌ 其他选项错在哪：",
+          "• A 错：N = 4 时 log2(4) = 2，只能传 8k × 2 = 16 kbps，还没达到 24 kbps 的极限。",
+          "• C 错：N = 16 时能传 32 kbps 超过了香农极限，题目问的是“至少”需要几种状态，8 种就足够了。",
+          "• D 错：把 S/N+1 = 64 直接当成了状态数 N，忘了奈奎斯特前面有个“2W”！事实上 N = 8（3 bit/码元）乘 2W 就等于 6W 了！"
+        ]
+      },
+      {
+        "id": "q2_2_5",
+        "lessonId": "L8",
+        "chapter": "ch2",
+        "title": "【第2章第2讲·真题5】在通信工程中，如果某条链路的信噪比从 20 dB 提高到 30 dB，这意味着信号功率与噪声功率的比值（S/N）扩大了多少倍？",
+        "options": [
+          "1.5 倍",
+          "2 倍",
+          "10 倍",
+          "100 倍"
+        ],
+        "answer": 2,
+        "steps": [
+          "✅ 为什么选 C：牢记分贝铁律“每增加 10 dB，功率比扩大 10 倍”！20 dB 对应 S/N = 100，30 dB 对应 S/N = 1000，1000 ÷ 100 = 10 倍！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把分贝当成普通线性数拿 30 ÷ 20 = 1.5 倍算，完全忘了分贝是对数单位！",
+          "• B 错：扩大 2 倍对应的是增加约 3 dB（不是增加 10 dB）。",
+          "• D 错：扩大 100 倍对应的是增加 20 dB（例如从 10 dB 涨到 30 dB）。"
+        ]
+      },
+      {
+        "id": "q2_3_1",
+        "lessonId": "L9",
+        "chapter": "ch2",
+        "title": "【第2章第3讲·真题1】传统 10 Mbps 以太网（IEEE 802.3）采用曼彻斯特编码，其编码效率以及传输 10 Mbps 数据时所需的线路波特率（码元速率）分别是？",
+        "options": [
+          "100%；10 MBaud",
+          "50%；20 MBaud",
+          "80%；12.5 MBaud",
+          "50%；5 MBaud"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：曼彻斯特编码每个比特中间必须跳变一次，相当于用 2 个信号码元才表示 1 个数据比特，因此编码效率为 50%，所需波特率 = 10 Mbps ÷ 50% = 20 MBaud！",
+          "❌ 其他选项错在哪：",
+          "• A 错：100% 效率且 10 MBaud 是不带自同步的不归零码（NRZ），不是曼彻斯特编码。",
+          "• C 错：80% 效率是 4B/5B（快速以太网）和 8B/10B（千兆以太网）的效率，不是 10M 曼彻斯特编码。",
+          "• D 错：把乘 2 和除 2 弄反了！效率 50% 意味着线路得跑得比数据快一倍（20 MBaud），不是慢一半。"
+        ]
+      },
+      {
+        "id": "q2_3_2",
+        "lessonId": "L9",
+        "chapter": "ch2",
+        "title": "【第2章第3讲·真题2】关于曼彻斯特编码与差分曼彻斯特编码的比较，下列说法完全正确的是？",
+        "options": [
+          "差分曼彻斯特编码的效率比曼彻斯特编码高一倍，达到 100%",
+          "曼彻斯特编码常用于 IEEE 802.5 令牌环网，差分曼彻斯特常用于 10 Mbps 以太网",
+          "两者每个比特周期中间均有跳变（提供时钟同步），编码效率均为 50%；差分曼彻斯特依据比特起始边界有无跳变判别 0 和 1，抗干扰能力更强",
+          "差分曼彻斯特编码不具备自同步能力，需要额外拉一根时钟线"
+        ],
+        "answer": 2,
+        "steps": [
+          "✅ 为什么选 C：这是两兄弟最核心的知识点——二者都在每个比特中间跳变（自带时钟同步）、编码效率全是 50%；区别在于曼彻斯特看“中间跳变方向”，差分曼彻斯特看“起始边界有无跳变（有跳=0、无跳=1）”，即使线缆极性接反也能正确解码，抗干扰更强！",
+          "❌ 其他选项错在哪：",
+          "• A 错：两者的编码效率一模一样，都是 50%，差分并没有把效率提到 100%。",
+          "• B 错：把两个标准说反了！以太网（802.3）用曼彻斯特，令牌环网（802.5）用差分曼彻斯特。",
+          "• D 错：恰恰相反，两种曼彻斯特编码最大的共同优点就是“自带时钟自同步”，根本不需要额外拉时钟线。"
+        ]
+      },
+      {
+        "id": "q2_3_3",
+        "lessonId": "L9",
+        "chapter": "ch2",
+        "title": "【第2章第3讲·真题3】在 100BASE-FX（百兆快速以太网）中采用 4B/5B 编码，在 1000BASE-SX（千兆以太网）中采用 8B/10B 编码。请问 100BASE-FX 的线路波特率以及 64B/66B（万兆以太网）的编码效率约是？",
+        "options": [
+          "200 MBaud；80%",
+          "125 MBaud；97%",
+          "100 MBaud；50%",
+          "80 MBaud；97%"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：① 4B/5B 编码效率 = 4÷5 = 80%，所以 100 Mbps 所需线路波特率 = 100 ÷ 0.8 = 125 MBaud！② 64B/66B 编码效率 = 64 ÷ 66 ≈ 96.97% ≈ 97%！",
+          "❌ 其他选项错在哪：",
+          "• A 错：200 MBaud 是按 50% 效率（曼彻斯特）算的，百兆以太网不再用曼彻斯特；且 64B/66B 效率是 97% 不是 80%。",
+          "• C 错：100 MBaud 没把 4B/5B 多出来的 25% 校验/同步开销算进去，且 64B/66B 效率远高于 50%。",
+          "• D 错：乘除搞反了（拿 100 × 0.8 = 80 MBaud），编码加入冗余位后，线路波特率一定大于有效数据比特率！"
+        ]
+      },
+      {
+        "id": "q2_3_4",
+        "lessonId": "L9",
+        "chapter": "ch2",
+        "title": "【第2章第3讲·真题4】在差分曼彻斯特编码规则下（比特起始边界有跳变表示 0，无跳变表示 1），若观测到连续 4 个比特周期的起始边界依次为“有跳变、无跳变、无跳变、有跳变”，则对应的 4 位二进制数据是？",
+        "options": [
+          "1001",
+          "0110",
+          "1100",
+          "0011"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：套用口诀“开头有跳 = 0（圆圈拐弯），开头无跳 = 1（直棍平走）”！依次翻译：有跳(0)、无跳(1)、无跳(1)、有跳(0) → 0110！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把规则完全记反了（把有跳当成了 1、无跳当成了 0）。",
+          "• C 错：既记反了规则，顺序也对不上第 2 和第 3 位。",
+          "• D 错：第 2 位是无跳变（1），不是有跳变（0）。"
+        ]
+      },
+      {
+        "id": "q2_3_5",
+        "lessonId": "L9",
+        "chapter": "ch2",
+        "title": "【第2章第3讲·真题5】在高速基带数字通信中，引入 4B/5B 编码（每 4 位数据映射为 5 位编码）最主要的设计目的是？",
+        "options": [
+          "将数据压缩得更短，从而减少带宽占用",
+          "保证编码序列中不会出现过长的连续 0，从而维持收发双方时钟同步，同时避免像曼彻斯特编码那样损失 50% 效率",
+          "将数字信号直接调制成模拟正弦波",
+          "实现类似海明码的自动纠错功能"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：4B/5B 故意从 32 个 5 位码字中挑出 16 个“连续 0 不超过 3 个”的好码字来代表 4 位数据，既能像曼彻斯特一样保证频繁跳变维持时钟同步，又把编码效率从 50% 提高到了 80%！",
+          "❌ 其他选项错在哪：",
+          "• A 错：4 位变成 5 位是变长了（增加了 25% 冗余），不是把数据压缩变短。",
+          "• C 错：4B/5B 是数字基带编码（仍是 0/1 比特序列），不是模拟载波调制（ASK/PSK/QAM 才是调制）。",
+          "• D 错：4B/5B 的核心目的是时钟同步与控制字符标识，不具备自动纠错功能。"
+        ]
+      },
+      {
+        "id": "q2_4_1",
+        "lessonId": "L2_4",
+        "chapter": "ch2",
+        "title": "【第2章第4讲·真题1】在数字载波调制技术中，Wi-Fi 6 和高速宽带广泛采用的 QAM（正交振幅调制）是通过同时改变载波的哪两个物理参数来提高频谱利用率的？",
+        "options": [
+          "振幅（ASK）和频率（FSK）",
+          "频率（FSK）和相位（PSK）",
+          "振幅（ASK）和相位（PSK）",
+          "频率（FSK）和波长"
+        ],
+        "answer": 2,
+        "steps": [
+          "✅ 为什么选 C：QAM（Quadrature Amplitude Modulation，正交振幅调制）就是把调幅（ASK）与调相（PSK）结合在一起的双管齐下技术，在同一码元中靠“不同振幅 + 不同相位”的组合表盘大幅提升每码元比特数！",
+          "❌ 其他选项错在哪：",
+          "• A 错：QAM 不改变载波频率（不含 FSK），调频占带宽太大。",
+          "• B 错：同样错把 FSK（频率）混了进来，记住 QAM 名字里有 Amplitude（振幅）！",
+          "• D 错：在同一种介质中频率和波长是一回事（成反比），而且 QAM 不靠调频。"
+        ]
+      },
+      {
+        "id": "q2_4_2",
+        "lessonId": "L2_4",
+        "chapter": "ch2",
+        "title": "【第2章第4讲·真题2】某高速无线链路采用 64-QAM 调制方式，已知码元传输速率（波特率）为 10 MBaud，则该链路的数据传输速率（比特率）为？如果升级为 Wi-Fi 6 的 1024-QAM，每个码元携带多少比特？",
+        "options": [
+          "60 Mbps；10 bit",
+          "640 Mbps；1024 bit",
+          "80 Mbps；8 bit",
+          "40 Mbps；10 bit"
         ],
         "answer": 0,
         "steps": [
-          "曼彻斯特编码在每个比特中间都跳变一次，既传数据又帮接收方对表同步，代价是 1 比特要跳 2 次，效率 50%！选 A！"
+          "✅ 为什么选 A：① 64-QAM 每个码元携带 log2(64) = 6 bit（2^6=64），所以数据速率 = 10 MBaud × 6 = 60 Mbps！② 1024-QAM 每个码元携带 log2(1024) = 10 bit（2^10=1024）！",
+          "❌ 其他选项错在哪：",
+          "• B 错：直接拿 64 和 1024 当比特数乘了，忘了必须先取 log2！",
+          "• C 错：8 bit/码元对应的是 256-QAM（2^8=256），不是 64-QAM 或 1024-QAM。",
+          "• D 错：4 bit/码元对应的是 16-QAM（2^4=16），把 64-QAM 算小了。"
         ]
       },
       {
-        "id": "q20",
-        "lessonId": "L7",
+        "id": "q2_4_3",
+        "lessonId": "L2_4",
         "chapter": "ch2",
-        "title": "某通信线路的码元速率（波特率）为 1200 Baud，采用 16 种不同电平（16-QAM）表示码元，则其数据速率（比特率）为？",
+        "title": "【第2章第4讲·真题3】利用 PCM（脉码调制）技术将模拟语音信号转换为数字信号，必须依次经过哪三个步骤？且“量化噪声（误差）”主要产生在哪一步？",
         "options": [
-          "1200 bps",
-          "2400 bps",
-          "4800 bps",
-          "19200 bps"
+          "编码 → 量化 → 采样；产生在编码阶段",
+          "采样 → 量化 → 编码；产生在量化阶段",
+          "量化 → 采样 → 编码；产生在采样阶段",
+          "调制 → 解调 → 采样；产生在调制阶段"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：PCM 数字化铁律三步走：先“采样”（按时间切片抽样）→ 再“量化”（按幅度四舍五入归整到离散台阶，舍入过程必然产生不可逆的量化误差！）→ 最后“编码”（把台阶号写成二进制 0/1）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把三个步骤完全倒过来了，不先采样根本没法量化和编码。",
+          "• C 错：没采样把连续波切点，根本没法先量化；且满足奈奎斯特采样定理时，采样本身不产生失真。",
+          "• D 错：调制/解调是数字变模拟再变回数字的频带传输过程，不是 PCM 三步骤。"
+        ]
+      },
+      {
+        "id": "q2_4_4",
+        "lessonId": "L2_4",
+        "chapter": "ch2",
+        "title": "【第2章第4讲·真题4】传统电话语音信号最高频率按 4 kHz 计算，采用 PCM 脉码调制进行数字化传输。若量化等级采用 256 级，则一路标准电话的采样周期和数字化速率分别是？",
+        "options": [
+          "250 μs；32 kbps",
+          "125 μs；64 kbps",
+          "125 μs；56 kbps",
+          "62.5 μs；128 kbps"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：三步秒算全球标准话路！① 采样频率 f_s = 2 × 4000 Hz = 8000 Hz；② 采样周期 = 1 ÷ 8000 秒 = 0.000125 秒 = 125 μs（微秒）；③ 256 级量化 = log2(256) = 8 bit → 速率 = 8000 × 8 = 64 kbps！",
+          "❌ 其他选项错在哪：",
+          "• A 错：按 1 倍频率 4000 Hz 采样了（违反奈奎斯特 2 倍采样定理！）。",
+          "• C 错：56 kbps 是 128 级量化（7 bit）的速率，本题明确说明是 256 级量化（8 bit）。",
+          "• D 错：按 4 倍频率 16000 Hz 采样了，多算了一倍。"
+        ]
+      },
+      {
+        "id": "q2_4_5",
+        "lessonId": "L2_4",
+        "chapter": "ch2",
+        "title": "【第2章第4讲·真题5】若对一段最高频率为 10 kHz 的模拟音乐信号进行无失真 PCM 数字化采集，采用 16 级量化编码，则其最低采样频率和最低数字传输速率分别是？",
+        "options": [
+          "10 kHz；40 kbps",
+          "20 kHz；80 kbps",
+          "20 kHz；320 kbps",
+          "40 kHz；160 kbps"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：① 依据奈奎斯特采样定理，最低采样频率 f_s = 2 × 10 kHz = 20 kHz（20000 次/秒）；② 16 级量化 → 每次采样需 log2(16) = 4 bit；③ 最低传输速率 = 20000 × 4 = 80000 bps = 80 kbps！",
+          "❌ 其他选项错在哪：",
+          "• A 错：采样频率没乘 2（10 kHz 采样会导致信号严重混叠失真！）。",
+          "• C 错：忘了给 16 级取 log2，直接拿 20 kHz × 16 = 320 kbps，错把量化等级当成了位数！",
+          "• D 错：把采样频率多乘了一倍变成 40 kHz，题目问的是“最低”采样频率和速率。"
+        ]
+      },
+      {
+        "id": "q2_5_1",
+        "lessonId": "L2_5",
+        "chapter": "ch2",
+        "title": "【第2章第5讲·真题1】在一根单模光纤中同时传输 40 种不同波长的激光信号，从而使单根光纤总带宽翻倍暴增，这种多路复用技术叫什么？它本质上属于哪一类复用？",
+        "options": [
+          "TDM（同步时分复用）；属于时分复用",
+          "WDM/DWDM（波分/密集波分复用）；本质是光通信领域的频分复用（FDM）",
+          "STDM（统计时分复用）；属于按需时隙分配",
+          "CDMA（码分多址）；属于正交码片复用"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：在一根光纤中复用多种不同波长（颜色）的激光就是波分复用（WDM/DWDM）；由于光波的波长与频率一一对应（c = λf），所以 WDM 本质上就是光域的频分多路复用（FDM）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：TDM 是把时间切成固定时间片轮流发，不是把不同颜色/波长的光同时射进光纤。",
+          "• C 错：STDM 是按需动态分配时间片，同样属于时分复用范畴，与光波长无关。",
+          "• D 错：CDMA 是同频同时靠正交码片区分用户，主要用在无线蜂窝通信，不是光纤多波长复用。"
+        ]
+      },
+      {
+        "id": "q2_5_2",
+        "lessonId": "L2_5",
+        "chapter": "ch2",
+        "title": "【第2章第5讲·真题2】我国和欧洲广泛使用的数字载波 E1 标准，其每帧总时隙数、总传输速率、以及扣除同步与信令后的有效话路数和有效数据速率分别是？",
+        "options": [
+          "24 个时隙，1.544 Mbps，有效 24 路",
+          "32 个时隙，2.048 Mbps，有效 30 路（1.92 Mbps）",
+          "32 个时隙，2.048 Mbps，有效 32 路（2.048 Mbps）",
+          "30 个时隙，1.92 Mbps，有效 28 路（1.792 Mbps）"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：死记 E1 黄金四数——每帧共 32 个时隙 × 64 kbps = 总速率 2.048 Mbps；其中 CH0 专传帧同步、CH16 专传控制信令，真正供用户使用的有效话路为 30 路 × 64 kbps = 1.92 Mbps！",
+          "❌ 其他选项错在哪：",
+          "• A 错：24 路、1.544 Mbps 是北美和日本的 T1 标准，不是我国和欧洲的 E1 标准。",
+          "• C 错：忘了扣除 CH0（同步）和 CH16（信令）这 2 个系统开销时隙，实际可用只有 30 路。",
+          "• D 错：总时隙数是 32 个不是 30 个，扣除 2 个后才是 30 个有效时隙。"
+        ]
+      },
+      {
+        "id": "q2_5_3",
+        "lessonId": "L2_5",
+        "chapter": "ch2",
+        "title": "【第2章第5讲·真题3】在分组交换网络中，关于“数据报（Datagram）”方式与“虚电路（Virtual Circuit）”方式的对比，下列说法完全正确的是？",
+        "options": [
+          "数据报方式是面向连接的，所有分组必然按发送顺序到达目的地",
+          "虚电路方式在物理层为通信双方独占一条专属铜线，别人不能共享这条链路",
+          "数据报方式无连接、每个分组独立选路可能乱序到达但容错性强；虚电路方式面向连接、分组沿同一逻辑路径按序到达",
+          "互联网核心的 IP 协议采用的是虚电路交换方式"
         ],
         "answer": 2,
         "steps": [
-          "套用口诀：比特率 = 波特率 × log2(码元种类数)。",
-          "16 = 2^4，所以 log2(16) = 4（每个码元顶 4 比特）；1200 × 4 = 4800 bps！选 C！"
+          "✅ 为什么选 C：数据报（如 IP）无需提前建链、每个包独立查路由表选路，可能走不同路而乱序，但某路由器坏了立刻绕路容错极强；虚电路（如 ATM/帧中继/MPLS）先建逻辑路径，所有分组按序沿同一路径到达，完全准确！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把数据报和虚电路的特性完全说反了！数据报是“无连接”且可能乱序的。",
+          "• B 错：独占物理线路是“电路交换（老电话）”的特征；虚电路只是逻辑通路，同一条光纤上仍可共享成百上千条虚电路。",
+          "• D 错：IP 协议是全世界最典型的“无连接数据报”协议，不是虚电路。"
         ]
       },
       {
-        "id": "q21",
-        "lessonId": "L8",
+        "id": "q2_5_4",
+        "lessonId": "L2_5",
         "chapter": "ch2",
-        "title": "已知一个“理想无噪声”信道的带宽为 4 kHz，采用 4 种离散电平传输信号，按奈奎斯特定理其最大数据速率为？",
+        "title": "【第2章第5讲·真题4】在 CDMA（码分多址）通信系统中，已知站点 A 分配的码片序列为 (+1, +1, -1, -1)。为保证彼此正交互不干扰，以下哪个码片序列“不能”分配给站点 B？",
         "options": [
-          "8 kbps",
-          "16 kbps",
-          "32 kbps",
-          "4 kbps"
+          "(+1, -1, +1, -1)",
+          "(+1, -1, -1, +1)",
+          "(-1, +1, +1, -1)",
+          "(+1, +1, +1, -1)"
+        ],
+        "answer": 3,
+        "steps": [
+          "✅ 为什么选 D：CDMA 正交判别法——把 A 和 B 的码片对应位相乘再相加，必须等于 0！拿 A(+1, +1, -1, -1) 和 D(+1, +1, +1, -1) 算内积：(+1)(+1) + (+1)(+1) + (-1)(+1) + (-1)(-1) = 1 + 1 - 1 + 1 = +2 ≠ 0！不正交，会严重串台，所以绝对不能选 D！",
+          "❌ 其他选项错在哪：",
+          "• A 错：内积 = 1 - 1 - 1 + 1 = 0（完全正交，可以分配）。",
+          "• B 错：内积 = 1 - 1 + 1 - 1 = 0（完全正交，可以分配）。",
+          "• C 错：内积 = -1 + 1 - 1 + 1 = 0（完全正交，可以分配）。"
+        ]
+      },
+      {
+        "id": "q2_5_5",
+        "lessonId": "L2_5",
+        "chapter": "ch2",
+        "title": "【第2章第5讲·真题5】同步时分复用（TDM）与统计时分复用（STDM）相比，统计时分复用大幅提高信道利用率的核心原因是什么？同时付出的必要代价是什么？",
+        "options": [
+          "改用了光波长复用；代价是需要昂贵的激光器",
+          "按需动态分配时隙，谁有数据才发谁的；代价是每个数据块必须附加地址标志以区分归属用户",
+          "强制所有用户不能同时发数据；代价是带宽减半",
+          "取消了帧头封装；代价是无法检错"
         ],
         "answer": 1,
         "steps": [
-          "看到“无噪声”立刻用奈奎斯特公式：C = 2 × W × log2(N)。",
-          "W = 4 kHz，N = 4（log2(4) = 2），所以 C = 2 × 4 × 2 = 16 kbps！选 B！"
+          "✅ 为什么选 B：同步 TDM 给每个用户死板留固定时隙，没数据时白白浪费；统计 STDM 改为“谁有活干就把时隙分给谁”，把空闲时隙全利用起来，但因为位置不再固定，每个时隙数据都必须贴上“用户地址/编号标签”才能在接收端分拣还原！",
+          "❌ 其他选项错在哪：",
+          "• A 错：光波长复用是 WDM，不是 STDM。",
+          "• C 错：STDM 反而能容纳比总时隙数更多的突发用户，提高而不是减半有效带宽。",
+          "• D 错：STDM 不仅没取消头部，反而必须额外增加地址标志头。"
         ]
       },
       {
-        "id": "q22",
-        "lessonId": "L8",
+        "id": "q2_6_1",
+        "lessonId": "L2_6",
         "chapter": "ch2",
-        "title": "某“有噪声”电话信道带宽为 3 kHz，信噪比为 30 dB，根据香农定理，该信道的极限传输速率约为？",
+        "title": "【第2章第6讲·真题1】若某种编码方案要求接收端能够自动“纠正 2 位错误”，根据海明码距理论，该编码的最小码距 d 至少应为多少？如果仅要求“检出 2 位错误”，最小码距 d 至少为多少？",
         "options": [
-          "3 kbps",
-          "9 kbps",
-          "30 kbps",
-          "90 kbps"
+          "纠 2 位需 d ≥ 3；检 2 位需 d ≥ 2",
+          "纠 2 位需 d ≥ 5；检 2 位需 d ≥ 3",
+          "纠 2 位需 d ≥ 4；检 2 位需 d ≥ 3",
+          "纠 2 位需 d ≥ 5；检 2 位需 d ≥ 5"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：套用码距黄金双公式！① 纠错 t 位需 d ≥ 2t + 1 → 纠 2 位：d ≥ 2×2 + 1 = 5！② 检错 e 位需 d ≥ e + 1 → 检 2 位：d ≥ 2 + 1 = 3！",
+          "❌ 其他选项错在哪：",
+          "• A 错：d ≥ 3 只能纠 1 位错（2×1+1=3），d ≥ 2 只能检 1 位错（奇偶校验），全算小了！",
+          "• C 错：d = 4 只能纠 1 位错同时检 2 位错，纠不了 2 位错（纠 2 位必须 2×2+1=5）。",
+          "• D 错：检 2 位错只需 d ≥ 3，不需要高达 5 的码距。"
+        ]
+      },
+      {
+        "id": "q2_6_2",
+        "lessonId": "L2_6",
+        "chapter": "ch2",
+        "title": "【第2章第6讲·真题2】在 CRC 循环冗余校验中，原始数据比特串为 10101，生成多项式为 G(x) = x^3 + x + 1，则计算得到的 3 位 CRC 校验码（余数）是？",
+        "options": [
+          "011",
+          "101",
+          "110",
+          "001"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：手把手模 2 除法（同 0 异 1）！① G(x) = x^3 + 0·x^2 + x + 1 → 除数 = 1011，最高次 r = 3，原数据补 3 个 0 得 10101000；② 1010 XOR 1011 = 0001；③ 落下后面 1、0、0 得 1100，1100 XOR 1011 = 0111；④ 落最后一位 0 得 1110，1110 XOR 1011 = 0101 → 取后 3 位余数 = 101！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把模 2 除法错用成了普通带借位的十进制/二进制减法，或者缺项 x^2 忘补 0。",
+          "• C 错：最后一步异或算错（1110 XOR 1011：第1位1^1=0，第2位1^0=1，第3位1^1=0，第4位0^1=1，结果是 0101 不是 0110）。",
+          "• D 错：补 0 个数不对（误补了 4 个 0）或中途漏落一位。"
+        ]
+      },
+      {
+        "id": "q2_6_3",
+        "lessonId": "L2_6",
+        "chapter": "ch2",
+        "title": "【第2章第6讲·真题3】利用海明码对 16 位有效数据（k = 16）进行编码以实现自动纠正 1 位错误，至少需要添加多少位海明校验位（r）？这些校验位应放置在编码的哪些编号位置？",
+        "options": [
+          "4 位；放在第 1、2、3、4 位",
+          "5 位；放在第 1、2、4、8、16 位",
+          "5 位；放在最后第 17、18、19、20、21 位",
+          "6 位；放在第 1、2、4、8、16、32 位"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：① 套海明码核心不等式 2^r ≥ k + r + 1（k=16）：试 r=4 → 2^4=16 < 16+4+1=21（不够！）；试 r=5 → 2^5=32 ≥ 16+5+1=22（满足！）→ 至少 5 位！② 海明码校验位永远放在 2 的幂次方位置，即第 1、2、4、8、16 位！",
+          "❌ 其他选项错在哪：",
+          "• A 错：头号考场大坑！忘了不等式右边的“+ r + 1”，错以为 2^4=16 够用，且校验位绝不能连续放 1、2、3、4 位。",
+          "• C 错：校验位数算对了，但海明码校验位不是全堆在末尾（CRC 才是贴在末尾），必须插在 2^i 位置。",
+          "• D 错：5 位已经满足 32 ≥ 22，题目问的是“至少”，不需要用到 6 位。"
+        ]
+      },
+      {
+        "id": "q2_6_4",
+        "lessonId": "L2_6",
+        "chapter": "ch2",
+        "title": "【第2章第6讲·真题4】关于奇偶校验、CRC 循环冗余校验和海明码三种差错控制编码的检错与纠错能力，以下说法完全正确的是？",
+        "options": [
+          "奇偶校验既能检出任意位错误，又能自动纠正 1 位错",
+          "CRC 循环冗余校验不仅检错率极高，还能在以太网交换机上自动纠正多位错误",
+          "奇偶校验只能检出奇数个比特错；CRC 检错能力极强但不能纠错；海明码既能检错又能自动纠正 1 位错",
+          "海明码只能检错不能纠错，常用于以太网帧尾 FCS 字段"
         ],
         "answer": 2,
         "steps": [
-          "看到“有噪声 + dB”立刻用香农定理：C = W × log2(1 + S/N)。",
-          "30 dB 对应 S/N = 10^3 = 1000；1 + 1000 ≈ 1024 = 2^10，所以 log2 约等于 10！",
-          "直接拿带宽 3 kHz × 10 = 30 kbps！考试几乎年年考这个数字！选 C！"
+          "✅ 为什么选 C：精准总结三大编码定位——奇偶校验（只检奇数位错、不纠错）；CRC（检错能力极强、只检不纠，以太网 FCS 主力）；海明码（既检错又能自动纠 1 位错，属于前向纠错 FEC）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：奇偶校验遇上 2 位、4 位等偶数个错直接失效，且绝对不能纠错。",
+          "• B 错：考场最爱挖的坑！CRC 虽然检错极准，但它是纯检错码（ARQ 查错丢弃重传），不能自动纠错！",
+          "• D 错：把 CRC 和海明码彻底颠倒了！以太网帧尾 FCS 用的是 CRC，海明码的招牌正是能自动纠 1 位错。"
         ]
       },
       {
-        "id": "q23",
-        "lessonId": "L8",
+        "id": "q2_6_5",
+        "lessonId": "L2_6",
         "chapter": "ch2",
-        "title": "信噪比 20 dB 换算成普通的信号功率与噪声功率比值（S/N），等于多少？",
+        "title": "【第2章第6讲·真题5】在采用生成多项式 G(x) = x^4 + x + 1 进行 CRC 校验时，对应的二进制除数是什么？如果原始数据有 8 位，则在做模 2 除法前需要在原数据末尾补几个 0？",
         "options": [
-          "20",
-          "100",
-          "200",
-          "1000"
+          "除数 111；补 3 个 0",
+          "除数 10011；补 4 个 0",
+          "除数 10011；补 5 个 0",
+          "除数 10110；补 4 个 0"
         ],
         "answer": 1,
         "steps": [
-          "记住巧算：dB 除以 10 就是 10 的几次方！",
-          "10 dB → 10^1 = 10；20 dB → 10^2 = 100；30 dB → 10^3 = 1000！选 B！"
-        ]
-      },
-      {
-        "id": "q24",
-        "lessonId": "L9",
-        "chapter": "ch2",
-        "title": "为了在一根单模光纤里同时传输几十路不同颜色（波长）的激光信号以成倍扩大容量，应采用哪种复用技术？",
-        "options": [
-          "频分复用 FDM",
-          "波分复用 WDM",
-          "码分复用 CDMA",
-          "空分复用 SDM"
-        ],
-        "answer": 1,
-        "steps": [
-          "看到“一根光纤 + 多波长光信号”直接锁定波分复用（WDM / DWDM）！选 B！"
-        ]
-      },
-      {
-        "id": "q25",
-        "lessonId": "L9",
-        "chapter": "ch2",
-        "title": "关于电路交换与分组交换的对比，以下说法正确的是？",
-        "options": [
-          "互联网采用电路交换，通话前不需建连",
-          "分组交换把数据切包存储转发，线路利用率高，但存在一定排队时延",
-          "电路交换线路利用率最高",
-          "分组交换不能传网页"
-        ],
-        "answer": 1,
-        "steps": [
-          "传统电话用电路交换（独占线路、利用率低）；互联网用分组交换（切包混装、存储转发、利用率极高但有微小排队时延）。选 B！"
+          "✅ 为什么选 B：① 展开完整多项式：G(x) = 1·x^4 + 0·x^3 + 0·x^2 + 1·x^1 + 1·x^0 → 缺的 x^3 和 x^2 必须补 0，所以二进制除数是 10011（共 5 位）！② 最高次幂 r = 4，因此末尾补 4 个 0（不是补 5 个 0）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把缺项的 x^3 和 x^2 直接忽略了，错写成 111，这是 CRC 最常见的粗心错！",
+          "• C 错：数着除数有 5 位就错补了 5 个 0！记住永远补“最高次幂 r = 除数位数 - 1”个 0！",
+          "• D 错：系数对应错位了，10110 对应的是 x^4 + x^2 + x（常数项 1 丢了）。"
         ]
       },
       {
@@ -3742,7 +4263,9 @@ D. 关闭交换机电源
     }
 
     function updateHeaderStats() {
+      const allChapters = getAllChapters();
       const allLessons = getAllLessons();
+      const allQuestions = getAllQuestions();
       const allCases = getAllCases();
       const masteredL = allLessons.filter(l => state.lessonStatus[l.id] === 'mastered').length;
       const blurryL = allLessons.filter(l => state.lessonStatus[l.id] === 'blurry').length;
@@ -3750,6 +4273,10 @@ D. 关闭交换机电源
 
       document.getElementById('header-streak-text').textContent = `累计打卡 ${state.checkInDates.length} 天`;
       document.getElementById('badge-courses').textContent = `${masteredL}/${allLessons.length}`;
+      const subEl = document.getElementById('brand-subtitle-text');
+      if (subEl) subEl.textContent = `第6版全${allChapters.length}章${allLessons.length}讲 · ${allQuestions.length}题真题 + ${allCases.length}套案例 · 学完即练`;
+      const qSubEl = document.getElementById('quiz-section-sub');
+      if (qSubEl) qSubEl.textContent = `内置覆盖全部 ${allLessons.length} 讲的 ${allQuestions.length} 道精讲真题 + ${allCases.length} 套下午华为大题，还支持导入您的外部课程包与新题库！`;
 
       const caseCntEl = document.getElementById('qmode-cases-cnt');
       if (caseCntEl) caseCntEl.textContent = allCases.length;
@@ -5040,7 +5567,7 @@ D. 关闭交换机电源
       if (reviewSubTab === 'blurry') {
         const list = getAllLessons().filter(l => state.lessonStatus[l.id] === 'blurry');
         if (list.length === 0) {
-          stage.innerHTML = `<div class="card" style="text-align:center; padding:2.4rem;"><h3>🎉 目前没有标记为“有点模糊”的课程！</h3><p style="color:var(--ink-secondary); margin-top:0.4rem;">学习 30 讲时遇到记不牢的点，随时点“有点模糊”就会自动归集到这里。</p></div>`;
+          stage.innerHTML = `<div class="card" style="text-align:center; padding:2.4rem;"><h3>🎉 目前没有标记为“有点模糊”的课程！</h3><p style="color:var(--ink-secondary); margin-top:0.4rem;">学习系统课时遇到记不牢的点，随时点“有点模糊”就会自动归集到这里。</p></div>`;
           return;
         }
         stage.innerHTML = list.map(l => {
