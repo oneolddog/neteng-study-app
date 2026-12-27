@@ -1147,7 +1147,7 @@
             <div class="quiz-mode-bar">
               <button onclick="setQuizMode('all')" id="qmode-all" class="pill-btn">顺序/分章刷题</button>
               <button onclick="setQuizMode('mock')" id="qmode-mock" class="pill-btn pill-teal">75题全真模考</button>
-              <button onclick="setQuizMode('cases')" id="qmode-cases" class="pill-btn pill-amber">下午案例大题 (<span id="qmode-cases-cnt">8</span>套)</button>
+              <button onclick="setQuizMode('cases')" id="qmode-cases" class="pill-btn pill-amber">下午案例大题 (<span id="qmode-cases-cnt">16</span>套)</button>
               <button onclick="setQuizMode('import')" id="qmode-import" class="pill-btn">导入课程包/题库</button>
             </div>
           </div>
@@ -1175,7 +1175,7 @@
           <div class="card">
             <div class="card-header" style="margin-bottom:0.85rem;">
               <div>
-                <h3 class="section-title">下午应用技术 · 8 套高频实战案例大题</h3>
+                <h3 class="section-title">下午应用技术 · <span id="cases-stage-cnt">16</span> 套高频实战案例大题</h3>
                 <p class="section-sub">涵盖 VLAN/Trunk、OSPF、VRRP、ACL/NAT、防火墙 DMZ、子网规划表、无线 WLAN 与 Linux 排错。</p>
               </div>
               <button onclick="toggleCheatSheet()" class="btn btn-soft-brand" style="min-height:2.4rem; font-size:0.86rem;">华为必背命令速查表 ▼</button>
@@ -9146,155 +9146,725 @@ D. 关闭交换机电源
     ];
 
     /*****************************************************************
-     * 第 3 部分：8 套下午应用技术案例分析大题（2024–2026 真题核心套路）
+     * 第 3 部分：16 套下午应用技术案例分析大题（2024–2026 真题核心套路）
      *****************************************************************/
     const CASE_DATA = [
+  {
+    "id": "c1",
+    "tag": "案例一 · VLAN/Trunk/网关",
+    "title": "企业三层园区网：VLAN 划分、Trunk 放行与 VLANIF 网关",
+    "scenario": "某公司财务部（VLAN 10，192.168.10.0/24）和办公部（VLAN 20，192.168.20.0/24）通过接入交换机 SW2 连到核心三层交换机 SW1。SW2 的 G0/0/1 接财务电脑，G0/0/24 连 SW1。要求同部门隔离广播且两部门通过 SW1 互通。",
+    "topoSvg": "<svg viewBox=\"0 0 740 175\" width=\"740\" height=\"175\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"275\" y=\"12\" width=\"190\" height=\"56\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2.4\"/>\n          <text x=\"370\" y=\"37\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">核心三层交换机 SW1</text>\n          <text x=\"370\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">VLANIF10 / VLANIF20 网关</text>\n          <line x1=\"370\" y1=\"68\" x2=\"370\" y2=\"108\" stroke=\"#0F766E\" stroke-width=\"3\"/>\n          <rect x=\"380\" y=\"76\" width=\"138\" height=\"23\" rx=\"6\" fill=\"#E6F7F5\" stroke=\"#0F766E\"/>\n          <text x=\"449\" y=\"92\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0B5D57\">Trunk 放行 VLAN 10,20</text>\n          <rect x=\"275\" y=\"108\" width=\"190\" height=\"54\" rx=\"12\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2.4\"/>\n          <text x=\"370\" y=\"132\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#7D3B06\">接入交换机 SW2</text>\n          <text x=\"370\" y=\"151\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">上行 G0/0/24 · 下行 G0/0/1~2</text>\n          <line x1=\"275\" y1=\"135\" x2=\"180\" y2=\"135\" stroke=\"#186A42\" stroke-width=\"2.4\"/>\n          <rect x=\"25\" y=\"110\" width=\"155\" height=\"50\" rx=\"10\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2\"/>\n          <text x=\"102\" y=\"132\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#115232\">财务电脑 (G0/0/1)</text>\n          <text x=\"102\" y=\"150\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">VLAN 10 · .10.x</text>\n          <line x1=\"465\" y1=\"135\" x2=\"560\" y2=\"135\" stroke=\"#4338CA\" stroke-width=\"2.4\"/>\n          <rect x=\"560\" y=\"110\" width=\"155\" height=\"50\" rx=\"10\" fill=\"#EEF2FF\" stroke=\"#4338CA\" stroke-width=\"2\"/>\n          <text x=\"637\" y=\"132\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#312E81\">办公电脑 (G0/0/2)</text>\n          <text x=\"637\" y=\"150\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">VLAN 20 · .20.x</text>\n        </svg>",
+    "cliPreview": "[SW2] <span class=\"cli-blank\">(空 1)</span>                         <span class=\"cli-comment\">// 批量创建 VLAN 10 和 20</span>\n[SW2] interface GigabitEthernet 0/0/1\n[SW2-G0/0/1] port link-type access\n[SW2-G0/0/1] <span class=\"cli-blank\">(空 2)</span>                  <span class=\"cli-comment\">// 划入 VLAN 10</span>\n[SW2] interface GigabitEthernet 0/0/24\n[SW2-G0/0/24] port link-type trunk\n[SW2-G0/0/24] port trunk allow-pass vlan 10 20\n<span class=\"cli-comment\"># 核心交换机 SW1 配置网关</span>\n[SW1] <span class=\"cli-blank\">(空 3)</span>                         <span class=\"cli-comment\">// 进入 VLAN 10 虚拟网关接口</span>\n[SW1-Vlanif10] ip address 192.168.10.254 255.255.255.0",
+    "questions": [
       {
-        id: 'c1', tag: '案例一 · VLAN/Trunk/网关',
-        title: '企业三层园区网：VLAN 划分、Trunk 放行与 VLANIF 网关',
-        scenario: '某公司财务部（VLAN 10，192.168.10.0/24）和办公部（VLAN 20，192.168.20.0/24）通过接入交换机 SW2 连到核心三层交换机 SW1。SW2 的 G0/0/1 接财务电脑，G0/0/24 连 SW1。要求同部门隔离广播且两部门通过 SW1 互通。',
-        topoSvg: `<svg viewBox="0 0 740 175" width="740" height="175" xmlns="http://www.w3.org/2000/svg">
-          <rect x="275" y="12" width="190" height="56" rx="12" fill="#EAF2FA" stroke="#1D4A7A" stroke-width="2.4"/>
-          <text x="370" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#14365C">核心三层交换机 SW1</text>
-          <text x="370" y="56" text-anchor="middle" font-size="12" fill="#435166">VLANIF10 / VLANIF20 网关</text>
-          <line x1="370" y1="68" x2="370" y2="108" stroke="#0F766E" stroke-width="3"/>
-          <rect x="380" y="76" width="138" height="23" rx="6" fill="#E6F7F5" stroke="#0F766E"/>
-          <text x="449" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#0B5D57">Trunk 放行 VLAN 10,20</text>
-          <rect x="275" y="108" width="190" height="54" rx="12" fill="#FEF5E6" stroke="#A6510A" stroke-width="2.4"/>
-          <text x="370" y="132" text-anchor="middle" font-size="14" font-weight="800" fill="#7D3B06">接入交换机 SW2</text>
-          <text x="370" y="151" text-anchor="middle" font-size="12" fill="#435166">上行 G0/0/24 · 下行 G0/0/1~2</text>
-          <line x1="275" y1="135" x2="180" y2="135" stroke="#186A42" stroke-width="2.4"/>
-          <rect x="25" y="110" width="155" height="50" rx="10" fill="#E8F6EE" stroke="#186A42" stroke-width="2"/>
-          <text x="102" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#115232">财务电脑 (G0/0/1)</text>
-          <text x="102" y="150" text-anchor="middle" font-size="12" fill="#435166">VLAN 10 · .10.x</text>
-          <line x1="465" y1="135" x2="560" y2="135" stroke="#4338CA" stroke-width="2.4"/>
-          <rect x="560" y="110" width="155" height="50" rx="10" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
-          <text x="637" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#312E81">办公电脑 (G0/0/2)</text>
-          <text x="637" y="150" text-anchor="middle" font-size="12" fill="#435166">VLAN 20 · .20.x</text>
-        </svg>`,
-        cliPreview: `[SW2] <span class="cli-blank">(空 1)</span>                         <span class="cli-comment">// 批量创建 VLAN 10 和 20</span>
-[SW2] interface GigabitEthernet 0/0/1
-[SW2-G0/0/1] port link-type access
-[SW2-G0/0/1] <span class="cli-blank">(空 2)</span>                  <span class="cli-comment">// 划入 VLAN 10</span>
-[SW2] interface GigabitEthernet 0/0/24
-[SW2-G0/0/24] port link-type trunk
-[SW2-G0/0/24] port trunk allow-pass vlan 10 20
-<span class="cli-comment"># 核心交换机 SW1 配置网关</span>
-[SW1] <span class="cli-blank">(空 3)</span>                         <span class="cli-comment">// 进入 VLAN 10 虚拟网关接口</span>
-[SW1-Vlanif10] ip address 192.168.10.254 255.255.255.0`,
-        questions: [
-          { label: '空 (1)：批量创建 VLAN 10 和 20 的华为命令是？', options: ['vlan batch 10 20', 'create vlan 10,20', 'vlan add 10 20'], answer: 0, explain: '华为批量建 VLAN 固定写法是 vlan batch 10 20（空格隔开）。' },
-          { label: '空 (2)：把 Access 口 G0/0/1 划入 VLAN 10 的命令是？', options: ['port trunk allow-pass vlan 10', 'port default vlan 10', 'switchport access vlan 10'], answer: 1, explain: '华为 Access 口划入 VLAN 固定用 port default vlan 10！' },
-          { label: '空 (3)：在三层交换机 SW1 上进入 VLAN 10 网关接口的命令是？', options: ['interface vlan 10', 'interface vlanif 10', 'gateway 10'], answer: 1, explain: '华为三层虚拟接口叫 vlanif，所以是 interface vlanif 10！' }
-        ]
+        "label": "空 (1)：批量创建 VLAN 10 和 20 的华为命令是？",
+        "options": [
+          "vlan batch 10 20",
+          "create vlan 10,20",
+          "vlan add 10 20"
+        ],
+        "answer": 0,
+        "explain": "华为批量建 VLAN 固定写法是 vlan batch 10 20（空格隔开）。"
       },
       {
-        id: 'c2', tag: '案例二 · OSPF与默认路由',
-        title: '总部分部互联：OSPF 反掩码宣告与外网默认路由',
-        scenario: '出口路由器 R1 内网段 192.168.10.0/24，与分部 R2 互联段 10.1.1.0/30，外网口连电信网关 202.100.1.1。要求内部用 OSPF Area 0 互通，并配置默认路由上互联网。',
-        cliPreview: `[R1] ospf 1 router-id 1.1.1.1
-[R1-ospf-1] area 0
-[R1-ospf-1-area-0.0.0.0] <span class="cli-blank">(空 1)</span>             <span class="cli-comment">// 宣告总部内网 192.168.10.0/24</span>
-[R1-ospf-1-area-0.0.0.0] network 10.1.1.0 <span class="cli-blank">(空 2)</span>  <span class="cli-comment">// 互联段 /30 反掩码</span>
-[R1] <span class="cli-blank">(空 3)</span>                                  <span class="cli-comment">// 默认路由指向电信 202.100.1.1</span>`,
-        questions: [
-          { label: '空 (1)：在 OSPF Area 0 宣告 192.168.10.0/24 应填写？', options: ['network 192.168.10.0 255.255.255.0', 'network 192.168.10.0 0.0.0.255', 'route 192.168.10.0 24'], answer: 1, explain: 'OSPF network 必须写反掩码 0.0.0.255（255.255.255.255 减正掩码）！' },
-          { label: '空 (2)：/30（正掩码 255.255.255.252）的反掩码是？', options: ['0.0.0.3', '0.0.0.4', '0.0.0.252'], answer: 0, explain: '255 - 252 = 3，所以反掩码是 0.0.0.3！' },
-          { label: '空 (3)：指向 202.100.1.1 的华为默认路由命令是？', options: ['ip route-static 0.0.0.0 0.0.0.0 202.100.1.1', 'ip route 0.0.0.0 0.0.0.0 202.100.1.1', 'default-route 202.100.1.1'], answer: 0, explain: '华为静态/默认路由统一以 ip route-static 开头！' }
-        ]
+        "label": "空 (2)：把 Access 口 G0/0/1 划入 VLAN 10 的命令是？",
+        "options": [
+          "port trunk allow-pass vlan 10",
+          "port default vlan 10",
+          "switchport access vlan 10"
+        ],
+        "answer": 1,
+        "explain": "华为 Access 口划入 VLAN 固定用 port default vlan 10！"
       },
       {
-        id: 'c3', tag: '案例三 · VRRP双机热备',
-        title: '核心双机冗余：VRRP 虚拟网关与上行接口联动',
-        scenario: 'SW1（主）和 SW2（备）组成双核心，VLAN 10 电脑网关填虚拟 IP 192.168.10.254。要求 SW1 平时当 Master（优先级 120），SW1 上行口故障时自动降优先级让 SW2 接管。',
-        cliPreview: `[SW1] interface vlanif 10
-[SW1-Vlanif10] ip address 192.168.10.252 255.255.255.0
-[SW1-Vlanif10] <span class="cli-blank">(空 1)</span>           <span class="cli-comment">// 配置虚拟网关 IP</span>
-[SW1-Vlanif10] <span class="cli-blank">(空 2)</span>           <span class="cli-comment">// 设置优先级 120 竞选 Master</span>
-[SW1-Vlanif10] vrrp vrid 1 track interface g0/0/1 reduced 30`,
-        questions: [
-          { label: '空 (1)：配置 VRRP 组 1 虚拟网关 IP 的正确命令是？', options: ['vrrp vrid 1 virtual-ip 192.168.10.254', 'vrrp group 1 ip 192.168.10.254', 'ip gateway 192.168.10.254'], answer: 0, explain: '华为 VRRP 固定格式：vrrp vrid 1 virtual-ip 192.168.10.254！' },
-          { label: '空 (2)：将 SW1 优先级设为 120 的正确命令是？', options: ['vrrp vrid 1 preference 120', 'vrrp vrid 1 priority 120', 'vrrp vrid 1 weight 120'], answer: 1, explain: 'VRRP 优先级英文单词是 priority（路由优先级才是 preference），默认 100，越大越当 Master！' },
-          { label: '排错理解：如果 SW1 上行口 G0/0/1 断了，执行最后一行联动后 SW1 优先级变成多少？谁当 Master？', options: ['变成 90（120-30），低于 SW2 的 100，SW2 自动接管当 Master', '还是 120，全网断网', '变成 150'], answer: 0, explain: '120 - 30 = 90 < 100，于是备机 SW2 自动升为主机，实现无缝切换！' }
-        ]
-      },
-      {
-        id: 'c4', tag: '案例四 · ACL与Easy IP',
-        title: '出口路由器安全：ACL 2000/3000 与 Easy IP 上网',
-        scenario: '路由器 R1 外网口 G0/0/2 已连公网。要求：① 允许内网 192.168.1.0/24 通过 Easy IP 共享上网；② 用高级 ACL 3000 禁止 192.168.1.50 访问财务服务器 10.10.10.10。',
-        cliPreview: `[R1] acl number 2000
-[R1-acl-basic-2000] rule permit source 192.168.1.0 0.0.0.255
-[R1] interface GigabitEthernet 0/0/2
-[R1-G0/0/2] <span class="cli-blank">(空 1)</span>                       <span class="cli-comment">// 外网口启用 Easy IP</span>
-[R1] <span class="cli-blank">(空 2)</span>                              <span class="cli-comment">// 创建高级 ACL 3000</span>
-[R1-acl-adv-3000] rule deny ip source 192.168.1.50 0 destination 10.10.10.10 0`,
-        questions: [
-          { label: '空 (1)：在出接口 G0/0/2 绑定 ACL 2000 实现 Easy IP 上网的命令是？', options: ['nat outbound 2000', 'nat server 2000', 'ip nat inside 2000'], answer: 0, explain: '华为 Easy IP 固定命令：nat outbound 2000（直接复用外网口公网 IP）！' },
-          { label: '空 (2)：创建高级 ACL 3000 的命令是？', options: ['acl number 2001', 'acl number 3000', 'acl adv 3000'], answer: 1, explain: '同时匹配源 IP 和目的 IP 必须用 3000~3999 高级 ACL：acl number 3000！' },
-          { label: '原理理解：规则中 192.168.1.50 后面的“0”代表什么？', options: ['反掩码 0.0.0.0，精确匹配这一台唯一主机', '匹配全网所有主机', '语法错误'], answer: 0, explain: '反掩码全 0 表示 32 位必须一字不差，用来精确锁定单台电脑！' }
-        ]
-      },
-      {
-        id: 'c5', tag: '案例五 · 防火墙DMZ与NAT Server',
-        title: '企业官网发布：防火墙安全区域与 NAT Server 端口映射',
-        scenario: '公司买了一台防火墙，G1/0/1 接内网（Trust）、G1/0/2 接官网服务器 192.168.100.10（DMZ）、G1/0/3 接公网 202.99.1.10（Untrust）。要求外网访客访问公网 202.99.1.10 的 80 端口就能打开公司官网。',
-        cliPreview: `[FW] firewall zone dmz
-[FW-zone-dmz] add interface GigabitEthernet 1/0/2
-[FW] <span class="cli-blank">(空 1)</span>  <span class="cli-comment">// 把公网 202.99.1.10:80 映射到内网 192.168.100.10:80</span>
-[FW] security-policy
-[FW-policy-security] rule name permit_web
-[FW-policy-security-rule-permit_web] source-zone <span class="cli-blank">(空 2)</span>
-[FW-policy-security-rule-permit_web] destination-zone <span class="cli-blank">(空 3)</span>
-[FW-policy-security-rule-permit_web] action permit`,
-        questions: [
-          { label: '空 (1)：发布内网 Web 服务器到公网，华为防火墙应使用哪条命令？', options: ['nat server protocol tcp global 202.99.1.10 80 inside 192.168.100.10 80', 'nat outbound 2000', 'dhcp enable'], answer: 0, explain: '对外发布内部服务器固定用 nat server，global 后写公网地址端口，inside 后写内网真实服务器地址端口！' },
-          { label: '空 (2) 和 空 (3)：允许外网访客访问官网，源区域和目的区域分别是？', options: ['untrust 到 dmz', 'trust 到 untrust', 'dmz 到 trust'], answer: 0, explain: '外网访客来自 Untrust（外网区），官网服务器放在 DMZ 区，所以放行策略是从 untrust 到 dmz！' }
-        ]
-      },
-      {
-        id: 'c6', tag: '案例六 · VLSM子网规划表',
-        title: '下午必考计算：给公司 3 个部门按人数分配 VLSM 子网',
-        scenario: '公司拿到一个 C 类地址块 192.168.50.0/24，需用 VLSM（可变长子网掩码）最节省地划给 3 个部门：研发部（需 100 台主机）、办公部（需 50 台主机）、财务部（需 25 台主机）。原则：从大到小依次切块！',
-        cliPreview: `<span class="cli-comment"># VLSM 规划原则：先满足人数最多的部门，避免地址碎片！</span>
-1. 研发部（需 100 台）：分配 192.168.50.0/<span class="cli-blank">(空 1)</span>   可用范围 .1 ~ .126
-2. 办公部（需 50 台）：分配 192.168.50.128/<span class="cli-blank">(空 2)</span> 可用范围 .129 ~ .190
-3. 财务部（需 25 台）：分配 <span class="cli-blank">(空 3)</span>                可用范围 .193 ~ .222`,
-        questions: [
-          { label: '空 (1)：研发部需要 100 台主机，最省地址的掩码位数是？', options: ['/25（可用 126 台，255.255.255.128）', '/26（可用 62 台）', '/24（可用 254 台）'], answer: 0, explain: '100 + 2 = 102，比 102 大的最小 2 的次方是 128（2^7），剩 7 位主机位，掩码 = 32 - 7 = /25！' },
-          { label: '空 (2)：办公部需要 50 台主机，接在 .128 后面，掩码位数是？', options: ['/25', '/26（可用 62 台，步长 64）', '/27（可用 30 台）'], answer: 1, explain: '50 + 2 = 52，最小 2 的次方是 64（2^6），掩码 = 32 - 6 = /26（128~191）！' },
-          { label: '空 (3)：财务部需要 25 台主机，紧接在 .191 后面，网段应写为？', options: ['192.168.50.192/27', '192.168.50.192/28', '192.168.50.200/27'], answer: 0, explain: '25 + 2 = 27，最小 2 的次方是 32（2^5），掩码 /27，紧接 .191 后面从 .192 开始（192~223，可用 30 台）！' }
-        ]
-      },
-      {
-        id: 'c7', tag: '案例七 · 无线WLAN组网',
-        title: '企业无线部署：瘦 AP + AC + DHCP Option 43 组网排错',
-        scenario: '某办公楼部署 20 台华为瘦 AP，统一接在 PoE 交换机上，无线控制器 AC 位于机房（IP 10.1.100.1），与 AP 管理网段（10.1.10.0/24）跨网段。要求 AP 上电自动拿到 IP 并找到 AC 上线。',
-        cliPreview: `<span class="cli-comment"># AP 管理网段 DHCP 地址池配置</span>
-[Core] ip pool ap-pool
-[Core-ip-pool-ap-pool] network 10.1.10.0 mask 255.255.255.0
-[Core-ip-pool-ap-pool] gateway-list 10.1.10.254
-[Core-ip-pool-ap-pool] <span class="cli-blank">(空 1)</span>    <span class="cli-comment">// 跨网段告知 AP 控制器 AC 的 IP</span>`,
-        questions: [
-          { label: '空 (1)：瘦 AP 与 AC 不在同一网段时，DHCP 服务器靠哪项参数告诉 AP“你的控制器 AC 在 10.1.100.1”？', options: ['option 43（指定 AC 的 IP 地址）', 'dns-list 114.114.114.114', 'excluded-ip-address'], answer: 0, explain: '软考无线案例超高频考点：AP 与 AC 跨三层网段发现，靠 DHCP 的 option 43 下发 AC 地址！' },
-          { label: '排错题：若某楼层 AP 指示灯全灭、完全不通电，应优先检查交换机的什么功能？', options: ['PoE 供电功能是否开启及总供电功率是否超载', 'OSPF 区域号', 'BGP AS 号'], answer: 0, explain: '瘦 AP 通常靠 PoE 交换机通过网线供电，灯全灭先查 PoE 供电开关、网线线序及交换机 PoE 功率上限！' }
-        ]
-      },
-      {
-        id: 'c8', tag: '案例八 · 网络排错与Linux',
-        title: '综合故障排查实战：断网分层定位与服务器检查',
-        scenario: '周一上班，市场部 15 台电脑突然全部无法打开外网网页，也无法 ping 通公司内网网关 192.168.30.254，但市场部电脑之间互相 ping 是通的；其他部门上网全部正常。',
-        cliPreview: `<span class="cli-comment"># 管理员登录核心交换机 SW1 排查上行 Trunk 端口状态</span>
-&lt;SW1&gt; <span class="cli-blank">(空 1)</span>                          <span class="cli-comment">// 快速查看所有接口 IP 与 UP/DOWN</span>
-[SW1-G0/0/10] display this
- interface GigabitEthernet0/0/10
-  port link-type trunk
-  port trunk allow-pass vlan 10 20    <span class="cli-comment">// 发现市场部 VLAN 30 没放行！</span>`,
-        questions: [
-          { label: '空 (1)：在华为设备上，用哪条命令可以一眼查出所有接口的 IP 地址以及物理/协议 UP 或 DOWN 状态？', options: ['display ip interface brief', 'display version', 'system-view'], answer: 0, explain: 'display ip interface brief 是华为日常运维和下午排错题出镜率第一的查看命令！' },
-          { label: '故障修复：根据 display this 回显，为什么市场部（VLAN 30）内部互通却 ping 不通核心网关？怎么修？', options: ['Trunk 口漏放行了 VLAN 30，补敲 port trunk allow-pass vlan 30', '市场部电脑网卡全坏了', '电信外网断了'], answer: 0, explain: '同部门互通说明接入交换机正常；全员不通网关且其他部门正常，正是上行 Trunk 口漏了 port trunk allow-pass vlan 30！' }
-        ]
+        "label": "空 (3)：在三层交换机 SW1 上进入 VLAN 10 网关接口的命令是？",
+        "options": [
+          "interface vlan 10",
+          "interface vlanif 10",
+          "gateway 10"
+        ],
+        "answer": 1,
+        "explain": "华为三层虚拟接口叫 vlanif，所以是 interface vlanif 10！"
       }
-    ];
+    ]
+  },
+  {
+    "id": "c2",
+    "tag": "案例二 · OSPF与默认路由",
+    "title": "总部分部互联：OSPF 反掩码宣告与外网默认路由",
+    "scenario": "出口路由器 R1 内网段 192.168.10.0/24，与分部 R2 互联段 10.1.1.0/30，外网口连电信网关 202.100.1.1。要求内部用 OSPF Area 0 互通，并配置默认路由上互联网。",
+    "cliPreview": "[R1] ospf 1 router-id 1.1.1.1\n[R1-ospf-1] area 0\n[R1-ospf-1-area-0.0.0.0] <span class=\"cli-blank\">(空 1)</span>             <span class=\"cli-comment\">// 宣告总部内网 192.168.10.0/24</span>\n[R1-ospf-1-area-0.0.0.0] network 10.1.1.0 <span class=\"cli-blank\">(空 2)</span>  <span class=\"cli-comment\">// 互联段 /30 反掩码</span>\n[R1] <span class=\"cli-blank\">(空 3)</span>                                  <span class=\"cli-comment\">// 默认路由指向电信 202.100.1.1</span>",
+    "questions": [
+      {
+        "label": "空 (1)：在 OSPF Area 0 宣告 192.168.10.0/24 应填写？",
+        "options": [
+          "network 192.168.10.0 255.255.255.0",
+          "network 192.168.10.0 0.0.0.255",
+          "route 192.168.10.0 24"
+        ],
+        "answer": 1,
+        "explain": "OSPF network 必须写反掩码 0.0.0.255（255.255.255.255 减正掩码）！"
+      },
+      {
+        "label": "空 (2)：/30（正掩码 255.255.255.252）的反掩码是？",
+        "options": [
+          "0.0.0.3",
+          "0.0.0.4",
+          "0.0.0.252"
+        ],
+        "answer": 0,
+        "explain": "255 - 252 = 3，所以反掩码是 0.0.0.3！"
+      },
+      {
+        "label": "空 (3)：指向 202.100.1.1 的华为默认路由命令是？",
+        "options": [
+          "ip route-static 0.0.0.0 0.0.0.0 202.100.1.1",
+          "ip route 0.0.0.0 0.0.0.0 202.100.1.1",
+          "default-route 202.100.1.1"
+        ],
+        "answer": 0,
+        "explain": "华为静态/默认路由统一以 ip route-static 开头！"
+      }
+    ]
+  },
+  {
+    "id": "c3",
+    "tag": "案例三 · VRRP双机热备",
+    "title": "核心双机冗余：VRRP 虚拟网关与上行接口联动",
+    "scenario": "SW1（主）和 SW2（备）组成双核心，VLAN 10 电脑网关填虚拟 IP 192.168.10.254。要求 SW1 平时当 Master（优先级 120），SW1 上行口故障时自动降优先级让 SW2 接管。",
+    "cliPreview": "[SW1] interface vlanif 10\n[SW1-Vlanif10] ip address 192.168.10.252 255.255.255.0\n[SW1-Vlanif10] <span class=\"cli-blank\">(空 1)</span>           <span class=\"cli-comment\">// 配置虚拟网关 IP</span>\n[SW1-Vlanif10] <span class=\"cli-blank\">(空 2)</span>           <span class=\"cli-comment\">// 设置优先级 120 竞选 Master</span>\n[SW1-Vlanif10] vrrp vrid 1 track interface g0/0/1 reduced 30",
+    "questions": [
+      {
+        "label": "空 (1)：配置 VRRP 组 1 虚拟网关 IP 的正确命令是？",
+        "options": [
+          "vrrp vrid 1 virtual-ip 192.168.10.254",
+          "vrrp group 1 ip 192.168.10.254",
+          "ip gateway 192.168.10.254"
+        ],
+        "answer": 0,
+        "explain": "华为 VRRP 固定格式：vrrp vrid 1 virtual-ip 192.168.10.254！"
+      },
+      {
+        "label": "空 (2)：将 SW1 优先级设为 120 的正确命令是？",
+        "options": [
+          "vrrp vrid 1 preference 120",
+          "vrrp vrid 1 priority 120",
+          "vrrp vrid 1 weight 120"
+        ],
+        "answer": 1,
+        "explain": "VRRP 优先级英文单词是 priority（路由优先级才是 preference），默认 100，越大越当 Master！"
+      },
+      {
+        "label": "排错理解：如果 SW1 上行口 G0/0/1 断了，执行最后一行联动后 SW1 优先级变成多少？谁当 Master？",
+        "options": [
+          "变成 90（120-30），低于 SW2 的 100，SW2 自动接管当 Master",
+          "还是 120，全网断网",
+          "变成 150"
+        ],
+        "answer": 0,
+        "explain": "120 - 30 = 90 < 100，于是备机 SW2 自动升为主机，实现无缝切换！"
+      }
+    ]
+  },
+  {
+    "id": "c4",
+    "tag": "案例四 · ACL与Easy IP",
+    "title": "出口路由器安全：ACL 2000/3000 与 Easy IP 上网",
+    "scenario": "路由器 R1 外网口 G0/0/2 已连公网。要求：① 允许内网 192.168.1.0/24 通过 Easy IP 共享上网；② 用高级 ACL 3000 禁止 192.168.1.50 访问财务服务器 10.10.10.10。",
+    "cliPreview": "[R1] acl number 2000\n[R1-acl-basic-2000] rule permit source 192.168.1.0 0.0.0.255\n[R1] interface GigabitEthernet 0/0/2\n[R1-G0/0/2] <span class=\"cli-blank\">(空 1)</span>                       <span class=\"cli-comment\">// 外网口启用 Easy IP</span>\n[R1] <span class=\"cli-blank\">(空 2)</span>                              <span class=\"cli-comment\">// 创建高级 ACL 3000</span>\n[R1-acl-adv-3000] rule deny ip source 192.168.1.50 0 destination 10.10.10.10 0",
+    "questions": [
+      {
+        "label": "空 (1)：在出接口 G0/0/2 绑定 ACL 2000 实现 Easy IP 上网的命令是？",
+        "options": [
+          "nat outbound 2000",
+          "nat server 2000",
+          "ip nat inside 2000"
+        ],
+        "answer": 0,
+        "explain": "华为 Easy IP 固定命令：nat outbound 2000（直接复用外网口公网 IP）！"
+      },
+      {
+        "label": "空 (2)：创建高级 ACL 3000 的命令是？",
+        "options": [
+          "acl number 2001",
+          "acl number 3000",
+          "acl adv 3000"
+        ],
+        "answer": 1,
+        "explain": "同时匹配源 IP 和目的 IP 必须用 3000~3999 高级 ACL：acl number 3000！"
+      },
+      {
+        "label": "原理理解：规则中 192.168.1.50 后面的“0”代表什么？",
+        "options": [
+          "反掩码 0.0.0.0，精确匹配这一台唯一主机",
+          "匹配全网所有主机",
+          "语法错误"
+        ],
+        "answer": 0,
+        "explain": "反掩码全 0 表示 32 位必须一字不差，用来精确锁定单台电脑！"
+      }
+    ]
+  },
+  {
+    "id": "c5",
+    "tag": "案例五 · 防火墙DMZ与NAT Server",
+    "title": "企业官网发布：防火墙安全区域与 NAT Server 端口映射",
+    "scenario": "公司买了一台防火墙，G1/0/1 接内网（Trust）、G1/0/2 接官网服务器 192.168.100.10（DMZ）、G1/0/3 接公网 202.99.1.10（Untrust）。要求外网访客访问公网 202.99.1.10 的 80 端口就能打开公司官网。",
+    "cliPreview": "[FW] firewall zone dmz\n[FW-zone-dmz] add interface GigabitEthernet 1/0/2\n[FW] <span class=\"cli-blank\">(空 1)</span>  <span class=\"cli-comment\">// 把公网 202.99.1.10:80 映射到内网 192.168.100.10:80</span>\n[FW] security-policy\n[FW-policy-security] rule name permit_web\n[FW-policy-security-rule-permit_web] source-zone <span class=\"cli-blank\">(空 2)</span>\n[FW-policy-security-rule-permit_web] destination-zone <span class=\"cli-blank\">(空 3)</span>\n[FW-policy-security-rule-permit_web] action permit",
+    "questions": [
+      {
+        "label": "空 (1)：发布内网 Web 服务器到公网，华为防火墙应使用哪条命令？",
+        "options": [
+          "nat server protocol tcp global 202.99.1.10 80 inside 192.168.100.10 80",
+          "nat outbound 2000",
+          "dhcp enable"
+        ],
+        "answer": 0,
+        "explain": "对外发布内部服务器固定用 nat server，global 后写公网地址端口，inside 后写内网真实服务器地址端口！"
+      },
+      {
+        "label": "空 (2) 和 空 (3)：允许外网访客访问官网，源区域和目的区域分别是？",
+        "options": [
+          "untrust 到 dmz",
+          "trust 到 untrust",
+          "dmz 到 trust"
+        ],
+        "answer": 0,
+        "explain": "外网访客来自 Untrust（外网区），官网服务器放在 DMZ 区，所以放行策略是从 untrust 到 dmz！"
+      }
+    ]
+  },
+  {
+    "id": "c6",
+    "tag": "案例六 · VLSM子网规划表",
+    "title": "下午必考计算：给公司 3 个部门按人数分配 VLSM 子网",
+    "scenario": "公司拿到一个 C 类地址块 192.168.50.0/24，需用 VLSM（可变长子网掩码）最节省地划给 3 个部门：研发部（需 100 台主机）、办公部（需 50 台主机）、财务部（需 25 台主机）。原则：从大到小依次切块！",
+    "cliPreview": "<span class=\"cli-comment\"># VLSM 规划原则：先满足人数最多的部门，避免地址碎片！</span>\n1. 研发部（需 100 台）：分配 192.168.50.0/<span class=\"cli-blank\">(空 1)</span>   可用范围 .1 ~ .126\n2. 办公部（需 50 台）：分配 192.168.50.128/<span class=\"cli-blank\">(空 2)</span> 可用范围 .129 ~ .190\n3. 财务部（需 25 台）：分配 <span class=\"cli-blank\">(空 3)</span>                可用范围 .193 ~ .222",
+    "questions": [
+      {
+        "label": "空 (1)：研发部需要 100 台主机，最省地址的掩码位数是？",
+        "options": [
+          "/25（可用 126 台，255.255.255.128）",
+          "/26（可用 62 台）",
+          "/24（可用 254 台）"
+        ],
+        "answer": 0,
+        "explain": "100 + 2 = 102，比 102 大的最小 2 的次方是 128（2^7），剩 7 位主机位，掩码 = 32 - 7 = /25！"
+      },
+      {
+        "label": "空 (2)：办公部需要 50 台主机，接在 .128 后面，掩码位数是？",
+        "options": [
+          "/25",
+          "/26（可用 62 台，步长 64）",
+          "/27（可用 30 台）"
+        ],
+        "answer": 1,
+        "explain": "50 + 2 = 52，最小 2 的次方是 64（2^6），掩码 = 32 - 6 = /26（128~191）！"
+      },
+      {
+        "label": "空 (3)：财务部需要 25 台主机，紧接在 .191 后面，网段应写为？",
+        "options": [
+          "192.168.50.192/27",
+          "192.168.50.192/28",
+          "192.168.50.200/27"
+        ],
+        "answer": 0,
+        "explain": "25 + 2 = 27，最小 2 的次方是 32（2^5），掩码 /27，紧接 .191 后面从 .192 开始（192~223，可用 30 台）！"
+      }
+    ]
+  },
+  {
+    "id": "c7",
+    "tag": "案例七 · 无线WLAN组网",
+    "title": "企业无线部署：瘦 AP + AC + DHCP Option 43 组网排错",
+    "scenario": "某办公楼部署 20 台华为瘦 AP，统一接在 PoE 交换机上，无线控制器 AC 位于机房（IP 10.1.100.1），与 AP 管理网段（10.1.10.0/24）跨网段。要求 AP 上电自动拿到 IP 并找到 AC 上线。",
+    "cliPreview": "<span class=\"cli-comment\"># AP 管理网段 DHCP 地址池配置</span>\n[Core] ip pool ap-pool\n[Core-ip-pool-ap-pool] network 10.1.10.0 mask 255.255.255.0\n[Core-ip-pool-ap-pool] gateway-list 10.1.10.254\n[Core-ip-pool-ap-pool] <span class=\"cli-blank\">(空 1)</span>    <span class=\"cli-comment\">// 跨网段告知 AP 控制器 AC 的 IP</span>",
+    "questions": [
+      {
+        "label": "空 (1)：瘦 AP 与 AC 不在同一网段时，DHCP 服务器靠哪项参数告诉 AP“你的控制器 AC 在 10.1.100.1”？",
+        "options": [
+          "option 43（指定 AC 的 IP 地址）",
+          "dns-list 114.114.114.114",
+          "excluded-ip-address"
+        ],
+        "answer": 0,
+        "explain": "软考无线案例超高频考点：AP 与 AC 跨三层网段发现，靠 DHCP 的 option 43 下发 AC 地址！"
+      },
+      {
+        "label": "排错题：若某楼层 AP 指示灯全灭、完全不通电，应优先检查交换机的什么功能？",
+        "options": [
+          "PoE 供电功能是否开启及总供电功率是否超载",
+          "OSPF 区域号",
+          "BGP AS 号"
+        ],
+        "answer": 0,
+        "explain": "瘦 AP 通常靠 PoE 交换机通过网线供电，灯全灭先查 PoE 供电开关、网线线序及交换机 PoE 功率上限！"
+      }
+    ]
+  },
+  {
+    "id": "c8",
+    "tag": "案例八 · 网络排错与Linux",
+    "title": "综合故障排查实战：断网分层定位与服务器检查",
+    "scenario": "周一上班，市场部 15 台电脑突然全部无法打开外网网页，也无法 ping 通公司内网网关 192.168.30.254，但市场部电脑之间互相 ping 是通的；其他部门上网全部正常。",
+    "cliPreview": "<span class=\"cli-comment\"># 管理员登录核心交换机 SW1 排查上行 Trunk 端口状态</span>\n&lt;SW1&gt; <span class=\"cli-blank\">(空 1)</span>                          <span class=\"cli-comment\">// 快速查看所有接口 IP 与 UP/DOWN</span>\n[SW1-G0/0/10] display this\n interface GigabitEthernet0/0/10\n  port link-type trunk\n  port trunk allow-pass vlan 10 20    <span class=\"cli-comment\">// 发现市场部 VLAN 30 没放行！</span>",
+    "questions": [
+      {
+        "label": "空 (1)：在华为设备上，用哪条命令可以一眼查出所有接口的 IP 地址以及物理/协议 UP 或 DOWN 状态？",
+        "options": [
+          "display ip interface brief",
+          "display version",
+          "system-view"
+        ],
+        "answer": 0,
+        "explain": "display ip interface brief 是华为日常运维和下午排错题出镜率第一的查看命令！"
+      },
+      {
+        "label": "故障修复：根据 display this 回显，为什么市场部（VLAN 30）内部互通却 ping 不通核心网关？怎么修？",
+        "options": [
+          "Trunk 口漏放行了 VLAN 30，补敲 port trunk allow-pass vlan 30",
+          "市场部电脑网卡全坏了",
+          "电信外网断了"
+        ],
+        "answer": 0,
+        "explain": "同部门互通说明接入交换机正常；全员不通网关且其他部门正常，正是上行 Trunk 口漏了 port trunk allow-pass vlan 30！"
+      }
+    ]
+  },
+  {
+    "id": "c9",
+    "tag": "案例九 · MSTP防环与链路聚合",
+    "title": "双核心园区网防环与扩容：MSTP 根桥选举 + LACP 链路聚合（Eth-Trunk）",
+    "scenario": "某单位机房有两台核心交换机 SW1（主核心）和 SW2（备核心），以及一台接入交换机 SW3，三台交换机连成三角形防断网。为防止二层广播风暴死循环，全网启用 MSTP，要求强制指定 SW1 作为主根桥；同时 SW1 与 SW2 之间拉了 2 根千兆光纤（G0/0/1 和 G0/0/2），要求用动态协商（LACP）捆绑成 2Gbps 逻辑通道 Eth-Trunk 1；SW3 的 G0/0/10 端口直接接财务电脑，要求开机秒连无需等待生成树 30 秒收敛。",
+    "topoSvg": "<svg viewBox=\"0 0 740 190\" width=\"740\" height=\"190\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"65\" y=\"14\" width=\"210\" height=\"56\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2.4\"/>\n  <text x=\"170\" y=\"38\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">主核心 SW1（MSTP 根桥）</text>\n  <text x=\"170\" y=\"57\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">Eth-Trunk 1 (G0/0/1~2)</text>\n  <rect x=\"465\" y=\"14\" width=\"210\" height=\"56\" rx=\"12\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2.4\"/>\n  <text x=\"570\" y=\"38\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#7D3B06\">备核心 SW2（备份根桥）</text>\n  <text x=\"570\" y=\"57\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">Eth-Trunk 1 (G0/0/1~2)</text>\n  <line x1=\"275\" y1=\"34\" x2=\"465\" y2=\"34\" stroke=\"#0F766E\" stroke-width=\"3\"/>\n  <line x1=\"275\" y1=\"50\" x2=\"465\" y2=\"50\" stroke=\"#0F766E\" stroke-width=\"3\"/>\n  <rect x=\"308\" y=\"25\" width=\"124\" height=\"32\" rx=\"8\" fill=\"#E6F7F5\" stroke=\"#0F766E\" stroke-width=\"1.8\"/>\n  <text x=\"370\" y=\"45\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#0B5D57\">LACP 聚合 2G</text>\n  <line x1=\"170\" y1=\"70\" x2=\"310\" y2=\"124\" stroke=\"#186A42\" stroke-width=\"2.4\"/>\n  <line x1=\"570\" y1=\"70\" x2=\"430\" y2=\"124\" stroke=\"#B91C1C\" stroke-width=\"2.4\" stroke-dasharray=\"6 4\"/>\n  <rect x=\"466\" y=\"88\" width=\"126\" height=\"22\" rx=\"6\" fill=\"#FEF2F2\" stroke=\"#B91C1C\"/>\n  <text x=\"529\" y=\"103\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#991B1B\">MSTP 逻辑阻塞防环</text>\n  <rect x=\"255\" y=\"122\" width=\"230\" height=\"54\" rx=\"12\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.4\"/>\n  <text x=\"370\" y=\"145\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#115232\">接入交换机 SW3</text>\n  <text x=\"370\" y=\"164\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">G0/0/10 接电脑（边缘端口）</text>\n</svg>",
+    "cliPreview": "<span class=\"cli-comment\"># 1. 主核心 SW1 配置 MSTP 根桥与动态 LACP 聚合</span>\n[SW1] stp mode mstp\n[SW1] <span class=\"cli-blank\">(空 1)</span>                         <span class=\"cli-comment\">// 强制指定 SW1 为当前实例的主根桥</span>\n[SW1] interface Eth-Trunk 1\n[SW1-Eth-Trunk1] <span class=\"cli-blank\">(空 2)</span>              <span class=\"cli-comment\">// 配置为静态 LACP 协议动态协商模式</span>\n[SW1-Eth-Trunk1] port link-type trunk\n[SW1-Eth-Trunk1] port trunk allow-pass vlan all\n[SW1-Eth-Trunk1] <span class=\"cli-blank\">(空 3)</span>              <span class=\"cli-comment\">// 把 G0/0/1 和 G0/0/2 两根物理口加入聚合组</span>\n[SW1-Eth-Trunk1] quit\n<span class=\"cli-comment\"># 2. 接入交换机 SW3 连接电脑的接口开启秒连边缘端口</span>\n[SW3] interface GigabitEthernet 0/0/10\n[SW3-GigabitEthernet0/0/10] port link-type access\n[SW3-GigabitEthernet0/0/10] <span class=\"cli-blank\">(空 4)</span>    <span class=\"cli-comment\">// 设为边缘端口，电脑插网线直接转发不等 30 秒</span>",
+    "questions": [
+      {
+        "label": "空 (1)：在 SW1 上强制指定其为主根桥（自动将优先级降为 0）的华为命令是？",
+        "options": [
+          "stp root primary",
+          "stp root secondary",
+          "stp priority 61440",
+          "stp disable"
+        ],
+        "answer": 0,
+        "explain": "大白话解析：生成树选“大哥（根桥）”看优先级谁最小（默认 32768）。敲 stp root primary 会自动把本机优先级直接拉到最低值 0，稳坐主根桥！错项拆解：B 是备份根桥（优先级设 4096，留给 SW2 用）；C 把优先级改到 61440 反而最大，铁定当不上根桥；D 直接关闭防环会瞬间引发广播风暴瘫痪全网。"
+      },
+      {
+        "label": "空 (2)：题目要求用 LACP 协议动态协商链路聚合，在 Eth-Trunk 1 视图下应配置哪条命令？",
+        "options": [
+          "mode manual load-balance",
+          "mode lacp-static",
+          "port link-type lacp",
+          "lacp priority 100"
+        ],
+        "answer": 1,
+        "explain": "大白话解析：华为交换机链路聚合只有两种常见模式——纯手工绑定的 manual load-balance（默认，不发协商报文）和带 LACP 协议检测防错接线的 mode lacp-static！看到题目提“LACP 协商”就果断选 mode lacp-static。错项拆解：A 是手工模式无 LACP 报文；C 是编造的语法（port link-type 后面只能跟 access/trunk/hybrid）；D 是改系统优先级，不能开启 LACP 模式。"
+      },
+      {
+        "label": "空 (3)：在 Eth-Trunk 1 接口视图下，将 G0/0/1 和 G0/0/2 批量加入聚合组的命令是？",
+        "options": [
+          "eth-trunk 1",
+          "trunkport GigabitEthernet 0/0/1 to 0/0/2",
+          "port trunk allow-pass GigabitEthernet 0/0/1 0/0/2",
+          "add interface GigabitEthernet 0/0/1 to 0/0/2"
+        ],
+        "answer": 1,
+        "explain": "大白话解析：把物理口拉进聚合组有两种方向：进物理口敲 eth-trunk 1，或者像本题这样在 [SW1-Eth-Trunk1] 聚合口里面直接“招兵买马”，命令固定是 trunkport GigabitEthernet 0/0/1 to 0/0/2！错项拆解：A 必须是在物理接口视图下敲的，在 Eth-Trunk 自身视图下敲会报错；C 是放行 VLAN 用的命令；D 的 add interface 华为 VRP 里根本不存在。"
+      },
+      {
+        "label": "空 (4)：在接入交换机 SW3 连接电脑的接口上，开启边缘端口免等 30 秒的华为命令是？",
+        "options": [
+          "stp edged-port enable",
+          "stp root-protection",
+          "stp loop-protection",
+          "undo stp enable"
+        ],
+        "answer": 0,
+        "explain": "大白话解析：接电脑、打印机的接口后面不可能再接出环路，配置 stp edged-port enable（边缘端口）后，电脑一开机插网线立刻进入转发状态，不会像普通生成树口那样卡顿 30 秒（导致 DHCP 获取超时）！错项拆解：B 根保护用于防止下面私接交换机抢根桥；C 环路保护用于防单向光纤故障；D 关闭整口 STP 极危险，万一有人拿一根网线两头插在墙面面板上就会形成死环，而边缘端口一旦收到 BPDU 报文会自动退回普通生成树口继续防环。"
+      }
+    ]
+  },
+  {
+    "id": "c10",
+    "tag": "案例十 · DHCP地址池与跨网段中继",
+    "title": "企业多网段自动分配 IP：独立 DHCP 服务器地址池 + 核心交换机跨网段中继（Relay）",
+    "scenario": "某医院办公网分为门诊部（VLAN 10，192.168.10.0/24，网关 192.168.10.254）和服务器区（VLAN 100，192.168.100.0/24）。为了集中管理，全院只部署了一台独立 DHCP 服务器（IP 为 192.168.100.10，连在服务器区）。要求通过核心三层交换机 SW1 开启 DHCP 中继，帮门诊部电脑自动拿到 192.168.10.x 地址，但 192.168.10.1~192.168.10.20 必须保留给网络打印机静态使用，绝不能分给普通电脑。",
+    "topoSvg": "<svg viewBox=\"0 0 740 180\" width=\"740\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"20\" y=\"56\" width=\"175\" height=\"66\" rx=\"12\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.2\"/>\n  <text x=\"107\" y=\"83\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#115232\">门诊电脑（VLAN 10）</text>\n  <text x=\"107\" y=\"103\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">发广播 Discover 找 IP</text>\n  <line x1=\"195\" y1=\"89\" x2=\"268\" y2=\"89\" stroke=\"#186A42\" stroke-width=\"2.6\"/>\n  <rect x=\"268\" y=\"42\" width=\"204\" height=\"94\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2.4\"/>\n  <text x=\"370\" y=\"69\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">核心三层交换机 SW1</text>\n  <text x=\"370\" y=\"91\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">VLANIF10: 192.168.10.254</text>\n  <text x=\"370\" y=\"111\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0F766E\">（DHCP 中继代理 Relay）</text>\n  <line x1=\"472\" y1=\"89\" x2=\"545\" y2=\"89\" stroke=\"#A6510A\" stroke-width=\"2.6\" stroke-dasharray=\"6 3\"/>\n  <rect x=\"478\" y=\"56\" width=\"62\" height=\"22\" rx=\"6\" fill=\"#FEF5E6\" stroke=\"#A6510A\"/>\n  <text x=\"509\" y=\"71\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#7D3B06\">转单播</text>\n  <rect x=\"545\" y=\"56\" width=\"175\" height=\"66\" rx=\"12\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2.2\"/>\n  <text x=\"632\" y=\"83\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#7D3B06\">独立 DHCP 服务器</text>\n  <text x=\"632\" y=\"103\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">VLAN100 · 192.168.100.10</text>\n</svg>",
+    "cliPreview": "<span class=\"cli-comment\"># 1. 独立 DHCP 服务器（华为路由器/交换机充当）配置全局地址池</span>\n[DHCP-Srv] <span class=\"cli-blank\">(空 1)</span>                      <span class=\"cli-comment\">// 全局必须先开启 DHCP 总开关</span>\n[DHCP-Srv] ip pool menzhen\n[DHCP-Srv-ip-pool-menzhen] network 192.168.10.0 mask 255.255.255.0\n[DHCP-Srv-ip-pool-menzhen] gateway-list 192.168.10.254\n[DHCP-Srv-ip-pool-menzhen] dns-list 223.5.5.5\n[DHCP-Srv-ip-pool-menzhen] <span class=\"cli-blank\">(空 2)</span>      <span class=\"cli-comment\">// 排除 .10.1 到 .10.20 留给打印机</span>\n[DHCP-Srv-ip-pool-menzhen] quit\n<span class=\"cli-comment\"># 2. 核心三层交换机 SW1 在门诊部网关上配置 DHCP 中继</span>\n[SW1] dhcp enable\n[SW1] interface Vlanif 10\n[SW1-Vlanif10] ip address 192.168.10.254 255.255.255.0\n[SW1-Vlanif10] <span class=\"cli-blank\">(空 3)</span>                  <span class=\"cli-comment\">// 本网关接口启用 DHCP 中继工作模式</span>\n[SW1-Vlanif10] <span class=\"cli-blank\">(空 4)</span>                  <span class=\"cli-comment\">// 告诉中继把广播包转交给哪台 DHCP 服务器</span>",
+    "questions": [
+      {
+        "label": "空 (1)：在华为设备上，无论做 DHCP 服务器还是做中继，第一步必须在系统视图敲什么总开关？",
+        "options": [
+          "dhcp server enable",
+          "dhcp enable",
+          "ip dhcp start",
+          "service dhcp"
+        ],
+        "answer": 1,
+        "explain": "大白话解析：华为 VRP 的铁律——所有 DHCP 功能（服务器/中继/防私接 Snooping）在全局下统一先敲两个词 dhcp enable 打开总闸！错项拆解：A 华为没有 dhcp server enable 这条命令；C 和 D 都是思科或其他厂商的近似干扰写法，千万别混。"
+      },
+      {
+        "label": "空 (2)：在地址池 menzhen 内，把 192.168.10.1 到 192.168.10.20 排除保留给打印机的命令是？",
+        "options": [
+          "excluded-ip-address 192.168.10.1 192.168.10.20",
+          "deny ip 192.168.10.1 192.168.10.20",
+          "static-bind ip-address 192.168.10.1",
+          "ip reserve 192.168.10.1 to 192.168.10.20"
+        ],
+        "answer": 0,
+        "explain": "大白话解析：排除（exclude）某一段 IP 不参与自动分发，固定写法是 excluded-ip-address 起始IP 结束IP（中间直接空格，不加 to！）错项拆解：B 是 ACL 语法；C 是把单个 IP 死绑在某个固定 MAC 地址上（适合指定某台领导电脑）；D 是编造命令，华为地址池里没有 ip reserve。"
+      },
+      {
+        "label": "空 (3)：门诊电脑在 VLAN 10，而 DHCP 服务器在跨网段的 VLAN 100，SW1 的 Vlanif 10 必须选哪种模式？",
+        "options": [
+          "dhcp select interface",
+          "dhcp select global",
+          "dhcp select relay",
+          "dhcp snooping enable"
+        ],
+        "answer": 2,
+        "explain": "大白话解析：电脑刚开机发的是广播包，路由器/三层交换机默认隔离广播！既然 DHCP 服务器不在本地、而在另一个网段（VLAN 100），SW1 必须当“传话筒（中继）”，把广播包改成单播发过去，所以固定用 dhcp select relay！错项拆解：A 和 B 都是 SW1 自己当 DHCP 服务器发地址用的（A 用接口网段、B 用本机全局地址池）；D 是防员工私接小路由器的安全开关，与跨网段转发无关。"
+      },
+      {
+        "label": "空 (4)：紧接上一步，指定远端独立 DHCP 服务器地址（192.168.100.10）的华为命令是？",
+        "options": [
+          "ip helper-address 192.168.100.10",
+          "dhcp relay server-ip 192.168.100.10",
+          "dhcp server-ip 192.168.100.10",
+          "next-hop 192.168.100.10"
+        ],
+        "answer": 1,
+        "explain": "大白话解析：华为配置 DHCP 中继服务器地址非常直白——dhcp relay server-ip 192.168.100.10！错项拆解：A（ip helper-address）是经典的**思科（Cisco）**命令，软考下午最爱拿思科命令混在华为题里当干扰项，50 岁考生一眼就能识破；C 少了关键词 relay；D 是路由下一跳写法，与 DHCP 无关。"
+      }
+    ]
+  },
+  {
+    "id": "c11",
+    "tag": "案例十一 · 防火墙策略与双出口主备",
+    "title": "企业边界防火墙实战：Trust/DMZ/Untrust 安全策略精细放行 + 双运营商主备切换",
+    "scenario": "某公司出口部署了一台华为 USG 防火墙 FW1，划分为三大安全区域：内网办公区 Trust（G1/0/1，192.168.1.0/24）、对外服务器区 DMZ（G1/0/2，172.16.1.0/24，放有门户网站 172.16.1.10）、外网 Untrust。公司拉了两条宽带：电信主线（G1/0/3，下一跳 202.100.1.1）和联通备线（G1/0/4，下一跳 218.200.2.1）。要求：① 平时全走电信主线，电信断了自动切联通备线；② 只允许内网 Trust 访问 DMZ 门户网站的 HTTP/HTTPS，拒绝内网直接 SSH/Telnet 登这台服务器。",
+    "topoSvg": "<svg viewBox=\"0 0 740 195\" width=\"740\" height=\"195\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"20\" y=\"62\" width=\"160\" height=\"64\" rx=\"12\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.2\"/>\n  <text x=\"100\" y=\"88\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#115232\">Trust 内网 (85)</text>\n  <text x=\"100\" y=\"109\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">192.168.1.0/24</text>\n  <line x1=\"180\" y1=\"94\" x2=\"260\" y2=\"94\" stroke=\"#186A42\" stroke-width=\"2.6\"/>\n  <rect x=\"260\" y=\"52\" width=\"185\" height=\"84\" rx=\"12\" fill=\"#FEF2F2\" stroke=\"#B91C1C\" stroke-width=\"2.4\"/>\n  <text x=\"352\" y=\"81\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#991B1B\">华为 USG 防火墙</text>\n  <text x=\"352\" y=\"101\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">默认策略：全拒绝！</text>\n  <text x=\"352\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#B91C1C\">Local(100) 最高级</text>\n  <line x1=\"352\" y1=\"136\" x2=\"352\" y2=\"156\" stroke=\"#A6510A\" stroke-width=\"2.6\"/>\n  <rect x=\"232\" y=\"156\" width=\"240\" height=\"32\" rx=\"8\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2\"/>\n  <text x=\"352\" y=\"177\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7D3B06\">DMZ 服务器区(50)：172.16.1.10</text>\n  <line x1=\"445\" y1=\"76\" x2=\"548\" y2=\"44\" stroke=\"#1D4A7A\" stroke-width=\"3\"/>\n  <rect x=\"548\" y=\"16\" width=\"172\" height=\"52\" rx=\"10\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2.2\"/>\n  <text x=\"634\" y=\"38\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#14365C\">电信主线 (Untrust 5)</text>\n  <text x=\"634\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">默认优先级 60 · 202.100.1.1</text>\n  <line x1=\"445\" y1=\"112\" x2=\"548\" y2=\"134\" stroke=\"#6B7280\" stroke-width=\"2.4\" stroke-dasharray=\"6 4\"/>\n  <rect x=\"548\" y=\"108\" width=\"172\" height=\"52\" rx=\"10\" fill=\"#F3F4F6\" stroke=\"#6B7280\" stroke-width=\"2\"/>\n  <text x=\"634\" y=\"130\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#374151\">联通备线 (Untrust 5)</text>\n  <text x=\"634\" y=\"148\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">浮动优先级 80 · 218.200.2.1</text>\n</svg>",
+    "cliPreview": "<span class=\"cli-comment\"># 1. 把接口 G1/0/2 加入 DMZ 安全区域</span>\n[FW1] firewall zone dmz\n[FW1-zone-dmz] <span class=\"cli-blank\">(空 1)</span>                 <span class=\"cli-comment\">// 把 G1/0/2 绑定进 DMZ 区域</span>\n[FW1-zone-dmz] quit\n<span class=\"cli-comment\"># 2. 配置精细安全策略：仅允许 Trust 访问 DMZ 网站的 HTTP/HTTPS</span>\n[FW1] security-policy\n[FW1-policy-security] rule name trust_to_dmz_web\n[FW1-policy-security-rule-trust_to_dmz_web] source-zone trust\n[FW1-policy-security-rule-trust_to_dmz_web] <span class=\"cli-blank\">(空 2)</span>\n[FW1-policy-security-rule-trust_to_dmz_web] destination-address 172.16.1.10 32\n[FW1-policy-security-rule-trust_to_dmz_web] <span class=\"cli-blank\">(空 3)</span>\n[FW1-policy-security-rule-trust_to_dmz_web] action permit\n[FW1-policy-security-rule-trust_to_dmz_web] quit\n<span class=\"cli-comment\"># 3. 双运营商主备默认路由（电信主线默认优先级 60，联通备线做浮动路由）</span>\n[FW1] ip route-static 0.0.0.0 0 202.100.1.1\n[FW1] <span class=\"cli-blank\">(空 4)</span>                          <span class=\"cli-comment\">// 联通备线优先级调大为 80，平时潜伏、主线断了顶上</span>",
+    "questions": [
+      {
+        "label": "空 (1)：在华为 USG 防火墙的 zone 视图下，将接口 G1/0/2 加入 DMZ 区域的命令是？",
+        "options": [
+          "port GigabitEthernet 1/0/2",
+          "add interface GigabitEthernet 1/0/2",
+          "bind interface GigabitEthernet 1/0/2",
+          "firewall interface GigabitEthernet 1/0/2"
+        ],
+        "answer": 1,
+        "explain": "大白话解析：华为 USG 防火墙把接口划进安全区域（trust/dmz/untrust）的固定口诀是“add interface + 接口名”！如果忘了把接口划入区域，接口不属于任何安全区，所有流量直接全丢！错项拆解：A、C、D 都是编造写法，华为防火墙区域视图里只认 add interface。"
+      },
+      {
+        "label": "空 (2)：该策略放行的是内网 Trust 访问 DMZ 区的门户网站，此处应填写的目标安全区域命令是？",
+        "options": [
+          "destination-zone untrust",
+          "destination-zone dmz",
+          "destination-zone local",
+          "source-zone dmz"
+        ],
+        "answer": 1,
+        "explain": "大白话解析：防火墙查安全策略就像海关查护照——先看从哪来（source-zone trust），再看去哪儿（destination-zone dmz）！由于网站放在 DMZ 区，目标区域必选 destination-zone dmz。错项拆解：A 是去互联网；C（local）代表流量终点是防火墙设备本身（比如管理员登录防火墙管理界面）；D 写反了方向，变成只允许服务器主动找内网电脑。"
+      },
+      {
+        "label": "空 (3)：题目要求“只放行 HTTP 和 HTTPS 网页访问，绝不放行 SSH/Telnet”，此处应限制服务类型为？",
+        "options": [
+          "service any",
+          "service http https",
+          "service icmp",
+          "service ssh telnet"
+        ],
+        "answer": 1,
+        "explain": "大白话解析：最小权限原则是防火墙下午题核心考点！用 service http https 精准只放行 80 和 443 网页服务，其余未匹配的 SSH/Telnet 会自动命中防火墙最底部的默认拒绝策略（default-packet-filter deny）！错项拆解：A（service any）相当于大门敞开，违反“拒绝 SSH/Telnet”要求；C 只放行 ping；D 正好跟题目要求反着放行了。"
+      },
+      {
+        "label": "空 (4)：配置联通备线（218.200.2.1）为浮动静态路由，确保平时走电信、电信断了才切联通的命令是？",
+        "options": [
+          "ip route-static 0.0.0.0 0 218.200.2.1 preference 40",
+          "ip route-static 0.0.0.0 0 218.200.2.1 preference 80",
+          "ip route-static 0.0.0.0 0 218.200.2.1",
+          "ip route-static 0.0.0.0 0 218.200.2.1 metric 80"
+        ],
+        "answer": 1,
+        "explain": "大白话解析：记住黄金法则——**华为路由优先级（preference）数值越小越牛、越优先！**静态路由默认优先级是 60，电信主线没写就是 60；联通备线必须把 preference 调大（比如 80，大于 60），平时不生效，等电信主线一断它就自动浮上来接管！错项拆解：A 设成 40 比 60 还小，联通反而抢了主线；C 不写优先级也是 60，会变成两条线同时负载分担而不是主备；D 华为静态路由不认 metric 参数，只认 preference。"
+      }
+    ]
+  },
+  {
+    "id": "c12",
+    "tag": "案例十二 · IPsec VPN与NAT防坑",
+    "title": "总部与分部跨公网加密互联：IPsec VPN 隧道配置与“NAT 逃生放行”避坑实战",
+    "scenario": "某集团总部内网（192.168.10.0/24）与外地分部内网（192.168.20.0/24）都通过普通互联网上网。为了不花大价钱租专线，管理员在总部出口路由器 R1（公网口 G0/0/1，IP 202.100.1.1）与分部 R2（公网 IP 218.200.2.2）之间建立站点到站点 IPsec VPN 加密隧道，同时总部员工平时还得通过 R1 的 Easy IP NAT 正常刷网页。下午真题最阴险的坑：配完 VPN 发现 ping 不通分部，原因往往是 NAT 把 VPN 包提前转掉了！",
+    "topoSvg": "<svg viewBox=\"0 0 740 180\" width=\"740\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"15\" y=\"56\" width=\"135\" height=\"66\" rx=\"10\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2\"/>\n  <text x=\"82\" y=\"83\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#115232\">总部内网</text>\n  <text x=\"82\" y=\"104\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">192.168.10.0/24</text>\n  <line x1=\"150\" y1=\"89\" x2=\"195\" y2=\"89\" stroke=\"#186A42\" stroke-width=\"2.4\"/>\n  <rect x=\"195\" y=\"48\" width=\"120\" height=\"82\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2.4\"/>\n  <text x=\"255\" y=\"78\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">总部 R1</text>\n  <text x=\"255\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">G0/0/1: 202.100.1.1</text>\n  <text x=\"255\" y=\"116\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#B91C1C\">NAT + IPsec</text>\n  <rect x=\"315\" y=\"68\" width=\"110\" height=\"42\" rx=\"21\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2.6\"/>\n  <text x=\"370\" y=\"87\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7D3B06\">ESP 加密隧道</text>\n  <text x=\"370\" y=\"103\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7D3B06\">(穿越公网 Internet)</text>\n  <rect x=\"425\" y=\"48\" width=\"120\" height=\"82\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2.4\"/>\n  <text x=\"485\" y=\"78\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">分部 R2</text>\n  <text x=\"485\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">G0/0/1: 218.200.2.2</text>\n  <text x=\"485\" y=\"116\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0F766E\">IPsec 对端</text>\n  <line x1=\"545\" y1=\"89\" x2=\"590\" y2=\"89\" stroke=\"#4338CA\" stroke-width=\"2.4\"/>\n  <rect x=\"590\" y=\"56\" width=\"135\" height=\"66\" rx=\"10\" fill=\"#EEF2FF\" stroke=\"#4338CA\" stroke-width=\"2\"/>\n  <text x=\"657\" y=\"83\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#312E81\">分部内网</text>\n  <text x=\"657\" y=\"104\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">192.168.20.0/24</text>\n</svg>",
+    "cliPreview": "<span class=\"cli-comment\"># 1. 定义“哪些流量需要进 VPN 加密隧道”（ACL 3001 感兴趣流）</span>\n[R1] acl number 3001\n[R1-acl-adv-3001] <span class=\"cli-blank\">(空 1)</span>\n<span class=\"cli-comment\"># 2. 定义 NAT 上网用的 ACL 3002（大坑：必须先把去分部的流量 deny 放过！）</span>\n[R1] acl number 3002\n[R1-acl-adv-3002] <span class=\"cli-blank\">(空 2)</span>              <span class=\"cli-comment\">// 关键防坑！去分部的不做 NAT 转换</span>\n[R1-acl-adv-3002] rule 10 permit ip source 192.168.10.0 0.0.0.255\n<span class=\"cli-comment\"># 3. 定义 IPsec 安全提议（要求既加密防偷看、又认证防篡改，且用隧道模式）</span>\n[R1] ipsec proposal prop1\n[R1-ipsec-proposal-prop1] encapsulation-mode tunnel\n[R1-ipsec-proposal-prop1] <span class=\"cli-blank\">(空 3)</span>      <span class=\"cli-comment\">// 选择既加密又认证的协议</span>\n<span class=\"cli-comment\"># 4. 在公网出接口 G0/0/1 上同时绑定 NAT 与 IPsec 安全策略</span>\n[R1] interface GigabitEthernet 0/0/1\n[R1-GigabitEthernet0/0/1] nat outbound 3002\n[R1-GigabitEthernet0/0/1] <span class=\"cli-blank\">(空 4)</span>      <span class=\"cli-comment\">// 把建好的 IPsec 策略 pol1 挂到公网口</span>",
+    "questions": [
+      {
+        "label": "空 (1)：在 ACL 3001 中定义总部（192.168.10.0/24）去往分部（192.168.20.0/24）的 VPN 感兴趣流，正确命令是？",
+        "options": [
+          "rule permit ip source 192.168.10.0 0.0.0.255 destination 192.168.20.0 0.0.0.255",
+          "rule permit ip source 192.168.10.0 255.255.255.0 destination 192.168.20.0 255.255.255.0",
+          "rule permit ip source 202.100.1.1 0 destination 218.200.2.2 0",
+          "rule deny ip source 192.168.10.0 0.0.0.255 destination 192.168.20.0 0.0.0.255"
+        ],
+        "answer": 0,
+        "explain": "大白话解析：IPsec 感兴趣流 ACL 写的是**两端私网互访的流量**，而且华为 ACL 一律用**反掩码**（0.0.0.255），匹配到 permit 才送进加密隧道！错项拆解：B 写成了正掩码 255.255.255.0（ACL 必错死坑！）；C 写成了公网接口地址，公网地址是在 ike peer 里配对端用的；D 写成 deny 等于不加密。"
+      },
+      {
+        "label": "空 (2)：为了防止总部去分部的流量先被 Easy IP NAT 转成公网地址导致匹配不上 VPN，ACL 3002 第 5 条规则必须写？",
+        "options": [
+          "rule 5 permit ip source 192.168.10.0 0.0.0.255 destination 192.168.20.0 0.0.0.255",
+          "rule 5 deny ip source 192.168.10.0 0.0.0.255 destination 192.168.20.0 0.0.0.255",
+          "rule 5 deny ip source any",
+          "rule 20 deny ip source 192.168.10.0 0.0.0.255 destination 192.168.20.0 0.0.0.255"
+        ],
+        "answer": 1,
+        "explain": "大白话解析：这是软考下午出过无数次的顶级名坑！因为数据包出公网口时 **先过 NAT、再过 IPsec**，如果被 NAT 把源 IP 192.168.10.x 改成 202.100.1.1，后面 IPsec 就认不出来它了！所以在 NAT 的 ACL 里，必须把 rule 5 deny 写在 rule 10 permit **前面**，这里的 deny 不是丢包，而是“不做 NAT 转换，原样放行给后面的 IPsec 打包”！错项拆解：A 反而强制做了 NAT；C 把全公司正常上网都禁了；D 编号 20 排在 rule 10 permit 后面，永远匹配不到！"
+      },
+      {
+        "label": "空 (3)：题目要求安全提议“既能加密数据防窃听、又能完整性认证防篡改”，应配置哪种安全协议？",
+        "options": [
+          "transform ah",
+          "transform esp",
+          "transform md5",
+          "transform gre"
+        ],
+        "answer": 1,
+        "explain": "大白话解析：IPsec 两兄弟口诀记牢——**AH（鉴别头）只管防篡改认证、完全不加密（明文裸奔！）**；**ESP（封装安全载荷）既加密又认证，全能王牌！**所以看到要“加密”毫不犹豫选 transform esp！错项拆解：A 不提供加密功能，而且 AH 无法穿透 NAT；C（MD5）只是哈希算法不是安全协议；D（GRE）是通用路由封装，本身不加密。"
+      },
+      {
+        "label": "空 (4)：最后在公网出接口 G0/0/1 上应用已经写好的 IPsec 安全策略 pol1 的华为命令是？",
+        "options": [
+          "ipsec policy pol1",
+          "apply ipsec pol1",
+          "crypto map pol1",
+          "vpn-instance pol1"
+        ],
+        "answer": 0,
+        "explain": "大白话解析：华为在出接口挂载 IPsec 策略极其简洁，直接敲 ipsec policy 策略名（即 ipsec policy pol1）即可生效！错项拆解：B 华为无 apply ipsec 语法；C（crypto map）是思科路由器的 IPsec 接口挂载命令（又是典型思科干扰项）；D 是 MPLS VPN 隔离路由表用的命令，和 IPsec 隧道不同。"
+      }
+    ]
+  },
+  {
+    "id": "c13",
+    "tag": "案例十三 · BGP双运营商与OSPF引入",
+    "title": "企业双运营商 BGP 互联：EBGP 建邻、Local_Preference/MED 选路与 OSPF 默认路由引入",
+    "scenario": "某大型电商企业拥有独立自治系统号 AS 65001 和一段公网 IP（202.100.10.0/24）。出口路由器 R1 同时接入电信（AS 4134，对端接口 202.100.1.2）和联通（AS 4837，对端接口 218.200.2.2），与两家运营商运行 EBGP；R1 对内则与核心交换机 SW1 运行 OSPF（骨干区域 Area 0）。要求：① 正确建立 R1 与电信的 EBGP 邻居并宣告公网段；② 让内网所有设备通过 OSPF 自动学到去外网的默认路由；③ 掌握如何用 Local_Preference 控制“出去走哪条路”。",
+    "topoSvg": "<svg viewBox=\"0 0 740 190\" width=\"740\" height=\"190\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"20\" y=\"58\" width=\"170\" height=\"72\" rx=\"12\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.2\"/>\n  <text x=\"105\" y=\"87\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#115232\">企业内网 OSPF Area 0</text>\n  <text x=\"105\" y=\"109\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">核心 SW1 · 需学默认路由</text>\n  <line x1=\"190\" y1=\"94\" x2=\"268\" y2=\"94\" stroke=\"#186A42\" stroke-width=\"2.6\"/>\n  <rect x=\"268\" y=\"48\" width=\"188\" height=\"92\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2.4\"/>\n  <text x=\"362\" y=\"76\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">边界路由器 R1</text>\n  <text x=\"362\" y=\"97\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0F766E\">AS 65001（私有 AS）</text>\n  <text x=\"362\" y=\"118\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">宣告 202.100.10.0/24</text>\n  <line x1=\"456\" y1=\"74\" x2=\"550\" y2=\"44\" stroke=\"#1D4A7A\" stroke-width=\"3\"/>\n  <rect x=\"550\" y=\"16\" width=\"170\" height=\"56\" rx=\"10\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2.2\"/>\n  <text x=\"635\" y=\"40\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#7D3B06\">中国电信 AS 4134</text>\n  <text x=\"635\" y=\"59\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">对端 IP: 202.100.1.2</text>\n  <line x1=\"456\" y1=\"114\" x2=\"550\" y2=\"140\" stroke=\"#4338CA\" stroke-width=\"2.6\"/>\n  <rect x=\"550\" y=\"112\" width=\"170\" height=\"56\" rx=\"10\" fill=\"#EEF2FF\" stroke=\"#4338CA\" stroke-width=\"2.2\"/>\n  <text x=\"635\" y=\"136\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#312E81\">中国联通 AS 4837</text>\n  <text x=\"635\" y=\"155\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">对端 IP: 218.200.2.2</text>\n</svg>",
+    "cliPreview": "<span class=\"cli-comment\"># 1. 在出口路由器 R1 上启动 BGP 进程并建立电信 EBGP 邻居</span>\n[R1] bgp 65001\n[R1-bgp] router-id 1.1.1.1\n[R1-bgp] <span class=\"cli-blank\">(空 1)</span>                      <span class=\"cli-comment\">// 指定电信对端 IP 与对方 AS 号 4134</span>\n[R1-bgp] peer 218.200.2.2 as-number 4837\n[R1-bgp] ipv4-family unicast\n[R1-bgp-af-ipv4] <span class=\"cli-blank\">(空 2)</span>              <span class=\"cli-comment\">// 向运营商宣告本单位公网网段（注意掩码写法！）</span>\n[R1-bgp-af-ipv4] quit\n[R1-bgp] quit\n<span class=\"cli-comment\"># 2. 在 OSPF 1 进程中向内网下发默认路由，让 SW1 不用一条条手写外网路由</span>\n[R1] ospf 1\n[R1-ospf-1] area 0\n[R1-ospf-1-area-0.0.0.0] network 10.0.0.0 0.0.0.3\n[R1-ospf-1-area-0.0.0.0] quit\n[R1-ospf-1] <span class=\"cli-blank\">(空 3)</span>                   <span class=\"cli-comment\">// 强制向 OSPF 内网通告一条 0.0.0.0/0 默认路由</span>\n<span class=\"cli-comment\"># 3. 路由策略提问：希望内网访问外部优先走电信出口，应调大哪个 BGP 属性？→ (空 4)</span>",
+    "questions": [
+      {
+        "label": "空 (1)：在 R1（AS 65001）上指定中国电信（IP 202.100.1.2，AS 4134）为 EBGP 邻居的华为命令是？",
+        "options": [
+          "neighbor 202.100.1.2 remote-as 4134",
+          "peer 202.100.1.2 as-number 4134",
+          "peer 202.100.1.2 as-number 65001",
+          "bgp peer 202.100.1.2 4134"
+        ],
+        "answer": 1,
+        "explain": "大白话解析：华为 BGP 建邻居不用组播瞎找，全靠手工点名！固定句式是 peer 对端IP as-number 对端AS号，所以是 peer 202.100.1.2 as-number 4134！错项拆解：A（neighbor ... remote-as）是思科 BGP 命令，专门来骗分；C 写成了自己的 AS 65001，两边 AS 相同会变成 IBGP 建不上邻；D 语法顺序错误。"
+      },
+      {
+        "label": "空 (2)：在 BGP 中向运营商精确宣告本单位公网网段 202.100.10.0/24，正确命令是？",
+        "options": [
+          "network 202.100.10.0 0.0.0.255",
+          "network 202.100.10.0 255.255.255.0",
+          "advertise 202.100.10.0/24",
+          "import-route direct 202.100.10.0"
+        ],
+        "answer": 1,
+        "explain": "大白话解析：千万别跟 OSPF 搞混！**OSPF 和 ACL 用反掩码（0.0.0.255），而 BGP 的 network 命令用的是正掩码（255.255.255.0 或写 24）！**并且该网段必须精确存在于本地路由表里才能宣告出去。错项拆解：A 用反掩码是 OSPF 的习惯，写到 BGP 里直接报错；C 华为没有 advertise；D 是把所有直连网段一股脑全引入，后面不能跟具体 IP。"
+      },
+      {
+        "label": "空 (3)：在 R1 的 OSPF 1 进程下，主动向内网所有 OSPF 路由器下发默认路由（0.0.0.0/0）的华为命令是？",
+        "options": [
+          "default-route-advertise always",
+          "ip route-static 0.0.0.0 0 ospf",
+          "network 0.0.0.0 0.0.0.0",
+          "redistribute default"
+        ],
+        "answer": 0,
+        "explain": "大白话解析：边界路由器给内网 OSPF 派发默认路由的标准命令就是 default-route-advertise（加上 always 表示不管本地有没有现成默认路由，都强制发一条 5 类 LSA 默认路由给内网）！错项拆解：B 静态路由写法错误；C 会把本机所有接口全部拉进 OSPF 而不是下发默认路由；D 是思科风格近似编造命令。"
+      },
+      {
+        "label": "空 (4)：为了控制企业内网**出站流量**（离开 AS 65001 时）优先从电信口走，应给电信发来的路由调大哪个 BGP 属性？",
+        "options": [
+          "Local_Preference（本地优先级，默认 100，越大越优先）",
+          "MED（多出口鉴别器，默认 0，越大越优先）",
+          "AS_Path（自治系统路径，越长越优先）",
+          "TTL（生存时间，越大越优先）"
+        ],
+        "answer": 0,
+        "explain": "大白话解析：BGP 选路三大神器背死这句顺口溜——**“出门看 Local_Pref（越大越优先，默认 100），进门看 MED（越小越优先，默认 0），AS_Path 越短越优先！”**本题要控制企业内部“出门”优先走电信，改大 Local_Preference（如改成 200）就行！错项拆解：B 的 MED 是越小越优先，且主要用来影响外部选哪个口“进来”；C 的 AS_Path 是越短越好；D 的 TTL 是 IP 包防环寿命，根本不是 BGP 选路属性。"
+      }
+    ]
+  },
+  {
+    "id": "c14",
+    "tag": "案例十四 · Linux/Windows服务器实战",
+    "title": "服务器运维下午大题：Linux BIND DNS 记录、防火墙放行与 Windows IIS 多站点排错",
+    "scenario": "某公司 DMZ 区部署了两台核心服务器：① 一台 CentOS/openEuler Linux 服务器（IP 172.16.1.10），运行 BIND DNS 服务和 Nginx 网站，刚配好 Nginx 监听 80/443 端口，但外网一直打不开，排查发现是 Linux 本机防火墙 firewalld 没放行；② 一台 Windows Server 服务器（IP 172.16.1.20），用 IIS 在**同一个 IP 和同一个 80 端口**上同时托管了公司官网（www.abc.com）和OA系统（oa.abc.com）。请完成下列配置与排错填空。",
+    "topoSvg": "<svg viewBox=\"0 0 740 180\" width=\"740\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"20\" y=\"52\" width=\"170\" height=\"74\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2.2\"/>\n  <text x=\"105\" y=\"81\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#14365C\">内网/外网员工电脑</text>\n  <text x=\"105\" y=\"103\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">nslookup 测 DNS 解析</text>\n  <line x1=\"190\" y1=\"76\" x2=\"282\" y2=\"48\" stroke=\"#0F766E\" stroke-width=\"2.4\"/>\n  <line x1=\"190\" y1=\"104\" x2=\"282\" y2=\"130\" stroke=\"#A6510A\" stroke-width=\"2.4\"/>\n  <rect x=\"282\" y=\"14\" width=\"436\" height=\"68\" rx=\"12\" fill=\"#E6F7F5\" stroke=\"#0F766E\" stroke-width=\"2.2\"/>\n  <text x=\"500\" y=\"39\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0B5D57\">Linux 服务器 (172.16.1.10) · BIND DNS + Nginx</text>\n  <text x=\"500\" y=\"62\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">A / AAAA / CNAME / MX / PTR 记录 + firewalld 放行 80/443</text>\n  <rect x=\"282\" y=\"98\" width=\"436\" height=\"68\" rx=\"12\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2.2\"/>\n  <text x=\"500\" y=\"123\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#7D3B06\">Windows Server IIS (172.16.1.20:80)</text>\n  <text x=\"500\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">同 IP 同端口跑 www.abc.com 和 oa.abc.com（靠主机头区分！）</text>\n</svg>",
+    "cliPreview": "<span class=\"cli-comment\"># 1. Linux BIND 正向区域文件 abc.com.zone 片段（为邮件服务器与别名配记录）</span>\n@        IN  NS    ns1.abc.com.\nns1      IN  A     172.16.1.10\nwww      IN  A     172.16.1.20\n@        IN  <span class=\"cli-blank\">(空 1)</span>  10 mail.abc.com.   <span class=\"cli-comment\">// 指定邮件服务器，数字 10 越小越优先</span>\nftp      IN  <span class=\"cli-blank\">(空 2)</span>  www.abc.com.       <span class=\"cli-comment\">// 给 ftp.abc.com 配别名指向 www.abc.com</span>\n<span class=\"cli-comment\"># 2. Linux firewalld 永久放行 HTTP(80) 并立即重载生效</span>\n# firewall-cmd --zone=public <span class=\"cli-blank\">(空 3)</span> --permanent\n# firewall-cmd --reload\n<span class=\"cli-comment\"># 3. Windows IIS 同 IP(172.16.1.20) 同 80 端口区分 www 与 oa 网站靠什么？→ (空 4)</span>",
+    "questions": [
+      {
+        "label": "空 (1)：在 DNS 区域文件中，用来指定域名对应的邮件服务器（带优先级数字 10）的资源记录类型是？",
+        "options": [
+          "A",
+          "MX",
+          "PTR",
+          "SOA"
+        ],
+        "answer": 1,
+        "explain": "大白话解析：DNS 资源记录下午几乎年年考！记住顺口溜——**A 指 IPv4、AAAA 指 IPv6、MX 是邮局（Mail Exchange，优先级数字越小越先收信）、CNAME 起外号、PTR 反向查域名、SOA 管主权威！**看到 mail 和优先级 10 直接选 MX！错项拆解：A 只负责把域名转成 IPv4 地址；C（PTR）是反向解析记录（从 IP 查域名）；D（SOA）是起始授权机构记录，标明主 DNS 和同步刷新时间。"
+      },
+      {
+        "label": "空 (2)：给 ftp.abc.com 设置一个“别名”，让它自动指向 www.abc.com 的 DNS 记录类型是？",
+        "options": [
+          "NS",
+          "TXT",
+          "CNAME",
+          "SRV"
+        ],
+        "answer": 2,
+        "explain": "大白话解析：CNAME（Canonical Name，规范名称/别名记录）就像给一个人的大名起小名——访问 ftp.abc.com 时自动转去查 www.abc.com 的 IP，以后换 IP 只要改一次 www 的 A 记录就行！错项拆解：A（NS）指定该域的域名服务器；B（TXT）存防垃圾邮件 SPF 验证文本；D（SRV）用于定位特定服务端口（如 AD 域控）。"
+      },
+      {
+        "label": "空 (3)：Linux 服务器使用 firewalld 永久放行 HTTP（80 端口）网页访问，空缺参数应填？",
+        "options": [
+          "--add-service=http",
+          "--open-port=80",
+          "--allow-http",
+          "--remove-service=http"
+        ],
+        "answer": 0,
+        "explain": "大白话解析：CentOS 7+/openEuler 的 firewall-cmd 放行服务有两种正规写法：`--add-service=http` 或 `--add-port=80/tcp`，加 `--permanent` 写入永久配置后再 `--reload` 生效！错项拆解：B、C 都是编造参数名；D 的 `--remove-service` 是把已经放行的 HTTP 关掉，正好干反了。"
+      },
+      {
+        "label": "空 (4)：Windows IIS 在**同一个 IP 地址（172.16.1.20）且同一个 80 端口**上同时部署 www.abc.com 和 oa.abc.com，IIS 靠什么区分用户想进哪个网站？",
+        "options": [
+          "不同的 MAC 地址",
+          "不同的主机头名称（Host Header / 绑定域名）",
+          "不同的子网掩码",
+          "不同的默认网关"
+        ],
+        "answer": 1,
+        "explain": "大白话解析：IIS 在一台机器上开多个网站有“三板斧”区分法：① 不同 IP；② 不同端口（如 80 和 8080）；③ **同 IP 同端口就靠“主机头名称（Host Header）”**！浏览器发 HTTP 请求时会把域名写在 `Host: oa.abc.com` 里，IIS 一看抬头就把用户领进 OA 站点！错项拆解：同一台服务器同一块网卡只有一个 MAC、一个掩码和一个网关，A/C/D 全错。"
+      }
+    ]
+  },
+  {
+    "id": "c15",
+    "tag": "案例十五 · IPv6双栈与OSPFv3改造",
+    "title": "政务/企业 IPv6 改造下午大题：双栈网关、SLAAC 无状态自动配置坑点与 OSPFv3",
+    "scenario": "某政务单位按国家要求推进 IPv6 规模部署，路由器 R1 的下行口 G0/0/0 接办公区（规划 IPv6 网段 2001:db8:10::/64，网关地址 2001:db8:10::1/64），要求办公电脑无需手工配地址，也不搭 DHCPv6 服务器，直接通过 **SLAAC（无状态地址自动配置）**拿到全球单播 IPv6 地址；R1 与核心路由器 R2 之间通过 G0/0/1 运行 **OSPFv3**（进程 1，Area 0）传递 IPv6 路由。下午真题高频大坑：配完地址电脑拿不到 IPv6，只因华为路由器默认抑制发送 RA 报文！",
+    "topoSvg": "<svg viewBox=\"0 0 740 180\" width=\"740\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"18\" y=\"52\" width=\"185\" height=\"74\" rx=\"12\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.2\"/>\n  <text x=\"110\" y=\"80\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#115232\">办公电脑（双栈终端）</text>\n  <text x=\"110\" y=\"102\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">收 RA 报文 · SLAAC 自动配址</text>\n  <line x1=\"203\" y1=\"89\" x2=\"270\" y2=\"89\" stroke=\"#186A42\" stroke-width=\"2.6\"/>\n  <rect x=\"270\" y=\"42\" width=\"205\" height=\"94\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2.4\"/>\n  <text x=\"372\" y=\"69\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">双栈路由器 R1</text>\n  <text x=\"372\" y=\"91\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">G0/0/0: 2001:db8:10::1/64</text>\n  <text x=\"372\" y=\"112\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#B91C1C\">必配：取消 RA 报文抑制！</text>\n  <line x1=\"475\" y1=\"89\" x2=\"545\" y2=\"89\" stroke=\"#4338CA\" stroke-width=\"2.8\"/>\n  <rect x=\"480\" y=\"56\" width=\"60\" height=\"22\" rx=\"6\" fill=\"#EEF2FF\" stroke=\"#4338CA\"/>\n  <text x=\"510\" y=\"71\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#312E81\">OSPFv3</text>\n  <rect x=\"545\" y=\"48\" width=\"175\" height=\"82\" rx=\"12\" fill=\"#EEF2FF\" stroke=\"#4338CA\" stroke-width=\"2.2\"/>\n  <text x=\"632\" y=\"78\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#312E81\">核心路由器 R2</text>\n  <text x=\"632\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">OSPFv3 Area 0</text>\n  <text x=\"632\" y=\"118\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">接口直接开启协议</text>\n</svg>",
+    "cliPreview": "<span class=\"cli-comment\"># 1. 全局及接口开启 IPv6，并让下行办公电脑通过 SLAAC 无状态自动获取地址</span>\n[R1] <span class=\"cli-blank\">(空 1)</span>                           <span class=\"cli-comment\">// 全局必须先开启 IPv6 报文转发功能</span>\n[R1] interface GigabitEthernet 0/0/0\n[R1-GigabitEthernet0/0/0] ipv6 enable\n[R1-GigabitEthernet0/0/0] ipv6 address 2001:db8:10::1/64\n[R1-GigabitEthernet0/0/0] <span class=\"cli-blank\">(空 2)</span>      <span class=\"cli-comment\">// 必考巨坑！取消路由器默认抑制发送 RA 公告</span>\n[R1-GigabitEthernet0/0/0] quit\n<span class=\"cli-comment\"># 2. 开启 OSPFv3 进程 1（必须配 32 位 IPv4 格式的 router-id）并在接口直接使能</span>\n[R1] ospfv3 1\n[R1-ospfv3-1] router-id 1.1.1.1\n[R1-ospfv3-1] quit\n[R1] interface GigabitEthernet 0/0/1\n[R1-GigabitEthernet0/0/1] ipv6 enable\n[R1-GigabitEthernet0/0/1] ipv6 address auto link-local\n[R1-GigabitEthernet0/0/1] <span class=\"cli-blank\">(空 3)</span>      <span class=\"cli-comment\">// OSPFv3 不在进程里写 network，而是在接口直接加区域！</span>\n<span class=\"cli-comment\"># 3. IPv6 过渡选型提问：纯 IPv6 内网想直接访问外部纯 IPv4 网站，应部署哪种翻译技术？→ (空 4)</span>",
+    "questions": [
+      {
+        "label": "空 (1)：华为路由器默认只转发 IPv4，要开启全机 IPv6 转发能力，系统视图第一步必须敲？",
+        "options": [
+          "ipv6",
+          "ipv6 unicast-routing",
+          "enable ipv6",
+          "ip version 6"
+        ],
+        "answer": 0,
+        "explain": "大白话解析：华为开启全局 IPv6 就一个单词——`ipv6`！然后在具体接口下再敲 `ipv6 enable` 激活该接口的 IPv6 功能。错项拆解：B（ipv6 unicast-routing）是思科路由器的全局 IPv6 开关（老套路干扰项！）；C 和 D 是编造命令。"
+      },
+      {
+        "label": "空 (2)：配完网关地址后办公电脑依然拿不到 SLAAC 地址，因为华为路由器默认关闭了路由公告（RA）发送，必须敲哪条命令解除抑制？",
+        "options": [
+          "ipv6 nd ra halt",
+          "undo ipv6 nd ra halt",
+          "dhcpv6 enable",
+          "ipv6 slaac start"
+        ],
+        "answer": 1,
+        "explain": "大白话解析：这是近 3 年软考 IPv6 下午题的“送命题/提分王”！SLAAC 全靠路由器发 **RA（路由器通告）**广播前缀 `2001:db8:10::/64` 给电脑，但华为默认配置了 `ipv6 nd ra halt`（halt = 停发/抑制），所以必须敲 `undo ipv6 nd ra halt` 解禁，电脑瞬间就能自动拼出全球 IPv6 地址！错项拆解：A 是打开抑制（彻底不发 RA）；C 是有状态 DHCPv6；D 是编造命令。"
+      },
+      {
+        "label": "空 (3)：在 R1 的接口 G0/0/1 下直接将其加入 OSPFv3 进程 1 的骨干区域 Area 0，正确命令是？",
+        "options": [
+          "network 2001:db8:10::/64 area 0",
+          "ospfv3 1 area 0",
+          "ospf 1 area 0 ipv6",
+          "ipv6 ospf 1 area 0"
+        ],
+        "answer": 1,
+        "explain": "大白话解析：牢记 OSPFv3 和 OSPFv2 最大的配置区别——**OSPFv3 基于链路（接口）运行，不再在进程里敲 network 宣告网段，而是钻进每个接口直接敲 `ospfv3 进程号 area 区域号`（即 `ospfv3 1 area 0`）**，甚至接口只需要 FE80 链路本地地址就能建邻！错项拆解：A 是拿 IPv4 的 network 思维硬套；C 语法不存在；D（ipv6 ospf 1 area 0）是思科接口使能 OSPFv3 的写法。"
+      },
+      {
+        "label": "空 (4)：单位内部已改造成“纯 IPv6 终端”，现在需要直接访问互联网上老旧的“纯 IPv4 网站”，应采用哪组过渡技术？",
+        "options": [
+          "双栈技术（Dual-Stack）",
+          "NAT64 + DNS64（协议翻译技术）",
+          "ISATAP 隧道技术",
+          "6to4 隧道技术"
+        ],
+        "answer": 1,
+        "explain": "大白话解析：IPv6 三大过渡技术一句话秒区分——**双栈**是设备同时跑 v4+v6（适合内部平滑升级）；**隧道（6to4/ISATAP/GRE）**是“v6 岛连 v6 岛，中间借道穿 v4 海洋”；只有 **NAT64 + DNS64 协议翻译** 才能让“纯 v6 用户”和“纯 v4 网站”跨语言直接对话！错项拆解：A 需要终端同时有 v4 地址；C 和 D 隧道技术都是连接两端的 IPv6 网络，无法让纯 v6 与纯 v4 直接互通。"
+      }
+    ]
+  },
+  {
+    "id": "c16",
+    "tag": "案例十六 · 压轴综合规划与排错",
+    "title": "压轴综合大题：新建园区综合布线、光纤选型、RAID 5/10 容量手算与四步验收排错",
+    "scenario": "某单位新建研发楼与行政楼两栋建筑，两栋楼中心机房直线走管井距离为 **350 米**；楼内各办公室信息面板到本层弱电间配线架的水平线缆最长 **85 米**。核心机房新采购一台存储服务器，插满 **6 块 4TB 企业级硬盘**，项目组正在对比做 RAID 5 还是 RAID 10。系统上线验收时，3 楼研发部新接入的电脑出现怪现象：**能 ping 通同楼层同事、能 ping 通网关 192.168.30.254、能 ping 通外网 223.5.5.5，但浏览器输入 www.baidu.com 死活打不开网页！**",
+    "topoSvg": "<svg viewBox=\"0 0 740 190\" width=\"740\" height=\"190\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"18\" y=\"20\" width=\"210\" height=\"148\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2.2\"/>\n  <text x=\"123\" y=\"46\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">行政楼 · 中心机房</text>\n  <rect x=\"36\" y=\"62\" width=\"174\" height=\"38\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#0F766E\" stroke-width=\"1.8\"/>\n  <text x=\"123\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0B5D57\">核心交换机 + 防火墙</text>\n  <rect x=\"36\" y=\"112\" width=\"174\" height=\"42\" rx=\"8\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"1.8\"/>\n  <text x=\"123\" y=\"130\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7D3B06\">存储阵列（6 × 4TB）</text>\n  <text x=\"123\" y=\"147\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">对比 RAID 5 vs RAID 10</text>\n  <line x1=\"228\" y1=\"82\" x2=\"472\" y2=\"82\" stroke=\"#B91C1C\" stroke-width=\"3.2\"/>\n  <rect x=\"268\" y=\"52\" width=\"164\" height=\"24\" rx=\"6\" fill=\"#FEF2F2\" stroke=\"#B91C1C\"/>\n  <text x=\"350\" y=\"68\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#991B1B\">建筑群子系统：350 米</text>\n  <text x=\"350\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">（远超双绞线 100m 极限！）</text>\n  <rect x=\"472\" y=\"20\" width=\"250\" height=\"148\" rx=\"12\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.2\"/>\n  <text x=\"597\" y=\"46\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#115232\">研发楼（水平布线 85 米）</text>\n  <rect x=\"492\" y=\"62\" width=\"210\" height=\"38\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#186A42\" stroke-width=\"1.8\"/>\n  <text x=\"597\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#115232\">楼层配线间（弱电井 FD）</text>\n  <rect x=\"492\" y=\"112\" width=\"210\" height=\"42\" rx=\"8\" fill=\"#EEF2FF\" stroke=\"#4338CA\" stroke-width=\"1.8\"/>\n  <text x=\"597\" y=\"130\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#312E81\">研发电脑（验收排错）</text>\n  <text x=\"597\" y=\"147\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">ping 223.5.5.5 通 / 域名不通</text>\n</svg>",
+    "cliPreview": "<span class=\"cli-comment\"># 1. 综合布线介质选型（依据国标 GB 50311）</span>\n行政楼 ↔ 研发楼（350 米建筑群子系统，跑万兆干线）：应选用 <span class=\"cli-blank\">(空 1)</span>\n楼层弱电间 ↔ 桌面面板（85 米水平子系统，≤ 90m 红线）：选用六类（Cat6）双绞线\n\n<span class=\"cli-comment\"># 2. 核心机房存储服务器（6 块 4TB 硬盘，总裸容量 24TB）</span>\n方案 A（做 RAID 5，偏重高容量文件归档）：实际可用容量 = <span class=\"cli-blank\">(空 2)</span>，最多允许坏 1 块盘\n方案 B（做 RAID 10，跑高频写数据库）：实际可用容量 = <span class=\"cli-blank\">(空 3)</span>，随机读写性能最强\n\n<span class=\"cli-comment\"># 3. 验收故障分层定位</span>\n现象：能 ping 通同网段、能 ping 通网关、能 ping 通公网 IP 223.5.5.5，但打不开 www.baidu.com\n结论：网络底层 1~3 层与 NAT 均正常，最直接的故障点在 → <span class=\"cli-blank\">(空 4)</span>",
+    "questions": [
+      {
+        "label": "空 (1)：两栋楼之间 350 米建筑群子系统需要跑万兆（10Gbps）且方便未来升级，最佳传输介质是？",
+        "options": [
+          "超五类非屏蔽双绞线（Cat5e UTP）",
+          "单模光纤（SMF，传输距离可达数公里至数十公里）",
+          "同轴电缆（Coaxial Cable）",
+          "六类双绞线（Cat6 UTP）"
+        ],
+        "answer": 1,
+        "explain": "大白话解析：记住布线铁红线——**所有双绞线（Cat5e/Cat6/Cat6A）最大传输距离都是 100 米（永久链路 90 米 + 跳线 10 米）**，350 米拉网线信号直接衰减到零！楼间长距离万兆干线必选**单模光纤（SMF）**（普通 OM3 多模万兆极限 300 米，350 米也已经超了，单模光纤轻松跑 10 公里以上且抗雷击防电磁干扰）！错项拆解：A 和 D 超过 100 米直接不通；C 早已被以太网淘汰。"
+      },
+      {
+        "label": "空 (2)：6 块 4TB 硬盘组建 RAID 5，实际可用的有效存储容量是多少？",
+        "options": [
+          "24 TB（6 × 4TB）",
+          "20 TB（(6 - 1) × 4TB）",
+          "16 TB（(6 - 2) × 4TB）",
+          "12 TB（6 / 2 × 4TB）"
+        ],
+        "answer": 1,
+        "explain": "大白话解析：RAID 5 算容量口诀一句话搞定——**“N 减 1 块盘！”**因为要拿 1 块盘的等价空间分布式存放奇偶校验码，所以 6 块 4TB 盘做 RAID 5 的有效容量 = (6 - 1) × 4TB = **20 TB**！错项拆解：A 是 RAID 0（毫无容错，坏一块全丢）；C 是 RAID 6（N - 2 块盘，允许同时坏 2 块）；D 是 RAID 10（容量直接砍半）。"
+      },
+      {
+        "label": "空 (3)：同样这 6 块 4TB 硬盘，如果改做最适合高并发数据库的 RAID 10（先镜像再条带），实际可用容量是多少？",
+        "options": [
+          "20 TB",
+          "16 TB",
+          "12 TB（总容量砍半，利用率 50%）",
+          "4 TB"
+        ],
+        "answer": 2,
+        "explain": "大白话解析：RAID 10 就是“两两结对做镜像（RAID 1），再把三对绑在一起加速（RAID 0）”，每对盘都有 1 块拿去做 100% 备份，所以磁盘利用率固定 **50%**！6 × 4TB × 50% = **12 TB**！虽然贵，但它没有 RAID 5 的“写惩罚”校验计算，数据库随机写速度吊打 RAID 5！错项拆解：A 是 RAID 5；B 是 RAID 6；D 只算了 1 块盘容量。"
+      },
+      {
+        "label": "空 (4)：研发部电脑能 ping 通公网 IP（223.5.5.5），却打不开 www.baidu.com，验收排查应优先检查什么？",
+        "options": [
+          "电脑网线没插紧或交换机端口坏了",
+          "本机默认网关地址配错了",
+          "出口路由器忘了做 NAT 地址转换",
+          "本机 DNS 服务器未配置、配错，或防火墙拦截了 UDP 53 端口"
+        ],
+        "answer": 3,
+        "explain": "大白话解析：这就是 50 岁网工必背的**“ping 通 IP 却打不开网页 = 99% 是 DNS 故障！”**因为能 ping 通公网 IP 223.5.5.5，已经证明：① 网线和交换机（物理层/链路层）绝对正常；② 电脑默认网关和路由表（网络层）绝对正常；③ 出口 NAT 转换绝对正常！唯一缺的就是“把 www.baidu.com 翻译成 IP”的 DNS 服务（UDP 53 端口）！错项拆解：如果 A、B、C 任一项出问题，连 223.5.5.5 都不可能 ping 通！"
+      }
+    ]
+  }
+];
 
     /*****************************************************************
      * 第 4 部分：状态管理、三轮通关规划引擎与全部交互逻辑
@@ -10368,7 +10938,7 @@ D. 关闭交换机电源
       `).join('');
 
       const c = allCases.find(item => item.id === activeCaseId) || allCases[0];
-      const letters = ['A', 'B', 'C'];
+      const letters = ['A', 'B', 'C', 'D'];
       document.getElementById('case-detail-stage').innerHTML = `
         <div class="card" style="display:flex; flex-direction:column; gap:1rem;">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
