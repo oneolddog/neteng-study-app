@@ -1460,7 +1460,7 @@ D. 关闭交换机电源
       },
       {
         "id": "ch4",
-        "name": "第4章 无线通信网",
+        "name": "第4章 无线通信网（第6版完整精讲 · Wi-Fi 6与5G）",
         "short": "第4章 无线网"
       },
       {
@@ -1737,29 +1737,67 @@ D. 关闭交换机电源
         "id": "L13",
         "num": 20,
         "chapter": "ch4",
-        "duration": "10分钟",
-        "title": "Wi-Fi 演进与 Wi-Fi 6（802.11ax）核心新技术",
-        "official": "无线标准：802.11n(Wi-Fi 4) → 802.11ac(Wi-Fi 5，仅5GHz) → 802.11ax(Wi-Fi 6，2.4G+5G)。Wi-Fi 6 五大特性：OFDMA（多用户并发）、上下行 MU-MIMO、1024-QAM 高阶调制、TWT（目标唤醒省电）、BSS Coloring（着色降同频干扰）。无线访问控制采用 CSMA/CA（冲突避免，用 RTS/CTS 解决隐藏终端问题）。",
-        "plain": "<strong>1. 为什么有线用 CSMA/CD，无线必须用 CSMA/CA？</strong>在有线网线里能听见撞车（CD=撞了再检测停发）；但在空气中发无线电波，相隔两堵墙的两部手机互相听不见对方在发信号（叫“隐藏终端”），等撞车就晚了！所以无线必须改成 <strong>CSMA/CA（提前打招呼避免撞车）</strong>，发数据前先喊一声“我要发了，大家让一让”（RTS/CTS）！<br/><strong>2. Wi-Fi 6 凭什么比老 Wi-Fi 快还不卡？</strong><br/>• <strong>OFDMA</strong>：以前 Wi-Fi 5 像一辆大卡车，一次只能拉一个人的快递；Wi-Fi 6 把车厢隔成几十个小格，一趟车同时给十几部手机送货，火车站、会议室人多也不卡！<br/>• <strong>TWT（目标唤醒）</strong>：路由器跟手机约好“过 5 秒再醒来收数据，平时放心睡觉”，极大省电！",
-        "example": "<strong>2025/2026 真题一眼秒选：</strong>题目问“Wi-Fi 6 对应的标准代号是什么？改善多用户并发的核心技术是什么？”——标准 <strong>802.11ax</strong>，核心多址技术 <strong>OFDMA</strong>！",
-        "pitfall": "别把有线和无线搞混：有线以太网是 <strong>802.3 + CSMA/CD</strong>；无线 Wi-Fi 是 <strong>802.11 + CSMA/CA</strong>！",
-        "mnemonic": "有线 802.3 撞了停(CD)，无线 802.11 提前避(CA)；Wi-Fi 6 是 802.11ax：OFDMA并发、1024-QAM提速、TWT省电！"
+        "duration": "22分钟",
+        "title": "第4章第1讲：IEEE 802.11 Wi-Fi 全标准演进（Wi-Fi 4/5/6/7）、2.4G/5G 信道规划与 OFDMA",
+        "diagramSvg": "<svg viewBox=\"0 0 740 185\" width=\"740\" height=\"185\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"370\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">Wi-Fi (IEEE 802.11) 核心演进与 2.4 GHz 互不重叠信道（1 · 6 · 11）</text><rect x=\"10\" y=\"34\" width=\"172\" height=\"78\" rx=\"10\" fill=\"#F1F5F9\" stroke=\"#64748B\" stroke-width=\"1.8\"/><text x=\"96\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#334155\">802.11n (Wi-Fi 4)</text><text x=\"96\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">2.4 / 5 GHz 双频</text><text x=\"96\" y=\"93\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1D4A7A\">MIMO多天线 · 600M</text><rect x=\"192\" y=\"34\" width=\"172\" height=\"78\" rx=\"10\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><text x=\"278\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#14365C\">802.11ac (Wi-Fi 5)</text><text x=\"278\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1D4A7A\">仅 5 GHz 频段！</text><text x=\"278\" y=\"93\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1D4A7A\">下行MU-MIMO · 256QAM</text><rect x=\"374\" y=\"34\" width=\"186\" height=\"78\" rx=\"10\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.2\"/><text x=\"467\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#115232\">802.11ax (Wi-Fi 6 ★重点)</text><text x=\"467\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" fill=\"#186A42\">2.4/5GHz (6E增6GHz)</text><text x=\"467\" y=\"93\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#115232\">OFDMA+1024QAM+BSS着色</text><rect x=\"570\" y=\"34\" width=\"160\" height=\"78\" rx=\"10\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2\"/><text x=\"650\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7D3B06\">802.11be (Wi-Fi 7)</text><text x=\"650\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" fill=\"#A6510A\">320MHz · 4096-QAM</text><text x=\"650\" y=\"93\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#7D3B06\">MLO多链路并发</text><rect x=\"10\" y=\"124\" width=\"720\" height=\"52\" rx=\"10\" fill=\"#FFFBEB\" stroke=\"#EFC985\" stroke-width=\"1.6\"/><text x=\"370\" y=\"146\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#7D3B06\">2.4 GHz 频段（穿墙好但干扰大）：1~13 信道中只有 [ 1 、 6 、 11 ] 三个互不重叠信道！</text><text x=\"370\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#435166\">5 GHz 频段（穿墙弱但极干净、速率高）：互不重叠信道极多（如 36/40/44/48、149/153/157/161/165）</text></svg>",
+        "official": "<strong>【一、IEEE 802.11 无线局域网（Wi-Fi）7 代核心标准对照表（上午年年必考！）】</strong><br/>• <strong>802.11b</strong>：2.4 GHz，最高 <strong>11 Mbps</strong>，采用 DSSS（直接序列扩频）；<br/>• <strong>802.11a</strong>：<strong>5 GHz</strong>，最高 <strong>54 Mbps</strong>，采用 OFDM（正交频分复用），与 11b 不兼容；<br/>• <strong>802.11g</strong>：2.4 GHz，最高 <strong>54 Mbps</strong>，采用 OFDM，向下兼容 802.11b；<br/>• <strong>802.11n（Wi-Fi 4）</strong>：支持 <strong>2.4 GHz / 5 GHz 双频</strong>，首次引入 <strong>MIMO（多入多出多天线）</strong>和 40 MHz 信道绑定，理论最高 600 Mbps；<br/>• <strong>802.11ac（Wi-Fi 5）</strong>：<strong>仅工作在 5 GHz 频段！</strong>引入 <strong>下行 MU-MIMO（多用户同时发）</strong>、256-QAM、80/160 MHz 频宽，迈入千兆时代；<br/>• <strong>802.11ax（Wi-Fi 6，第 6 版教材新增大重点！）</strong>：支持 2.4/5 GHz 双频（Wi-Fi 6E 扩展 6 GHz），理论最高 <strong>9.6 Gbps</strong>！四大杀手锏技术：<br/>  ① <strong>OFDMA（正交频分多址）</strong>：把一条信道切分成多个子载波资源单元（RU），一次同时给多台手机发小包，彻底解决高密体育场/会议室卡顿；<br/>  ② <strong>上下行 MU-MIMO</strong>：从单向下行升级为上下行同时多用户并行；<br/>  ③ <strong>1024-QAM</strong>（每码元 10 bit，比 Wi-Fi 5 提速 25%）；<br/>  ④ <strong>BSS Coloring（BSS 着色抗同频干扰）</strong> + <strong>TWT（目标唤醒时间，大幅延长手机/物联网设备电池续航！）</strong>。<br/>• <strong>802.11be（Wi-Fi 7）</strong>：引入 320 MHz 超宽频、4096-QAM、MLO（多链路聚合同时连 2.4G+5G）。<br/><br/><strong>【二、2.4 GHz vs 5 GHz 频段与信道规划（下午 WLAN 案例高频！）】</strong><br/>1. <strong>2.4 GHz 频段（2.400 ~ 2.4835 GHz）</strong>：波长较长，<strong>穿墙与绕射能力强、覆盖远</strong>；但蓝牙、微波炉、无绳电话全挤在这，干扰严重！我国开放 1~13 信道（每信道占 20/22 MHz，相邻中心仅隔 5 MHz），因此<strong>只有 1、6、11 这 3 个信道完全互不重叠</strong>（布放相邻 AP 时必须蜂窝式错开 1/6/11，严禁相邻 AP 设成同信道或 1/2/3 重叠信道！）。<br/>2. <strong>5 GHz 频段</strong>：波长短、<strong>穿墙能力弱（一堵承重墙衰减剧烈）</strong>，但频谱宽、干扰极少、速率高，互不重叠的 20 MHz 信道极多（我国常用 36、40、44、48 及 149、153、157、161、165 等）。",
+        "plain": "咱们家里和公司天天连 Wi-Fi，其实它的学名就是 <strong>IEEE 802.11</strong>！用 3 个生活比方，3 分钟把 Wi-Fi 4/5/6 和 2.4G/5G 全记死：<br/><br/><strong>1. Wi-Fi 5（ac）升级到 Wi-Fi 6（ax），最牛的 OFDMA 到底是啥？</strong><br/>把 Wi-Fi 传输数据想成<strong>顺丰货车送快递</strong>：<br/>• 老式 Wi-Fi（OFDM）：哪怕张三只买了一支圆珠笔（小数据包），也必须单独发一整辆大货车送完，再发下一辆给李四送橡皮——体育馆里几百人一起抢网，卡成 PPT！<br/>• <strong>Wi-Fi 6（OFDMA）</strong>：把一辆大货车车厢隔成几十个小格子（RU），张三的笔、李四的橡皮、王五的袜子<strong>拼装进同一辆车一趟全送完！</strong>人越多优势越猛！<br/>• <strong>TWT（目标唤醒时间）</strong>：就像和快递员约好“每天上午 10 点送货，其余时间我关门睡觉”，让智能手表、手机待机特别省电！<br/>• <strong>BSS 着色</strong>：您家 Wi-Fi 涂蓝色、隔壁老王家涂红色，看到红色信号直接当空气忽略，减少邻居家 Wi-Fi 串扰！<br/><br/><strong>2. 为什么大办公室装 3 个 2.4G Wi-Fi 只能选 1、6、11 信道？</strong><br/>2.4G 马路一共才 83.5 米宽，每辆大客车（一个信道）本身有 20~22 米宽，可站台编号每隔 5 米就插一个牌子（1~13 号）！如果 1 号和 2 号同时发车，两辆大客车车身紧紧撞在一起（邻频干扰）！只有挑隔开 5 个牌子的 <strong>1 号、6 号、11 号</strong>，三辆大客车才刚好挨着边互不刮蹭！<br/><br/><strong>3. 2.4G vs 5G 怎么选？</strong><br/>• <strong>2.4G = 穿墙老黄牛</strong>（走得慢、路堵车，但能穿两堵墙传得远）；<br/>• <strong>5G = 极速复兴号</strong>（车道宽、跑得飞快不堵车，但一堵钢筋水泥墙就能把信号挡掉大半！）。",
+        "example": "<strong>【手把手练 2 道上午+下午必考真题场景】</strong><br/><strong>例 1（标准字母记忆法）：老记混 a/b/g/n/ac/ax 怎么办？</strong><br/>按时间线背一句顺口溜：<strong>“b 是 11M、a/g 五十四（a 跑 5G）；n 是 4（双频 MIMO）；ac 是 5（纯 5G）；ax 是 6（OFDMA+1024QAM）；be 是 7！”</strong><br/><br/><strong>例 2（会议室 AP 信道规划）：某公司长走廊并排装了 4 个双频 AP（AP1—AP2—AP3—AP4），请为它们的 2.4 GHz 射频分配最优信道，避免同频和邻频干扰？</strong><br/>• 按 <strong>1 → 6 → 11 → 1</strong> 循环错开分配！这样相邻两个 AP 永远不同频也不重叠，AP1 和最远的 AP4 距离够远、信号衰减后互不干扰！",
+        "pitfall": "<strong>【考场 4 大必避深坑！】</strong><br/>1. <strong>802.11ac（Wi-Fi 5）只支持 5 GHz，不支持 2.4 GHz！</strong>而 802.11n（Wi-Fi 4）和 802.11ax（Wi-Fi 6）都同时支持 2.4G + 5G 双频！<br/>2. <strong>2.4 GHz 只有 3 个互不重叠信道（1、6、11）！</strong>千万别被“我国有 1~13 个信道”骗成有 13 个互不重叠信道！<br/>3. <strong>OFDM（Wi-Fi 5）vs OFDMA（Wi-Fi 6）多了一个字母 A！</strong>OFDMA 支持“多用户同时分切子载波并发”，是 Wi-Fi 6 的标志性核心考点！<br/>4. <strong>Wi-Fi 6 省电技术叫 TWT（目标唤醒时间）</strong>，抗邻区同频干扰技术叫 <strong>BSS Coloring（BSS 着色）</strong>！",
+        "mnemonic": "11b 十一、a/g 五四（a独5G）；11n 四代双频 MIMO；11ac 五代只跑 5G（256QAM）；11ax 六代 OFDMA 加 1024QAM，BSS 着色抗干扰、TWT 省电续航长；2.4G 穿墙强仅 1/6/11 不重叠，5G 速度快但怕承重墙！"
       },
       {
         "id": "L14",
         "num": 21,
         "chapter": "ch4",
-        "duration": "10分钟",
-        "title": "企业 WLAN 瘦 AP + AC 组网、CAPWAP 隧道与 WPA3",
-        "official": "大型企业无线网采用“AC（无线控制器）+ Fit AP（瘦 AP）”集中架构：AP 与 AC 间建立 CAPWAP 隧道（UDP 5246 控制 / 5247 数据），常由 PoE 交换机通过一根网线同时供电和传数据。2.4GHz 互不重叠信道只有 1、6、11 三个。无线加密标准演进：WEP（极不安全）→ WPA/WPA2(AES) → WPA3（最新最安全）。",
-        "plain": "您家里装一个路由器就行（叫“胖 AP”，自己管自己）；但如果一栋 20 层写字楼要挂 100 个天花板 Wi-Fi 盒子，难道让网管爬梯子一台台改密码吗？<br/>太累了！所以企业把天花板上的盒子做成没大脑的<strong>“瘦 AP”</strong>，全听机房里一台总司令<strong>“AC（无线控制器）”</strong>统一发号施令！瘦 AP 怎么听司令的话？通过一条专用加密管道叫 <strong>CAPWAP 隧道</strong>；而且天花板上拉电源插座太麻烦，直接用 <strong>PoE 交换机</strong>通过一根网线顺带把电也送过去！",
-        "example": "<strong>办公室 Wi-Fi 不打架秘诀：</strong>2.4GHz 频段很窄，相邻三个办公室如果都用 1 信道就会互相串台卡顿，网管规划时必须错开填 <strong>1、6、11</strong> 这三个完全不重叠的黄金信道！",
-        "pitfall": "如果瘦 AP 和控制器 AC 不在同一个网段，AP 开机找不到 AC 怎么办？下午案例考过很多次：在 DHCP 地址池里加一句 <strong>option 43</strong> 把 AC 的 IP 告诉 AP！",
-        "mnemonic": "企业无线 AC 管瘦 AP，走 CAPWAP 隧道、PoE 供电、跨网段靠 Option 43；2.4G 信道 1、6、11；安全选 WPA3！"
+        "duration": "20分钟",
+        "title": "第4章第2讲：无线介质访问 CSMA/CA、隐藏/暴露终端、RTS/CTS 握手与 802.11 四地址帧",
+        "official": "<strong>【一、为什么无线局域网（Wi-Fi）不能用 CSMA/CD，必须用 CSMA/CA？】</strong><br/>1. <strong>无法实现物理“边发边听”（冲突检测 CD）</strong>：无线电波在空气中呈指数衰减，本机发射功率比接收到的微弱信号强数百万倍，发射时自己的信号会直接淹没接收天线，听不到远处是否撞车。<br/>2. <strong>存在“隐藏终端问题（Hidden Terminal Problem）”</strong>：A 和 C 都在中间节点 B（或 AP）的覆盖范围内，但 A 和 C 相距太远彼此听不见！A 听信道空闲发给 B，同时 C 也以为空闲发给 B，导致两份信号在 B 处严重冲突！<br/>3. <strong>存在“暴露终端问题（Exposed Terminal Problem）”</strong>：B 正在向 A 发数据，旁边的 C 听到了 B 的电波以为信道忙，不敢向另一侧的 D 发数据，其实 C→D 和 B→A 互不干扰，白白浪费信道。<br/><br/><strong>【二、CSMA/CA（冲突避免）四大核心机制（上午必考！）】</strong><br/>1. <strong>帧间间隔（IFS，间隔越短优先级越高！）</strong>：<br/>• <strong>SIFS（短帧间间隔，最短、优先级最高！）</strong>：用于立刻回复 <strong>ACK 确认帧、CTS 帧、分片后续帧</strong>，谁都抢不过它；<br/>• <strong>PIFS（点协调帧间间隔，中等）</strong>：用于中心轮询 PCF；<br/>• <strong>DIFS（分布协调帧间间隔，最长、普通数据帧用）</strong>：普通站点发送数据帧前，必须先监听信道持续空闲满一个 <strong>DIFS</strong>，再加上随机退避时间才能发送！<br/>2. <strong>强制停止等待 ACK 确认机制</strong>：因为发送方检测不到冲突，802.11 规定接收方正确收到每一帧单播数据后，等待一个 <strong>SIFS</strong> 必须发回 <strong>ACK 确认帧</strong>；若发送方超时未收到 ACK，即判定丢失并执行二进制指数退避重传！<br/>3. <strong>RTS / CTS 预约与虚拟载波监听 NAV（解决隐藏终端的核心武器！）</strong>：<br/>• ① 发送方 A 先发短小的 <strong>RTS（Request to Send，请求发送）</strong>给 B（含本次占用时长）；<br/>• ② 接收方 B 等 SIFS 后广播回复 <strong>CTS（Clear to Send，允许发送）</strong>；<br/>• ③ 哪怕 C 听不见 A 的 RTS，但 C 一定听得见 B 发出的 <strong>CTS</strong>！所有收到 RTS 或 CTS 的第三方节点立刻读取其中的时长字段，设置本地 <strong>NAV（网络分配矢量）倒计时器</strong>，在倒计时清零前乖乖闭嘴沉默，彻底避免在 B 处撞车！<br/><em>（注：发送很短的帧时一般不开启 RTS/CTS，只有超过阈值长度的长数据帧才启用，避免额外开销。）</em><br/><br/><strong>【三、IEEE 802.11 无线数据帧结构（最多 4 个 MAC 地址！）】</strong><br/>与有线以太网只有 2 个 MAC 地址（源/目）不同，802.11 帧头最多包含 <strong>4 个 6 字节 MAC 地址字段（Address 1 ~ Address 4）</strong>，具体含义由帧控制字段中的 <strong>To DS</strong> 和 <strong>From DS</strong> 两位决定：<br/>• 常规手机 ↔ AP 通信（01 或 10）：使用前 3 个地址（发送端、接收端、BSSID/目的终端）；<br/>• 无线网桥 AP ↔ AP（WDS，To DS=1 且 From DS=1）：同时用到全部 <strong>4 个 MAC 地址</strong>！",
+        "plain": "有线网线用 <strong>CSMA/CD（撞了再停）</strong>，但到了无线 Wi-Fi 空气中完全玩不转！听一个“大教室传纸条”的故事，30 秒全明白：<br/><br/><strong>1. 什么是“隐藏终端”？为什么 RTS/CTS 能治好它？</strong><br/>教室最左边坐着张三（A），最右边坐着李四（C），讲台正中间站着老师（AP）：<br/>• 教室太宽了，张三和李四<strong>隔着太远互相听不见对方说话（互为隐藏终端）</strong>，但俩人都能听见讲台上的老师！<br/>• 没规矩时：张三听周围安静就喊老师，同一秒李四听周围也安静也喊老师——俩人声音全撞在老师耳朵里，老师啥也听不清！<br/>• <strong>开启 RTS / CTS 规矩后</strong>：<br/>  ① 张三先举手小声说一句：“老师，我要念 3 分钟作文（<strong>RTS</strong>）！”<br/>  ② 老师立刻拿大喇叭冲全教室喊：“同意张三念 3 分钟，其他人 3 分钟内全部闭嘴（<strong>CTS</strong>）！”<br/>  ③ 最右边的李四虽然没听见张三举手，但清清楚楚听见了老师的大喇叭！李四立刻按下手里的 3 分钟倒计时表（<strong>NAV 虚拟载波监听</strong>），乖乖闭嘴等 3 分钟后再说话——完美消灭隐藏终端撞车！<br/><br/><strong>2. SIFS 和 DIFS 谁插队最快？</strong><br/>把空气信道当成红绿灯路口：普通数据帧（拉货大卡车）绿灯亮了还得等 <strong>DIFS（长等）</strong>再起步；而确认回执 <strong>ACK</strong> 和老师批准令 <strong>CTS</strong> 相当于<strong>救护车</strong>，只需等极短的 <strong>SIFS</strong>，拥有最高优先通行权，任何普通数据帧都抢不过它！",
+        "example": "<strong>【手把手记住 2 个上午超高频选择题套路】</strong><br/><strong>套路 1（问 Wi-Fi 为什么一定要回复 ACK？）：</strong><br/>有线以太网链路层本身是不回 ACK 的（靠上层 TCP 确认），但无线 802.11 <strong>数据链路层强制回 ACK</strong>！原因就是：无线介质存在强干扰且发送端无法“边发边听”检测到撞车，唯有靠接收端回 ACK 才能确认数据到底送到了没有！<br/><br/><strong>套路 2（问三个帧间间隔大小与优先级排序）：</strong><br/>时间长度：<strong>SIFS &lt; PIFS &lt; DIFS</strong>；<br/>优先级高低（等得越短越先抢到信道！）：<strong>SIFS（最高：ACK/CTS）&gt; PIFS &gt; DIFS（最低：普通数据帧）</strong>！",
+        "pitfall": "<strong>【考场 4 大超级易错点！】</strong><br/>1. <strong>解决“隐藏终端问题”的标准机制是 RTS/CTS 握手 + NAV 虚拟载波监听！</strong>千万别选成 CSMA/CD 或加大发射功率！<br/>2. <strong>SIFS 是最短的间隔，因此拥有最高优先级（不是优先级最低！）</strong>，专门留给 ACK 和 CTS 抢先发送！<br/>3. <strong>有线以太网（802.3）帧头只有 2 个 MAC 地址；无线 Wi-Fi（802.11）帧头最多有 4 个 MAC 地址！</strong><br/>4. <strong>CSMA/CA 的英文全称</strong>：CA = <strong>Collision Avoidance（冲突避免）</strong>，不是检测（Detection）！无线不能检测冲突，只能尽量提前避免！",
+        "mnemonic": "无线不用 CD 用 CA（空气监听难边发）；隐藏终端互不闻，RTS 请发、CTS 广播、旁人设 NAV 全闭嘴；间隔短的优先高（SIFS 最短管 ACK/CTS，DIFS 最长管普通帧）；802.11 最多四个 MAC 地址！"
+      },
+      {
+        "id": "L4_3",
+        "num": 22,
+        "chapter": "ch4",
+        "duration": "24分钟",
+        "title": "第4章第3讲：企业 WLAN 架构——胖/瘦 AP+AC、CAPWAP 隧道（5246/5247）与直接/隧道转发",
+        "diagramSvg": "<svg viewBox=\"0 0 740 194\" width=\"740\" height=\"194\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"12\" y=\"22\" width=\"122\" height=\"64\" rx=\"10\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><text x=\"73\" y=\"50\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#14365C\">员工手机/电脑</text><text x=\"73\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">业务 VLAN 20</text><line x1=\"134\" y1=\"54\" x2=\"184\" y2=\"54\" stroke=\"#1D4A7A\" stroke-width=\"2.5\" stroke-dasharray=\"5 3\"/><rect x=\"184\" y=\"22\" width=\"122\" height=\"64\" rx=\"10\" fill=\"#E6F7F5\" stroke=\"#0F766E\" stroke-width=\"2\"/><text x=\"245\" y=\"50\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0B5D57\">瘦 AP (Fit AP)</text><text x=\"245\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F766E\">管理 VLAN 10</text><line x1=\"306\" y1=\"54\" x2=\"370\" y2=\"54\" stroke=\"#186A42\" stroke-width=\"3\"/><rect x=\"370\" y=\"22\" width=\"156\" height=\"64\" rx=\"10\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.2\"/><text x=\"448\" y=\"50\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#115232\">核心交换机 (PoE供电)</text><text x=\"448\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" fill=\"#186A42\">DHCP Option 43</text><line x1=\"526\" y1=\"54\" x2=\"590\" y2=\"54\" stroke=\"#1D4A7A\" stroke-width=\"3\"/><rect x=\"590\" y=\"22\" width=\"138\" height=\"64\" rx=\"10\" fill=\"#EEF2FF\" stroke=\"#4338CA\" stroke-width=\"2\"/><text x=\"659\" y=\"50\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#312E81\">外网互联网</text><text x=\"659\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">直接转发就近直出</text><line x1=\"448\" y1=\"86\" x2=\"448\" y2=\"120\" stroke=\"#A6510A\" stroke-width=\"3\"/><rect x=\"354\" y=\"120\" width=\"188\" height=\"62\" rx=\"10\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2.2\"/><text x=\"448\" y=\"146\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#7D3B06\">旁挂 AC (无线控制器)</text><text x=\"448\" y=\"166\" text-anchor=\"middle\" font-size=\"11\" fill=\"#A6510A\">CAPWAP：控制5246 / 数据5247</text><path d=\"M 245 86 Q 245 150 354 150\" fill=\"none\" stroke=\"#B42318\" stroke-width=\"2.4\" stroke-dasharray=\"6 3\"/><text x=\"162\" y=\"144\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#B42318\">CAPWAP 控制隧道(UDP 5246)</text><text x=\"162\" y=\"162\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#7D3B06\">隧道转发时业务也走 UDP 5247 进 AC</text></svg>",
+        "official": "<strong>【一、无线局域网基本术语（上午必考概念）】</strong><br/>• <strong>SSID</strong>：服务集标识符（您手机搜到的 Wi-Fi 名称，如 <span class=\"mono\">Office-5G</span>）；<br/>• <strong>BSSID</strong>：单个 AP 无线射频接口的 <strong>MAC 地址</strong>；<br/>• <strong>BSS（基本服务集）</strong>：1 台 AP 及其覆盖范围内连接的所有无线终端组成的最小单元；<br/>• <strong>ESS（扩展服务集）</strong>：多台配置了<strong>相同 SSID</strong> 的 AP 通过有线交换机互联组成的大覆盖区，支持终端跨 AP 漫游；<br/>• <strong>IBSS（独立基本服务集 / Ad-Hoc 自组网）</strong>：没有 AP，两台手机/电脑直接点对点互联。<br/><br/><strong>【二、胖 AP（Fat AP）vs 瘦 AP（Fit AP）+ AC（无线控制器）】</strong><br/>1. <strong>胖 AP</strong>：集成了完整配置、路由、加密功能，独立工作，适合家庭或 1~3 个 AP 的小商铺；规模一大维护崩溃、无法无缝漫游。<br/>2. <strong>AC + 瘦 AP 架构（企业/酒店/校园唯一标准！）</strong>：瘦 AP 挂在天花板上（通常由 <strong>PoE 交换机 802.3af/at</strong> 一根网线同时传数据+供电！），自身不保存复杂配置；所有 SSID、密码、信道功率调优、漫游控制全部由机房里的 <strong>AC（无线控制器）</strong>集中下发管理！<br/><br/><strong>【三、CAPWAP 隧道协议与瘦 AP 上线流程（下午华为 WLAN 案例必考！）】</strong><br/>1. <strong>CAPWAP 两条 UDP 隧道（必背端口号！）</strong>：<br/>• <strong>控制隧道：UDP 5246 端口</strong>（传输管理心跳、下发 Wi-Fi 密码/射频配置、加密传输，<strong>无论哪种转发模式都必须建立！</strong>）；<br/>• <strong>数据隧道：UDP 5247 端口</strong>（仅在“隧道转发模式”下用于把用户上网数据封装送往 AC！）。<br/>2. <strong>瘦 AP 发现 AC 并上线的关键机制</strong>：<br/>• 若 AP 与 AC 在<strong>同一二层网段</strong>：AP 发广播包即可发现 AC；<br/>• 若 AP 与 AC <strong>跨三层不同网段（大型园区常见！）</strong>：必须在给 AP 分配管理 IP 的 DHCP 服务器上配置 <strong>DHCP Option 43 字段</strong>，直接把 AC 的 IP 地址告诉 AP！<br/><br/><strong>【四、AC 组网方式与两种数据转发模式（下午案例高频选择/填空！）】</strong><br/>1. <strong>AC 组网方式</strong>：<strong>直连式</strong>（AC 串在核心交换机和 AP 之间，所有流量必过 AC，易成单点瓶颈）vs <strong>旁挂式</strong>（AC 像挂件一样插在核心交换机旁边，部署灵活、不改造原网拓扑，<strong>最主流！</strong>）。<br/>2. <strong>两种数据转发模式对比</strong>：<br/>• <strong>直接转发（本地转发）</strong>：控制报文走 CAPWAP(5246) 去 AC，但员工刷网页的<strong>业务数据由 AP 直接丢给本地交换机就近上网</strong>！优点：<strong>转发效率高、不消耗 AC 性能、避免瓶颈</strong>；<br/>• <strong>隧道转发（集中转发）</strong>：员工所有业务数据全部先打上 CAPWAP(5247) 封装送回机房 AC，由 AC 解封装后再统一发往外网！优点：<strong>安全策略集中管控、易于审计与三层漫游</strong>；缺点：<strong>加重 AC 带宽负担</strong>。<br/>3. <strong>双 VLAN 隔离规划</strong>：<strong>管理 VLAN</strong>（专供瘦 AP 拿 IP 和 AC 建 CAPWAP 隧道，接 AP 的交换机口配 Trunk 且 PVID 设为管理 VLAN！）vs <strong>业务 VLAN</strong>（专供员工手机/笔记本拿 IP 上网，绝对分开！）。",
+        "plain": "如果您单位有 5 层楼、要装 50 个 Wi-Fi，总不能买 50 个家用路由器挨个连上去改密码吧？这一讲就是企业大机房部署 Wi-Fi 的标准打法，下午华为案例题特别爱考！<br/><br/><strong>1. AC + 瘦 AP + PoE 交换机 = 总司令 + 50 个小哨兵</strong><br/>• 天花板上挂的 50 个圆盘叫<strong>瘦 AP</strong>——它们脑子空空，一通电就找机房里的总司令 <strong>AC</strong> 报到领任务（今天 Wi-Fi 叫啥名、密码是多少、用几号信道）；<br/>• 天花板上没电源插座怎么办？全靠楼层机柜里的 <strong>PoE 交换机</strong>，<strong>一根普通网线顺带送电又传数据</strong>（802.3af/at）！<br/>• <strong>怎么找到远在总机房的 AC？</strong>如果瘦 AP 和 AC 不在同一个小区（跨网段），给 AP 发门牌号的 DHCP 服务器会在纸条背面附带写一行<strong>“Option 43：总司令 AC 住在 10.1.100.1”</strong>，AP 一看就直奔 AC 报到！<br/><br/><strong>2. 直接转发 vs 隧道转发（送外卖 2 种路线！）</strong><br/>假设 AC 是总公司老板，瘦 AP 是楼下分店店员：<br/>• <strong>CAPWAP 5246（控制隧道）</strong> = 店员每天给老板打电话汇报考勤、领通知（永远要打！）；<br/>• <strong>直接转发（本地转发）</strong> = 顾客点了一份外卖，店员直接让骑手从楼下送走，根本不往总公司绕路 → <strong>快、省老板精力，大公司首选！</strong><br/>• <strong>隧道转发（集中转发）</strong> = 顾客点的每一份外卖，店员都打包塞进封口箱（<strong>UDP 5247 数据隧道</strong>）拉回总公司，让老板挨个安检盖章再送出去 → <strong>极度安全好监控，就是把总公司门口堵得慌！</strong>",
+        "example": "<strong>【手把手看懂下午华为 WLAN 案例 3 句必背配置填空！】</strong><br/>场景：管理 VLAN 100（给瘦 AP 用），业务 VLAN 200（给员工手机用），AP 插在 PoE 交换机的 G0/0/1 口：<br/>1. <strong>PoE 交换机连瘦 AP 的接口怎么配？</strong><br/>   <span class=\"mono\">port link-type trunk</span><br/>   <span class=\"mono\">port trunk pvid vlan 100</span> （让 AP 刚通电发的无标签管理包自动进管理 VLAN 100！）<br/>   <span class=\"mono\">port trunk allow-pass vlan 100 200</span> （放行管理 + 业务双 VLAN！）<br/>2. <strong>DHCP 地址池怎么告诉跨网段 AP 找到 AC（10.1.100.254）？</strong><br/>   <span class=\"mono\">option 43 sub-option 2 ip-address 10.1.100.254</span><br/>3. <strong>华为 AC 上选直接转发还是隧道转发？</strong><br/>   在 VAP 模板下：<span class=\"mono\">forward-mode direct-forward</span>（直接转发）或 <span class=\"mono\">forward-mode tunnel</span>（隧道转发）！",
+        "pitfall": "<strong>【考场 5 大超级高频坑！】</strong><br/>1. <strong>CAPWAP 端口号别记反！</strong>控制隧道 = <strong>UDP 5246</strong>（先控后数，数字小的管控制！），数据隧道 = <strong>UDP 5247</strong>（都是 <strong>UDP</strong>，不是 TCP！）。<br/>2. <strong>跨三层网段 AP 发现 AC 靠 DHCP Option 43</strong>（不是 Option 66 或 Option 150！）。<br/>3. <strong>直接转发模式下，仍然必须建立 CAPWAP 控制隧道（UDP 5246）！</strong>只是业务数据不走 5247 数据隧道罢了！<br/>4. <strong>连接瘦 AP 的交换机端口（直接转发时）通常配成 Trunk，且把 PVID 设为“管理 VLAN”！</strong>（绝不能配成 Access 只放一个 VLAN，否则业务 VLAN 数据出不去！）。<br/>5. <strong>SSID vs BSSID 别混</strong>：SSID 是给人看的 Wi-Fi 名字（文字），BSSID 是 AP 射频口的 <strong>MAC 地址</strong>！",
+        "mnemonic": "企业无线 AC 配瘦 AP，一根 PoE 网线又传电；跨网找 AC 靠 Option 43；CAPWAP 双隧道全 UDP：5246 管控制、5247 传数据；直接转发快省 AC，隧道转发严管控；管理业务双 VLAN，AP 接 Trunk、PVID 设管理！"
+      },
+      {
+        "id": "L4_4",
+        "num": 23,
+        "chapter": "ch4",
+        "duration": "20分钟",
+        "title": "第4章第4讲：WLAN 无线安全（WEP/WPA/WPA2/WPA3 加密与 802.1X）及二/三层无缝漫游",
+        "official": "<strong>【一、Wi-Fi 无线安全四代加密标准演进（上午每年必考 1~2 分！）】</strong><br/>1. <strong>WEP（有线等效加密，已彻底淘汰！）</strong>：采用古老的 <strong>RC4 流加密</strong>，初始向量 IV 仅 24 位极易重复，几分钟即可抓包破解，严禁商用。<br/>2. <strong>WPA（Wi-Fi 保护访问，过渡方案，已淘汰）</strong>：引入 <strong>TKIP（临时密钥完整性协议）</strong>动态改密钥 + MIC 校验，但底层仍基于 RC4。<br/>3. <strong>WPA2（IEEE 802.11i，目前企业最普及）</strong>：彻底抛弃 RC4，强制采用高强度对称分组加密 <strong>AES-CCMP</strong>（128 位密钥），安全性极高。<br/>4. <strong>WPA3（最新一代标准，第 6 版教材重点！）</strong>：<br/>• <strong>SAE（对等同时验证 / 蜻蜓握手）</strong>替代传统 PSK 四次握手，彻底免疫“抓握手包离线跑字典暴力破解”！<br/>• 支持 <strong>前向保密（PFS）</strong>：即便黑客日后偷到 Wi-Fi 密码，也无法解密以前截获的历史流量！<br/>• 强制启用 <strong>PMF（管理帧保护，IEEE 802.11w）</strong>，防止黑客伪造解除认证帧（Deauth）把人恶意踢下线！<br/>• 针对咖啡馆/机场等免密码公共热点推出 <strong>OWE（增强型开放加密）</strong>，无需输入密码也能为每个手机提供独立空口加密！<br/><br/><strong>【二、个人版（PSK）vs 企业版（802.1X + RADIUS）】</strong><br/>• <strong>个人版（WPA2-PSK / WPA3-SAE）</strong>：所有用户共用同一串 Wi-Fi 预共享密码，配置简单；缺点是员工离职必须改全公司密码。<br/>• <strong>企业版（WPA2/WPA3-Enterprise，基于 IEEE 802.1X + EAP + RADIUS）</strong>：每人用独立工号和密码（或数字证书）认证，后台交由 <strong>RADIUS（AAA 服务器）</strong>核验，员工离职直接封禁个人账号即可，安全等级最高！<br/><br/><strong>【三、WLAN 无线漫游（二层漫游 vs 三层漫游）与快速漫游协议】</strong><br/>1. <strong>漫游前提</strong>：相邻 AP 必须属于同一 ESS（<strong>相同 SSID + 相同安全模板</strong>），且覆盖边缘有 <strong>15%~20% 信号重叠区</strong>。<br/>2. <strong>二层漫游</strong>：漫游前后两个 AP 关联的业务 VLAN 属于<strong>同一 IP 子网</strong> → 手机 IP 地址不变，直接平滑切换。<br/>3. <strong>三层漫游</strong>：漫游前后跨了不同大楼/不同 IP 子网 → 为保证微信语音/视频会议<strong>不断线、IP 地址不变</strong>，新接入的 <strong>外地代理（FA）</strong>会建隧道把流量转发回原 <strong>家乡代理（HA）</strong>再转发出去！<br/>4. <strong>无缝快速漫游“三剑客”标准</strong>：<br/>• <strong>802.11k</strong>（射频测量：提前告诉手机周围有哪些好邻居 AP）；<br/>• <strong>802.11v</strong>（漫游引导：AC 主动引导黏在弱信号老 AP 上的手机切到近处强 AP）；<br/>• <strong>802.11r</strong>（快速 BSS 切换 FT：简化漫游重新密钥握手，实现 50 ms 内无感切换！）。",
+        "plain": "无线 Wi-Fi 信号飘在空气里，楼下马路边随便停辆车都能用笔记本偷听您的电波！所以“锁门加密”和“走路不断网”是无线网两大命门：<br/><br/><strong>1. WEP → WPA → WPA2 → WPA3 四代防盗门锁对比</strong><br/>• <strong>WEP</strong> = 铁丝小挂锁（RC4），小偷拿根回形针 3 分钟捅开；<br/>• <strong>WPA</strong> = 给铁丝锁套了个铁皮壳（TKIP，里面还是 RC4），凑合过渡；<br/>• <strong>WPA2（802.11i）</strong> = 银行防盗钢门（<strong>AES-CCMP</strong>），目前公司最常见；<br/>• <strong>WPA3（最新顶配）</strong> = <strong>指纹防暴力钢门</strong>！以前 WPA2-PSK 怕黑客在门外录一段握手录音带回家拿超级电脑慢慢猜密码（离线字典破解）；WPA3 换上 <strong>SAE（蜻蜓握手）</strong>，猜错一次必须当面重新握手，黑客带回家猜一万年也没用！而且在机场连“免密码公开 Wi-Fi”时，WPA3 的 <strong>OWE</strong> 还能悄悄帮您的手机单独加密，不怕隔壁桌偷窥！<br/><br/><strong>2. 为什么大公司无线都用 802.1X 企业版，而不用大家共用的 Wi-Fi 密码？</strong><br/>如果全公司 500 人共用一个密码 `abc12345`，只要离职 1 个员工，或者有人用“Wi-Fi 万能钥匙”顺手分享了密码，全公司 500 人的手机和打印机全得重新改密码！换成 <strong>802.1X + RADIUS</strong>，每人刷自己工号密码，谁离职人事一点禁用，其他人纹丝不动！<br/><br/><strong>3. 走路打微信视频不卡顿靠“k、v、r 三兄弟”！</strong><br/>您举着手机从 1 楼走到 2 楼：<strong>802.11k</strong> 提前给手机发周边好信号清单，<strong>802.11v</strong> 拍拍您肩膀说“快切到 2 楼那个满格 AP 吧”，<strong>802.11r</strong> 帮您免去重新排队验密码，几十毫秒瞬间切换，视频画面连卡都不卡一下！",
+        "example": "<strong>【手把手辨析 2 道高频安全与漫游题】</strong><br/><strong>例 1（无线安全配置强度排序）：从最弱到最强给这 4 种无线安全方式排个队！</strong><br/>开放不加密 &lt; <strong>WEP（RC4）</strong> &lt; <strong>WPA（TKIP）</strong> &lt; <strong>WPA2-PSK（AES-CCMP）</strong> &lt; <strong>WPA3-SAE / WPA3-Enterprise（802.1X）</strong>！<br/><br/><strong>例 2（隐藏 SSID 到底安不安全？）：</strong><br/>把 Wi-Fi 名字隐藏（关闭 Beacon 广播 SSID）<strong>并不能真正防住黑客！</strong>只要有合法员工手机连接该 AP，黑客用抓包软件监听探针请求帧（Probe Request）立刻就能看到真实 SSID！所以隐藏 SSID 只能防普通路人蹭网，真正安全必须靠 <strong>WPA2/WPA3 强加密 + 802.1X</strong>！",
+        "pitfall": "<strong>【考场 4 大必避坑！】</strong><br/>1. <strong>WPA2 对应的 IEEE 标准号是 802.11i，核心加密算法是 AES-CCMP！</strong>看到 RC4/TKIP 立刻排除 WPA2！<br/>2. <strong>WPA3 个人版抵抗离线字典破解靠的是 SAE（不是 PSK）</strong>，公共开放热点加密靠的是 <strong>OWE</strong>，防踢下线靠的是 <strong>PMF（802.11w）</strong>！<br/>3. <strong>三层漫游中，为了保持手机原 IP 不变不掉线</strong>，流量必须经由外地代理（FA）隧道送回<strong>家乡代理（HA）</strong>！<br/>4. <strong>MAC 地址过滤不能替代加密</strong>：黑客抓个合法包看到员工 MAC，改一下自己网卡 MAC 就能轻松冒充绕过过滤！",
+        "mnemonic": "WEP 用 RC4 秒被破，WPA 过渡用 TKIP，WPA2(11i) 用 AES-CCMP 稳；WPA3 顶配 SAE 防字典、PMF 防踢人、OWE 护开放；大企 802.1X 配 RADIUS；二层同网三层靠家乡代理，快漫游记 k、v、r！"
+      },
+      {
+        "id": "L4_5",
+        "num": 24,
+        "chapter": "ch4",
+        "duration": "22分钟",
+        "title": "第4章第5讲：5G 移动通信（三大场景/网络切片/MEC/SA与NSA）及物联网无线（NB-IoT/LoRa/ZigBee）",
+        "official": "<strong>【一、移动蜂窝通信 1G → 5G 演进速查】</strong><br/>• <strong>1G</strong>：模拟语音（大哥大）；<strong>2G</strong>：数字通信 GSM / CDMA（通话+短信）；<strong>3G</strong>：三大标准 WCDMA、CDMA2000、TD-SCDMA（中国主导），开启移动互联网；<br/>• <strong>4G LTE</strong>：全 IP 扁平化网络（核心网 EPC，取消传统 RNC），下行 OFDMA、上行 SC-FDMA，支持百兆高速上网与 VoLTE 高清语音；<br/>• <strong>5G NR（第 6 版教材核心新增！）</strong>：面向万物互联的新一代全云化服务化核心网（5GC）。<br/><br/><strong>【二、5G 三大核心应用场景（ITU 定义，上午超高频必考！）】</strong><br/>1. <strong>eMBB（增强移动宽带）</strong>：追求极致高带宽（峰值速率 10~20 Gbps），典型应用：<strong>4K/8K 超高清直播、VR/AR、云游戏</strong>；<br/>2. <strong>uRLLC（超高可靠低时延通信）</strong>：追求极低空口时延（<strong>低至 1 ms</strong>）与 99.999% 超高可靠性，典型应用：<strong>自动驾驶/车联网 V2X、远程精准医疗手术、工业互联网机械臂控制</strong>；<br/>3. <strong>mMTC（海量机器类通信 / 大连接物联网）</strong>：追求超高连接密度（每平方公里支持 <strong>100 万个</strong>低功耗终端），典型应用：<strong>智慧城市、智能水电燃气抄表、共享单车、环境传感器</strong>。<br/><br/><strong>【三、5G 四大核心关键技术（上午必考概念）】</strong><br/>1. <strong>网络切片（Network Slicing）</strong>：基于 <strong>SDN（软件定义网络）和 NFV（网络功能虚拟化）</strong>，在同一张物理 5G 网络上逻辑切出多张相互隔离的端到端虚拟专网（比如自动驾驶切片保 1ms 时延、直播切片保大带宽、水表切片保大连接，互不抢占！）。<br/>2. <strong>MEC（多接入边缘计算）</strong>：把计算服务器和缓存下沉部署到离用户最近的基站边缘机房，大幅缩短往返时延、减轻核心网回传压力。<br/>3. <strong>Massive MIMO（大规模天线阵列）与波束赋形</strong>：基站装几十上百根天线，把无线电波像“探照灯”一样精准聚束打向手机，成倍提升容量与覆盖。<br/>4. <strong>SA（独立组网）vs NSA（非独立组网）</strong>：<strong>NSA</strong> 借用现有 4G 核心网（EPC）+ 5G 基站做初期过渡（不支持完整网络切片与超低时延）；<strong>SA</strong> 新建纯 5G 核心网（5GC）+ 5G 基站，是真正的目标 5G 架构！<br/><br/><strong>【四、四大物联网（IoT）无线技术全对比（短距 vs LPWAN 广域）】</strong><br/>1. <strong>短距个域网（WPAN）</strong>：<br/>• <strong>蓝牙 / BLE（IEEE 802.15.1）</strong>：2.4 GHz，覆盖约 10 米，低功耗，用于耳机、手环、医疗体征贴片；<br/>• <strong>ZigBee（IEEE 802.15.4）</strong>：2.4 GHz，低速率（250 kbps）、超低功耗、<strong>原生支持大规模 Mesh 网状多跳自组网</strong>（智能家居灯控、工业传感器）；<br/>• <strong>RFID / NFC</strong>：射频识别与近场通信（几厘米~几米，门禁卡、ETC 高速收费、手机刷公交）。<br/>2. <strong>低功耗广域网（LPWAN，覆盖几~十几公里、电池用 5~10 年，必考对比！）</strong>：<br/>• <strong>NB-IoT（窄带物联网，3GPP 标准）</strong>：工作在<strong>运营商授权蜂窝频段</strong>（抗干扰极强、深度穿透地下室/井盖、按卡交运营商年费），适合共享单车、智能水表、烟感报警；<br/>• <strong>LoRa（远距离扩频技术）</strong>：工作在<strong>非授权免费 ISM 频段</strong>（如 470 MHz），<strong>企业可自行架设私有 LoRa 网关无需向运营商交流量月租</strong>，适合智慧农业大棚、偏远厂区自建专网！",
+        "plain": "第 6 版教材把 <strong>5G 和物联网</strong>大幅扩写了，好消息是这一讲全都是结合日常生活的常识，零公式、白捡 2~3 分！<br/><br/><strong>1. 一秒记住 5G 三大场景（绝不混！）</strong><br/>• <strong>eMBB（高速度）</strong>：看字母 <strong>BB = BroadBand（大宽带）</strong> → 追 8K 电影、玩 VR 眼镜飞快！<br/>• <strong>uRLLC（超低时延 + 超可靠）</strong>：看字母 <strong>LL = Low Latency（低时延 1 毫秒）</strong> → 无人驾驶汽车刹车、医生远程给千里外病人做手术，差 0.1 秒都会出人命，必须走 uRLLC！<br/>• <strong>mMTC（大连接）</strong>：看字母 <strong>mM = Massive Machine（海量机器）</strong> → 一平方公里插 100 万个水表、路灯、垃圾桶传感器，全靠 mMTC！<br/><br/><strong>2. 5G 网络切片 & 边缘计算（MEC）是啥意思？</strong><br/>• <strong>网络切片</strong>：就像把一条 12 车道高速公路用护栏隔出“救护车专属道（uRLLC）”、“冷链大卡车道（eMBB）”、“共享单车道（mMTC）”——同一条物理马路，互不堵车、各自达标！<br/>• <strong>MEC 边缘计算</strong>：以前算个导航要把数据送到 2000 公里外的北京总机房算完再发回来；现在直接把小服务器放进小区门口的 5G 基站里就地算完回复，时延瞬间砍掉 90%！<br/><br/><strong>3. NB-IoT vs LoRa 怎么秒分？</strong><br/>它俩都是“一节 5 号电池能用 5~10 年、信号能传好几公里”的物联网神技，唯独商业模式不同：<br/>• <strong>NB-IoT = 坐电信/移动正规公交车</strong>（走国家授权频段，不怕干扰、地下车库信号都满格，得给运营商交一点点卡费）；<br/>• <strong>LoRa = 自己在自家农场修私家路</strong>（走国家免许可的免费频段，自己买个小基站插上网线就能用，一分钱运营商月租都不用交！）。",
+        "example": "<strong>【手把手秒杀 3 道高频场景选型真题】</strong><br/>1. <strong>某智慧工厂要求 5G 网络控制高速运转的机械臂，端到端时延需控制在毫秒级、可靠性 99.999%</strong> → 立刻选 <strong>5G uRLLC（+ SA 独立组网 + 网络切片 + MEC）</strong>！<br/>2. <strong>某市水务局要给全市 50 万户地下室水表装远程抄表模块，免拉网线、电池续航 8 年、穿透地下室</strong> → 立刻选 <strong>NB-IoT</strong>（低功耗广覆盖 + 地下室强穿透）！<br/>3. <strong>某大型生态农场方圆 5 公里无移动基站覆盖，希望低成本自建土壤湿度采集网、不交运营商年费</strong> → 立刻选 <strong>LoRa</strong>（免授权频段自建基站）！",
+        "pitfall": "<strong>【考场 4 大超级易错点！】</strong><br/>1. <strong>eMBB / uRLLC / mMTC 三个英文缩写必须闭眼认出！</strong>记住关键词：BB=宽带（VR/8K）、LL=低时延（自动驾驶/远程手术）、MM=海量机器（百万水表传感器）！<br/>2. <strong>SA（独立组网）才是完整真 5G！</strong>NSA（非独立组网）底层核心网还是 4G EPC，无法发挥完整 5G 网络切片和 1ms uRLLC 能力！<br/>3. <strong>ZigBee 对应 IEEE 802.15.4（主打 Mesh 自组网智能家居），蓝牙对应 IEEE 802.15.1</strong>，两者都是短距个域网 WPAN，覆盖只有十几米，不能当广域网 LPWAN！<br/>4. <strong>NB-IoT 走“授权频段”，LoRa 走“非授权免费频段”</strong>，千万别记反！",
+        "mnemonic": "5G 三场景：eMBB 超宽带(8K/VR)、uRLLC 1毫秒(车联网/手术)、mMTC 百万连(水表路灯)；SA 真5G配切片，MEC 下沉降时延；短距蓝牙(15.1)与 ZigBee(15.4网状)；广域省电 NB-IoT 授权穿井盖，LoRa 免费可自建！"
       },
       {
         "id": "L15",
-        "num": 22,
+        "num": 25,
         "chapter": "ch5",
         "duration": "12分钟",
         "title": "IPv4 分类、私有地址、ARP 与 ICMP 协议",
@@ -1771,7 +1809,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L16",
-        "num": 23,
+        "num": 26,
         "chapter": "ch5",
         "duration": "15分钟",
         "title": "子网划分“步长速算法”与 CIDR 超网聚合（必考大项）",
@@ -1783,7 +1821,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L17",
-        "num": 24,
+        "num": 27,
         "chapter": "ch5",
         "duration": "14分钟",
         "title": "TCP 三次握手/四次挥手、滑动窗口与必背端口大全",
@@ -1796,7 +1834,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L18",
-        "num": 25,
+        "num": 28,
         "chapter": "ch5",
         "duration": "16分钟",
         "title": "静态路由、RIP、OSPF、BGP 与 VRRP 核心对比",
@@ -1808,7 +1846,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L19",
-        "num": 26,
+        "num": 29,
         "chapter": "ch5",
         "duration": "10分钟",
         "title": "IPv6 128 位地址格式、最简压缩与地址类型",
@@ -1820,7 +1858,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L20",
-        "num": 27,
+        "num": 30,
         "chapter": "ch5",
         "duration": "10分钟",
         "title": "IPv6 邻居发现（NDP）与 IPv4→IPv6 三大过渡技术",
@@ -1832,7 +1870,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L21",
-        "num": 28,
+        "num": 31,
         "chapter": "ch6",
         "duration": "14分钟",
         "title": "加密体制、数字签名、PKI 证书与国密 SM2/3/4/9",
@@ -1844,7 +1882,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L22",
-        "num": 29,
+        "num": 32,
         "chapter": "ch6",
         "duration": "14分钟",
         "title": "防火墙安全区域、ACL 过滤、NAT 与 IPSec VPN",
@@ -1857,7 +1895,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L23",
-        "num": 30,
+        "num": 33,
         "chapter": "ch6",
         "duration": "10分钟",
         "title": "等保 2.0 核心框架与常见网络攻击防御（DDoS/SQL/XSS）",
@@ -1869,7 +1907,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L24",
-        "num": 31,
+        "num": 34,
         "chapter": "ch7",
         "duration": "12分钟",
         "title": "DNS 递归/迭代解析、记录类型与 DHCP 四步/中继",
@@ -1881,7 +1919,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L25",
-        "num": 32,
+        "num": 35,
         "chapter": "ch7",
         "duration": "10分钟",
         "title": "HTTP/HTTPS 状态码与电子邮件协议（SMTP/POP3/IMAP）",
@@ -1893,7 +1931,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L26",
-        "num": 33,
+        "num": 36,
         "chapter": "ch7",
         "duration": "10分钟",
         "title": "Linux 服务器高频运维命令与文件权限数字速算",
@@ -1905,7 +1943,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L27",
-        "num": 34,
+        "num": 37,
         "chapter": "ch8",
         "duration": "15分钟",
         "title": "华为 VRP 核心命令体系与下午案例排错三步法",
@@ -1917,7 +1955,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L28",
-        "num": 35,
+        "num": 38,
         "chapter": "ch9",
         "duration": "10分钟",
         "title": "SNMP 网管协议、Windows 排错命令与网络分层定位",
@@ -1929,7 +1967,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L29",
-        "num": 36,
+        "num": 39,
         "chapter": "ch10",
         "duration": "12分钟",
         "title": "RAID 阵列、SAN/NAS 存储架构与综合布线六大子系统",
@@ -1941,7 +1979,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L30",
-        "num": 37,
+        "num": 40,
         "chapter": "ch10",
         "duration": "12分钟",
         "title": "软考上午最后 5 分：高频网络专业英语 30 词速背表",
@@ -3858,67 +3896,503 @@ D. 关闭交换机电源
         ]
       },
       {
-        "id": "q34",
+        "id": "q4_1_1",
         "lessonId": "L13",
         "chapter": "ch4",
-        "title": "【2025/2026高频】Wi-Fi 6（IEEE 802.11ax）相比 Wi-Fi 5 引入了哪项多址技术，让高密度场景下多部手机能同时收发数据？",
+        "title": "【第4章第1讲·真题1】关于 IEEE 802.11 系列 Wi-Fi 标准的工作频段与核心技术，下列说法完全正确的是？",
         "options": [
+          "802.11ac（Wi-Fi 5）同时支持 2.4 GHz 和 5 GHz 双频段",
+          "802.11ax（Wi-Fi 6）引入了 OFDMA、1024-QAM、BSS 着色及 TWT 目标唤醒省电技术，显著提升高密度并发体验",
+          "802.11a 工作在 2.4 GHz 频段，最高速率为 11 Mbps",
+          "802.11b 是历史上第一个引入 MIMO 多天线技术的标准"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：Wi-Fi 6（IEEE 802.11ax）是第 6 版教材重点新增考点，四大核心杀手锏正是 OFDMA（多用户并发切分资源）、1024-QAM（10 bit/码元）、BSS Coloring（着色抗同频干扰）和 TWT（目标唤醒省电）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：经典考场陷阱！802.11ac（Wi-Fi 5）“仅工作在 5 GHz 频段”，不支持 2.4 GHz！",
+          "• C 错：把 802.11a 和 802.11b 混在一起了！802.11a 跑 5 GHz / 54 Mbps，802.11b 才跑 2.4 GHz / 11 Mbps。",
+          "• D 错：第一个引入 MIMO 多天线技术的是 802.11n（Wi-Fi 4），不是古老的 802.11b。"
+        ]
+      },
+      {
+        "id": "q4_1_2",
+        "lessonId": "L13",
+        "chapter": "ch4",
+        "title": "【第4章第1讲·真题2】某公司在办公区走廊部署 3 个相邻的 2.4 GHz 无线 AP，为彻底消除相邻 AP 之间的同频与邻频电磁干扰，应将这 3 个 AP 的 2.4 GHz 信道分别规划为？",
+        "options": [
+          "信道 1、信道 2、信道 3",
+          "信道 1、信道 6、信道 11",
+          "信道 1、信道 5、信道 9",
+          "全部设为信道 6 以便无缝漫游"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：2.4 GHz 频段每个信道宽 20/22 MHz，相邻信道编号中心仅相隔 5 MHz，因此只有编号至少间隔 5 的“1、6、11”三个信道完全互不重叠，是全球企业无线部署的黄金铁律！",
+          "❌ 其他选项错在哪：",
+          "• A 错：1、2、3 信道频谱高度重叠，会产生严重的邻频干扰导致网速暴跌丢包。",
+          "• C 错：1 和 5 仅隔 4×5=20 MHz，在传统 22 MHz 频宽下边缘仍有重叠（北美/国内通用三信道铁律为 1/6/11）。",
+          "• D 错：无线漫游要求 SSID 相同，但相邻 AP 信道必须错开！全设信道 6 会造成极其严重的同频干扰！"
+        ]
+      },
+      {
+        "id": "q4_1_3",
+        "lessonId": "L13",
+        "chapter": "ch4",
+        "title": "【第4章第1讲·真题3】在 Wi-Fi 6（802.11ax）中，能够在同一时刻将一条无线信道切分成多个资源单元（RU），同时为多台手机传输小数据包从而极大降低高密度场景时延的核心技术是？",
+        "options": [
+          "CSMA/CD",
           "OFDMA（正交频分多址）",
-          "CSMA/CD",
-          "PPP 封装",
-          "FDDI 令牌"
+          "WEP 加密",
+          "DSSS 直接序列扩频"
         ],
-        "answer": 0,
+        "answer": 1,
         "steps": [
-          "Wi-Fi 6 的灵魂特性：OFDMA（多用户并发）、1024-QAM（高阶提速）、TWT（目标唤醒省电）！选 A！"
+          "✅ 为什么选 B：OFDMA（正交频分多址）就像把一辆大货车隔成几十个小格子（RU）同时给多台手机拼车送货，把 Wi-Fi 5 每次只能服务 1 台终端的 OFDM 升级为多用户并发，是 Wi-Fi 6 最标志性的提效技术！",
+          "❌ 其他选项错在哪：",
+          "• A 错：CSMA/CD 是老式有线半双工以太网技术，Wi-Fi 根本不用它。",
+          "• C 错：WEP 是早已被淘汰的不安全加密算法，与提升并发效率无关。",
+          "• D 错：DSSS 是 1999 年古老 802.11b（11 Mbps）用的扩频技术。"
         ]
       },
       {
-        "id": "q35",
+        "id": "q4_1_4",
         "lessonId": "L13",
         "chapter": "ch4",
-        "title": "无线局域网（WLAN）为了避免信号碰撞并解决“隐藏终端”问题，采用的核心访问控制机制是？",
+        "title": "【第4章第1讲·真题4】与 2.4 GHz 频段相比，关于 5 GHz 无线频段物理特性的描述，完全正确的是？",
         "options": [
-          "CSMA/CD",
-          "CSMA/CA（配合 RTS/CTS）",
-          "Token Ring",
-          "STP 生成树"
+          "5 GHz 穿透钢筋混凝土墙的能力比 2.4 GHz 更强，单 AP 覆盖半径更大",
+          "5 GHz 波长更短、穿墙衰减更大（覆盖距离较近），但可用非重叠信道多、干扰极少、传输速率高",
+          "5 GHz 频段同样只有 1、6、11 三个互不重叠信道",
+          "5 GHz 频段只能由 802.11b 和 802.11g 设备使用"
         ],
         "answer": 1,
         "steps": [
-          "无线空中听不见撞车，所以必须用 CSMA/CA（碰撞避免），并通过 RTS/CTS 握手提前预约信道解决隐藏终端问题！选 B！"
+          "✅ 为什么选 B：电磁波频率越高，波长越短，绕射和穿墙能力越弱（所以 5G 穿墙不如 2.4G），但 5 GHz 频谱宽阔干净、几乎没有蓝牙/微波炉干扰、非重叠信道极多，非常适合高密高速办公接入！",
+          "❌ 其他选项错在哪：",
+          "• A 错：正好说反了！穿墙强、覆盖远的是 2.4 GHz，5 GHz 穿墙弱、覆盖近。",
+          "• C 错：1/6/11 是 2.4 GHz 的专属信道规划；5 GHz 有 36/40/44/48/149/153/157/161/165 等大量互不重叠信道。",
+          "• D 错：802.11b 和 802.11g 只工作在 2.4 GHz，根本不支持 5 GHz！"
         ]
       },
       {
-        "id": "q36",
-        "lessonId": "L14",
+        "id": "q4_1_5",
+        "lessonId": "L13",
         "chapter": "ch4",
-        "title": "企业大楼部署几十个瘦 AP（Fit AP）由无线控制器（AC）统一管理时，AP 与 AC 之间建立的控制与数据隧道协议是？",
+        "title": "【第4章第1讲·真题5】在 Wi-Fi 6（802.11ax）标准中，专门用于给不同无线小区打上“颜色标记”以减轻相邻同频 AP 干扰的技术，以及允许终端与 AP 协商休眠唤醒时刻以大幅节省电池电量的技术，依次是？",
         "options": [
-          "CAPWAP 隧道",
-          "Telnet 隧道",
-          "FTP 协议",
-          "SNMP Trap"
+          "BSS Coloring（BSS 着色）和 TWT（目标唤醒时间）",
+          "MIMO 和 256-QAM",
+          "RTS/CTS 和 NAV",
+          "TKIP 和 AES-CCMP"
         ],
         "answer": 0,
         "steps": [
-          "企业瘦 AP + AC 组网必考词：CAPWAP 隧道（UDP 5246 控制 / 5247 数据），并且常由 PoE 交换机一根网线供电！选 A！"
+          "✅ 为什么选 A：BSS Coloring（BSS 着色）通过给不同 AP 的数据帧标颜色号，让设备直接忽略弱干扰的异色同频帧；TWT（Target Wake Time，目标唤醒时间）让手机和 IoT 设备精准按约定时间苏醒收发，其余时间深度休眠大幅省电！",
+          "❌ 其他选项错在哪：",
+          "• B 错：MIMO 和 256-QAM 是提高传输速率的多天线与调制技术（且 Wi-Fi 6 已升级到 1024-QAM）。",
+          "• C 错：RTS/CTS 和 NAV 是用来解决隐藏终端冲突避免的机制。",
+          "• D 错：TKIP 和 AES-CCMP 属于 WPA/WPA2 无线加密算法。"
         ]
       },
       {
-        "id": "q37",
+        "id": "q4_2_1",
         "lessonId": "L14",
         "chapter": "ch4",
-        "title": "在 2.4GHz 无线频段部署多个相邻 AP 时，为了避免同频互相干扰，通常规划哪三个互不重叠的信道？",
+        "title": "【第4章第2讲·真题1】无线局域网（IEEE 802.11）采用 CSMA/CA 而不是有线以太网的 CSMA/CD，最核心的两个原因是？",
         "options": [
-          "1、2、3",
-          "1、6、11",
-          "2、5、8",
-          "3、7、13"
+          "无线网速度太快不需要检测冲突；且无线网卡太便宜",
+          "无线硬件无法在发射时同步检测微弱冲突信号（不能边发边听）；且存在“隐藏终端”问题",
+          "无线网工作在全双工模式，永远不会发生冲突",
+          "无线网不允许发送广播帧"
         ],
         "answer": 1,
         "steps": [
-          "无线网规必背黄金数字：2.4GHz 互不重叠的 3 个信道是 1、6、11！选 B！"
+          "✅ 为什么选 B：软考上午经典原题！无线电波发强收弱导致无法物理“边发边听”（CD），加上空间遮挡/距离限制导致两端站点互不可见的“隐藏终端问题”，迫使 Wi-Fi 必须改用事前预防的 CSMA/CA（冲突避免）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：无线共享空口恰恰极其容易冲突，绝不是因为太快不需要检测。",
+          "• C 错：Wi-Fi 在同一信道上本质是半双工共享介质，非常容易冲突。",
+          "• D 错：Wi-Fi 同样正常支持信标（Beacon）和 ARP 等广播帧。"
+        ]
+      },
+      {
+        "id": "q4_2_2",
+        "lessonId": "L14",
+        "chapter": "ch4",
+        "title": "【第4章第2讲·真题2】在 IEEE 802.11 无线网络中，为彻底解决两个互不可见的终端同时向同一个 AP 发送长数据帧引发冲突的“隐藏终端问题”，标准引入的预约握手机制是？",
+        "options": [
+          "TCP 三次握手（SYN/ACK）",
+          "RTS / CTS 握手与 NAV（网络分配矢量）虚拟载波监听",
+          "ARP 请求与应答",
+          "STP BPDU 根桥选举"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：发送端先发 RTS 请求占用信道，中间的 AP 广播回复 CTS，连隐藏终端都能听见 AP 发出的 CTS 并立刻设置 NAV 倒计时器保持沉默，从而完美解决隐藏终端冲突！",
+          "❌ 其他选项错在哪：",
+          "• A 错：TCP 三次握手是第 4 层传输层建连机制，不管第 2 层无线空口冲突。",
+          "• C 错：ARP 是用来把 IP 地址解析成 MAC 地址的，不解决无线隐藏终端。",
+          "• D 错：STP BPDU 是有线二层交换机破环用的，与无线隐藏终端无关。"
+        ]
+      },
+      {
+        "id": "q4_2_3",
+        "lessonId": "L14",
+        "chapter": "ch4",
+        "title": "【第4章第2讲·真题3】在 IEEE 802.11 CSMA/CA 机制中，定义了 SIFS、PIFS、DIFS 三种帧间间隔。以下关于它们时长长短与信道抢占优先级高低的排序，完全正确的是？",
+        "options": [
+          "时长：SIFS < PIFS < DIFS；优先级：SIFS 最高（用于 ACK、CTS 帧）",
+          "时长：DIFS < PIFS < SIFS；优先级：DIFS 最高（用于普通数据帧）",
+          "时长：SIFS < PIFS < DIFS；优先级：DIFS 最高（用于 ACK 帧）",
+          "三者时长完全相等，随机抢占信道"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：谁等的时间越短，谁就越先抢到信道、优先级越高！SIFS（短帧间间隔）最短，因此优先级最高，专门保证紧急的 ACK 确认帧和 CTS 帧第一时间发出不被普通数据帧打断；DIFS 最长，留给普通数据帧！",
+          "❌ 其他选项错在哪：",
+          "• B 错：把 SIFS（Short 短）和 DIFS（Distributed 长）的时长与优先级全说反了！",
+          "• C 错：时长排对了，但优先级排反了——等得越久（DIFS）反而越排在后面，优先级最低！",
+          "• D 错：三者时长明显不同，正是靠时长差实现分级优先调度。"
+        ]
+      },
+      {
+        "id": "q4_2_4",
+        "lessonId": "L14",
+        "chapter": "ch4",
+        "title": "【第4章第2讲·真题4】与有线 Ethernet II 帧头固定只包含 2 个 MAC 地址（目的 MAC 和源 MAC）不同，IEEE 802.11 无线数据帧的帧头中最多可以包含多少个 MAC 地址字段？",
+        "options": [
+          "1 个",
+          "2 个",
+          "3 个",
+          "4 个"
+        ],
+        "answer": 3,
+        "steps": [
+          "✅ 为什么选 D：802.11 无线数据帧头设计了 Address 1 ~ Address 4 共最多 4 个 MAC 地址字段！日常手机↔AP 通信用到 3 个（源、目的、BSSID），而在 WDS 无线网桥（AP↔AP，To DS=1 且 From DS=1）场景下会同时用到全部 4 个 MAC 地址！",
+          "❌ 其他选项错在哪：",
+          "• A 错：1 个 MAC 地址连收发双方都标识不了。",
+          "• B 错：2 个 MAC 地址是有线以太网（802.3）的特征，无线网因为有 AP 中转，2 个不够用。",
+          "• C 错：3 个是普通终端↔AP 最常用的数量，但题目问的是帧头“最多”可以包含多少个——答案是 4 个！"
+        ]
+      },
+      {
+        "id": "q4_2_5",
+        "lessonId": "L14",
+        "chapter": "ch4",
+        "title": "【第4章第2讲·真题5】在 802.11 无线局域网中，节点 B 正在向左侧节点 A 发送数据，处于 B 信号覆盖范围内的右侧节点 C 监听到空口繁忙而推迟向更右侧的节点 D 发送数据——但实际上 C→D 的传输完全不会干扰 A 接收 B 的信号。这种白白浪费信道资源的现象称为？",
+        "options": [
+          "隐藏终端问题",
+          "暴露终端问题",
+          "广播风暴问题",
+          "ARP 欺骗问题"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：一秒分清两大终端问题——“互相听不见、同时发导致撞车”叫隐藏终端；“听见旁边在发、其实互不干扰却被吓得不敢发，白浪费带宽”叫暴露终端问题！本题完美描述的正是暴露终端！",
+          "❌ 其他选项错在哪：",
+          "• A 错：隐藏终端是“听不见导致撞车丢包”，而本题是“听见了导致不敢发、浪费带宽”。",
+          "• C 错：广播风暴是二层交换机物理环路引起的，与无线暴露终端无关。",
+          "• D 错：ARP 欺骗是恶意伪造 IP-MAC 映射的安全攻击。"
+        ]
+      },
+      {
+        "id": "q4_3_1",
+        "lessonId": "L4_3",
+        "chapter": "ch4",
+        "title": "【第4章第3讲·真题1】在企业级“AC + 瘦 AP”无线组网架构中，AC 与瘦 AP 之间通过 CAPWAP 协议建立控制隧道和数据隧道，这两条隧道默认使用的传输层协议和端口号分别是？",
+        "options": [
+          "TCP 5246（控制）和 TCP 5247（数据）",
+          "UDP 5246（控制）和 UDP 5247（数据）",
+          "UDP 5247（控制）和 UDP 5246（数据）",
+          "TCP 80（控制）和 TCP 443（数据）"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：CAPWAP 隧道全部基于 UDP（避免 TCP 重传引发嵌套重传风暴），且端口号牢记“小控大数”：UDP 5246 负责控制隧道（配置下发与心跳），UDP 5247 负责数据隧道（隧道转发用户业务流）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：CAPWAP 使用的是 UDP 而不是 TCP！",
+          "• C 错：把控制端口（5246）和数据端口（5247）写颠倒了。",
+          "• D 错：80 和 443 是 HTTP/HTTPS 网页端口，与 CAPWAP 毫无关系。"
+        ]
+      },
+      {
+        "id": "q4_3_2",
+        "lessonId": "L4_3",
+        "chapter": "ch4",
+        "title": "【第4章第3讲·真题2】某大型高校将无线控制器 AC 部署在中心机房（管理网段 10.1.100.0/24），而各教学楼的瘦 AP 位于不同子网（10.1.20.0/24）。为了让跨三层网段的瘦 AP 通电后自动发现 AC 的 IP 地址并完成注册上线，应在 DHCP 服务器上配置哪个关键选项？",
+        "options": [
+          "DHCP Option 3（默认网关）",
+          "DHCP Option 43（AC IP 地址列表）",
+          "DHCP Option 6（DNS 服务器）",
+          "DHCP Option 82（中继代理信息）"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：瘦 AP 与 AC 跨三层网段时广播包过不了路由器，最标准的企业自动上线做法是在 DHCP 地址池中配置 Option 43，把 AC 的 IP 地址随 DHCP 分配一并下发给 AP，AP 收到后直接单播找 AC 建 CAPWAP 隧道！",
+          "❌ 其他选项错在哪：",
+          "• A 错：Option 3 只告诉 AP 默认网关在哪，AP 依然不知道 AC 的 IP 是多少。",
+          "• C 错：Option 6 下发的是 DNS 服务器 IP，除非再配合专门的域名解析方案，否则不是最直接标准选项。",
+          "• D 错：Option 82 是交换机 DHCP 中继插入客户端物理端口位置信息用的，不是给 AP 下发 AC 地址的。"
+        ]
+      },
+      {
+        "id": "q4_3_3",
+        "lessonId": "L4_3",
+        "chapter": "ch4",
+        "title": "【第4章第3讲·真题3】在旁挂式 AC + 瘦 AP 组网中，关于“直接转发（本地转发）”与“隧道转发（集中转发）”两种业务数据转发模式的对比，下列说法完全正确的是？",
+        "options": [
+          "采用直接转发模式时，瘦 AP 与 AC 之间不再需要建立 CAPWAP 控制隧道（UDP 5246）",
+          "直接转发由 AP 将用户业务数据直接交给本地交换机转发，转发效率高、不消耗 AC 带宽；隧道转发把所有业务数据封装进 CAPWAP 数据隧道送往 AC 集中转发，安全管控更集中但易加重 AC 负担",
+          "隧道转发的转发时延比直接转发更小，且完全不占用 AC 的吞吐量",
+          "华为企业网规定只能使用隧道转发，不支持直接转发"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：直接转发（本地转发）让用户上网流量就近从本地交换机出去，省带宽、低时延、AC 零压力；隧道转发把所有业务流通过 UDP 5247 拉回机房 AC 集中过安检，便于统一管控与审计，但对 AC 转发吞吐量要求高！",
+          "❌ 其他选项错在哪：",
+          "• A 错：无论直接转发还是隧道转发，瘦 AP 与 AC 之间都必须保持 CAPWAP 控制隧道（UDP 5246）在线管理！",
+          "• C 错：把两者的性能优缺点完全说反了！隧道转发多了一层封装绕路 AC，时延更大且极耗 AC 性能。",
+          "• D 错：华为 AC 同时支持 `direct-forward`（直接转发）和 `tunnel`（隧道转发），大型园区恰恰更常用直接转发。"
+        ]
+      },
+      {
+        "id": "q4_3_4",
+        "lessonId": "L4_3",
+        "chapter": "ch4",
+        "title": "【第4章第3讲·真题4】在直接转发的企业 WLAN 中，瘦 AP 使用管理 VLAN 100 与 AC 通信，员工手机使用业务 VLAN 200 上网。那么 PoE 交换机直接连接该瘦 AP 的端口应如何配置？",
+        "options": [
+          "配置为 Access 模式，仅划入业务 VLAN 200",
+          "配置为 Trunk 模式，将 PVID 设为管理 VLAN 100，并放行 VLAN 100 和 VLAN 200",
+          "配置为 Access 模式，仅划入管理 VLAN 100",
+          "关闭该端口的 PoE 供电功能"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：下午华为 WLAN 案例经典实操题！直接转发时，连瘦 AP 的这根网线同时要跑“AP 自己无标签的管理包（VLAN 100）”和“AP 帮手机打好标签的业务包（VLAN 200）”，因此交换机端口必须配 Trunk、把 PVID 设为管理 VLAN 100、并 `allow-pass vlan 100 200`！",
+          "❌ 其他选项错在哪：",
+          "• A 错：Access 只能过 1 个 VLAN，划成业务 200 会导致瘦 AP 根本连不上 AC 无法上线！",
+          "• C 错：Access 只放管理 100 会导致员工手机连上 Wi-Fi 后业务 VLAN 200 数据全被丢弃无法上网！",
+          "• D 错：天花板上的瘦 AP 普遍靠交换机 PoE 供电，关闭 PoE 会导致 AP 直接断电黑屏。"
+        ]
+      },
+      {
+        "id": "q4_3_5",
+        "lessonId": "L4_3",
+        "chapter": "ch4",
+        "title": "【第4章第3讲·真题5】在无线局域网基本概念中，手机搜索到的 Wi-Fi 名称、AP 无线射频接口的 MAC 地址、以及多台同名称 AP 互联组成的漫游覆盖区，依次对应的专业术语是？",
+        "options": [
+          "BSSID、SSID、IBSS",
+          "SSID、BSSID、ESS",
+          "ESS、SSID、BSS",
+          "SSID、MAC-ID、VLAN"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：精准记忆无线 4 大缩写：SSID（Wi-Fi 名字）、BSSID（AP 射频口 MAC 地址）、BSS（单个 AP 覆盖区）、ESS（多台相同 SSID 的 AP 互联组成的扩展漫游服务集）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把 SSID 和 BSSID 写反了，且 IBSS 是没有 AP 的点对点自组网（Ad-Hoc）。",
+          "• C 错：顺序完全错位，ESS 才是多 AP 扩展覆盖区，BSS 只是单 AP 覆盖区。",
+          "• D 错：无线标准里称 AP 射频 MAC 为 BSSID（不叫 MAC-ID），扩展无线覆盖区叫 ESS（不叫 VLAN）。"
+        ]
+      },
+      {
+        "id": "q4_4_1",
+        "lessonId": "L4_4",
+        "chapter": "ch4",
+        "title": "【第4章第4讲·真题1】关于 Wi-Fi 安全标准 WEP、WPA、WPA2（802.11i）和 WPA3 各自核心加密/认证机制的对应关系，完全正确的是？",
+        "options": [
+          "WEP 采用 AES-CCMP；WPA2 采用 RC4",
+          "WEP 采用弱加密 RC4；WPA 采用 TKIP；WPA2 采用高强度 AES-CCMP；WPA3 个人版采用 SAE（对等同时验证）防离线字典破解",
+          "WPA3 取消了管理帧保护（PMF），降低了安全性",
+          "WPA2-PSK 与 WPA3-SAE 都无法防御任何加密破解，安全性完全一致"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：四代演进脉络清晰无比——WEP（RC4，秒破）→ WPA（TKIP，过渡）→ WPA2/802.11i（AES-CCMP，主流高强加密）→ WPA3（SAE 蜻蜓握手免疫离线暴力字典破解 + 强制 PMF + 前向保密）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把 WEP 和 WPA2 的底层算法完全颠倒了！",
+          "• C 错：WPA3 恰恰是“强制启用”了 PMF（802.11w 管理帧保护）来防止恶意踢下线攻击！",
+          "• D 错：WPA3 的 SAE 握手比 WPA2-PSK 安全得多，彻底免疫捕获四次握手包后的离线字典破解。"
+        ]
+      },
+      {
+        "id": "q4_4_2",
+        "lessonId": "L4_4",
+        "chapter": "ch4",
+        "title": "【第4章第4讲·真题2】某大型金融公司拥有 800 名员工，要求办公 Wi-Fi 实现“一人一账号独立认证、员工离职只需禁用其个人账号而无需修改全公司 Wi-Fi 密码”。最适合部署的 WLAN 认证安全方案是？",
+        "options": [
+          "WPA2-PSK（全员共享同一预共享密钥）",
+          "关闭密码认证，仅开启“隐藏 SSID”",
+          "WPA2/WPA3-Enterprise（基于 IEEE 802.1X + EAP + RADIUS 服务器认证）",
+          "WEP 共享密钥认证"
+        ],
+        "answer": 2,
+        "steps": [
+          "✅ 为什么选 C：大型企业实现“一人一账号、离职秒吊销、审计溯源到个人”的标准无线安全方案就是 WPA2/WPA3 企业版（802.1X + EAP + 后台 RADIUS/AAA 服务器）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：PSK 所有人共用同一个静态密码，只要一人离职或密码泄露，800 人全部得改密码。",
+          "• B 错：隐藏 SSID 根本不加密，黑客抓包 1 秒看到真实 SSID 且能明文窃听所有数据。",
+          "• D 错：WEP 已被彻底淘汰，几分钟即可破解，金融企业严禁使用。"
+        ]
+      },
+      {
+        "id": "q4_4_3",
+        "lessonId": "L4_4",
+        "chapter": "ch4",
+        "title": "【第4章第4讲·真题3】在咖啡馆、机场等无需输入密码的公开开放式 Wi-Fi 热点中，WPA3 推出的哪一项新技术可以在“用户免输密码”的同时，依然为每台手机与 AP 之间的无线空口流量提供独立的加密保护？",
+        "options": [
+          "WEP",
+          "OWE（增强型开放加密）",
+          "TKIP",
+          "MAC 地址过滤"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：OWE（Opportunistic Wireless Encryption，机会性无线加密 / 增强型开放加密）正是 WPA3 为公开免密热点打造的利器——无需用户输入密码，自动通过 Diffie-Hellman 协商独立密钥加密空口流量，防旁人窃听！",
+          "❌ 其他选项错在哪：",
+          "• A 错：WEP 需要输密码且极易破解。",
+          "• C 错：TKIP 是过时的 WPA 加密算法，且需要认证密码。",
+          "• D 错：MAC 地址过滤只管准不准连，不对空中传输的数据做任何加密。"
+        ]
+      },
+      {
+        "id": "q4_4_4",
+        "lessonId": "L4_4",
+        "chapter": "ch4",
+        "title": "【第4章第4讲·真题4】在医院查房推车或企业园区内，为了确保员工拿着平板边走边开视频会议时，跨 AP 漫游切换不卡顿、不掉线，现代企业 WLAN 通常开启哪组 IEEE 802.11“快速漫游三剑客”协议？",
+        "options": [
+          "802.11a / 802.11b / 802.11g",
+          "802.11k / 802.11v / 802.11r",
+          "802.1D / 802.1w / 802.1s",
+          "802.3af / 802.3at / 802.3bt"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：背熟快速漫游“k、v、r 三兄弟”——802.11k（邻居 AP 测量报告）、802.11v（主动引导终端切向更优 AP）、802.11r（快速 BSS 密钥切换，50ms 内完成无缝漫游不掉音视频）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：11a/b/g 是早期物理层速率标准，不负责快速无缝漫游。",
+          "• C 错：802.1D/w/s 是有线二层交换机的生成树防环协议（STP/RSTP/MSTP）。",
+          "• D 错：802.3af/at/bt 是网线 PoE 供电功率标准。"
+        ]
+      },
+      {
+        "id": "q4_4_5",
+        "lessonId": "L4_4",
+        "chapter": "ch4",
+        "title": "【第4章第4讲·真题5】关于企业 WLAN 中的“二层漫游”与“三层漫游”，以下描述正确的是？",
+        "options": [
+          "二层漫游是指终端在两个不同 IP 网段的 AP 之间切换，手机必须重新申请新 IP 地址",
+          "三层漫游是指终端跨越了不同 IP 子网的 AP，通过外地代理（FA）与家乡代理（HA）建隧道保持终端原 IP 地址不变，确保正在进行的业务不断线",
+          "实现漫游的两个 AP 必须配置完全不同的 SSID 名称",
+          "相邻 AP 之间绝对不能有任何无线信号重叠区域"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：二层漫游在同子网/同 VLAN 内切换；三层漫游跨越了不同子网，靠外地代理（FA）把数据包隧道送回家乡代理（HA），让手机保持原 IP 不变、语音视频不断线！",
+          "❌ 其他选项错在哪：",
+          "• A 错：二层漫游前后处于同一个子网/VLAN，不需要换 IP；跨子网的是三层漫游。",
+          "• C 错：恰恰相反，漫游的前提条件之一就是相邻 AP 必须配置“相同的 SSID 和相同的安全策略”！",
+          "• D 错：相邻 AP 边缘必须保留 15%~20% 的信号重叠区，否则走到交界处信号直接归零断网，根本无法漫游！"
+        ]
+      },
+      {
+        "id": "q4_5_1",
+        "lessonId": "L4_5",
+        "chapter": "ch4",
+        "title": "【第4章第5讲·真题1】国际电信联盟（ITU）定义了 5G 的三大典型应用场景：eMBB、uRLLC 和 mMTC。其中专门面向“自动驾驶车联网、远程精准手术和工业机器人控制（要求毫秒级超低时延与极高可靠性）”的场景是？",
+        "options": [
+          "eMBB（增强移动宽带）",
+          "uRLLC（超高可靠低时延通信）",
+          "mMTC（海量机器类通信）",
+          "CSMA/CA"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：抓缩写里的“LL = Low Latency（低时延）”和“uR = Ultra-Reliable（超高可靠）”！uRLLC 空口时延可低至 1 ms、可靠性达 99.999%，专门服务自动驾驶、远程手术和工业控制！",
+          "❌ 其他选项错在哪：",
+          "• A 错：eMBB（增强移动宽带）主打超高下载速率，面向 4K/8K 视频和 VR/AR。",
+          "• C 错：mMTC（海量机器类通信）主打每平方公里百万级低功耗连接，面向智能水表、路灯抄表等。",
+          "• D 错：CSMA/CA 是 Wi-Fi 无线局域网的信道访问协议，不是 5G 三大场景。"
+        ]
+      },
+      {
+        "id": "q4_5_2",
+        "lessonId": "L4_5",
+        "chapter": "ch4",
+        "title": "【第4章第5讲·真题2】在 5G 网络架构中，基于 SDN 和 NFV 技术，在同一套物理基础设施上逻辑划分出多张端到端相互隔离的虚拟专网（如电力专网、医疗专网、大众手机网），互不干扰且按需保障服务质量的核心技术是？",
+        "options": [
+          "网络切片（Network Slicing）",
+          "VLAN 802.1Q 封装",
+          "CSMA/CD 冲突检测",
+          "波分复用 WDM"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：网络切片（Network Slicing）是 5G 核心网依托 SDN/NFV 实现的标志性能力，可以把一张物理 5G 大网按业务 SLA 切分成多个逻辑独立、资源隔离的行业专网！",
+          "❌ 其他选项错在哪：",
+          "• B 错：VLAN 802.1Q 仅是局域网二层广播域隔离技术，无法实现 5G 无线空口+承载网+核心网全端到端切片。",
+          "• C 错：CSMA/CD 是老式有线半双工以太网防撞协议。",
+          "• D 错：WDM 是光纤物理层多波长复用技术，不是 5G 逻辑专网切片技术。"
+        ]
+      },
+      {
+        "id": "q4_5_3",
+        "lessonId": "L4_5",
+        "chapter": "ch4",
+        "title": "【第4章第5讲·真题3】关于 5G 建设初期的 NSA（非独立组网）与目标架构 SA（独立组网），下列说法完全正确的是？",
+        "options": [
+          "NSA 新建了独立的 5G 核心网（5GC），SA 沿用了老旧的 4G 核心网（EPC）",
+          "NSA 借用现有 4G 核心网（EPC）与 4G 基站做锚点，部署快但无法支持完整网络切片与 uRLLC；SA 采用全新 5G 核心网（5GC）+ 5G 基站，能发挥 5G 全部特性",
+          "NSA 的空口时延比 SA 更低、功能更全",
+          "我国目前禁止建设 SA 独立组网"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：NSA（Non-Standalone，非独立组网）是初期省钱快建方案，控制面仍挂在 4G EPC 核心网上；SA（Standalone，独立组网）采用纯 5G 核心网 5GC，才是能真正落地网络切片、uRLLC 和 MEC 的完全体 5G！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把 NSA 和 SA 的核心网配置彻底说反了！",
+          "• C 错：SA 去掉了 4G 核心网束缚，时延更低、功能更完整。",
+          "• D 错：我国恰恰率先建成了全球最大规模的 5G SA 独立组网！"
+        ]
+      },
+      {
+        "id": "q4_5_4",
+        "lessonId": "L4_5",
+        "chapter": "ch4",
+        "title": "【第4章第5讲·真题4】某偏远大型现代农业基地（方圆 4 公里内无公网手机信号覆盖）需要采集大棚温湿度数据，要求传感器节点低功耗续航数年、且基地希望自己架设基站网关、无需每年向电信运营商缴纳流量卡费用。最适合选用的物联网无线技术是？",
+        "options": [
+          "蓝牙（Bluetooth）",
+          "LoRa",
+          "NB-IoT",
+          "NFC 近场通信"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：LoRa 属于低功耗广域网（LPWAN），单网关可轻松覆盖 3~15 公里、电池续航数年，且核心优势是工作在免授权 ISM 频段——农场可自己架设私有 LoRa 网关，彻底摆脱运营商公网信号依赖与年费！",
+          "❌ 其他选项错在哪：",
+          "• A 错：蓝牙传输距离仅约 10 米，根本覆盖不了 4 公里农场。",
+          "• C 错：NB-IoT 依赖电信运营商的蜂窝授权基站覆盖并需交卡费，题干明确说明“无公网手机信号覆盖且不想向运营商缴费”。",
+          "• D 错：NFC 通信距离只有几厘米（刷公交卡），完全不适用远距离采集。"
+        ]
+      },
+      {
+        "id": "q4_5_5",
+        "lessonId": "L4_5",
+        "chapter": "ch4",
+        "title": "【第4章第5讲·真题5】在智能家居和工业短距传感网络中，基于 IEEE 802.15.4 标准、主打超低功耗低速率且原生支持大规模 Mesh 网状多跳自组网的无线技术是？以及 5G 中将算力下沉至基站侧以大幅降低时延的技术简称是？",
+        "options": [
+          "ZigBee；MEC（多接入边缘计算）",
+          "Wi-Fi 6；CAPWAP",
+          "RFID；SNMP",
+          "蓝牙 802.15.1；NAT"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：IEEE 802.15.4 对应的经典短距自组网技术就是 ZigBee（支持数万节点 Mesh 网状接力，智能家居灯控主力）；5G 将计算与缓存下沉到基站边缘机房的技术就是 MEC（Multi-access Edge Computing，多接入边缘计算）！",
+          "❌ 其他选项错在哪：",
+          "• B 错：Wi-Fi 6 是 802.11ax（功耗较高不主打电池多年续航传感器），CAPWAP 是 AC 管理瘦 AP 的隧道协议。",
+          "• C 错：RFID 是射频标签识别（不组大规模 Mesh），SNMP 是网管监控协议。",
+          "• D 错：蓝牙对应 802.15.1（不是 802.15.4），NAT 是私有 IP 转公网 IP 的地址转换技术。"
         ]
       },
       {
