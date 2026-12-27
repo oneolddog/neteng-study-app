@@ -1445,7 +1445,7 @@ D. 关闭交换机电源
     const CHAPTERS = [
       {
         "id": "ch1",
-        "name": "第1章 计算机网络概论（含扫盲与计基法规）",
+        "name": "第1章 计算机网络概论（第6版完整精讲）",
         "short": "第1章 概论"
       },
       {
@@ -1500,77 +1500,77 @@ D. 关闭交换机电源
         "id": "L1",
         "num": 1,
         "chapter": "ch1",
-        "duration": "12分钟",
-        "title": "第1章第1讲：机考连考规则、网络组成与三大核心设备扫盲",
-        "diagramSvg": "<svg viewBox=\"0 0 740 175\" width=\"740\" height=\"175\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"10\" y=\"34\" width=\"120\" height=\"76\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2.2\"/>\n      <text x=\"70\" y=\"66\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#14365C\">外网互联网</text>\n      <text x=\"70\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">电信/联通/移动</text>\n      <line x1=\"130\" y1=\"72\" x2=\"178\" y2=\"72\" stroke=\"#1D4A7A\" stroke-width=\"3\"/>\n      <rect x=\"178\" y=\"34\" width=\"132\" height=\"76\" rx=\"12\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2.2\"/>\n      <text x=\"244\" y=\"66\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#7D3B06\">光猫(调制解调)</text>\n      <text x=\"244\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">光信号 ↔ 电信号</text>\n      <line x1=\"310\" y1=\"72\" x2=\"358\" y2=\"72\" stroke=\"#1D4A7A\" stroke-width=\"3\"/>\n      <rect x=\"358\" y=\"34\" width=\"146\" height=\"76\" rx=\"12\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.2\"/>\n      <text x=\"431\" y=\"66\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#115232\">路由器(总大门)</text>\n      <text x=\"431\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">跨网指路 / 隔广播</text>\n      <line x1=\"504\" y1=\"72\" x2=\"552\" y2=\"72\" stroke=\"#1D4A7A\" stroke-width=\"3\"/>\n      <rect x=\"552\" y=\"34\" width=\"178\" height=\"76\" rx=\"12\" fill=\"#E6F7F5\" stroke=\"#0F766E\" stroke-width=\"2.2\"/>\n      <text x=\"641\" y=\"66\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0B5D57\">交换机(大插线板)</text>\n      <text x=\"641\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"#435166\">连公司几十台电脑</text>\n      <text x=\"370\" y=\"144\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#435166\">逻辑组成：通信子网（网线/路由/交换机，管搬运） + 资源子网（电脑/服务器，管提供服务）</text>\n    </svg>",
-        "official": "1. 软考中级《网络工程师》实行全面机考连考（总计约 240 分钟）：第一科《基础知识》（75 道单选，45/75 及格），第二科《应用技术》（4 道案例分析大题，45/75 及格），同场两科均过 45 分即获证。<br/>2. 计算机网络从逻辑功能上划分为两大子网：<strong>通信子网</strong>（由传输介质、交换机、路由器等组成，负责数据搬运与转发）和<strong>资源子网</strong>（由主机、服务器、终端等组成，负责数据处理与信息资源共享）。<br/>3. 计算机网络核心功能：数据通信、资源共享（硬件/软件/数据）、分布式处理与负载均衡。",
-        "plain": "刚开始学网络，先把整个网络想成一家“全国顺丰快递公司”：<br/>• <strong>通信子网</strong> = 快递公司的公路、卡车、中转分拣中心（也就是<strong>网线、光纤、交换机、路由器</strong>），只负责把包裹安全送到目的地，不管箱子里装的是什么。<br/>• <strong>资源子网</strong> = 发件人和收件人家里（也就是<strong>办公电脑、网站服务器、打印机</strong>），真正干活、存资料、看网页全在这里。<br/>再分清机房里最常见的三个盒子：<strong>光猫</strong>把马路上进来的光信号翻译成电信号；<strong>路由器</strong>是小区总大门兼导航仪（专门往外网找路）；<strong>交换机</strong>是单位里的 24 口高速大插线板（专门接内部几十台电脑）。",
-        "example": "<strong>考场真实问法演练：</strong><br/>问：在计算机网络逻辑结构中，路由器、交换机和传输线路属于哪个子网？网站服务器和用户电脑属于哪个子网？<br/>答：负责搬运转发的路由/交换机/线路属于<strong>通信子网</strong>；提供网页和资源的电脑/服务器属于<strong>资源子网</strong>！",
-        "pitfall": "① 软考两科满分都是 <strong>75 分、45 分及格</strong>，且单科成绩不滚动保留，必须同一次考试两科都 ≥ 45 分；② 家里带天线的无线路由器其实是“路由器 + 小交换机 + 无线AP”三合一，在企业机房和软考题里它们是分开的！",
-        "mnemonic": "通信子网管搬运（路由交换和网线），资源子网管干活（电脑主机服务器）；两科连考四小时，各满四五即拿证！"
+        "duration": "20分钟",
+        "title": "第1章第1讲：机考连考规则、网络定义与演变、通信/资源子网及6大设备全扫盲",
+        "diagramSvg": "<svg viewBox=\"0 0 740 190\" width=\"740\" height=\"190\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"28\" width=\"118\" height=\"76\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2.2\"/><text x=\"69\" y=\"60\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">外网互联网</text><text x=\"69\" y=\"83\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">运营商骨干网</text><line x1=\"128\" y1=\"66\" x2=\"168\" y2=\"66\" stroke=\"#1D4A7A\" stroke-width=\"3\"/><rect x=\"168\" y=\"28\" width=\"126\" height=\"76\" rx=\"12\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2.2\"/><text x=\"231\" y=\"60\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#7D3B06\">光猫 (Modem)</text><text x=\"231\" y=\"83\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">光信号 ↔ 电信号</text><line x1=\"294\" y1=\"66\" x2=\"334\" y2=\"66\" stroke=\"#1D4A7A\" stroke-width=\"3\"/><rect x=\"334\" y=\"28\" width=\"138\" height=\"76\" rx=\"12\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.2\"/><text x=\"403\" y=\"60\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#115232\">路由器 (Router)</text><text x=\"403\" y=\"83\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">跨网指路 / 隔广播</text><line x1=\"472\" y1=\"66\" x2=\"512\" y2=\"66\" stroke=\"#1D4A7A\" stroke-width=\"3\"/><rect x=\"512\" y=\"28\" width=\"216\" height=\"76\" rx=\"12\" fill=\"#E6F7F5\" stroke=\"#0F766E\" stroke-width=\"2.2\"/><text x=\"620\" y=\"60\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0B5D57\">交换机(Switch) + 无线AP</text><text x=\"620\" y=\"83\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">连内网电脑/打印机/手机Wi-Fi</text><rect x=\"168\" y=\"122\" width=\"560\" height=\"52\" rx=\"10\" fill=\"#F7F5F0\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/><text x=\"448\" y=\"144\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#14365C\">逻辑两大子网：通信子网（线缆/光猫/路由/交换机 → 管搬运）</text><text x=\"448\" y=\"164\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#186A42\">资源子网（办公电脑/网站服务器/打印机/数据库 → 管提供服务与计算）</text></svg>",
+        "official": "<strong>【一、软考中级《网络工程师》最新机考连考规则】</strong><br/>1. 实行全面<strong>计算机化连考</strong>（总作答时长最长 240 分钟）：第一科《基础知识》（75 道客观单选，含 5 道专业英语题，满分 75 分，45 分及格；最短 90 分钟可提前交卷，最长 120 分钟）；第二科《应用技术》（4 道下午案例分析大题，满分 75 分，45 分及格）。<br/>2. 第一科节省下来的时间可自动顺延给第二科；单科成绩不滚动保留，必须<strong>同一次考试两科均 ≥ 45 分</strong>方可获证。<br/><br/><strong>【二、计算机网络定义、四大功能与发展阶段】</strong><br/>1. <strong>定义</strong>：利用通信线路和网络设备，将地理位置不同、功能独立的多个计算机系统互连起来，在网络协议与网络软件的控制下，实现<strong>数据通信与资源共享</strong>的系统。<br/>2. <strong>核心功能</strong>：①数据通信（最基本功能）；②资源共享（硬件共享如打印机、软件共享、数据/信息共享）；③分布式处理与负载均衡；④提高系统可靠性与可用性（互为备份）。<br/>3. <strong>四代演变里程碑</strong>：①第一代：面向终端的远程联机系统（一台主机带多台“哑终端”）；②第二代：<strong>ARPANET（阿帕网，1969年）</strong>诞生，首次采用<strong>分组交换</strong>技术，是现代互联网的前身；③第三代：开放式标准化网络（ISO 提出 OSI 参考模型，<strong>TCP/IP 成为事实上的国际标准</strong>）；④第四代：高速化、综合化、智能化网络（宽带光纤、IPv6、Wi-Fi 6、5G、物联网 IoT、SDN 软件定义网络、算力网络）。<br/><br/><strong>【三、计算机网络的逻辑组成（必考！）】</strong><br/>从逻辑功能上划分为两大子网：<br/>• <strong>通信子网</strong>（对应 OSI 下三层：物理层、数据链路层、网络层）：由通信控制处理机、传输介质（双绞线/光纤/无线电波）、中继器、集线器、网桥、交换机、路由器等组成，专门负责<strong>数据搬运、传输、交换与路由转发</strong>。<br/>• <strong>资源子网</strong>（对应 OSI 高层）：由主机（Host）、服务器、终端设备、外设及应用软件/数据库组成，专门负责<strong>数据处理、信息存储和对外提供共享服务</strong>。<br/><br/><strong>【四、机房 6 大核心设备对比】</strong><br/>① <strong>调制解调器（光猫/Modem）</strong>：光电转换与模数转换（模拟/光信号 ↔ 数字电信号）；<br/>② <strong>中继器（Repeater）/集线器（Hub）</strong>：工作在物理层，只管把微弱电信号放大广播，所有端口共享带宽、同属一个冲突域和一个广播域（已淘汰，但考试常拿来对比）；<br/>③ <strong>二层交换机（Switch）</strong>：工作在数据链路层，按 MAC 地址精准转发，<strong>隔离冲突域（每个端口独享带宽）</strong>，但<strong>不能隔离广播域</strong>；<br/>④ <strong>路由器（Router）</strong>：工作在网络层，按 IP 地址查路由表跨网段转发，<strong>既隔离冲突域，又隔离广播域</strong>；<br/>⑤ <strong>三层交换机</strong>：具备硬件高速路由功能的交换机（内网不同 VLAN 之间高速互通主力）；<br/>⑥ <strong>无线 AP（接入点）与 AC（无线控制器）</strong>：企业 Wi-Fi 中，天花板上挂的“小圆盘”叫瘦 AP，机房里统一管几十个 AP 的设备叫 AC。",
+        "plain": "咱们零基础入门，千万别被厚书里的专有名词吓住，把整个计算机网络想成一家**“全国顺丰快递公司”**，1 分钟彻底通透：<br/><br/><strong>1. 通信子网 vs 资源子网（一秒分清，永不搞混！）</strong><br/>• <strong>通信子网</strong> = 快递公司的<strong>马路、货车、分拣中心和交通警察</strong>（也就是网线、光纤、交换机、路由器）。它们只管一件事：把包裹安全、按路线送到目的地，根本不管箱子里装的是苹果还是合同！<br/>• <strong>资源子网</strong> = <strong>发件人和收件人的家、大仓库、打印店</strong>（也就是您的办公电脑、百度/微信服务器、共享打印机、数据库）。真正干活、存资料、刷网页、打印报表全在资源子网里！<br/><br/><strong>2. 机房里 6 个常见“盒子”各自干啥？</strong><br/>• <strong>光猫（Modem）</strong>：就是门口的“翻译官”。外面马路拉进来的光纤传的是“光”，家里网线走的是“电”，光猫负责把光翻译成电。<br/>• <strong>集线器（Hub，老古董）</strong>：像一个<strong>大喇叭扩音器</strong>。张三给李四说句话，集线器拿大喇叭冲屋里 20 个人一起喊，同一时刻只能一个人说话，两人同时说就“撞车（冲突）”。<br/>• <strong>二层交换机（Switch）</strong>：像单位里的<strong>24 口高速智能插线板 + 传话员</strong>。它记住了每个接口接的是谁（MAC 地址），张三给李四发文件，它只悄悄递给李四，别人不受打扰（所以<strong>隔离冲突域</strong>）。但要是有人喊“全体起立（广播）”，交换机还是会转给全屋人（所以<strong>不能隔离广播域</strong>）。<br/>• <strong>路由器（Router）</strong>：像<strong>小区总大门 + 导航仪</strong>。出了自己小区要去外网（比如访问北京的服务器），必须找路由器查地图（路由表）指路；而且它把小区里的广播吵闹声全挡在门内（所以<strong>既隔离冲突域，又隔离广播域</strong>）！<br/>• <strong>三层交换机</strong>：可以理解为“插线板肚子里装了一颗高速路由器芯片”，大公司里不同部门之间互传大文件全靠它。<br/>• <strong>无线 AP 与 AC</strong>：家里买个 200 块的无线路由器其实是“路由器 + 4口小交换机 + 无线发射器”三合一；但酒店、写字楼面积大，就要拆开干活——走廊天花板上挂几十个专管发 Wi-Fi 的小圆盘（<strong>瘦 AP</strong>），机房里放一台“班长”统一给所有小圆盘改密码、调信号（<strong>无线控制器 AC</strong>）！<br/><br/><strong>3. 互联网老祖宗 ARPANET（阿帕网）</strong><br/>1969 年美国军方怕核打击把通信枢纽炸断，造了一张网叫 ARPANET，发明了<strong>“分组交换”</strong>——把一封长信撕成很多小纸片（分组），每张写上地址各自找路寄过去，哪条路断了就绕道走！这就是今天互联网的老祖宗。",
+        "example": "<strong>【考场实战拆解 2 个必考对比场景】</strong><br/><strong>场景一：设备隔离“冲突域”与“广播域”速查（上午每年必考 1~2 分！）</strong><br/>假设一台 24 口设备接了 24 台电脑：<br/>• 如果是 <strong>24 口集线器（Hub）</strong>：有 <strong>1 个</strong>冲突域、<strong>1 个</strong>广播域（大家挤在一条单行道上，又挤又吵）；<br/>• 如果是 <strong>24 口二层交换机（Switch，未划 VLAN）</strong>：有 <strong>24 个</strong>冲突域（每口独享车道）、<strong>1 个</strong>广播域（发广播全屋听见）；<br/>• 如果是 <strong>4 口路由器（Router）</strong>：每个接口连一个独立网段 → 有 <strong>4 个</strong>冲突域、<strong>4 个</strong>广播域（大门一关，吵闹隔绝）！<br/><br/><strong>场景二：连考时间策略怎么用才最稳？</strong><br/>上午《基础知识》75 道选择题，正常 70~90 分钟就能答完。系统规定满 90 分钟即可交卷，省下的 <strong>30 分钟会自动加到下午《应用技术》案例题</strong>里（变成 150 分钟做 4 道大题），50 岁考生千万别在上午卡死一道难题，先把稳拿的分拿到手，把富裕时间留给下午慢慢看拓扑图！",
+        "pitfall": "<strong>【考场 4 大高频防坑提醒】</strong><br/>1. <strong>通信子网不包含主机！</strong>题目常把“主机/服务器”混进路由器、交换机选项里让你选“不属于通信子网的”，凡是干业务、存文件的电脑/服务器一律归<strong>资源子网</strong>。<br/>2. <strong>最基本功能 vs 最终目的</strong>：问计算机网络“最基本的功能”选<strong>数据通信</strong>；问“主要目标/最核心价值”选<strong>资源共享</strong>。<br/>3. <strong>ARPANET 的考点</strong>：记住两个词——它是<strong>互联网的前身</strong>，核心贡献是首次大规模采用<strong>分组交换技术</strong>（不是电路交换！）。<br/>4. <strong>别把家用无线路由器当纯路由器</strong>：考试里说“交换机”默认指企业二层交换机（隔冲突、不隔广播），说“路由器”默认指三层网络层设备（隔冲突、又隔广播），说“集线器”默认指物理层设备（全都不隔离）！",
+        "mnemonic": "通信子网管搬运（线缆路由交换机），资源子网管干活（电脑主机服务器）；集线啥都不隔离，交换只隔冲突域，路由冲突广播全隔离；阿帕网用分组换，两科连考双四五！"
       },
       {
         "id": "L2",
         "num": 2,
         "chapter": "ch1",
-        "duration": "12分钟",
-        "title": "第1章第2讲：二进制、十六进制、8位权值与宽带速率换算",
+        "duration": "22分钟",
+        "title": "第1章第2讲：进制互转大全、8位权值黄金表、B与b速率换算及原/反/补码扫盲",
         "hasBinaryToy": true,
-        "official": "1. 计算机底层使用二进制（0/1），1 字节（Byte, B）= 8 比特（bit, b）。<br/>2. 8 位无符号二进制权值从左到右为 128、64、32、16、8、4、2、1，范围 0~255。<br/>3. 十六进制基数为 16（0~9, A=10, B=11, C=12, D=13, E=14, F=15），1 位十六进制正好对应 4 位二进制（如 F = 1111）。<br/>4. 速率单位：通信带宽按 1000 进位（1 Mbps = 10^6 bps），存储容量按 1024 进位（1 KB = 1024 B）。",
-        "plain": "零基础考网络工程师，只要攻克这一小关，后面学 IP、子网掩码、MAC 地址、IPv6 全都畅通无阻！<br/>• <strong>二进制转十进制（8 盏灯法）</strong>：把 8 位二进制想成 8 盏标了价签的开关灯（<strong>128、64、32、16、8、4、2、1</strong>）。灯亮（1）就把价签加起来，灯灭（0）就不算！您可以点一点下面这排小灯亲自试！<br/>• <strong>为什么家里办了 100M 宽带，下载电影却只显示 12.5 MB/s？</strong>因为运营商说的是 <strong>100 Mbps（小写 b，比特）</strong>，而电脑下载软件显示的是 <strong>MB/s（大写 B，字节）</strong>。1 字节 = 8 比特，所以 <strong>100 ÷ 8 = 12.5 MB/s</strong>，并不是运营商缺斤少两！",
-        "example": "<strong>手把手练 3 道高频基础换算：</strong><br/>① <span class=\"mono\">11110000</span>（连亮前 4 盏灯）= 128+64+32+16 = <strong>240</strong>（/28 掩码尾数）<br/>② 十六进制 <span class=\"mono\">0x2F</span> 转十进制 = 2×16 + 15 = <strong>47</strong>；转二进制直接每位拆 4 位：2=<span class=\"mono\">0010</span>，F=<span class=\"mono\">1111</span> → <span class=\"mono\">00101111</span>！<br/>③ 1000M（千兆）宽带理论最高下载速度 = 1000 ÷ 8 = <strong>125 MB/s</strong>！",
-        "pitfall": "区分大小写 <strong>B</strong> 和 <strong>b</strong>：大写 <strong>B</strong> 是字节（Byte），小写 <strong>b</strong> 是比特（bit），<strong>1 B = 8 b</strong>！题目算传输时间时，如果文件大小给的是 MB（字节）而带宽给的是 Mbps（比特），一定要先把文件大小 <strong>× 8</strong> 统一成比特再除以带宽！",
-        "mnemonic": "八盏灯 128、64、32、16、8、4、2、1；1字节等于8比特，大B换小b记得乘以8；1位十六进制顶4位二进制！"
+        "official": "<strong>【一、四大数制及基数】</strong><br/>1. <strong>二进制（Binary，后缀 B 或前缀 0b）</strong>：逢 2 进 1，只有 0 和 1；是计算机底层唯一直接识别的数制。<br/>2. <strong>八进制（Octal，后缀 O 或 Q）</strong>：逢 8 进 1（0~7），1 位八进制 = <strong>3 位</strong>二进制。<br/>3. <strong>十进制（Decimal，后缀 D）</strong>：逢 10 进 1（0~9）。<br/>4. <strong>十六进制（Hexadecimal，后缀 H 或前缀 0x）</strong>：逢 16 进 1（0~9，A=10, B=11, C=12, D=13, E=14, F=15），1 位十六进制 = <strong>4 位</strong>二进制（广泛用于 MAC 地址、IPv6 地址、内存地址表示）。<br/><br/><strong>【二、8 位无符号二进制权值与子网掩码 9 个黄金数字】</strong><br/>1. 1 字节（Byte，大写 B）= <strong>8 比特（bit，小写 b）</strong>。<br/>2. 8 位二进制从左到右权值依次为：<strong>128、64、32、16、8、4、2、1</strong>，表示范围 0 ~ 255（共 2^8 = 256 个数）。<br/>3. 连续高位为 1 的 9 个“子网掩码黄金数”：<br/>• 0个1：<span class=\"mono\">00000000</span> = <strong>0</strong>；1个1：<span class=\"mono\">10000000</span> = <strong>128</strong>；2个1：<span class=\"mono\">11000000</span> = <strong>192</strong>；<br/>• 3个1：<span class=\"mono\">11100000</span> = <strong>224</strong>；4个1：<span class=\"mono\">11110000</span> = <strong>240</strong>；5个1：<span class=\"mono\">11111000</span> = <strong>248</strong>；<br/>• 6个1：<span class=\"mono\">11111100</span> = <strong>252</strong>；7个1：<span class=\"mono\">11111110</span> = <strong>254</strong>；8个1：<span class=\"mono\">11111111</span> = <strong>255</strong>。<br/><br/><strong>【三、存储容量（1024进位）vs 通信速率（1000进位）与大 B 小 b】</strong><br/>1. <strong>存储容量（按 2^10 = 1024 进位）</strong>：1 KB = 1024 B，1 MB = 1024 KB，1 GB = 1024 MB，1 TB = 1024 GB。<br/>2. <strong>网络传输速率（按 10^3 = 1000 进位）</strong>：1 kbps = 10^3 bps，1 Mbps = 10^6 bps，1 Gbps = 10^9 bps。<br/>3. <strong>速率换算铁律</strong>：<strong>1 B/s = 8 bps（b/s）</strong>；传输时间（秒）= 文件大小（换算成 bit）÷ 链路带宽（bps）。<br/><br/><strong>【四、计算机有符号数：原码、反码、补码（上午计基必考 1 分）】</strong><br/>1. 最高位是<strong>符号位</strong>：<strong>0 代表正数，1 代表负数</strong>。<br/>2. <strong>正数</strong>：原码 = 反码 = 补码（三码完全一样！）。<br/>3. <strong>负数</strong>：原码（符号位为 1，其余为绝对值二进制）→ 反码（符号位不变，其余各位 0 变 1、1 变 0）→ <strong>补码（反码 + 1）</strong>。<br/>4. 8 位有符号数范围：原码/反码为 -127 ~ +127（有 +0 和 -0 两个零）；<strong>补码为 -128 ~ +127</strong>（只有唯一的 0，计算机加减运算全部用补码进行）。",
+        "plain": "很多 50 岁零基础考生一看见二进制、十六进制、补码就头晕，其实全都是小学加减法，今天用 3 个生活比方让您一次打通任督二脉！<br/><br/><strong>1. 二进制转十进制：8 盏标了价签的小灯泡（下面可直接点着玩！）</strong><br/>把 8 位二进制想成墙上横排的 8 盏开关灯，每盏灯下面贴了价签，从左到右每次减半：<strong>128、64、32、16、8、4、2、1</strong>。<br/>• 看到 <strong>1</strong> 就是灯亮，把价签钱数加进总账；看到 <strong>0</strong> 就是灯灭，不算钱！<br/>• 反过来，把十进制（比如 <strong>200</strong>）变成二进制，就像<strong>“拿大面额钞票凑钱”</strong>：200 够不够减 128？够！（第1盏亮，剩 72）→ 72 够不够减 64？够！（第2盏亮，剩 8）→ 32、16 都不够（灯灭填0）→ 8 刚好够！（第5盏亮，剩 0）→ 后面全灭！所以 200 = <span class=\"mono\">11001000</span>！<br/><br/><strong>2. 十六进制怎么秒转二进制？（4 位打包法，绝对不用先转十进制！）</strong><br/>十进制是 0~9，十六进制不够用就把英文字母请来顶替：<strong>A=10、B=11、C=12、D=13、E=14、F=15</strong>。<br/>1 位十六进制正好顶 <strong>4 盏小灯（权值 8、4、2、1）</strong>！<br/>比如看到 <span class=\"mono\">0x3A</span>：把 <strong>3</strong> 拆成 4 盏灯（2+1=<span class=\"mono\">0011</span>），把 <strong>A(10)</strong> 拆成 4 盏灯（8+2=<span class=\"mono\">1010</span>），拼起来就是 <span class=\"mono\">00111010</span>！比转十进制快 10 倍，以后看 IPv6 和 MAC 地址全靠这一招！<br/><br/><strong>3. 为什么 1000M（千兆）宽带，电脑下载电影最多显示 125 MB/s？</strong><br/>就像卖水果：电信营业厅报的是“1000 <strong>两</strong>（小写 <strong>b</strong>，比特）”，电脑下载软件显示的是“多少 <strong>斤</strong>（大写 <strong>B</strong>，字节）”。在电脑世界里 <strong>1 斤 = 8 两（1 B = 8 b）</strong>，所以 1000 Mbps ÷ 8 = <strong>125 MB/s</strong>！千万别以为宽带缩水了！<br/><br/><strong>4. 电脑为什么发明“补码”？</strong><br/>就像老式时钟现在指着 3 点，您想倒拨 2 小时（3 - 2 = 1 点），但如果钟表只能往前拨不能倒拨怎么办？顺时针往前拨 10 小时（3 + 10 = 13 → 1 点），效果一模一样！电脑的运算器也一样，用<strong>补码</strong>就能把“减法”变成“加法”，省掉一套减法电路，而且还消除了“+0 和 -0 两个零”的麻烦！",
+        "example": "<strong>【手把手演练 4 道考试原味计算题】</strong><br/><strong>例 1（十进制转十六进制）：把十进制 173 转成二进制和十六进制</strong><br/>• 凑钞票法：173 = 128 + 32 + 8 + 4 + 1 → 二进制 <span class=\"mono\">1010 1101</span>；<br/>• 4 位一组切开：左半 <span class=\"mono\">1010</span> = 8+2 = 10 = <strong>A</strong>；右半 <span class=\"mono\">1101</span> = 8+4+1 = 13 = <strong>D</strong> → 十六进制 <strong>0xAD</strong>！<br/><br/><strong>例 2（大 B 小 b 文件传输时间）：用 100 Mbps 宽带发送一个 50 MB 的文件，至少需要多少秒？</strong><br/>• 第 1 步（统一成小写 bit）：50 MB × 8 = <strong>400 Mb</strong>（注：通信大题若未特别说明按 1000 还是 1024，先算 400 ÷ 100 = <strong>4 秒</strong>；若要求严格按存储 1024 计算则为 50×1024×1024×8 ÷ 10^8 ≈ <strong>4.19 秒</strong>，看选项最接近哪个！）。<br/><br/><strong>例 3（求负数补码）：求十进制 -5 的 8 位原码、反码、补码</strong><br/>• 先写 +5 的 7 位值：<span class=\"mono\">0000101</span>，负数最高位填 1 → 原码 = <span class=\"mono\">10000101</span>；<br/>• 反码（符号位 1 不动，后面 7 位全反转）= <span class=\"mono\">11111010</span>；<br/>• 补码（反码末尾 + 1）= <span class=\"mono\">11111011</span>！<br/><br/><strong>例 4（内存十六进制地址算容量）：内存地址从 0xA0000H 到 0xDFFFFH 按字节编址，容量是多少 KB？</strong><br/>• 尾减头加 1：<span class=\"mono\">DFFFF - A0000 + 1 = 40000H</span>；<br/>• 换算成十进制：4 × 16^4 = 4 × 65536 = 262144 字节 ÷ 1024 = <strong>256 KB</strong>！（巧算：记住 <span class=\"mono\">10000H = 64 KB</span>，所以 <span class=\"mono\">40000H = 4 × 64 = 256 KB</span>，3 秒出答案！）",
+        "pitfall": "<strong>【考场 4 大必避深坑】</strong><br/>1. <strong>千万看清 B 和 b 的大小写！</strong>大写 <strong>B</strong> 是 Byte（字节），小写 <strong>b</strong> 是 bit（比特），差着 <strong>8 倍</strong>！题干里“MB”和“Mbps”混着出，忘记乘 8 或除 8 是头号失分坑！<br/>2. <strong>进位制别搞混</strong>：硬盘/内存/文件大小（KB/MB/GB）按 <strong>1024</strong> 进位；网速/带宽（kbps/Mbps/Gbps）按 <strong>1000</strong> 进位！<br/>3. <strong>负数求反码时，最左边的符号位 1 绝对不能翻转！</strong>只翻后面的数值位；正数的原码、反码、补码完全相同，别傻傻给正数取反加 1！<br/>4. <strong>8 位补码能表示 -128</strong>（编码是 <span class=\"mono\">10000000</span>），而原码和反码最小只能到 -127！",
+        "mnemonic": "八灯 128、64、32、16、8、4、2、1；掩码九金数 0/128/192/224/240/248/252/254/255；四二换一十六，三二换一八；大B换小b乘以八，存储1024网速千；正数三码全一样，负数反码不动头、补码末尾再加一！"
       },
       {
         "id": "L3",
         "num": 3,
         "chapter": "ch1",
-        "duration": "14分钟",
-        "title": "第1章第3讲：网络分类、拓扑结构、四大参数与时延性能指标",
-        "diagramSvg": "<svg viewBox=\"0 0 740 168\" width=\"740\" height=\"168\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"12\" y=\"16\" width=\"168\" height=\"136\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2\"/>\n      <text x=\"96\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">星型拓扑(最常用)</text>\n      <circle cx=\"96\" cy=\"84\" r=\"16\" fill=\"#1D4A7A\"/><text x=\"96\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" fill=\"#FFF\">交换机</text>\n      <line x1=\"96\" y1=\"68\" x2=\"96\" y2=\"50\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><circle cx=\"96\" cy=\"48\" r=\"5\" fill=\"#186A42\"/>\n      <line x1=\"80\" y1=\"84\" x2=\"54\" y2=\"84\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"84\" r=\"5\" fill=\"#186A42\"/>\n      <line x1=\"112\" y1=\"84\" x2=\"138\" y2=\"84\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><circle cx=\"142\" cy=\"84\" r=\"5\" fill=\"#186A42\"/>\n      <line x1=\"96\" y1=\"100\" x2=\"96\" y2=\"116\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><circle cx=\"96\" cy=\"118\" r=\"5\" fill=\"#186A42\"/>\n      <text x=\"96\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">易排错，但中心单点故障</text>\n\n      <rect x=\"195\" y=\"16\" width=\"168\" height=\"136\" rx=\"12\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2\"/>\n      <text x=\"279\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#7D3B06\">总线型拓扑(老式)</text>\n      <line x1=\"215\" y1=\"84\" x2=\"343\" y2=\"84\" stroke=\"#A6510A\" stroke-width=\"4\"/>\n      <line x1=\"235\" y1=\"84\" x2=\"235\" y2=\"62\" stroke=\"#A6510A\" stroke-width=\"2\"/><circle cx=\"235\" cy=\"60\" r=\"5\" fill=\"#A6510A\"/>\n      <line x1=\"279\" y1=\"84\" x2=\"279\" y2=\"106\" stroke=\"#A6510A\" stroke-width=\"2\"/><circle cx=\"279\" cy=\"108\" r=\"5\" fill=\"#A6510A\"/>\n      <line x1=\"323\" y1=\"84\" x2=\"323\" y2=\"62\" stroke=\"#A6510A\" stroke-width=\"2\"/><circle cx=\"323\" cy=\"60\" r=\"5\" fill=\"#A6510A\"/>\n      <text x=\"279\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">省线但主干断全网瘫</text>\n\n      <rect x=\"378\" y=\"16\" width=\"168\" height=\"136\" rx=\"12\" fill=\"#E6F7F5\" stroke=\"#0F766E\" stroke-width=\"2\"/>\n      <text x=\"462\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0B5D57\">环型拓扑</text>\n      <circle cx=\"462\" cy=\"84\" r=\"28\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.5\"/>\n      <circle cx=\"462\" cy=\"56\" r=\"5\" fill=\"#0F766E\"/><circle cx=\"490\" cy=\"84\" r=\"5\" fill=\"#0F766E\"/>\n      <circle cx=\"462\" cy=\"112\" r=\"5\" fill=\"#0F766E\"/><circle cx=\"434\" cy=\"84\" r=\"5\" fill=\"#0F766E\"/>\n      <text x=\"462\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">单向传递，节点断则环断</text>\n\n      <rect x=\"561\" y=\"16\" width=\"168\" height=\"136\" rx=\"12\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2\"/>\n      <text x=\"645\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#115232\">网状拓扑(最可靠)</text>\n      <line x1=\"612\" y1=\"62\" x2=\"678\" y2=\"62\" stroke=\"#186A42\" stroke-width=\"2\"/>\n      <line x1=\"612\" y1=\"106\" x2=\"678\" y2=\"106\" stroke=\"#186A42\" stroke-width=\"2\"/>\n      <line x1=\"612\" y1=\"62\" x2=\"612\" y2=\"106\" stroke=\"#186A42\" stroke-width=\"2\"/>\n      <line x1=\"678\" y1=\"62\" x2=\"678\" y2=\"106\" stroke=\"#186A42\" stroke-width=\"2\"/>\n      <line x1=\"612\" y1=\"62\" x2=\"678\" y2=\"106\" stroke=\"#186A42\" stroke-width=\"1.8\"/>\n      <line x1=\"678\" y1=\"62\" x2=\"612\" y2=\"106\" stroke=\"#186A42\" stroke-width=\"1.8\"/>\n      <circle cx=\"612\" cy=\"62\" r=\"5\" fill=\"#115232\"/><circle cx=\"678\" cy=\"62\" r=\"5\" fill=\"#115232\"/>\n      <circle cx=\"612\" cy=\"106\" r=\"5\" fill=\"#115232\"/><circle cx=\"678\" cy=\"106\" r=\"5\" fill=\"#115232\"/>\n      <text x=\"645\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">多路冗余不瘫，但成本高</text>\n    </svg>",
-        "official": "1. 按覆盖范围分：个域网（PAN，蓝牙）、局域网（LAN，一栋楼/园区）、城域网（MAN，一座城）、广域网（WAN，跨省/国）。<br/>2. 常见拓扑：星型（中心交换机互联，易排错但有中心单点故障）、总线型、环型、树型、网状（高可靠冗余，常用于核心骨干网，n 个节点全网状需 n(n-1)/2 条链路）。<br/>3. 电脑联网四大参数：IP（门牌）、子网掩码（划小区边界）、默认网关（出小区大门）、DNS（查网址电话簿）。<br/>4. 核心性能指标：总时延 = 发送时延（数据长度÷带宽）+ 传播时延（距离÷光速）+ 处理时延 + 排队时延。电磁波在光纤/铜线中传播速度约 2×10^8 m/s（20 万公里/秒）。",
-        "plain": "<strong>1. 四种拓扑怎么记？</strong>看上面的图：平时公司里每台电脑拉一根网线插到机房交换机上，就是<strong>星型拓扑</strong>（哪台电脑网线断了不影响别人，但中心交换机一坏全屋断网）；银行总行和各大省行骨干网绝不能断，互相拉满备用线，就是<strong>网状拓扑</strong>！<br/><strong>2. 最爱考的两个时延（别绕晕！）：</strong>想象车队过收费站开往北京：<br/>• <strong>发送时延（传输时延）</strong>：一排 100 辆车<strong>全部开出收费站大门</strong>花的时间（取决于车多长 ÷ 收费口带宽有多宽！带宽升级成千兆，变快的就是发送时延！）。<br/>• <strong>传播时延</strong>：第一辆车在高速公路上<strong>从上海开到北京</strong>花的时间（只取决于距离 ÷ 光速 20 万公里/秒！就算把宽带升级成万兆，光速不变，传播时延也一点不会变短！）。",
-        "example": "<strong>手把手算 2 道经典真题：</strong><br/>① 5 个核心路由器要做成“全网状（两两直连）”拓扑，需要拉几条专线？<br/>套公式 n(n-1)/2 = 5 × 4 ÷ 2 = <strong>10 条</strong>！<br/>② 1000 公里长光纤（光速 2×10^8 m/s = 200 公里/毫秒），单程传播时延是多少？<br/>答：1000 ÷ 200 = <strong>5 毫秒（5 ms）</strong>！记住 <strong>200 公里 ≈ 1 毫秒</strong>，考场秒算！",
-        "pitfall": "问“把 100M 宽带升级成 1000M 宽带，能不能缩短传播时延？”——<strong>不能！</strong>提高带宽只能缩短“发送时延”，传播时延只跟物理距离和介质光速有关！",
-        "mnemonic": "星型最常见、网状最可靠（全连 n(n-1)/2 条线）；带宽提速减发送，距离光速定传播（200公里1毫秒）；IP门牌、掩码划界、网关大门、DNS查号！"
+        "duration": "22分钟",
+        "title": "第1章第3讲：网络分类、6大拓扑结构、四大参数与7大性能指标全公式",
+        "diagramSvg": "<svg viewBox=\"0 0 740 168\" width=\"740\" height=\"168\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"12\" y=\"16\" width=\"168\" height=\"136\" rx=\"12\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><text x=\"96\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">星型拓扑(最常用)</text><circle cx=\"96\" cy=\"84\" r=\"16\" fill=\"#1D4A7A\"/><text x=\"96\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" fill=\"#FFF\">交换机</text><line x1=\"96\" y1=\"68\" x2=\"96\" y2=\"50\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><circle cx=\"96\" cy=\"48\" r=\"5\" fill=\"#186A42\"/><line x1=\"80\" y1=\"84\" x2=\"54\" y2=\"84\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"84\" r=\"5\" fill=\"#186A42\"/><line x1=\"112\" y1=\"84\" x2=\"138\" y2=\"84\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><circle cx=\"142\" cy=\"84\" r=\"5\" fill=\"#186A42\"/><line x1=\"96\" y1=\"100\" x2=\"96\" y2=\"116\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><circle cx=\"96\" cy=\"118\" r=\"5\" fill=\"#186A42\"/><text x=\"96\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">易排错，但中心单点故障</text><rect x=\"195\" y=\"16\" width=\"168\" height=\"136\" rx=\"12\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2\"/><text x=\"279\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#7D3B06\">总线型拓扑(老式)</text><line x1=\"215\" y1=\"84\" x2=\"343\" y2=\"84\" stroke=\"#A6510A\" stroke-width=\"4\"/><line x1=\"235\" y1=\"84\" x2=\"235\" y2=\"62\" stroke=\"#A6510A\" stroke-width=\"2\"/><circle cx=\"235\" cy=\"60\" r=\"5\" fill=\"#A6510A\"/><line x1=\"279\" y1=\"84\" x2=\"279\" y2=\"106\" stroke=\"#A6510A\" stroke-width=\"2\"/><circle cx=\"279\" cy=\"108\" r=\"5\" fill=\"#A6510A\"/><line x1=\"323\" y1=\"84\" x2=\"323\" y2=\"62\" stroke=\"#A6510A\" stroke-width=\"2\"/><circle cx=\"323\" cy=\"60\" r=\"5\" fill=\"#A6510A\"/><text x=\"279\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">省线但主干断全网瘫</text><rect x=\"378\" y=\"16\" width=\"168\" height=\"136\" rx=\"12\" fill=\"#E6F7F5\" stroke=\"#0F766E\" stroke-width=\"2\"/><text x=\"462\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0B5D57\">环型拓扑</text><circle cx=\"462\" cy=\"84\" r=\"28\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.5\"/><circle cx=\"462\" cy=\"56\" r=\"5\" fill=\"#0F766E\"/><circle cx=\"490\" cy=\"84\" r=\"5\" fill=\"#0F766E\"/><circle cx=\"462\" cy=\"112\" r=\"5\" fill=\"#0F766E\"/><circle cx=\"434\" cy=\"84\" r=\"5\" fill=\"#0F766E\"/><text x=\"462\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">单向传递，单环断则全断</text><rect x=\"561\" y=\"16\" width=\"168\" height=\"136\" rx=\"12\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2\"/><text x=\"645\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#115232\">网状拓扑(最可靠)</text><line x1=\"612\" y1=\"62\" x2=\"678\" y2=\"62\" stroke=\"#186A42\" stroke-width=\"2\"/><line x1=\"612\" y1=\"106\" x2=\"678\" y2=\"106\" stroke=\"#186A42\" stroke-width=\"2\"/><line x1=\"612\" y1=\"62\" x2=\"612\" y2=\"106\" stroke=\"#186A42\" stroke-width=\"2\"/><line x1=\"678\" y1=\"62\" x2=\"678\" y2=\"106\" stroke=\"#186A42\" stroke-width=\"2\"/><line x1=\"612\" y1=\"62\" x2=\"678\" y2=\"106\" stroke=\"#186A42\" stroke-width=\"1.8\"/><line x1=\"678\" y1=\"62\" x2=\"612\" y2=\"106\" stroke=\"#186A42\" stroke-width=\"1.8\"/><circle cx=\"612\" cy=\"62\" r=\"5\" fill=\"#115232\"/><circle cx=\"678\" cy=\"62\" r=\"5\" fill=\"#115232\"/><circle cx=\"612\" cy=\"106\" r=\"5\" fill=\"#115232\"/><circle cx=\"678\" cy=\"106\" r=\"5\" fill=\"#115232\"/><text x=\"645\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" fill=\"#435166\">全连需 n(n-1)/2 条线</text></svg>",
+        "official": "<strong>【一、计算机网络四大分类维度】</strong><br/>1. <strong>按覆盖范围</strong>：①个域网 <strong>PAN</strong>（几米内，蓝牙/ZigBee/热点）；②局域网 <strong>LAN</strong>（几十米~几公里，一栋楼或校园，高带宽、低时延、低误码率）；③城域网 <strong>MAN</strong>（一座城市，5~50公里）；④广域网 <strong>WAN</strong>（跨省/跨国，通常租用电信运营商骨干链路）。<br/>2. <strong>按拓扑结构（6 种全对比）</strong>：<br/>• <strong>星型</strong>：所有节点连向中心交换机，排错和扩展最方便，但存在<strong>中心单点故障</strong>（现代局域网最主流）；<br/>• <strong>总线型</strong>：共享一根主干同轴电缆，省线但易冲突、主干断则全网瘫，两端须装<strong>终端匹配电阻</strong>防信号反射；<br/>• <strong>环型</strong>：节点首尾相连成闭环，单向传递、无路由选择问题；单环任意节点坏即全断，双环（如 FDDI）可自愈；<br/>• <strong>树型（分层星型）</strong>：多层星型级联，易于分级扩展，对应企业网“核心-汇聚-接入”三层架构；<br/>• <strong>网状（全网状/部分网状）</strong>：多路径冗余、可靠性最高，常用于核心骨干网；<strong>n 个节点全网状需 n(n-1)/2 条链路</strong>，每节点需 n-1 个端口，布线成本高、路由复杂；<br/>• <strong>混合型</strong>：实际大型企业网通常“核心网状 + 楼层树型/星型”混合。<br/>3. <strong>按传输方式</strong>：<strong>广播式网络</strong>（共享信道，一发全收，如传统以太网、无线网）vs <strong>点对点网络</strong>（一条线只连两端，如广域网路由器互联）。<br/><br/><strong>【二、电脑联网四大参数】</strong><br/>① <strong>IP 地址</strong>（唯一逻辑门牌）；② <strong>子网掩码</strong>（区分网络号与主机号）；③ <strong>默认网关</strong>（本网段访问外网的路由器接口 IP）；④ <strong>DNS 服务器</strong>（将域名如 www.baidu.com 翻译成 IP 地址）。<br/><br/><strong>【三、网络 7 大性能指标与必背公式（高频计算！）】</strong><br/>1. <strong>速率</strong>：单位时间发送的比特数（bps）。<br/>2. <strong>带宽</strong>：通信领域指最高频率与最低频率之差（Hz）；计算机网络中指链路最高数据发送速率（bps）。<br/>3. <strong>吞吐量</strong>：单位时间内通过某个网络/接口的<strong>实际有效数据量</strong>（永远 ≤ 额定带宽，受全路径最窄瓶颈限制）。<br/>4. <strong>总时延 = 发送时延 + 传播时延 + 处理时延 + 排队时延</strong>：<br/>• <strong>发送时延（传输时延）</strong> = 数据帧长度（bit）÷ 发送速率/带宽（bps）；<br/>• <strong>传播时延</strong> = 信道物理长度（m）÷ 电磁波传播速度（m/s）。<strong>铜线/光纤中约 2×10^8 m/s（即 200 km/ms）</strong>；真空/无线/卫星约 3×10^8 m/s。<br/>5. <strong>时延带宽积</strong> = 传播时延 × 带宽（单位：bit），物理含义是“链路管道中此刻正在飞行但尚未到达的比特总数”。<br/>6. <strong>往返时间 RTT</strong>：从发送端发数据到收到接收端确认的总来回时间（约等于 2×单程传播时延 + 处理时间；同步地球卫星单程约 270 ms，RTT 约 540 ms；<span class=\"mono\">ping</span> 命令显示的毫秒数就是 RTT）。<br/>7. <strong>信道利用率 U</strong>：有数据通过的时间占比。排队时延随利用率非线性暴涨：<strong>D = D0 / (1 - U)</strong>（D0 为空闲时延）。当 U 趋近 100% 时，时延趋近无穷大！",
+        "plain": "这一讲把“网怎么连”和“网速快慢怎么算”全用生活例子讲透：<br/><br/><strong>1. 六种拓扑一眼看懂：</strong><br/>• <strong>星型</strong> = 一根中心大柱子（交换机）拉出几十根网线连每台办公电脑：谁家网线被扫地大妈踢掉了，只断他自己，不耽误别人！但如果中心交换机停电了，全屋一起断网。<br/>• <strong>网状</strong> = 像北京、上海、广州、深圳四个大城市，互相之间都修直达高铁（任意两城都直连）。就算京沪线塌方了，还能绕道武汉照样通车，<strong>最可靠，但也最费钱</strong>！<br/>• <strong>树型</strong> = 大楼网络：1楼总机房连各楼层配线间，各楼层再连每个办公室，像一棵大树开枝散叶。<br/><br/><strong>2. 电脑连不上网，排查“四大参数”：</strong><br/>• <strong>IP 地址</strong> = 您家门牌号；<strong>子网掩码</strong> = 划分咱们是不是同一个小区；<strong>默认网关</strong> = 小区南大门（<strong>忘了填网关 → 同小区内网能互访，但上不了外网！</strong>）；<strong>DNS</strong> = 查号台 114（<strong>DNS 填错了 → 微信能收消息、ping 外网 IP 能通，但浏览器打不开任何网址！</strong>）。<br/><br/><strong>3. 发送时延 vs 传播时延（千万别再混了！）：</strong><br/>把数据包想成<strong>一列 100 辆货车组成的车队</strong>，从上海收费站出发开往北京：<br/>• <strong>发送时延</strong> = 这 100 辆车<strong>全部开出上海收费站大门</strong>花的时间！如果把 2 条收费通道扩建成 20 条（把 100M 宽带升级成千兆），车队出门立刻快 10 倍 → <strong>提高带宽缩短的是发送时延！</strong><br/>• <strong>传播时延</strong> = 第一辆车在高速公路上<strong>从上海跑到北京</strong>花的时间！高速限速就是光速（20 万公里/秒，即 <strong>200 公里花 1 毫秒</strong>），哪怕您把收费站扩成 1000 条车道，第一辆车在路上跑的时间也<strong>一毫秒都不会变短</strong>！<br/>• <strong>时延带宽积</strong> = 当第一辆车刚到北京、最后一辆车还没出完时，<strong>此刻正堵在沪京高速公路上的汽车总辆数</strong>！<br/>• <strong>利用率公式 D = D0/(1-U)</strong> = 就像早高峰环路，车流量超过 70% 就开始严重堵车；一旦达到 95%，排队时间直接翻 20 倍！所以机房监控看到链路利用率长期超过 70% 就必须扩容！",
+        "example": "<strong>【手把手演练 4 道必考高频计算题】</strong><br/><strong>例 1（全网状链路数）：某银行有 6 个核心数据中心，要求任意两个中心之间都有直连光纤（全网状拓扑），共需铺设几条光纤？</strong><br/>• 套公式 n(n-1)/2 = 6 × 5 ÷ 2 = <strong>15 条</strong>（每个中心需要插 6 - 1 = 5 个光口）！<br/><br/><strong>例 2（发送时延 + 传播时延 + 总时延）：在一条长 400 公里、带宽 100 Mbps 的光纤上发送一个 1000 字节（1000 B）的数据包（光纤波速 2×10^8 m/s），不计处理与排队时延，总时延是多少？</strong><br/>• ① 算发送时延：先把字节乘 8 变比特 = 1000 × 8 = 8000 bit；发送时延 = 8000 bit ÷ (100 × 10^6 bps) = 0.00008 秒 = <strong>0.08 ms</strong>；<br/>• ② 算传播时延：记住“200 公里 = 1 毫秒”，400 公里 ÷ 200 = <strong>2 ms</strong>；<br/>• ③ 总时延 = 0.08 + 2 = <strong>2.08 ms</strong>！<br/><br/><strong>例 3（时延带宽积）：上题中这条 400 公里、100 Mbps 光纤的“时延带宽积”是多少比特？</strong><br/>• 传播时延（0.002 秒）× 带宽（100 × 10^6 bps）= <strong>2 × 10^5 bit（20 万比特）</strong>！<br/><br/><strong>例 4（信道利用率时延）：某链路空闲时延为 10 ms，当利用率 U 达到 50% 和 80% 时，当前时延各是多少？</strong><br/>• U = 50%（0.5）：D = 10 ÷ (1 - 0.5) = <strong>20 ms</strong>；<br/>• U = 80%（0.8）：D = 10 ÷ (1 - 0.8) = <strong>50 ms</strong>（翻了 5 倍！）。",
+        "pitfall": "<strong>【考场 4 大必避深坑】</strong><br/>1. <strong>“升级千兆宽带能否减少传播时延？”→ 绝对不能！</strong>提升带宽只减小发送时延；传播时延只取决于物理距离和介质光速！<br/>2. <strong>算发送时延忘记把字节 B × 8 变成比特 b！</strong>题目给“数据包长 1500 字节”，必须先 × 8 = 12000 bit 再除以带宽！<br/>3. <strong>光纤光速是 2×10^8 m/s，不是真空的 3×10^8 m/s！</strong>（电磁波进光纤玻璃要折射减速到约 2/3，记住“光纤铜线 20 万、无线卫星 30 万”！）。<br/>4. <strong>DNS 故障 vs 网关故障别判反</strong>：能 ping 通外网 IP（如 114.114.114.114）却打不开百度网址 → <strong>DNS 问题</strong>；连外网 IP 都 ping 不通，但能 ping 通同办公室同事电脑 → <strong>默认网关问题</strong>！",
+        "mnemonic": "星型最常见、中心怕停电；网状最可靠、链路 n(n-1)/2；带宽提速减发送，距离光速定传播（光纤200公里1毫秒）；时延乘宽管道量，利用率高堵成墙；通IP不通网查DNS，通内不通外查网关！"
       },
       {
         "id": "L4",
         "num": 4,
         "chapter": "ch1",
-        "duration": "14分钟",
-        "title": "第1章第4讲：OSI 七层模型、TCP/IP 四层架构与数据封装",
-        "diagramSvg": "<svg viewBox=\"0 0 740 218\" width=\"740\" height=\"218\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"14\" y=\"10\" width=\"180\" height=\"36\" rx=\"8\" fill=\"#EEF2FF\" stroke=\"#4338CA\" stroke-width=\"2\"/>\n      <text x=\"104\" y=\"33\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#312E81\">7-5 应用/表示/会话层</text>\n      <text x=\"210\" y=\"33\" font-size=\"13\" font-weight=\"700\" fill=\"#435166\">→ 写信内容（HTTP/DNS/SMTP/SSH） [单位：报文]</text>\n      <rect x=\"14\" y=\"52\" width=\"180\" height=\"34\" rx=\"8\" fill=\"#E6F7F5\" stroke=\"#0F766E\" stroke-width=\"2\"/>\n      <text x=\"104\" y=\"74\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0B5D57\">4. 传输层 (TCP/UDP)</text>\n      <text x=\"210\" y=\"74\" font-size=\"13\" font-weight=\"700\" fill=\"#435166\">→ 装盒编号 + 贴端口号（防丢）    [单位：数据段]</text>\n      <rect x=\"14\" y=\"92\" width=\"180\" height=\"34\" rx=\"8\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2\"/>\n      <text x=\"104\" y=\"114\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#115232\">3. 网络层 (IP/路由器)</text>\n      <text x=\"210\" y=\"114\" font-size=\"13\" font-weight=\"700\" fill=\"#435166\">→ 贴收发省市地址（IP/ARP/ICMP）  [单位：包/分组]</text>\n      <rect x=\"14\" y=\"132\" width=\"180\" height=\"34\" rx=\"8\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2\"/>\n      <text x=\"104\" y=\"154\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#7D3B06\">2. 数据链路层 (交换机)</text>\n      <text x=\"210\" y=\"154\" font-size=\"13\" font-weight=\"700\" fill=\"#435166\">→ 贴硬件门牌号（MAC）+ CRC 封条  [单位：帧]</text>\n      <rect x=\"14\" y=\"172\" width=\"180\" height=\"34\" rx=\"8\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2\"/>\n      <text x=\"104\" y=\"194\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#14365C\">1. 物理层 (集线器/网线)</text>\n      <text x=\"210\" y=\"194\" font-size=\"13\" font-weight=\"700\" fill=\"#435166\">→ 变成 0 和 1 的电脉冲/光信号飞出  [单位：比特]</text>\n    </svg>",
-        "official": "1. OSI 七层参考模型（从下往上）：①物理层（比特，网线/中继器/集线器）→ ②数据链路层（帧，网卡/网桥/交换机）→ ③网络层（包/分组，路由器/三层交换机，IP/ICMP/ARP/OSPF）→ ④传输层（数据段，TCP/UDP）→ ⑤会话层（建立管理会话）→ ⑥表示层（数据格式、加密/压缩）→ ⑦应用层（报文，HTTP/DNS/FTP/SMTP）。<br/>2. TCP/IP 四层模型：网络接口层（对应 OSI 1~2 层）、网际层（对应 3 层）、传输层（对应 4 层）、应用层（合并 OSI 5~7 层）。<br/>3. 封装与解封装：发送方自上而下逐层加头部（链路层还加尾部 FCS）；接收方自下而上逐层拆头部。",
-        "plain": "为什么要把网络硬分成七层？就像您寄跨省快递，快递公司分成几道流水线，每道工序只管自己的事：<br/>• <strong>应用层</strong>：您把要寄的书装进书包（写好网页请求或微信文字）；<br/>• <strong>表示层</strong>：给书包套上加密密码袋或压缩袋（<strong>加密、压缩、编码转换全归表示层！</strong>）；<br/>• <strong>传输层</strong>：决定走“丢了包赔的顺丰（TCP）”还是“快但不保赔的平邮（UDP）”，并贴上<strong>端口号</strong>；<br/>• <strong>网络层</strong>：贴上“北京市海淀区 → 上海市浦东新区”的大快递单（<strong>IP 地址</strong>），由路由器负责跨省选路；<br/>• <strong>数据链路层</strong>：贴上这一站到下一站的本地门牌号（<strong>MAC 地址</strong>），并贴上防拆封条（CRC），由交换机转发；<br/>• <strong>物理层</strong>：装上货车开上公路（变成网线里的电信号飞出去）！收件人收到后，反过来从下往上一层层拆快递盒！",
-        "example": "<strong>上午选择题最爱考的“设备/协议归哪层”速查表：</strong><br/>• 第 1 层（物理层）：网线、光纤、中继器、集线器（Hub）<br/>• 第 2 层（数据链路层）：网卡、网桥、二层交换机（Switch）、以太网、PPP、VLAN<br/>• 第 3 层（网络层）：路由器（Router）、三层交换机、IP、ICMP、ARP、OSPF<br/>• 第 4 层（传输层）：TCP、UDP（负责端到端进程通信）<br/>• 第 6 层（表示层）：数据加密解密、压缩解压缩、格式转换（ASCII/JPEG）",
-        "pitfall": "两个超级容易选错的细节：① 问“数据的加密和压缩在 OSI 哪一层完成？”——不是应用层，是<strong>第 6 层表示层</strong>！② 审题一定看清“从下往上第 3 层（网络层）”还是“从上往下第 3 层（会话层）”！",
-        "mnemonic": "物数网传会表应，比帧包段报；集线物理、交换链路、路由网络；加密压缩找表示，端到端靠传输！"
+        "duration": "24分钟",
+        "title": "第1章第4讲：协议三要素、OSI七层与TCP/IP四层全对照及数据封装解封装",
+        "diagramSvg": "<svg viewBox=\"0 0 740 230\" width=\"740\" height=\"230\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"12\" y=\"8\" width=\"184\" height=\"36\" rx=\"8\" fill=\"#EEF2FF\" stroke=\"#4338CA\" stroke-width=\"2\"/><text x=\"104\" y=\"31\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#312E81\">7-5 应用/表示/会话层</text><rect x=\"206\" y=\"8\" width=\"136\" height=\"36\" rx=\"8\" fill=\"#F5F3FF\" stroke=\"#6366F1\" stroke-width=\"1.8\"/><text x=\"274\" y=\"31\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#312E81\">TCP/IP：应用层</text><text x=\"354\" y=\"31\" font-size=\"12\" font-weight=\"700\" fill=\"#435166\">HTTP/DNS/FTP/SMTP/SSH [报文]</text><rect x=\"12\" y=\"50\" width=\"184\" height=\"36\" rx=\"8\" fill=\"#E6F7F5\" stroke=\"#0F766E\" stroke-width=\"2\"/><text x=\"104\" y=\"73\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0B5D57\">4. 传输层 (端到端)</text><rect x=\"206\" y=\"50\" width=\"136\" height=\"36\" rx=\"8\" fill=\"#F0FDFA\" stroke=\"#0F766E\" stroke-width=\"1.8\"/><text x=\"274\" y=\"73\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#0B5D57\">TCP/IP：传输层</text><text x=\"354\" y=\"73\" font-size=\"12\" font-weight=\"700\" fill=\"#435166\">TCP / UDP（端口号防丢） [数据段]</text><rect x=\"12\" y=\"92\" width=\"184\" height=\"36\" rx=\"8\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2\"/><text x=\"104\" y=\"115\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#115232\">3. 网络层 (路由器)</text><rect x=\"206\" y=\"92\" width=\"136\" height=\"36\" rx=\"8\" fill=\"#F0FDF4\" stroke=\"#186A42\" stroke-width=\"1.8\"/><text x=\"274\" y=\"115\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#115232\">TCP/IP：网际层</text><text x=\"354\" y=\"115\" font-size=\"12\" font-weight=\"700\" fill=\"#435166\">IP/ICMP/ARP/OSPF [包/分组]</text><rect x=\"12\" y=\"134\" width=\"184\" height=\"36\" rx=\"8\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2\"/><text x=\"104\" y=\"157\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#7D3B06\">2. 数据链路层(交换机)</text><rect x=\"206\" y=\"134\" width=\"136\" height=\"78\" rx=\"8\" fill=\"#FFFBEB\" stroke=\"#A6510A\" stroke-width=\"1.8\"/><text x=\"274\" y=\"169\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7D3B06\">TCP/IP：</text><text x=\"274\" y=\"188\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7D3B06\">网络接口层</text><text x=\"354\" y=\"157\" font-size=\"12\" font-weight=\"700\" fill=\"#435166\">MAC/以太网/PPP/VLAN [帧+FCS尾]</text><rect x=\"12\" y=\"176\" width=\"184\" height=\"36\" rx=\"8\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2\"/><text x=\"104\" y=\"199\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#14365C\">1. 物理层(集线器/网线)</text><text x=\"354\" y=\"199\" font-size=\"12\" font-weight=\"700\" fill=\"#435166\">网线/光纤/Hub/4大特性 [比特流]</text></svg>",
+        "official": "<strong>【一、网络协议三要素与接口/服务（必考基础！）】</strong><br/>1. <strong>网络协议（水平关系，对等层之间遵守的规则）三要素</strong>：<br/>• <strong>语法（Syntax）</strong>：数据与控制信息的结构或格式（怎么写、长啥样）；<br/>• <strong>语义（Semantics）</strong>：需要发出何种控制信息、完成何种动作及做出何种响应（代表什么意思）；<br/>• <strong>时序/同步（Timing）</strong>：事件实现顺序的详细说明及速率匹配（先说啥后说啥）。<br/>2. <strong>服务与接口（垂直关系，上下层之间）</strong>：下层通过<strong>接口（SAP 服务访问点）</strong>向上层提供服务。协议是“水平的”，服务是“垂直的”。<br/>3. <strong>面向连接 vs 无连接</strong>：面向连接需经历“建立连接 → 数据传输 → 释放连接”三阶段（如 TCP）；无连接直接发送独立分组（如 IP、UDP）。<br/><br/><strong>【二、OSI/RM 七层参考模型（ISO 制定，从下到上 1~7 层全考点）】</strong><br/>• <strong>第 1 层 物理层</strong>：PDU 为<strong>比特（Bit）</strong>；设备：中继器、集线器（Hub）、网线、光纤；定义了接口的<strong>机械、电气、功能、规程</strong>四大特性，透明传输 0/1 比特流。<br/>• <strong>第 2 层 数据链路层</strong>：PDU 为<strong>帧（Frame）</strong>；设备：网卡、网桥、二层交换机；分为 <strong>LLC（逻辑链路控制）</strong>和 <strong>MAC（介质访问控制）</strong>两个子层；负责封装成帧、MAC 寻址、差错检测（CRC 校验尾 FCS）、介质访问控制；典型协议：Ethernet（802.3）、Wi-Fi（802.11）、PPP、HDLC、VLAN、STP。<br/>• <strong>第 3 层 网络层</strong>：PDU 为<strong>分组/数据包（Packet）</strong>；设备：路由器、三层交换机；负责 IP 逻辑寻址、路由选择、拥塞控制与分片重组；典型协议：<strong>IP、ICMP（ping）、ARP/RARP、IGMP、RIP、OSPF、BGP</strong>。<br/>• <strong>第 4 层 传输层</strong>：PDU 为<strong>数据段（Segment，TCP）</strong>或<strong>用户数据报（Datagram，UDP）</strong>；负责<strong>端到端（进程到进程）</strong>通信、端口号复用分用、可靠传输与流量控制；协议：<strong>TCP、UDP</strong>。<br/>• <strong>第 5 层 会话层</strong>：建立、管理和终止通信双方的会话，支持<strong>同步检查点（断点续传）</strong>。<br/>• <strong>第 6 层 表示层</strong>：处理数据格式转换、字符编码（ASCII/UTF-8）、<strong>数据加密/解密、压缩/解压缩</strong>。<br/>• <strong>第 7 层 应用层</strong>：PDU 为<strong>报文（Message）</strong>；直接为用户提供应用服务；协议：HTTP/HTTPS、DNS、FTP、SMTP/POP3/IMAP、SNMP、DHCP、SSH、Telnet。<br/><br/><strong>【三、TCP/IP 四层模型与数据封装解封装】</strong><br/>1. <strong>TCP/IP 四层（事实上的国际标准）</strong>：从下到上为 <strong>网络接口层</strong>（对应 OSI 1~2 层）→ <strong>网际层/互联层</strong>（对应 OSI 3 层）→ <strong>传输层</strong>（对应 OSI 4 层）→ <strong>应用层</strong>（合并 OSI 5~7 层）。<br/>2. <strong>封装与解封装</strong>：发送方数据自上而下，每过一层加上该层<strong>首部（Header）</strong>，<strong>唯有数据链路层既加帧首部又加帧尾部（FCS 校验）</strong>；接收方自下而上逐层剥去首部交付上层。<br/>3. <strong>中间设备转发规律</strong>：数据包跨网段经过路由器时，<strong>源/目的 IP 地址全程不变</strong>（未做 NAT 时），而<strong>每一跳的源/目的 MAC 地址都会重新封装改变</strong>！",
+        "plain": "OSI 七层模型是整个《网络工程师》考试的“总目录骨架”，咱们用<strong>“跨省寄贵重礼物快递”</strong>和<strong>“两人打电话”</strong>两个比方把它彻底刻进脑子里！<br/><br/><strong>1. 协议三要素怎么秒分？（打电话比方）</strong><br/>两个人打电话商量事，得有规矩（协议）：<br/>• <strong>语法</strong> = 都得说普通话、每句话怎么断句（<strong>数据格式</strong>）；<br/>• <strong>语义</strong> = 您说“喂”代表打招呼，我说“88”代表要挂电话（<strong>每个指令啥意思</strong>）；<br/>• <strong>时序（同步）</strong> = 我说完一句您再回一句，不能俩人同时抢话，也不能说太快听不清（<strong>先后顺序和语速</strong>）！<br/><br/><strong>2. OSI 七层干的活（寄跨省快递流水线）</strong><br/>• <strong>第 7 层 应用层</strong>：您把要寄的礼品写好贺卡（浏览器请求网页、发邮件）。<br/>• <strong>第 6 层 表示层</strong>：给礼品装进<strong>密码加密袋 + 真空压缩袋</strong>（考题只要提<strong>加密、解密、压缩、格式转换</strong>，闭眼选表示层！）。<br/>• <strong>第 5 层 会话层</strong>：和收件人约好“咱俩分 5 箱寄，第 3 箱要是丢了直接从第 3 箱补发（断点续传）”。<br/>• <strong>第 4 层 传输层</strong>：选快递服务（要“丢件包赔、按号签收”的 <strong>TCP</strong>，还是“便宜快捷不管丢”的 <strong>UDP</strong>），并写上收件人办公室里的<strong>具体工位号（端口号）</strong>。<br/>• <strong>第 3 层 网络层</strong>：贴上大快递单：“北京市海淀区 → 上海市浦东新区”（<strong>源 IP 和目的 IP</strong>），由沿途各个省的分拣中心（<strong>路由器</strong>）看这张单子决定下一站往哪发！<br/>• <strong>第 2 层 数据链路层</strong>：贴上“这一段货车从北京站点 → 济南站点”的<strong>短途车牌号（源 MAC 和目的 MAC）</strong>，并在箱子尾巴贴一张防拆封条（<strong>FCS 校验尾</strong>）！<br/>• <strong>第 1 层 物理层</strong>：装上卡车开上高速，变成网线里的 0/1 电脉冲飞出去！<br/><br/><strong>3. 经过沿途路由器时，IP 和 MAC 谁变谁不变？</strong><br/>从北京寄到上海，中间在济南、南京换了两次货车：<br/>• <strong>大快递单上的“北京 → 上海”（源/目的 IP）全程不变！</strong><br/>• <strong>但每换一次货车，短途车牌号（源/目的 MAC）都要重新贴成“当前站点 → 下一站点”！</strong>",
+        "example": "<strong>【考场实战拆解 2 个最高频对照题】</strong><br/><strong>题型一：协议/设备归属哪一层（上午至少考 3~5 分！）</strong><br/>• 看到 <strong>集线器（Hub）、中继器、双绞线、RJ-45 接口规范</strong> → <strong>第 1 层 物理层</strong><br/>• 看到 <strong>二层交换机、网桥、网卡、MAC、VLAN、STP、PPP、ARP 帧承载</strong> → <strong>第 2 层 数据链路层</strong><br/>• 看到 <strong>路由器、IP、ICMP（ping）、ARP 协议功能、OSPF、BGP</strong> → <strong>第 3 层 网络层</strong>（注：OSPF 直接封装在 IP 里属网络层；RIP 封装在 UDP 520、BGP 封装在 TCP 179，但路由协议在功能划分上常归网络层/控制平面，具体按题干问“功能层”还是“封装层”判断！）<br/>• 看到 <strong>TCP、UDP、端口号、端到端可靠传输</strong> → <strong>第 4 层 传输层</strong><br/>• 看到 <strong>加密/解密、压缩/解压缩、编码转换</strong> → <strong>第 6 层 表示层</strong><br/>• 看到 <strong>HTTP、HTTPS、DNS、FTP、SMTP、POP3、DHCP、SNMP、SSH</strong> → <strong>第 7 层 应用层</strong><br/><br/><strong>题型二：数据单位（PDU）逐层叫法</strong><br/>从下往上 1→4→7 层顺口溜：<strong>比特（1）→ 帧（2）→ 包/分组（3）→ 段（4）→ 报文（5~7）</strong>！",
+        "pitfall": "<strong>【考场 5 大超级陷阱！】</strong><br/>1. <strong>加密与压缩在 OSI 第 6 层（表示层），不在应用层！</strong>（但在 TCP/IP 四层模型里因为合并了 5~7 层，才归应用层，审题一定要看问的是 OSI 还是 TCP/IP！）。<br/>2. <strong>协议是“水平”的，服务是“垂直”的！</strong>本层只能和对方主机的同一层用协议对话；本层只调用下层提供的服务、只向上层提供服务，绝不能越级跨层！<br/>3. <strong>唯一既加头部又加尾部的层</strong>：只有<strong>第 2 层数据链路层</strong>在封装时既加帧头又加帧尾（FCS 循环冗余校验码），其它各层都只加首部！<br/>4. <strong>看清数层方向</strong>：OSI 永远默认<strong>从下往上数</strong>（1 物理 → 7 应用），但个别狡猾题会问“自顶向下第 3 层”，那就是会话层！<br/>5. <strong>跨路由转发时谁变谁不变</strong>：不做 NAT 时，源/目 IP 不变，<strong>每跳源/目 MAC 必变</strong>！",
+        "mnemonic": "物数网传会表应，比帧包段报；语法格式、语义含义、时序先后；协议水平服务竖，链路唯一加帧尾；加密压缩找表示，跨跳转发 IP 稳、MAC 步步换！"
       },
       {
         "id": "L5",
         "num": 5,
         "chapter": "ch1",
-        "duration": "15分钟",
-        "title": "第1章第5讲：计算机基础（存储层次、流水线与系统可靠性计算）",
-        "official": "1. 存储金字塔（从快到慢）：CPU 寄存器 > 高速缓存 Cache（SRAM，按内容/地址相联映射，解决 CPU 与内存速度差）> 主存（内存，DRAM 需定时刷新）> 外存（SSD/硬盘）。<br/>2. 指令流水线：执行 n 条指令总时间 = 第 1 条指令完整时间 + (n - 1) × 最长单段周期（瓶颈周期）；吞吐率 = n / 总时间。<br/>3. 内存按字节编址：地址范围从 A 到 B，总字节数 = (B - A + 1) 字节（十六进制相减加 1）。<br/>4. 系统可靠性：串联 R = R1 × R2；并联 R = 1 - (1 - R1)(1 - R2)。",
-        "plain": "软考上午前 10 道题里一定会出 3~4 道计算机基础小计算，掌握这 3 个小学算术套路直接稳拿 4 分！<br/>• <strong>1. Cache 与内存</strong>：把 CPU 当大厨，<strong>Cache</strong> 是灶台边的小调料盒（用极快的 SRAM 芯片做，伸手就拿），<strong>内存</strong>是操作台（用 DRAM 做，断电清空且要不停刷新），<strong>硬盘</strong>是楼下大冷库（断电不丢但最慢）。<br/>• <strong>2. 指令流水线</strong>：像 3 个人配合做饭：洗菜(2分) → 切菜(3分) → 炒菜(1分)。做 100 盘菜，<strong>第 1 盘必须老实走完全程（2+3+1=6分）</strong>，后面 99 盘每隔<strong>最慢那个人（3分）</strong>就能出一盘，所以总时间 = 6 + 99×3 = <strong>303 分</strong>！<br/>• <strong>3. 串联 vs 并联可靠性</strong>：串联像一根链条扣两环，全好才好 → <strong>直接相乘</strong>（0.9×0.8=0.72）；并联像公司装了主备两台防火墙，只有“两台倒霉同时坏”才断网 → <strong>1 减去全坏的乘积</strong>（1 - 0.1×0.1 = 0.99）！",
-        "example": "<strong>加餐一道高频真题（混联系统可靠性）：</strong><br/>先由两台可靠性 0.9 的防火墙<strong>并联</strong>，再与一台可靠性 0.9 的核心交换机<strong>串联</strong>，总可靠性是多少？<br/>• 第 1 步（先算并联部分）：1 - (1 - 0.9)×(1 - 0.9) = 1 - 0.01 = <strong>0.99</strong>；<br/>• 第 2 步（再与后面串联相乘）：0.99 × 0.9 = <strong>0.891</strong>！拆成两步是不是一下就会了？",
-        "pitfall": "① 流水线公式里永远是 <strong>(n - 1)</strong> 乘以最慢一段，千万别乘 n！② 记住内存芯片工艺：<strong>Cache 用 SRAM（静态、不用刷新、极快）</strong>，<strong>主存内存用 DRAM（动态、需要定时刷新）</strong>！",
-        "mnemonic": "速度：寄存器>Cache(SRAM)>内存(DRAM)>硬盘；流水线=第一条全套+(n-1)×最慢段；串联相乘、并联1减全坏积！"
+        "duration": "24分钟",
+        "title": "第1章第5讲：计算机组成、存储金字塔、指令流水线、可靠性与操作系统高频考点",
+        "official": "<strong>【一、CPU 组成与指令系统】</strong><br/>1. <strong>CPU 两大核心部件</strong>：①<strong>运算器（ALU）</strong>负责算术与逻辑运算；②<strong>控制器（CU）</strong>负责取指、译码、发控制信号。内部关键寄存器：<strong>程序计数器（PC）</strong>永远存放<strong>下一条将要执行的指令地址</strong>；<strong>指令寄存器（IR）</strong>存放当前正在执行的指令（对程序员透明）。<br/>2. <strong>CISC vs RISC</strong>：<strong>CISC（复杂指令集，如 x86）</strong>指令多、长度不固定、微程序控制；<strong>RISC（精简指令集，如 ARM）</strong>指令少、定长格式、寄存器多、硬布线逻辑控制、<strong>非常适合指令流水线</strong>。<br/><br/><strong>【二、存储金字塔与 Cache 映像（年年必考！）】</strong><br/>1. <strong>速度由快到慢（容量由小到大）</strong>：CPU 寄存器 > 高速缓存 <strong>Cache（SRAM，静态随机存储器，无需刷新、极快）</strong> > 主存/内存 <strong>（DRAM，动态随机存储器，靠电容存电需定时刷新、断电丢失）</strong> > 辅助外存（SSD/机械硬盘，非易失）。<br/>2. <strong>Cache 工作原理</strong>：利用程序访问的<strong>时间局部性</strong>（刚用过马上还会用）与<strong>空间局部性</strong>（刚用完这个地址，旁边的地址马上也会用），<strong>完全由硬件自动完成</strong>，对程序员透明。<br/>3. <strong>Cache 三种地址映像</strong>：全相联映像（冲突率最低、电路最复杂）、直接相联映像（电路最简单、冲突率最高）、<strong>组相联映像</strong>（折中，现代 CPU 最常用）。常见写策略：写直达（同时写 Cache 和主存）与写回（先写 Cache，淘汰时再写回主存）。<br/>4. <strong>Cache 平均访问时间公式</strong>：<strong>t = h × t_cache + (1 - h) × t_mem</strong>（h 为命中率，t_cache 为 Cache 时间，t_mem 为主存时间；若题干说“不命中时先查 Cache 再查主存”，则不命中耗时为 t_cache + t_mem）。<br/><br/><strong>【三、指令流水线计算公式（送分大题！）】</strong><br/>设一条指令分为 k 个阶段，耗时分别为 t1、t2…tk，其中<strong>最慢一段耗时为 Δt（流水线周期/瓶颈周期）</strong>：<br/>• 执行 <strong>n 条指令总时间</strong> = (t1 + t2 + … + tk) + <strong>(n - 1) × Δt</strong>（即：第 1 条完整时间 + 后面 n-1 条各花 1 个瓶颈周期）；<br/>• <strong>吞吐率 TP</strong> = n ÷ 总时间；理论最大吞吐率 <strong>TP_max = 1 ÷ Δt</strong>；<br/>• <strong>加速比 S</strong> = 不用流水线总时间 ÷ 用流水线总时间。<br/><br/><strong>【四、系统可靠性与可用性计算（网络规划也考！）】</strong><br/>1. <strong>串联系统</strong>（全好才好）：<strong>R = R1 × R2 × … × Rn</strong>；<br/>2. <strong>并联系统</strong>（冗余备份，全坏才坏）：<strong>R = 1 - (1 - R1)(1 - R2)…(1 - Rn)</strong>；<br/>3. <strong>混联系统</strong>：先化简内层并联，再与外层串联相乘；<br/>4. <strong>系统可用性 A</strong> = <strong>MTBF ÷ (MTBF + MTTR)</strong>（MTBF = 平均无故障工作时间，MTTR = 平均故障修复时间）。<br/><br/><strong>【五、操作系统进程状态与死锁（必考常识）】</strong><br/>1. 进程三态转换：<strong>就绪 → 运行</strong>（CPU 调度）、<strong>运行 → 就绪</strong>（时间片用完）、<strong>运行 → 阻塞</strong>（等待 I/O 或资源）、<strong>阻塞 → 就绪</strong>（等待的事件完成）。<strong>注意：阻塞态绝对不能直接跳到运行态，就绪态也不能直接变阻塞态！</strong><br/>2. 产生死锁的 4 个必要条件：互斥、请求与保持、不可剥夺、环路等待。",
+        "plain": "软考上午 75 题里，最前面固定有 6~8 道“计算机基础与操作系统”小题。别怕，咱们把这套题拆成 4 个生活小故事，全是送分小学算术：<br/><br/><strong>1. CPU 里的 PC 和 IR 干啥的？</strong><br/>把您照着菜谱做饭当成 CPU 执行程序：您手里的菜谱正在看第 3 步“放盐”，这叫 <strong>指令寄存器（IR，当前正在干的活）</strong>；旁边贴了个便利贴写着“下一步看第 4 步”，这叫 <strong>程序计数器（PC，永远指着下一条指令的地址！）</strong>。<br/><br/><strong>2. 存储金字塔 = 厨房拿调料</strong><br/>• <strong>Cache（SRAM）</strong> = 灶台边顺手一摸就拿到的<strong>小盐罐</strong>（极快、不用充电刷新，但很小很贵）；<br/>• <strong>内存（DRAM）</strong> = 厨房里的<strong>操作台</strong>（大得多，但像用小水桶蓄水会慢慢漏水，得<strong>定时刷新补水</strong>，而且一关总闸断电台面全清空）；<br/>• <strong>硬盘/SSD</strong> = 楼下的<strong>大储藏室</strong>（容量极大、断电不丢，就是来回跑一趟最慢）。<br/><br/><strong>3. 指令流水线 = 饭店 3 个人流水炒菜</strong><br/>洗菜(2分) → 切菜(3分) → 炒菜(1分)，要炒 100 盘菜：<br/>• 第 1 盘菜没法偷懒，必须老老实实经历“洗2 + 切3 + 炒1 = <strong>6 分钟</strong>”才能端上桌；<br/>• 但从第 2 盘到第 100 盘，三人同时开工！每隔<strong>手最慢那个切菜工（3 分钟）</strong>就能稳定出 1 盘！<br/>• 所以 100 盘总时间 = 6 + (100 - 1) × 3 = 6 + 297 = <strong>303 分钟</strong>！记住了，瓶颈永远卡在<strong>最慢那个人</strong>手里！<br/><br/><strong>4. 串联 vs 并联可靠性 = 链条 vs 备用发电机</strong><br/>• <strong>串联</strong>：像两个挂钩扣在一起，断了任何一个就掉下来 → <strong>直接相乘</strong>（0.9 × 0.8 = 0.72，越串越脆弱！）；<br/>• <strong>并联</strong>：像医院装了主备两台发电机（每台可靠率 0.9，坏掉概率 0.1），只有“两台同一天同时坏掉（0.1 × 0.1 = 0.01）”才会停电 → 正常概率 = <strong>1 - 0.01 = 0.99</strong>（越并越结实！）。<br/><br/><strong>5. 进程三态转换 = 银行柜台办业务</strong><br/>• 拿号坐大厅等叫号 = <strong>就绪态</strong>；坐柜台前正在办业务 = <strong>运行态</strong>；突然发现忘带身份证，跑回家拿证 = <strong>阻塞态</strong>。<br/>• 拿回身份证后，您能直接推开柜台前面的人插队办理吗？<strong>不能！必须先回大厅排队（阻塞 → 就绪）</strong>，绝不能从阻塞直接跳到运行！",
+        "example": "<strong>【手把手练 3 道上午必考计算原题】</strong><br/><strong>例 1（Cache 命中率平均时间）：Cache 存取周期 10 ns，主存存取周期 100 ns，Cache 命中率为 90%（并行访问，命中只花 Cache 时间，未命中花主存时间），求平均访问时间？</strong><br/>• 代公式：t = 0.9 × 10 + (1 - 0.9) × 100 = 9 + 10 = <strong>19 ns</strong>！（比直接访主存 100 ns 快了 5 倍多！）<br/><br/><strong>例 2（指令流水线 + 最大吞吐率）：某流水线由取指(2ns)、分析(2ns)、执行(3ns)三段组成，执行 100 条指令需要多长时间？理论最大吞吐率是多少？</strong><br/>• 第 1 条完整时间 = 2 + 2 + 3 = 7 ns；瓶颈周期 Δt = <strong>3 ns</strong>（取三段最大值）；<br/>• 100 条总时间 = 7 + (100 - 1) × 3 = 7 + 297 = <strong>304 ns</strong>；<br/>• 最大吞吐率 = 1 / Δt = <strong>1/3 条/ns</strong>（即 3.33 × 10^8 条/秒）！<br/><br/><strong>例 3（混联系统可靠性）：前端 2 台核心路由器（可靠度各 0.9）并联，串联 1 台可靠度 0.8 的防火墙，再串联后端 2 台（可靠度各 0.9）并联的交换机，总可靠度是多少？</strong><br/>• 先算两处并联：各自都是 1 - (1-0.9)×(1-0.9) = <strong>0.99</strong>；<br/>• 再三段串联相乘：0.99 × 0.8 × 0.99 = <strong>0.78408</strong>！",
+        "pitfall": "<strong>【考场 5 大超级防坑！】</strong><br/>1. <strong>PC 存的是“下一条指令地址”，不是当前指令！</strong>存当前正在执行指令的是 IR（指令寄存器）。<br/>2. <strong>SRAM vs DRAM 别记反！</strong>Cache 用 <strong>SRAM</strong>（静态、贵、快、<strong>不用刷新</strong>）；内存条用 <strong>DRAM</strong>（动态、便宜、<strong>需要定时刷新</strong>）。<br/>3. <strong>流水线永远乘 (n - 1)，千万别乘 n！</strong>因为第 1 条指令已经算了完整时间。<br/>4. <strong>进程三态绝没有“阻塞 → 运行”和“就绪 → 阻塞”！</strong>考题选项里只要出现这两条箭头，立刻判错！<br/>5. <strong>Cache 对程序员透明</strong>：意思是不需要程序员写代码去管数据该放 Cache 还是内存，全由硬件自动调度！",
+        "mnemonic": "PC 指下条、IR 存当前；Cache 用 SRAM 不刷新，内存 DRAM 定时刷；流水线 = 第一条全套 + (n-1)×最慢段；串联相乘、并联 1 减全坏积；可用性 MTBF 除以总时间；进程阻塞回就绪，绝不插队直运行！"
       },
       {
         "id": "L6",
         "num": 6,
         "chapter": "ch1",
-        "duration": "12分钟",
-        "title": "第1章第6讲：知识产权（著作权/专利/商业秘密）与标准代号",
-        "official": "1. 著作权：作品创作完成即自动取得（无需登记）。个人作品保护期为终生加死后 50 年；单位（法人）软件保护期为首次发表后 50 年。职务软件（本职工作或主要利用单位物质技术条件开发）著作权归单位。<strong>委托开发软件若合同未明确约定著作权归属，归受托方（开发方）所有！</strong><br/>2. 专利权：实行“先申请原则”（同日申请则协商）；发明专利保护 20 年、实用新型 10 年、外观设计 15 年（均自申请日起算）。<br/>3. 商标权：核准注册起 10 年，到期可无限次续展。<br/>4. 商业秘密：无固定保护期限（只要不泄密就永远受保护）。<br/>5. 标准代号：GB（强制国标）、GB/T（推荐国标）、YD/T（通信行业推荐标准）、ISO/IEC/IEEE（国际标准）、RFC（互联网 IETF 技术标准文档）。",
-        "plain": "这一讲纯属“背会就白送 2~3 分”的福利章节，用生活常识 3 分钟全记牢：<br/>• <strong>写软件/写书（著作权）</strong>：写完落笔那一秒自动归您，保护 50 年。但如果拿公司工资、用公司设备写的，版权归公司！<strong>特别注意外包合同</strong>：甲公司花钱请乙软件公司开发一套系统，合同里忘了写版权归谁——法律规定归干活的<strong>乙公司（受托方）</strong>！<br/>• <strong>搞发明（专利权）</strong>：两家厂同时造出新芯片，谁先跑到专利局递交申请表，专利就归谁！<br/>• <strong>认准标准代号</strong>：国标看到 <strong>/T</strong> 就是拼音“推荐（Tui）”，不带 /T 的纯 GB 就是国家强制；互联网协议标准文档（比如 IP、TCP、OSPF 规范）全叫 <strong>RFC</strong>！",
-        "example": "<strong>一口气记住 4 大知识产权保护期对比表：</strong><br/>• <strong>软件著作权</strong>：发表后 <strong>50 年</strong>（个人为终生+死后50年）<br/>• <strong>发明专利</strong>：申请日起 <strong>20 年</strong>（实用新型 10 年、外观 15 年）<br/>• <strong>注册商标</strong>：<strong>10 年</strong>，但可<strong>无限次续展</strong>（百年老字号全靠它）<br/>• <strong>商业秘密</strong>：<strong>无期限</strong>（比如可口可乐配方，保密一天受保护一天）",
-        "pitfall": "上午法律题头号深坑：甲委托乙开发软件，<strong>合同未约定著作权归属时，不归出钱的甲方，而是归干活的受托方（乙方）！</strong>每年考这道题都有一大批人凭直觉选甲方而丢分！",
-        "mnemonic": "著作完成自动有、单位出钱归单位、外包未签归受托；专利先申请（发20实10外15）；商标10年无限续，GB强制GB/T推，互联网标准叫RFC！"
+        "duration": "18分钟",
+        "title": "第1章第6讲：知识产权法规（著作权/专利/商标/商业秘密）与国内外标准代号大全",
+        "official": "<strong>【一、著作权与计算机软件著作权（每年必考 1~2 分！）】</strong><br/>1. <strong>取得方式</strong>：<strong>自动保护原则</strong>——作品/软件自创作完成之日起自动享有著作权，无需履行注册或登记手续。<br/>2. <strong>保护期限</strong>：<br/>• <strong>公民个人作品/软件</strong>：作者终生及其死亡后 <strong>50 年</strong>（截止于死亡后第 50 年的 12 月 31 日）；<br/>• <strong>法人/单位作品及职务软件</strong>：首次发表后 <strong>50 年</strong>（若自创作完成之日起 50 年内未发表，不再保护）；<br/>• <strong>署名权、修改权、保护作品完整权</strong>：保护期<strong>不受限制（永久保护）</strong>！<br/>3. <strong>权属判定 3 大铁律</strong>：<br/>• <strong>职务软件</strong>：针对本职工作明确指定的开发目标，或主要利用单位物质技术条件开发并由单位承担责任的软件 → 著作权<strong>归单位</strong>（作者只享署名权）；<br/>• <strong>委托开发软件（头号高频考点！）</strong>：有书面合同按合同约定；<strong>无书面合同或合同未明确约定著作权归属的，著作权归受托方（干活的开发方）享有！</strong><br/>• <strong>合作开发软件</strong>：由合作开发者共同享有；可以分割使用的，开发者对各自创作部分可单独享有著作权。<br/>4. <strong>善意购买盗版软件规定</strong>：软件复制品持有人<strong>不知道也没有合理理由应当知道</strong>该软件是侵权复制品的，不承担赔偿责任，但应当<strong>停止使用、销毁</strong>该侵权复制品（由侵权软件的提供者/销售商承担赔偿责任）。<br/><br/><strong>【二、专利权、商标权与商业秘密全对比】</strong><br/>1. <strong>专利权</strong>：实行<strong>“先申请原则”</strong>（两个以上申请人分别就同样发明创造申请专利的，授予最先申请的人；同一日申请的由双方协商，协商不成均不授予）。保护期限均自<strong>申请日</strong>起计算（到期进入公有领域，不可续展）：<br/>• <strong>发明专利：20 年</strong>；<strong>实用新型专利：10 年</strong>；<strong>外观设计专利：15 年</strong>（2021 年新《专利法》已由 10 年改为 15 年！）。<br/>2. <strong>商标权</strong>：核准注册之日起有效期 <strong>10 年</strong>，期满前 12 个月内可申请续展，<strong>可无限次续展</strong>（每次 10 年）。<br/>3. <strong>商业秘密</strong>：须同时具备<strong>秘密性、经济价值性、保密措施</strong>三要件；<strong>无固定保护期限</strong>（只要不泄密就一直受保护）。若竞争对手通过合法<strong>反向工程</strong>自行研制出同样技术，<strong>不构成</strong>侵犯商业秘密！<br/><br/><strong>【三、我国 5 级标准与国际标准代号大全（必背！）】</strong><br/>1. <strong>我国标准分级与代号</strong>：<br/>• <strong>国家标准</strong>：<strong>GB</strong>（强制性国标，必须执行）、<strong>GB/T</strong>（推荐性国标，T=推荐）、<strong>GB/Z</strong>（指导性技术文件）；<br/>• <strong>行业标准</strong>：<strong>YD/T</strong>（通信行业，最常考！）、SJ/T（电子行业）、GA/T（公安行业）、JR/T（金融行业）；<br/>• <strong>地方标准</strong>（DB+省码，如 DB11 北京）、<strong>团体标准</strong>（T/）、<strong>企业标准</strong>（Q/）。注：企业标准的技术要求必须<strong>严于或等于</strong>强制国标！<br/>2. <strong>国际/国外标准组织与经典代号</strong>：<br/>• <strong>ISO</strong>（国际标准化组织，制定 OSI 七层模型）；<strong>IEC</strong>（国际电工委员会）；<br/>• <strong>ITU-T</strong>（国际电信联盟电信部，制定电话/光纤通信标准如 G.652、X.25）；<br/>• <strong>IEEE</strong>（电气电子工程师学会，制定 <strong>IEEE 802 系列</strong>局域网与无线网标准，如 802.3 以太网、802.11 Wi-Fi）；<br/>• <strong>IETF</strong>（互联网工程任务组，所有互联网协议标准文档统称 <strong>RFC</strong>，如 IP、TCP、OSPF 规范）；<br/>• <strong>EIA/TIA</strong>（美国电子工业联盟，制定综合布线标准和 <strong>T568A/T568B 网线线序</strong>）；<br/>• <strong>W3C</strong>（万维网联盟，制定 HTML/XML/CSS 等 Web 标准）。",
+        "plain": "这一讲是整个考试里最轻松的“白捡 2~3 分福利课”，不需要任何数理功底，用生活大白话 5 分钟牢牢记死：<br/><br/><strong>1. 四大知识产权保护期（一张嘴全背完！）</strong><br/>• <strong>写软件/写书（著作权）</strong>：写完那一秒自动生效，管 <strong>50 年</strong>（个人死后 50 年、单位发表后 50 年）；<br/>• <strong>搞发明（专利权）</strong>：必须去专利局抢着交表（谁先交归谁！），<strong>发明 20 年、外观 15 年、实用 10 年</strong>；<br/>• <strong>起牌子（商标权）</strong>：注册一次管 <strong>10 年</strong>，到期交钱续期，能<strong>无限续一万年</strong>（同仁堂、茅台全靠它！）；<br/>• <strong>藏秘方（商业秘密）</strong>：像可口可乐配方、老干妈秘方，<strong>没有期限</strong>——只要您锁在保险柜里保密一天，法律就保护一天！但如果别人靠自己本事买一瓶回去化验仿造出来（反向工程），就不算侵权！<br/><br/><strong>2. 最爱坑人的“外包合同题”：</strong><br/>假设甲公司花 50 万委托乙软件公司开发一套考勤系统，签合同时疏忽了，没写明软件著作权归谁。交付后两家打起官司——您别凭直觉觉得“甲方花钱了肯定归甲方”！我国法律白纸黑字规定：<strong>委托开发没约定的，版权归干活的乙方（受托方）</strong>！甲公司只能在业务范围内自己用，不能拿去到处卖！<br/><br/><strong>3. 标准代号怎么一眼认出？</strong><br/>• 看到 <strong>GB</strong> 就是“国标（Guo Biao）”，后面带 <strong>/T</strong> 就是“推荐（Tui）”，不带 /T 就是国家强制；<br/>• 看到 <strong>YD</strong> 就是“邮电（You Dian，即通信行业标准）”；看到 <strong>Q/</strong> 就是“企业（Qi Ye）”；<br/>• 国际上只要看到 <strong>802.xx</strong> 铁定找 <strong>IEEE</strong>；看到互联网协议文档 <strong>RFC</strong> 铁定找 <strong>IETF</strong>；看到网线排线 <strong>568A/568B</strong> 铁定找 <strong>EIA/TIA</strong>！",
+        "example": "<strong>【考场实战：4 大法律高频真题快答对照】</strong><br/>1. <strong>甲乙两人同一天向专利局提交了完全一样的发明专利申请，专利给谁？</strong><br/>→ 法律规定：同日申请，双方自行<strong>协商确定</strong>申请人；协商不成的，<strong>均不授予专利权</strong>！<br/>2. <strong>某公司不知情的情况下，从电脑城花钱买了 10 套盗版办公软件装在员工电脑上，被正版厂商起诉，该如何处理？</strong><br/>→ 属于“善意持有人”：<strong>不承担经济赔偿责任</strong>，但必须立刻<strong>停止使用并销毁</strong>盗版软件！赔钱由卖盗版的电脑城商家承担！<br/>3. <strong>某程序员下班后在家用自己的电脑、自己构思开发了一款与公司业务完全无关的小游戏，著作权归谁？</strong><br/>→ 归<strong>程序员个人</strong>！既不是本职工作任务，也没利用公司物质技术条件，不属于职务作品！<br/>4. <strong>企业自己制定的产品标准 Q/XXX，指标比国家强制标准 GB 更宽松行不行？</strong><br/>→ <strong>绝对不行！</strong>下级标准只能比国家强制标准更严格，绝不能低于强制底线！",
+        "pitfall": "<strong>【考场 4 大超级易错陷阱】</strong><br/>1. <strong>委托开发未约定归属 → 归受托方（开发方），不归出钱的委托方！</strong>（软考出镜率第一的法律坑！）<br/>2. <strong>外观设计专利保护期已改成 15 年！</strong>老资料上还写 10 年，2021 年起新《专利法》已改为 15 年（发明 20、外观 15、实用 10），千万别选旧答案！<br/>3. <strong>专利保护期从“申请日”起算，商标从“核准注册日”起算，著作权从“创作完成日”自动产生！</strong>起算时间点常拿来混考！<br/>4. <strong>商标能无限续展，专利到期绝对不能续展</strong>（专利就是拿“公开技术换 20 年垄断”，到期后必须免费贡献给全社会！）。",
+        "mnemonic": "著作完成自动有、个人终生加五十、单位发表五十年、外包未签归受托；专利先申发20、外15、实10不可续；商标10年无限续，商业秘密无期限；GB强制GB/T推，YD通信Q企业，IEEE管802，IETF写RFC！"
       },
       {
         "id": "L7",
@@ -1872,299 +1872,600 @@ D. 关闭交换机电源
         "id": "q1",
         "lessonId": "L1",
         "chapter": "ch1",
-        "title": "软考中级《网络工程师》机考连考包含“基础知识”和“应用技术”两科，每科满分和国家合格分数线分别是？",
+        "title": "【第1讲·真题1】关于目前软考中级《网络工程师》机考连考制度与合格标准，以下说法完全正确的是？",
         "options": [
-          "满分 100 分，60 分及格",
-          "满分 75 分，45 分及格",
-          "满分 150 分，90 分及格",
-          "满分 75 分，50 分及格"
+          "两科分开在上下午独立计时，第一科提前交卷省下的时间不能带给第二科",
+          "两科满分均为 75 分、合格线均为 45 分，第一科节省的时间可顺延给第二科，且必须同一次考试两科均及格才获证",
+          "两科满分均为 100 分、60 分及格，单科及格成绩可保留到下一次考试",
+          "只需要《应用技术》案例题考过 45 分即可拿证，上午《基础知识》只算参考分"
         ],
         "answer": 1,
         "steps": [
-          "软考中级两科满分均为 75 分，国家统一合格标准为满分的 60%，即 45 分及格！",
-          "同一次考试两科同时 ≥ 45 分即拿国家级中级职称证，单科不保留。"
+          "✅ 为什么选 B：软考已全面实行机考连考（总计最长 240 分钟），《基础知识》（75道单选）与《应用技术》（4道案例）满分均 75 分、国家合格线均 45 分；第一科满 90 分钟交卷后，剩余时间自动顺延给第二科，且两科必须在同一次考试同时 ≥ 45 分才算通过。",
+          "❌ 其他选项错在哪：",
+          "• A 错：自 2023 下半年机考改革起实行“连考”，第一科省下的时间（最多30分钟）可以留给第二科写案例题。",
+          "• C 错：软考两科满分是 75 分（不是 100 分），且单科成绩不滚动保留，一科没过下次必须两科重考。",
+          "• D 错：两科同等重要、缺一不可，上午不过 45 分同样拿不到证。"
         ]
       },
       {
         "id": "q2",
         "lessonId": "L1",
         "chapter": "ch1",
-        "title": "从逻辑功能上看，计算机网络可以划分为“通信子网”和“资源子网”。以下全部属于“通信子网”组成部分的是？",
+        "title": "【第1讲·真题2】从逻辑功能上，计算机网络划分为“通信子网”和“资源子网”。下列设备中，全部属于“资源子网”的是？",
         "options": [
-          "路由器、交换机、光纤传输线路",
-          "办公电脑、Web 网站服务器、打印机",
-          "Excel 软件、数据库文件、显示器",
-          "键盘、鼠标、U盘"
+          "核心路由器、二层交换机、单模光纤",
+          "光猫（Modem）、无线 AP、三层交换机",
+          "企业 Web 网站服务器、财务部办公电脑、网络共享打印机",
+          "集线器、中继器、办公电脑"
         ],
-        "answer": 0,
+        "answer": 2,
         "steps": [
-          "通信子网负责“数据搬运与转发”（路由器、交换机、网线/光纤）；",
-          "资源子网负责“提供信息服务和资源共享”（电脑主机、服务器、打印机）。所以选 A！"
+          "✅ 为什么选 C：资源子网专门负责“数据处理与提供硬件/软件/信息资源共享”，Web 网站服务器、办公电脑、网络打印机都是干业务、提供共享资源的设备，全部属于资源子网！",
+          "❌ 其他选项错在哪：",
+          "• A 错：路由器、交换机、光纤只负责搬运转发数据，全部属于“通信子网”。",
+          "• B 错：光猫、无线 AP、三层交换机同样都是传输与转发设备，全部属于“通信子网”。",
+          "• D 错：办公电脑虽然属于资源子网，但集线器和中继器属于通信子网（混搭陷阱！），不符合“全部属于”的要求。"
         ]
       },
       {
         "id": "q3",
         "lessonId": "L1",
         "chapter": "ch1",
-        "title": "某公司有 40 台办公电脑需要组成高速内部局域网互传文件，同时需要统一接入电信宽带上外网，最合理的硬件分工是？",
+        "title": "【第1讲·真题3】在计算机网络发展史上，1969 年诞生、被公认为现代互联网（Internet）前身，并且首次大规模采用“分组交换”技术的网络是？",
         "options": [
-          "全插在光猫上直接连 40 台电脑",
-          "用交换机连接 40 台内网电脑，用路由器连接外网并转发",
-          "只用集线器连接外网",
-          "给每台电脑单独拉一根光纤"
+          "ARPANET（阿帕网）",
+          "ATM 异步传输网",
+          "ISDN 综合业务数字网",
+          "PSTN 公共电话交换网"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：1969 年美国国防部高级研究计划局建成的 ARPANET（阿帕网）首次将“分组交换（把数据拆成小包裹分别找路传输）”投入实用，后来演化出 TCP/IP 和全球互联网，是教材第 1 章必背的里程碑！",
+          "❌ 其他选项错在哪：",
+          "• B 错：ATM（异步传输模式）是 20 世纪 80~90 年代发展的信元交换广域网技术（固定 53 字节信元），不是 1969 年互联网前身。",
+          "• C 错：ISDN 是早期利用电话线拨号上网的窄带综合业务数字网，出现时间远晚于阿帕网。",
+          "• D 错：PSTN 是传统固定电话网，采用的是独占线路的“电路交换”技术，不是分组交换。"
+        ]
+      },
+      {
+        "id": "q1_4",
+        "lessonId": "L1",
+        "chapter": "ch1",
+        "title": "【第1讲·真题4】某企业办公室有一台 24 口二层交换机（默认未划分 VLAN），下面接了 24 台办公电脑；另一侧有一台 4 口路由器，每个口连一个独立部门网段。关于它们隔离冲突域和广播域的能力，说法正确的是？",
+        "options": [
+          "24 口二层交换机有 1 个冲突域、24 个广播域",
+          "24 口二层交换机有 24 个冲突域、1 个广播域；4 口路由器有 4 个冲突域、4 个广播域",
+          "二层交换机和集线器（Hub）一样，都不能隔离冲突域",
+          "路由器只能隔离冲突域，不能隔离广播域"
         ],
         "answer": 1,
         "steps": [
-          "光猫只管光电转换；交换机像“多孔高速插线板”负责连接内部几十台电脑；路由器负责跨网段指路连接互联网！选 B！"
+          "✅ 为什么选 B：牢记铁律——二层交换机每个端口是一个独立冲突域（所以 24 口 = 24 个冲突域），但默认所有端口都在同一个广播域（1 个广播域）；路由器每个接口既是独立冲突域又是独立广播域（所以 4 口 = 4 个冲突域、4 个广播域）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把冲突域和广播域完全说反了！默认不划 VLAN 时，二层交换机隔冲突不隔广播。",
+          "• C 错：集线器（物理层）所有端口共享一条总线，确实不能隔离冲突域（24 口仍只有 1 个冲突域）；但二层交换机可以隔离冲突域，二者本质不同。",
+          "• D 错：路由器是三层设备，隔离广播域正是路由器的看家本领，说它“不能隔离广播域”完全错误。"
+        ]
+      },
+      {
+        "id": "q1_5",
+        "lessonId": "L1",
+        "chapter": "ch1",
+        "title": "【第1讲·真题5】某大型酒店准备在 5 层楼走廊部署 40 个无线 Wi-Fi 覆盖点，希望机房管理员能在一个后台统一修改所有楼层的 Wi-Fi 密码、管理客流并实现无感漫游。最适合采用的设备组合是？",
+        "options": [
+          "40 个家用无线路由器串联在一起",
+          "40 台集线器（Hub）分别接上网线",
+          "走廊部署 40 个瘦 AP（无线接入点），机房部署 1 台 AC（无线控制器）集中管理",
+          "只买 40 个光猫插在每个房间的光纤口上"
+        ],
+        "answer": 2,
+        "steps": [
+          "✅ 为什么选 C：在企业/酒店/校园大型组网中，标准方案是“AC + 瘦 AP（Fit AP）”架构——瘦 AP 挂在天花板上只负责发无线信号，全部配置（改密码、负载均衡、漫游切换）由机房的 AC（无线控制器）一键下发，省心又稳定！",
+          "❌ 其他选项错在哪：",
+          "• A 错：40 个家用无线路由器各自为政，改一次密码要手动登 40 次后台，而且客人从走廊这头走到那头手机不会自动切换信号，极易断网。",
+          "• B 错：集线器是老式有线物理层设备，根本不发射 Wi-Fi 信号，且带宽共享卡顿严重。",
+          "• D 错：光猫主要做光电转换和单户宽带接入，无法提供酒店级的集中 Wi-Fi 管理与无缝漫游功能。"
         ]
       },
       {
         "id": "q4",
         "lessonId": "L2",
         "chapter": "ch1",
-        "title": "8 位无符号二进制数 11000000 和 11100000 转换成十进制，依次是？",
+        "title": "【第2讲·真题1】将 8 位无符号二进制数 11011010 转换成十进制和十六进制，结果依次为？",
         "options": [
-          "128 和 192",
-          "192 和 224",
-          "224 和 240",
-          "192 和 240"
+          "218 和 0xDA",
+          "218 和 0xAD",
+          "220 和 0xDC",
+          "202 和 0xCA"
         ],
-        "answer": 1,
+        "answer": 0,
         "steps": [
-          "回忆 8 盏灯权值：128、64、32、16、8、4、2、1。",
-          "11000000 亮前 2 盏：128 + 64 = 192；11100000 亮前 3 盏：128 + 64 + 32 = 224！选 B！"
+          "✅ 为什么选 A：用“8 盏灯法”算十进制：11011010 亮的是 128、64、16、8、2 → 128+64+16+8+2 = 218！用“4 位打包法”算十六进制：拆成 1101（8+4+1=13=D）和 1010（8+2=10=A）→ 0xDA！",
+          "❌ 其他选项错在哪：",
+          "• B 错：把高低四位写颠倒了，0xAD 对应的二进制是 10101101（十进制 173），不是 11011010。",
+          "• C 错：11011010 倒数第 3 位（权值 4）是 0，而 0xDC（11011100）十进制是 220，多加了 2。",
+          "• D 错：0xCA 对应的二进制是 11001010（十进制 202），漏算了权值 16 那盏灯。"
         ]
       },
       {
         "id": "q5",
         "lessonId": "L2",
         "chapter": "ch1",
-        "title": "十六进制数 0x2F 转换成十进制和 8 位二进制，结果分别是？",
+        "title": "【第2讲·真题2】某公司接入一条 200 Mbps 的企业宽带，员工通过该链路满速下载一个大小为 500 MB 的设计图纸压缩包（按通信常用 1 MB = 10^6 B、1 Mbps = 10^6 bps 近似估算），理论最快需要多长时间？",
         "options": [
-          "47 和 00101111",
-          "35 和 00101011",
-          "45 和 00101101",
-          "52 和 00110100"
+          "2.5 秒",
+          "20 秒",
+          "40 秒",
+          "2.5 分钟"
         ],
-        "answer": 0,
+        "answer": 1,
         "steps": [
-          "十六进制 A=10...F=15，所以 2F = 2 × 16 + 15 = 47！",
-          "转二进制直接每位拆 4 位：2 = 0010，F(15) = 1111，拼起来就是 00101111！选 A！"
+          "✅ 为什么选 B：抓紧核心铁律“1 大 B = 8 小 b”！第 1 步：把文件大小 500 MB（字节）乘以 8 变成比特 = 4000 Mb；第 2 步：除以宽带速率 200 Mbps → 4000 ÷ 200 = 20 秒！（或者先算 200 Mbps ÷ 8 = 25 MB/s，再用 500 MB ÷ 25 MB/s = 20 秒，一样秒算！）",
+          "❌ 其他选项错在哪：",
+          "• A 错：头号考场深坑！直接拿 500 ÷ 200 = 2.5 秒，完全忘了文件是大写 MB（字节）、宽带是小写 Mbps（比特），差了整整 8 倍！",
+          "• C 错：多乘了一次 2（把 200 Mbps 误当成 100 Mbps 算成了 40 秒）。",
+          "• D 错：把秒误当成了分钟，单位严重错误。"
         ]
       },
       {
         "id": "q6",
         "lessonId": "L2",
         "chapter": "ch1",
-        "title": "家庭办理了一条 200 Mbps（200 兆）光纤宽带，在理想满速状态下，用电脑下载大文件时软件显示的理论最高下载速度约为？",
+        "title": "【第2讲·真题3】下列哪一组数字全部属于合法的 8 位子网掩码单个字节（要求二进制中连续的 1 在左、连续的 0 在右）的“黄金数字”？",
         "options": [
-          "200 MB/s",
-          "100 MB/s",
-          "25 MB/s",
-          "12.5 MB/s"
+          "128、192、220、240",
+          "192、224、248、252",
+          "128、196、240、254",
+          "192、224、232、255"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：背熟 9 个掩码黄金数：0、128、192、224、240、248、252、254、255！B 选项里的 192（2个1）、224（3个1）、248（5个1）、252（6个1）全部完全合法！",
+          "❌ 其他选项错在哪：",
+          "• A 错：220 的二进制是 11011100，中间夹了一个 0（不是连续的 1），绝对不能当子网掩码！",
+          "• C 错：196 的二进制是 11000100，1 被拆断了，不是合法掩码数字！",
+          "• D 错：232 的二进制是 11101000，同样夹杂了 0，不合法（3个1是224，4个1是240，中间没有232）。"
+        ]
+      },
+      {
+        "id": "q2_4",
+        "lessonId": "L2",
+        "chapter": "ch1",
+        "title": "【第2讲·真题4】在计算机中采用 8 位二进制补码表示有符号整数，十进制数 -12 的 8 位补码以及 8 位补码能表示的整数范围分别是？",
+        "options": [
+          "10001100，范围 -127 ~ +127",
+          "11110011，范围 -128 ~ +127",
+          "11110100，范围 -128 ~ +127",
+          "11110100，范围 -127 ~ +128"
         ],
         "answer": 2,
         "steps": [
-          "记住铁律：1 字节（大写 B）= 8 比特（小写 b）！",
-          "运营商宣传的 200 Mbps 是比特，换成电脑下载显示的字节 MB/s 要除以 8：200 ÷ 8 = 25 MB/s！选 C！"
+          "✅ 为什么选 C：分三步手算 -12（12 = 8 + 4 = 0001100）：① 8 位原码 = 10001100（最高位 1 代表负号）；② 8 位反码 = 11110011（符号位 1 不动，后面 7 位全反转）；③ 8 位补码 = 反码 + 1 = 11110011 + 1 = 11110100！同时 8 位补码把 -0（10000000）用来表示 -128，所以范围是 -128 ~ +127！",
+          "❌ 其他选项错在哪：",
+          "• A 错：10001100 是 -12 的“原码”不是补码，且 -127 ~ +127 是原码/反码的范围。",
+          "• B 错：11110011 是 -12 的“反码”，忘了最后一步“加 1”变成补码！",
+          "• D 错：补码虽然算对了，但范围写反了！正数最大只能到 +127（01111111），到不了 +128，负数才能多表示一个 -128。"
+        ]
+      },
+      {
+        "id": "q2_5",
+        "lessonId": "L2",
+        "chapter": "ch1",
+        "title": "【第2讲·真题5】某计算机内存按字节编址，内存地址区间从 0xB0000H 到 0xEFFFFH，则该段内存的存储容量是多少？",
+        "options": [
+          "128 KB",
+          "256 KB",
+          "512 KB",
+          "400 KB"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：内存容量公式 =（末地址 - 首地址 + 1）× 编址单位（1 字节）。先算十六进制：EFFFFH - B0000H + 1 = 40000H 字节！用考场秒算秘籍“10000H 字节 = 64 KB”，所以 40000H = 4 × 64 KB = 256 KB！（硬算也可：4 × 16^4 ÷ 1024 = 262144 ÷ 1024 = 256 KB）。",
+          "❌ 其他选项错在哪：",
+          "• A 错：128 KB 对应的是 20000H（首尾差 2），而 E - B + 1（加上进位）= 4，算少了一半。",
+          "• C 错：512 KB 对应的是 80000H，算多了一倍。",
+          "• D 错：把十六进制 40000H 错当成十进制 400000 除以 1000 算成了 400 KB！记住内存容量必须按 1024 进位且地址是十六进制！"
         ]
       },
       {
         "id": "q7",
         "lessonId": "L3",
         "chapter": "ch1",
-        "title": "某公司核心机房有 5 台核心路由器，为了实现最高可靠性，计划两两之间全部直连组成“全网状拓扑”，一共需要拉多少条互联专线？",
+        "title": "【第3讲·真题1】某企业总部与 4 个分公司共计 5 个核心节点，为了达到最高线路冗余可靠性，采用全网状（两两直连）拓扑互联，总共需要铺设多少条专线？如果改用星型拓扑，最主要的隐患是什么？",
         "options": [
-          "5 条",
-          "10 条",
-          "15 条",
-          "20 条"
+          "10 条；存在中心节点单点故障隐患",
+          "20 条；布线成本低但无法排查单机故障",
+          "5 条；信号只能单向传递",
+          "10 条；任意一条普通网线断了会导致全网瘫痪"
         ],
-        "answer": 1,
+        "answer": 0,
         "steps": [
-          "全网状拓扑链路数公式：n × (n - 1) ÷ 2。",
-          "代入 n = 5：5 × 4 ÷ 2 = 10 条！如果问 4 台设备就是 4×3÷2 = 6 条！选 B！"
+          "✅ 为什么选 A：全网状拓扑链路数公式为 n(n-1)/2，代入 n = 5 得 5 × 4 ÷ 2 = 10 条！而星型拓扑所有电脑都连向中心交换机，单台电脑断线不影响别人，最大隐患就是中心交换机发生单点故障会导致全网断网。",
+          "❌ 其他选项错在哪：",
+          "• B 错：忘记除以 2 了（5×4=20 算重了一倍，因为 A 连 B 和 B 连 A 是同一条线），且星型拓扑最容易排查单机故障。",
+          "• C 错：5 条连线只能围成一个单环（环型拓扑才是单向传递），不是全网状。",
+          "• D 错：星型拓扑里普通终端网线断了只影响那一台电脑，不会导致全网瘫痪（主干断全网瘫是总线型的缺点）。"
         ]
       },
       {
         "id": "q8",
         "lessonId": "L3",
         "chapter": "ch1",
-        "title": "将一条连接上海与北京（距离约 1200 公里）的光纤链路带宽从 100 Mbps 升级为 1000 Mbps，以下关于时延变化的说法正确的是？",
+        "title": "【第3讲·真题2】一条长 1000 km 的光纤链路，传输带宽为 100 Mbps，电磁波在光纤中的传播速度为 2×10^8 m/s。若发送一个长度为 1000 字节（Byte）的数据帧，其“发送时延”和“传播时延”分别是？",
         "options": [
-          "发送时延大大缩短，但传播时延保持不变（约 6 ms）",
-          "传播时延缩短为原来的十分之一",
-          "发送时延和传播时延都不变",
-          "传播时延会变长"
+          "0.01 ms 和 5 ms",
+          "0.08 ms 和 5 ms",
+          "0.08 ms 和 3.33 ms",
+          "0.8 ms 和 50 ms"
         ],
-        "answer": 0,
+        "answer": 1,
         "steps": [
-          "提高带宽（把收费口拓宽）只能缩短“发送时延（数据长度÷带宽）”；",
-          "“传播时延”只取决于物理距离 ÷ 光速（200 公里约 1 毫秒，1200 公里约 6 毫秒），光速不变所以传播时延不变！选 A！"
+          "✅ 为什么选 B：① 发送时延 = 数据长度(bit) ÷ 带宽(bps) = (1000 × 8 bit) ÷ (100 × 10^6 bps) = 8000 ÷ 10^8 = 0.00008 秒 = 0.08 ms；② 传播时延 = 距离 ÷ 光速 = 1000 km ÷ (200 km/ms) = 5 ms！",
+          "❌ 其他选项错在哪：",
+          "• A 错：忘把 1000 字节乘以 8 变成比特，直接拿 1000 ÷ 10^8 算出了 0.01 ms（头号坑！）。",
+          "• C 错：传播时延错用了真空光速 3×10^8 m/s（1000÷300≈3.33 ms），没按题干和光纤实际速度 2×10^8 m/s 算。",
+          "• D 错：小数点换算成毫秒时多乘了 10 倍，把 0.08 ms 错算成 0.8 ms、5 ms 错算成 50 ms。"
         ]
       },
       {
         "id": "q9",
         "lessonId": "L3",
         "chapter": "ch1",
-        "title": "办公室电脑能正常 ping 通外网 IP（如 114.114.114.114），但浏览器输入任何网址域名（如 www.baidu.com）都打不开，最可能是四大网络参数中哪一项出错？",
+        "title": "【第3讲·真题3】当企业将总部到异地机房的专线带宽从 100 Mbps 升级到 1000 Mbps（物理光纤长度不变），下列性能指标中一定“不会缩短”的是？",
         "options": [
-          "IP 地址冲突",
-          "子网掩码填错",
-          "DNS 服务器地址配置错误或故障",
-          "默认网关填错"
+          "大文件的发送时延（传输时延）",
+          "光纤链路上的传播时延",
+          "单位时间可发送的最大比特率",
+          "下载 10 GB 备份数据的总耗时"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：传播时延 = 物理距离 ÷ 电磁波速度，只跟光纤有多长、介质材质有关，跟带宽大小毫无关系！就算升到万兆宽带，光在光纤里还是每秒跑 20 万公里，传播时延一毫秒都不会变短！",
+          "❌ 其他选项错在哪：",
+          "• A 错：发送时延 = 数据长度 ÷ 带宽，带宽扩大 10 倍，发送时延直接缩短为原来的 1/10。",
+          "• C 错：最大比特率就是带宽本身，从 100 Mbps 提升到了 1000 Mbps，明显变大了。",
+          "• D 错：10 GB 备份文件非常大，发送时延占绝大头，带宽提升 10 倍后总耗时大幅缩短。"
+        ]
+      },
+      {
+        "id": "q3_4",
+        "lessonId": "L3",
+        "chapter": "ch1",
+        "title": "【第3讲·真题4】某员工电脑出现怪现象：能正常登录微信收发文字，在命令行 ping 114.114.114.114（外网公共 IP）也能正常通，但打开浏览器输入任何网址（如 www.gov.cn）都提示“无法访问”。最可能出问题的参数是？",
+        "options": [
+          "本机 IP 地址与同网段冲突",
+          "本机默认网关地址填错",
+          "本机 DNS 服务器地址配置错误或 DNS 故障",
+          "网线水晶头彻底松脱断线"
         ],
         "answer": 2,
         "steps": [
-          "能通外网 IP 说明本机 IP、子网掩码、默认网关和网线全部正常工作！",
-          "唯一失灵的是把英文网址翻译成数字 IP 的“电话簿” DNS！选 C！"
+          "✅ 为什么选 C：能 ping 通外网 IP（114.114.114.114），说明本机网线、IP、掩码、默认网关通往外网的整条路全都是通的！唯独输入域名网址打不开，说明“把网址翻译成 IP 的电话簿”——DNS 服务器配置错了或挂了！",
+          "❌ 其他选项错在哪：",
+          "• A 错：如果 IP 冲突导致断网，连 114.114.114.114 和微信也无法稳定通信，且系统常会弹 IP 冲突警告。",
+          "• B 错：如果默认网关填错，根本出不了公司小区大门，肯定 ping 不通外网的 114.114.114.114。",
+          "• D 错：网线断了物理层直接断开，什么都 ping 不通、微信也完全上不去。"
+        ]
+      },
+      {
+        "id": "q3_5",
+        "lessonId": "L3",
+        "chapter": "ch1",
+        "title": "【第3讲·真题5】某条高速链路的单程传播时延为 10 ms，链路带宽为 100 Mbps；另测得该链路空闲时延为 4 ms。请问该链路的“时延带宽积”是多少？以及当信道利用率 U 达到 75% 时，当前时延将上升到多少？",
+        "options": [
+          "10^6 比特（1 Mbit）；16 ms",
+          "10^7 比特（10 Mbit）；16 ms",
+          "10^6 比特（1 Mbit）；7 ms",
+          "10^5 比特（0.1 Mbit）；12 ms"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：① 时延带宽积 = 传播时延 × 带宽 = (10 × 10^-3 秒) × (100 × 10^6 bps) = 10^-2 × 10^8 = 10^6 比特（1 Mbit）！② 利用率时延公式 D = D0 / (1 - U) = 4 ÷ (1 - 0.75) = 4 ÷ 0.25 = 16 ms！",
+          "❌ 其他选项错在哪：",
+          "• B 错：10 ms 是 0.01 秒（10^-2 秒），不是 0.1 秒，多算了一个 10 倍变成 10^7 比特。",
+          "• C 错：误把时延当成按 75% 线性增加（4 × 1.75 = 7 ms），没套用非线性拥堵公式 D = D0 / (1 - U)。",
+          "• D 错：两项公式都算错了，时延带宽积少了一位小数，拥堵时延也未按 1/(1-0.75)=4 倍放大。"
         ]
       },
       {
         "id": "q10",
         "lessonId": "L4",
         "chapter": "ch1",
-        "title": "在 OSI 七层参考模型中，从下往上第 2 层、第 3 层、第 4 层对应的数据单元（PDU）依次是？",
+        "title": "【第4讲·真题1】网络协议是通信双方对等实体必须遵守的规则，它由哪三个核心要素组成？其中规定“数据帧字段格式与结构”的要素是？",
         "options": [
-          "比特、帧、包",
-          "帧、分组(包)、数据段",
-          "报文、段、包",
-          "包、帧、比特"
+          "语法、语义、时序（同步）；规定格式的是“语法”",
+          "语法、语义、时序（同步）；规定格式的是“语义”",
+          "物理层、网络层、应用层；规定格式的是“网络层”",
+          "带宽、时延、吞吐量；规定格式的是“带宽”"
         ],
-        "answer": 1,
+        "answer": 0,
         "steps": [
-          "背牢口诀：物(1)比、数(2)帧、网(3)包、传(4)段、应用报！",
-          "所以第 2、3、4 层依次是帧、分组(包)、数据段，选 B！"
+          "✅ 为什么选 A：网络协议三要素雷打不动就是“语法、语义、时序（同步）”！其中“语法”规定数据和控制信息长什么样（格式与结构），“语义”规定每个字段代表什么动作含义，“时序”规定先后顺序与速率匹配！",
+          "❌ 其他选项错在哪：",
+          "• B 错：混淆了语法和语义！“语义”管的是含义和动作（做什么），不是数据格式结构。",
+          "• C 错：物理层/网络层/应用层是网络体系结构的层次划分，不是协议的三要素。",
+          "• D 错：带宽/时延/吞吐量是网络性能指标，与协议三要素无关。"
         ]
       },
       {
         "id": "q11",
         "lessonId": "L4",
         "chapter": "ch1",
-        "title": "在 OSI 七层参考模型中，负责数据“加密与解密、压缩与解压缩、代码格式转换”的是哪一层？",
+        "title": "【第4讲·真题2】在 OSI 七层参考模型中，专门负责“数据加密与解密、数据压缩与解压缩、字符编码格式转换”的层次是？",
         "options": [
-          "网络层",
-          "传输层",
-          "表示层",
-          "会话层"
+          "第 4 层（传输层）",
+          "第 5 层（会话层）",
+          "第 6 层（表示层）",
+          "第 7 层（应用层）"
         ],
         "answer": 2,
         "steps": [
-          "很多考生容易误选应用层！记住第 6 层“表示层”专管数据怎么表示（加密解密、压缩解压、编码格式转换）！选 C！"
+          "✅ 为什么选 C：这是软考上午超高频原题！在 OSI 七层模型中，“数据加密/解密、压缩/解压缩、编码格式转换（如 ASCII/JPEG）”全部归第 6 层——表示层负责！",
+          "❌ 其他选项错在哪：",
+          "• A 错：传输层（第 4 层）负责端到端进程通信、端口号和可靠传输（TCP/UDP），不管数据压缩与编码。",
+          "• B 错：会话层（第 5 层）负责建立、管理、终止会话及插入同步检查点（断点续传）。",
+          "• D 错：很多考生凭感觉选应用层，但那是 TCP/IP 四层合并后的归类；只要题干明确问“OSI 七层参考模型”，加密与压缩必须选表示层！"
         ]
       },
       {
         "id": "q12",
         "lessonId": "L4",
         "chapter": "ch1",
-        "title": "以下网络设备与 OSI 七层参考模型的对应关系，完全正确的一组是？",
+        "title": "【第4讲·真题3】在 OSI 七层模型数据发送封装过程中，从第 4 层到第 1 层依次对应的数据单元（PDU）名称是什么？且哪一层是唯一既添加头部又添加尾部（FCS）的层次？",
         "options": [
-          "集线器-物理层，二层交换机-数据链路层，路由器-网络层",
-          "集线器-网络层，交换机-物理层，路由器-传输层",
-          "路由器-数据链路层，交换机-应用层，网线-网络层",
-          "中继器-传输层，网卡-应用层，路由器-物理层"
+          "报文 → 包 → 帧 → 比特；网络层既加头又加尾",
+          "数据段 → 包（分组）→ 帧 → 比特；数据链路层既加头又加尾",
+          "帧 → 包 → 数据段 → 比特；传输层既加头又加尾",
+          "数据段 → 帧 → 包 → 比特；物理层既加头又加尾"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：按从上往下 4→3→2→1 层依次封装：第 4 层传输层（数据段 Segment）→ 第 3 层网络层（包/分组 Packet）→ 第 2 层数据链路层（帧 Frame）→ 第 1 层物理层（比特 Bit）！而且全七层中只有第 2 层数据链路层既加帧首部又加帧尾部（FCS 差错校验码）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：报文是高层（应用层）单位，不是第 4 层；且网络层只加 IP 首部不加尾部。",
+          "• C 错：顺序完全写反了，且传输层只加 TCP/UDP 首部不加尾部。",
+          "• D 错：把网络层（包）和链路层（帧）顺序弄反了，且物理层只负责透明发送比特流，不加头部也不加尾部。"
+        ]
+      },
+      {
+        "id": "q4_4",
+        "lessonId": "L4",
+        "chapter": "ch1",
+        "title": "【第4讲·真题4】关于 OSI 七层模型与 TCP/IP 四层模型的对应关系及常见协议归属，下列匹配完全正确的是？",
+        "options": [
+          "TCP/IP 的“应用层”对应 OSI 的会话层、表示层、应用层；HTTP/DNS/SMTP 属于该层",
+          "TCP/IP 的“网际层”对应 OSI 的数据链路层；IP/ICMP 属于该层",
+          "TCP/IP 的“传输层”包含 IP、ARP 和 ICMP 协议",
+          "TCP/IP 的“网络接口层”只对应 OSI 的物理层，不包含数据链路层"
         ],
         "answer": 0,
         "steps": [
-          "记住设备层次口诀：中继器/集线器在物理层（第1层），网卡/网桥/二层交换机在数据链路层（第2层），路由器在网络层（第3层）！选 A！"
+          "✅ 为什么选 A：TCP/IP 四层把 OSI 最上面 3 层（5 会话、6 表示、7 应用）合而为一统称“应用层”，HTTP、DNS、SMTP、FTP、DHCP 等都工作在应用层，完全正确！",
+          "❌ 其他选项错在哪：",
+          "• B 错：TCP/IP 的“网际层”对应 OSI 的第 3 层“网络层”（不是第 2 层数据链路层）。",
+          "• C 错：IP、ARP、ICMP 都是网际层（网络层）协议，传输层的两大主角是 TCP 和 UDP。",
+          "• D 错：TCP/IP 的“网络接口层”合并了 OSI 的第 1 层（物理层）和第 2 层（数据链路层），不是只对应物理层。"
+        ]
+      },
+      {
+        "id": "q4_5",
+        "lessonId": "L4",
+        "chapter": "ch1",
+        "title": "【第4讲·真题5】主机 A（IP: 192.168.1.10）向远端不同网段的服务器 B（IP: 10.0.0.8）发送一个 IP 数据包，途中经过 3 台普通路由器转发（全程未启用 NAT 地址转换）。在转发过程中，该数据包里哪些地址会发生变化？",
+        "options": [
+          "源 IP、目的 IP、源 MAC、目的 MAC 全部每跳都变",
+          "源 IP 和目的 IP 始终保持不变，而每一跳封装的源 MAC 和目的 MAC 都会改变",
+          "源 MAC 和目的 MAC 始终保持不变，源 IP 和目的 IP 每跳都变",
+          "只有目的 IP 保持不变，源 IP 每经过一台路由器就会变成该路由器的 IP"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：牢记“跨省快递单”规律——在不做 NAT 的情况下，大快递单上的“发件人 → 收件人”（源 IP 和目的 IP）从头到尾纹丝不动！但每经过一台路由器进入下一段链路时，都要拆掉旧帧头、重新封装“当前路由器出口 MAC → 下一跳接口 MAC”，所以源/目的 MAC 每跳必变！",
+          "❌ 其他选项错在哪：",
+          "• A 错：未做 NAT 时源/目的 IP 绝不会每跳都变，否则终点服务器不知道包是谁发来的、也没法回包。",
+          "• C 错：把 IP 和 MAC 的特性彻底颠倒了！MAC 只在本段链路有效，跨路由器必换。",
+          "• D 错：只有启用 SNAT（源地址转换）时才会修改源 IP；普通三层路由转发绝不改源 IP。"
         ]
       },
       {
         "id": "q13",
         "lessonId": "L5",
         "chapter": "ch1",
-        "title": "以下关于计算机存储层次的说法，完全正确的是？",
+        "title": "【第5讲·真题1】在 CPU 内部，用来存放“下一条将要执行的指令地址”的寄存器是？以及用于制造高速缓存 Cache 和电脑内存条（主存）的芯片工艺分别是？",
         "options": [
-          "存取速度从快到慢：寄存器 > Cache(SRAM) > 内存(DRAM) > 硬盘",
-          "存取速度从快到慢：硬盘 > 内存 > Cache > 寄存器",
-          "Cache 采用需要定时刷新的 DRAM 制造，容量比硬盘大",
-          "内存断电后里面保存的数据永久不会丢失"
+          "指令寄存器 IR；Cache 用 DRAM，主存用 SRAM",
+          "程序计数器 PC；Cache 用 SRAM，主存用 DRAM",
+          "程序计数器 PC；Cache 用 ROM，主存用 Flash",
+          "运算器 ALU；Cache 和主存都用 DRAM"
         ],
-        "answer": 0,
+        "answer": 1,
         "steps": [
-          "离 CPU 越近越快：寄存器最快 > Cache（极快静态 SRAM，无需刷新）> 内存（动态 DRAM，断电清空）> 硬盘（断电不丢但最慢）。选 A！"
+          "✅ 为什么选 B：程序计数器（PC）专门存放下一条将要执行的指令地址；高速缓存 Cache 追求极致速度和免刷新，采用静态随机存储器 SRAM；主存（内存条）追求大容量与性价比，采用需要定时刷新的动态随机存储器 DRAM！",
+          "❌ 其他选项错在哪：",
+          "• A 错：IR 存的是“当前正在执行的指令”（不是下一条地址），而且把 SRAM 和 DRAM 彻底说反了。",
+          "• C 错：ROM 和 Flash 是非易失性只读/闪存，断电不丢但写入速度远不如 SRAM/DRAM，不能做 CPU Cache 和主内存。",
+          "• D 错：ALU 是执行加减逻辑运算的运算器，不是存放下一条指令地址的寄存器，且 Cache 不用 DRAM。"
         ]
       },
       {
         "id": "q14",
         "lessonId": "L5",
         "chapter": "ch1",
-        "title": "某指令流水线分为取指(2ns)、分析(3ns)、执行(1ns)三段，连续执行 100 条指令总共需要多少时间？",
+        "title": "【第5讲·真题2】某 CPU 指令流水线分为“取指(2ns) → 译码(3ns) → 执行(4ns) → 写回(1ns)”四个阶段。若连续执行 100 条指令，总共需要多少时间？该流水线的理论最大吞吐率是多少？",
         "options": [
-          "600 ns",
-          "303 ns",
-          "203 ns",
-          "306 ns"
+          "406 ns；0.25 条/ns",
+          "410 ns；0.10 条/ns",
+          "400 ns；0.25 条/ns",
+          "1000 ns；0.40 条/ns"
         ],
-        "answer": 1,
+        "answer": 0,
         "steps": [
-          "套流水线口诀：第 1 条走全套 + 剩下 (n-1) 条 × 最慢一段！",
-          "第 1 条 = 2+3+1 = 6 ns；最慢一段 = 3 ns；剩下 99 条 × 3 = 297 ns；合计 6 + 297 = 303 ns！选 B！"
+          "✅ 为什么选 A：套流水线黄金公式！① 第 1 条完整时间 = 2 + 3 + 4 + 1 = 10 ns；② 最慢瓶颈周期 Δt = max(2, 3, 4, 1) = 4 ns；③ 100 条总时间 = 10 + (100 - 1) × 4 = 10 + 396 = 406 ns！④ 理论最大吞吐率 = 1 / Δt = 1 / 4 = 0.25 条/ns！",
+          "❌ 其他选项错在哪：",
+          "• B 错：算总时间时多乘了 1 个周期（算成了 10 + 100×4 = 410 ns，忘了减 1！），且最大吞吐率误用了 1/10。",
+          "• C 错：漏算了第 1 条指令前 3 段的铺垫时间，直接按 100 × 4 = 400 ns 算错了。",
+          "• D 错：1000 ns 是“完全不用流水线”串行执行 100 × 10 ns 的耗时，不是流水线耗时。"
         ]
       },
       {
         "id": "q15",
         "lessonId": "L5",
         "chapter": "ch1",
-        "title": "某系统由两台可靠性均为 0.9 的防火墙先“并联”热备，再与一台可靠性为 0.9 的核心交换机“串联”，则整个系统的总可靠性为？",
+        "title": "【第5讲·真题3】某核心机房网络由两台可靠性均为 0.9 的防火墙先并联组成双机热备，再与一台可靠性为 0.8 的核心交换机串联，整个系统的总可靠性是多少？",
         "options": [
-          "0.729",
-          "0.891",
-          "0.990",
-          "0.900"
+          "0.648",
+          "0.792",
+          "0.980",
+          "0.992"
         ],
         "answer": 1,
         "steps": [
-          "第 1 步先算并联：1 - (1 - 0.9)×(1 - 0.9) = 1 - 0.01 = 0.99；",
-          "第 2 步再与后面串联相乘：0.99 × 0.9 = 0.891！选 B！"
+          "✅ 为什么选 B：混联系统分两步秒算！① 先算两台并联防火墙：R并 = 1 - (1 - 0.9) × (1 - 0.9) = 1 - 0.01 = 0.99；② 再与后面可靠度 0.8 的核心交换机串联相乘：R总 = 0.99 × 0.8 = 0.792！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把全部三台设备都当成串联直接相乘（0.9 × 0.9 × 0.8 = 0.648），完全忽略了防火墙是双机热备并联！",
+          "• C 错：把后面的核心交换机也当成并联来算了（1 - 0.1×0.1×0.2 = 0.998 附近的错误估算）。",
+          "• D 错：系统里串联了一台可靠度只有 0.8 的核心交换机，串联系统总可靠度绝不可能超过最弱单环节的 0.8！"
+        ]
+      },
+      {
+        "id": "q5_4",
+        "lessonId": "L5",
+        "chapter": "ch1",
+        "title": "【第5讲·真题4】某计算机系统中 Cache 访问时间为 5 ns，主存访问时间为 55 ns，若 Cache 命中率为 90%（并行查找，命中只耗时 Cache 时间，未命中耗时主存时间），则 CPU 平均访存时间是多少？",
+        "options": [
+          "5 ns",
+          "10 ns",
+          "15 ns",
+          "50 ns"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：代入平均访存时间公式：t = h × t_cache + (1 - h) × t_mem = 0.9 × 5 + 0.1 × 55 = 4.5 + 5.5 = 10 ns！",
+          "❌ 其他选项错在哪：",
+          "• A 错：5 ns 是 100% 全部命中时的理想值，忽略了 10% 未命中去查主存的时间。",
+          "• C 错：算术加错或误把未命中时间算成了 55 + 50。",
+          "• D 错：把命中率 90% 和未命中率 10% 代反了（0.1×5 + 0.9×55 = 50 ns），结果越用 Cache 反而越慢，明显荒谬。"
+        ]
+      },
+      {
+        "id": "q5_5",
+        "lessonId": "L5",
+        "chapter": "ch1",
+        "title": "【第5讲·真题5】在操作系统的进程管理中，进程有“就绪、运行、阻塞”三种基本状态。下列状态转换中，绝对不可能直接发生的是？",
+        "options": [
+          "运行态 → 就绪态（时间片用完）",
+          "运行态 → 阻塞态（等待磁盘读写 I/O）",
+          "阻塞态 → 就绪态（等待的数据已读入完成）",
+          "阻塞态 → 运行态（等待的事件完成后直接抢占 CPU 运行）"
+        ],
+        "answer": 3,
+        "steps": [
+          "✅ 为什么选 D：牢记“银行办业务”铁律——进程从阻塞态醒来（拿回身份证）后，必须先回到“就绪态”大厅重新排队等待操作系统调度，绝对不可能跳过就绪态直接冲进“运行态”！",
+          "❌ 其他选项错在哪：",
+          "• A 错：时间片用完让出 CPU 给别人，运行态 → 就绪态完全合法且天天发生。",
+          "• B 错：运行中遇到读硬盘、等网络数据等耗时操作，主动放弃 CPU 进入阻塞态，完全合法。",
+          "• C 错：等待的 I/O 完成后唤醒进程回到就绪队列，阻塞态 → 就绪态完全合法。"
         ]
       },
       {
         "id": "q16",
         "lessonId": "L6",
         "chapter": "ch1",
-        "title": "甲公司出资委托乙软件公司开发一套企业网管系统，双方在合同中【没有约定】该软件的著作权归属。根据我国著作权法，该软件著作权应归谁所有？",
+        "title": "【第6讲·真题1】甲公司花 30 万元委托乙软件公司开发一套定制化仓储管理软件，但双方签订的合同中未明确约定该软件的著作权归属。软件交付后，其著作权依法应归谁享有？",
         "options": [
-          "归出资的甲公司所有",
-          "归实际开发的乙软件公司（受托方）所有",
-          "归甲乙双方各占 50%",
+          "归出钱的委托方（甲公司）所有",
+          "归实际开发的受托方（乙软件公司）所有",
+          "归甲、乙双方共同共有",
           "归国家版权局所有"
         ],
         "answer": 1,
         "steps": [
-          "软考法律题头号必避坑！委托开发作品若合同未明确约定，著作权归干活的“受托方（乙公司）”所有（甲公司可在约定范围内免费使用）！选 B！"
+          "✅ 为什么选 B：软考法律法规头号高频原题！根据《计算机软件保护条例》第 11 条：接受他人委托开发的软件，其著作权的归属由委托人与受托人签订书面合同约定；无书面合同或者合同未作明确约定的，其著作权由受托人（干活开发的乙公司）享有！",
+          "❌ 其他选项错在哪：",
+          "• A 错：最多人凭直觉踩的大坑！出钱买定制服务不等于自动买断版权，没写进合同就不归甲方。",
+          "• C 错：共同共有是“双方一起合作开发”的规则，甲公司只出钱没参与编写代码，不属于合作开发。",
+          "• D 错：软件著作权属于民事私权，绝不会无故归国家版权局所有。"
         ]
       },
       {
         "id": "q17",
         "lessonId": "L6",
         "chapter": "ch1",
-        "title": "两家科技公司各自独立研发出同一项新型网络加速技术并申请发明专利，根据我国专利法，专利权应授予？",
+        "title": "【第6讲·真题2】根据我国现行《专利法》（2021 年修订）及相关知识产权法规，关于各项知识产权保护期限的说法，完全正确的是？",
         "options": [
-          "最先开始研发的那家公司",
-          "最先向专利局提交专利申请的那家公司（先申请原则）",
-          "公司规模更大的那家",
-          "两家公司共同拥有"
+          "发明专利 20 年、实用新型 10 年、外观设计 15 年，均自申请日起算",
+          "发明专利 20 年、实用新型 15 年、外观设计 10 年，均自授权日起算",
+          "注册商标有效期 10 年，到期后最多只能续展 1 次",
+          "商业秘密的法定保护期限为 50 年，到期后必须向社会公开"
         ],
-        "answer": 1,
+        "answer": 0,
         "steps": [
-          "我国专利权实行“先申请原则”，不管谁先造出来，谁先去专利局递交申请就归谁；发明专利保护期为申请日起 20 年！选 B！"
+          "✅ 为什么选 A：2021 年施行的新《专利法》明确规定：发明专利权期限为 20 年，实用新型专利权期限为 10 年，外观设计专利权期限已从原来的 10 年延长为 15 年，且三者均自“申请日”起计算！",
+          "❌ 其他选项错在哪：",
+          "• B 错：把实用新型（10年）和外观设计（15年）弄反了，而且专利保护期是从“申请日”起算（不是授权日）。",
+          "• C 错：注册商标每次续展 10 年，而且可以“无限次续展”，没有次数限制！",
+          "• D 错：商业秘密没有固定保护期限，只要权利人一直保密就永久受保护，不会 50 年强制公开。"
         ]
       },
       {
         "id": "q18",
         "lessonId": "L6",
         "chapter": "ch1",
-        "title": "以下标准代号中，分别表示“推荐性国家标准”和“互联网工程任务组（IETF）发布的互联网技术标准文档”的是？",
+        "title": "【第6讲·真题3】在网络工程常用标准代号中，下列标准代号与其所属类别或组织的对应关系，完全正确的是？",
         "options": [
-          "GB/T 和 RFC",
-          "GB 和 ISO",
-          "IEEE 和 YD",
-          "ISO 和 GB"
+          "GB/T 表示国家强制性标准，YD/T 表示电子行业推荐标准",
+          "IEEE 负责制定 802 系列局域网/Wi-Fi 标准，IETF 负责制定互联网 RFC 标准文档",
+          "RFC 是我国通信行业推荐标准的代号",
+          "ISO 是美国国家标准学会，专门制定 T568B 网线线序"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：IEEE（美国电气电子工程师学会）是 802.3 以太网、802.11 Wi-Fi 等 802 系列标准的制定者；IETF（互联网工程任务组）发布的互联网协议标准统称 RFC 文档（如 TCP/IP、OSPF、HTTP 规范），完全准确！",
+          "❌ 其他选项错在哪：",
+          "• A 错：带 /T 的是“推荐性”标准，不带 /T 的纯 GB 才是国家强制标准；且 YD/T 是“通信（邮电）行业”推荐标准（电子行业是 SJ/T）。",
+          "• C 错：RFC 是国际互联网 IETF 的技术标准文档，不是中国通信行业标准（中国通信行业是 YD/T）。",
+          "• D 错：ISO 是国际标准化组织（制定 OSI 七层模型）；制定 T568A/T568B 网线线序的是 EIA/TIA。"
+        ]
+      },
+      {
+        "id": "q6_4",
+        "lessonId": "L6",
+        "chapter": "ch1",
+        "title": "【第6讲·真题4】王工程师不知情的情况下，从正规数码商城购买并安装了一套正版包装的盗版绘图软件用于日常办公，后被软件版权方起诉。依据《计算机软件保护条例》，以下处理合法的是？",
+        "options": [
+          "王工程师无需停止使用，但必须赔偿版权方双倍软件费",
+          "王工程师不承担赔偿责任，但应当停止使用并销毁该侵权软件（由售卖盗版的商家承担赔偿责任）",
+          "因为王工程师是善意购买，可以合法永久继续使用这套软件",
+          "王工程师必须承担刑事责任并赔偿商家损失"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：这是《计算机软件保护条例》第 30 条的经典考题——“善意持有人”保护原则：使用者不知道也没合理理由知道买的是盗版时，免除赔偿责任，但必须停止使用并销毁侵权复制品！赔偿责任由卖盗版的提供者承担。",
+          "❌ 其他选项错在哪：",
+          "• A 错：善意持有人不需要赔钱，但绝对必须停止使用侵权软件，正好说反了。",
+          "• C 错：不能因为不知情就永久合法使用盗版，必须停止使用并销毁（若停止使用会造成重大损失，需支付合理使用费后才可继续使用）。",
+          "• D 错：不知情购买使用盗版软件不构成犯罪，更不需要赔钱给卖盗版的商家。"
+        ]
+      },
+      {
+        "id": "q6_5",
+        "lessonId": "L6",
+        "chapter": "ch1",
+        "title": "【第6讲·真题5】下列关于知识产权侵权与合理使用的判断，正确的是？",
+        "options": [
+          "甲企业通过合法购买乙企业产品并进行“反向工程”拆解分析，独立研制出相同技术，不构成侵犯商业秘密",
+          "软件著作权必须到国家版权局完成登记并拿到证书后才开始受法律保护",
+          "个人发表的软件著作权中，署名权在作者死后 50 年到期失效",
+          "某公司程序员利用公司电脑、按经理分配的任务在上班时间写的代码，著作权归程序员个人所有"
         ],
         "answer": 0,
         "steps": [
-          "GB 是强制国标，带 /T（推荐 Tui）的 GB/T 是推荐国标；互联网协议（如 IP/TCP/OSPF/HTTP）的标准文档统一叫 RFC！选 A！"
+          "✅ 为什么选 A：商业秘密防的是“盗窃、贿赂、胁迫、泄密”等不正当手段；竞争对手在公开市场合法买到产品后，凭自己技术做“反向工程”独立研究出来，我国法律明确规定不构成侵犯商业秘密！",
+          "❌ 其他选项错在哪：",
+          "• B 错：著作权实行“自动保护原则”，软件写完那一刻就受保护，登记只是为了以后打官司方便举证，不是保护前提。",
+          "• C 错：署名权、修改权、保护作品完整权这三项人身权“永久保护”，死后 50 年到期的是财产权（复制/发行等）。",
+          "• D 错：按经理任务（本职工作）+ 利用公司设备开发的软件，属于典型的“职务软件”，著作权归公司单位所有，程序员只享署名权。"
         ]
       },
       {
