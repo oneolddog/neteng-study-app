@@ -1480,7 +1480,7 @@ D. 关闭交换机电源
       },
       {
         "id": "ch8",
-        "name": "第8章 组网技术（华为实战核心）",
+        "name": "第8章 组网技术（华为实战核心 · 下午案例王牌）",
         "short": "第8章 组网技术"
       },
       {
@@ -2120,17 +2120,102 @@ D. 关闭交换机电源
         "id": "L27",
         "num": 51,
         "chapter": "ch8",
-        "duration": "15分钟",
-        "title": "华为 VRP 核心命令体系与下午案例排错三步法",
-        "official": "华为 VRP 四大视图：用户视图 <Huawei>（display 查看、save 保存）、系统视图 [Huawei]（sysname/vlan/acl/ospf/ip route-static）、接口视图 [Huawei-G0/0/1]（ip address/port link-type/nat outbound）、协议视图。高频查错命令：display ip interface brief（查全接口 IP 与 UP/DOWN）、display ip routing-table（查路由表）、display ospf peer（查邻居）、display vrrp（查主备）。",
-        "plain": "下午 4 道案例大题里，有 2~3 道都是华为配置填空和排错！其实不用死记硬背成百条命令，抓住<strong>“看括号 + 排错三板斧”</strong>就能稳拿高分：<br/>• <strong>看括号认屋子</strong>：尖括号 <span class=\"mono\">&lt;Huawei&gt;</span> 在机房门口（只能看 display 和存盘 save）；敲 <span class=\"mono\">sys</span> 变成方括号 <span class=\"mono\">[Huawei]</span> 进了总控室（改全局配置）；敲 <span class=\"mono\">undo + 原命令</span> 就是万能橡皮擦（撤销）！<br/>• <strong>下午排错题 90% 就藏在这三个地方</strong>：<br/>&nbsp;&nbsp;① 看<strong>接口状态</strong>：网口是不是被关了（需要 <span class=\"mono\">undo shutdown</span>）或 IP 写错网段了？<br/>&nbsp;&nbsp;② 看<strong>交换机 Trunk 口</strong>：两台交换机相连的 Trunk 口是不是漏放行了某个部门的 VLAN？<br/>&nbsp;&nbsp;③ 看<strong>路由与安全策略</strong>：OSPF 是不是把反掩码写成了正掩码？防火墙是不是忘了放行 Untrust→DMZ？",
-        "example": "<strong>下午题出镜率第一的 4 条黄金命令：</strong><br/>① <span class=\"mono\">vlan batch 10 20</span>（批量建 VLAN）<br/>② <span class=\"mono\">port trunk allow-pass vlan 10 20</span>（Trunk 放行 VLAN）<br/>③ <span class=\"mono\">ip route-static 0.0.0.0 0.0.0.0 下一跳</span>（默认路由）<br/>④ <span class=\"mono\">display ip interface brief</span>（一眼查所有口通不通）",
-        "pitfall": "考试填空时，<strong>思科（Cisco）和华为命令千万别混写</strong>！华为一律用 <span class=\"mono\">display</span>（不是 show）、<span class=\"mono\">port</span>（不是 switchport）、<span class=\"mono\">ip route-static</span>（不是 ip route）、<span class=\"mono\">undo</span>（不是 no）！",
-        "mnemonic": "尖括号看与存，sys进方括号改配置，undo当橡皮；排错三步查：接口IP、Trunk放行、路由与策略！"
+        "duration": "22分钟",
+        "title": "第8章第1讲：华为 VRP 命令行基础（三大视图、SSH+AAA 远程管理、保存与 display 排错）",
+        "official": "<strong>【一、华为 VRP 操作系统三大视图与导航命令（下午必背基本功！）】</strong><br/>1. <strong>用户视图 <span class=\"mono\">&lt;Huawei&gt;</span></strong>：刚登录时的默认视图，只能做查看（`display`）、连通测试（`ping`/`tracert`）、文件管理及<strong>保存配置（`save`）</strong>，不能修改设备参数；<br/>2. <strong>系统视图 <span class=\"mono\">[Huawei]</span></strong>：在用户视图输入 <span class=\"mono\">system-view</span>（简写 `sys`）进入，可配置设备名（`sysname SW1`）、创建 VLAN、配静态/OSPF 路由、建 ACL/DHCP 池等全局参数；<br/>3. <strong>接口/协议视图 <span class=\"mono\">[Huawei-GigabitEthernet0/0/1]</span></strong>：在系统视图进入具体接口或协议（如 `interface G0/0/1`、`ospf 1`、`vlan 10`）；<br/>4. <strong>退出与撤销</strong>：退回上一级视图用 <span class=\"mono\">quit</span>；从任意深层视图一键退回用户视图用 <span class=\"mono\">return</span>（或快捷键 `Ctrl+Z`）；删除/取消任何配置在原命令前加 <strong><span class=\"mono\">undo</span></strong>！<br/>5. <strong>保存配置铁律</strong>：设备修改后的配置存在内存（`current-configuration`）中，<strong>断电即丢失！</strong>必须退回用户视图 `<Huawei>` 执行 <strong><span class=\"mono\">save</span></strong> 写入闪存（`saved-configuration`）！<br/><br/><strong>【二、设备带外 Console 登录与带内 SSH(Stelnet)+AAA 安全管理】</strong><br/>1. <strong>Console 串口带外管理</strong>：新设备开箱无 IP 时，用 Console 线连电脑串口，终端参数固定为：<strong>波特率 9600、8 位数据位、无奇偶校验、1 位停止位、无流控</strong>。<br/>2. <strong>远程带内管理安全规范</strong>：严禁使用明文传输密码的 Telnet（TCP 23），必须使用加密的 <strong>SSH（Stelnet，TCP 22）+ AAA 本地账号认证</strong>：<br/>• <span class=\"mono\">rsa local-key-pair create</span>（先生成本地 RSA 密钥对）<br/>• <span class=\"mono\">stelnet server enable</span>（开启 SSH 服务）<br/>• <span class=\"mono\">aaa</span> → <span class=\"mono\">local-user admin password cipher Admin@123</span> → <span class=\"mono\">local-user admin privilege level 15</span> → <span class=\"mono\">local-user admin service-type ssh</span><br/>• <span class=\"mono\">user-interface vty 0 4</span> → <span class=\"mono\">authentication-mode aaa</span> → <span class=\"mono\">protocol inbound ssh</span>（仅允许 SSH 登入，拒绝 Telnet！）<br/><br/><strong>【三、华为排错必背 10 条 `display` 诊断神命令（下午常考！】</strong><br/>• <span class=\"mono\">display current-configuration</span>：查看当前内存运行配置<br/>• <span class=\"mono\">display ip interface brief</span>：一眼看全机所有接口 IP、物理与协议 UP/DOWN 状态<br/>• <span class=\"mono\">display ip routing-table</span>：查看全局路由表（排错首选！）<br/>• <span class=\"mono\">display vlan</span> / <span class=\"mono\">display port vlan</span>：查 VLAN 划分与接口链路类型/PVID<br/>• <span class=\"mono\">display mac-address</span> / <span class=\"mono\">display arp</span>：查二层 MAC 表与三层 ARP 映射<br/>• <span class=\"mono\">display stp brief</span> / <span class=\"mono\">display eth-trunk</span> / <span class=\"mono\">display vrrp brief</span> / <span class=\"mono\">display ospf peer brief</span>：快速核查防环、聚合、热备与 OSPF 邻居状态！",
+        "plain": "考软考网络工程师，下午案例题 90% 用的都是<strong>华为 VRP 命令</strong>！很多 50 岁零基础考生最怕背英文命令，其实华为命令比英语单词好记 10 倍，掌握 3 个诀窍一通百通：<br/><br/><strong>1. 看括号形状，1 秒知道自己在哪一层！</strong><br/>• 看到<strong>尖括号 `<Huawei>`</strong> = 站在机房玻璃门外（用户视图）：只能隔窗看仪表（`display`）和按“存盘键”（<strong>`save`</strong>）；<br/>• 敲个 `sys` 变成<strong>方括号 `[Huawei]`</strong> = 走进总控室（系统视图）：可以改全局配置；<br/>• 再敲 `int g0/0/1` 变成 **`[Huawei-G0/0/1]`** = 走到具体 1 号网口前面拧螺丝！<br/>• 想撤回刚配错的命令？不用背新词，原句最前面加个 <strong>`undo`</strong> 就撤销了！<br/><br/><strong>2. 为什么等保检查一看到 `protocol inbound telnet` 就直接扣分？</strong><br/>因为 Telnet（23 口）像拿大喇叭喊密码，黑客一抓包就把管理员密码看得一清二楚！必须把 `vty 0 4`（远程虚拟登录口，支持同时 5 个管理员登录）改成 <strong>`protocol inbound ssh`（22 口加密）</strong> + <strong>AAA 独立账号密码</strong>，密码后用 `cipher`（密文保存，别用 `simple` 明文）！<br/><br/><strong>3. 查设备故障不用背复杂词，华为查询全以 `display` 开头！</strong><br/>想查啥就 `display` + 英文名：查路由 `display ip routing-table`，查接口 `display ip interface brief`，查 OSPF 邻居 `display ospf peer brief`——记住这个套路，下午问“用什么命令查看 XX 状态”，闭眼就能拼出标准答案！",
+        "example": "<strong>【手把手辨析 2 道下午高频命令细节！】</strong><br/>1. <strong>`user-interface vty 0 4` 里的 `0 4` 是什么意思？</strong><br/>   → 代表同时开启编号为 0、1、2、3、4 共 <strong>5 条</strong>远程虚拟终端线路，允许最多 5 名管理员同时 SSH 登录管理这台设备！<br/>2. <strong>配置用户密码时，`password cipher` 与 `password simple` 有什么区别？</strong><br/>   → `simple` 会在 `display current-configuration` 配置文件里以<strong>明文</strong>暴露密码（极不安全），<strong>`cipher`</strong> 会把密码加密成乱码密文存放，安全合规必用 `cipher`！",
+        "pitfall": "<strong>【考场 4 大超级易错点！】</strong><br/>1. <strong>`save` 命令只能在用户视图 `<Huawei>` 下执行！</strong>在系统视图 `[Huawei]` 直接敲 `save` 会报错（除非用 `save` 的简写前先敲 `return` 退回尖括号！）。<br/>2. <strong>华为查看命令是 `display`，思科是 `show`；华为撤销是 `undo`，思科是 `no`！</strong>软考全按华为标准，别写成 `show` 或 `no`！<br/>3. <strong>华为最高管理员权限等级是 `level 15`</strong>（0 参观级、1 监控级、2 配置级、3~15 管理级）。<br/>4. <strong>Console 串口线连接波特率永远是 `9600`</strong>，不需要设备配 IP 就能管理，属于典型的“带外管理”！",
+        "mnemonic": "尖括用户能看能存（save），方括系统改全局；quit 退一级、return 退到底、undo 全撤销；Console 九千六带外连，远程必配 SSH(22) 加 AAA（vty 0 4 仅放 ssh，密码 cipher 莫用 simple）；查状态全敲 display！"
+      },
+      {
+        "id": "L8_2",
+        "num": 52,
+        "chapter": "ch8",
+        "duration": "22分钟",
+        "title": "第8章第2讲：接入/汇聚交换机综合配置实战（端口组、端口隔离、LLDP 与二层防私接加固）",
+        "official": "<strong>【一、高效批量配置与邻居自动发现】</strong><br/>1. <strong>批量端口组（`port-group`）</strong>：给 24 个员工口配相同 VLAN 时，绝不逐个口重复敲！<br/>   <span class=\"mono\">port-group group-member GigabitEthernet 0/0/1 to GigabitEthernet 0/0/20</span><br/>   → <span class=\"mono\">port link-type access</span> → <span class=\"mono\">port default vlan 10</span>（20 个口一步到位！）。<br/>2. <strong>LLDP（链路层发现协议，IEEE 802.1AB 国际开放标准）</strong>：开启 <span class=\"mono\">lldp enable</span> 后，用 <span class=\"mono\">display lldp neighbor brief</span> 即可立刻看到本机每个口直连的对端设备名称和对端接口号（跨厂商兼容，取代思科私有 CDP，机房查线必备神器！）。<br/><br/><strong>【二、端口隔离（Port Isolate，酒店/宿舍/访客区高频必考！）】</strong><br/>• <strong>业务痛点</strong>：酒店有 300 间客房，既不想浪费 300 个 VLAN 和 300 个网段，又绝不能让 301 房客人的电脑扫描攻击 302 房客人的电脑！<br/>• <strong>完美解法</strong>：把 300 个客房口全放进同一个 VLAN 10，但在每个客房口下敲入 <strong><span class=\"mono\">port-isolate enable</span></strong>！<br/>• <strong>效果</strong>：<strong>同一个隔离组内的所有接口之间二层完全互不可访</strong>（默认模式 L2 隔离），但所有客房都能正常通过未开启隔离的上行口访问网关上互联网！<br/><br/><strong>【三、企业接入层交换机“四位一体”安全加固模板（下午排错/安全大题必考！）】</strong><br/>1. <strong>边缘端口 + BPDU 保护（防员工私接小交换机破坏生成树！）</strong>：<br/>   • 员工口下配 <span class=\"mono\">stp edged-port enable</span>（插线秒转发）；<br/>   • 全局配 <span class=\"mono\">stp bpdu-protection</span>（一旦边缘口收到私接交换机发来的 BPDU，<strong>立刻自动关闭 Error-Down 该违规端口</strong>，保护全网生成树不震荡！）。<br/>2. <strong>DHCP Snooping（防员工私接家用小路由器乱发假 IP！）</strong>：<br/>   • 全局：<span class=\"mono\">dhcp enable</span> → <span class=\"mono\">dhcp snooping enable</span>；<br/>   • 在业务 VLAN 下开启监听：<span class=\"mono\">vlan 10</span> → <span class=\"mono\">dhcp snooping enable</span>；<br/>   • <strong>关键一步（必考！）</strong>：在连接正规 DHCP 服务器的上行口配 <span class=\"mono\">dhcp snooping trusted</span>！<br/>3. <strong>端口安全（Port Security，防 MAC 泛洪与私接多台设备！）</strong>：<br/>   • <span class=\"mono\">port-security enable</span> → <span class=\"mono\">port-security max-mac-num 1</span>（限制该口最多只认 1 台电脑 MAC）→ <span class=\"mono\">port-security protect-action shutdown</span>（超限触发动作：<strong>restrict</strong> 丢包告警 / <strong>protect</strong> 静默丢包 / <strong>shutdown</strong> 直接关口！）。<br/>4. <strong>风暴控制（Storm Control）</strong>：限制接口每秒通过的广播/未知单播/组播包上限，防止单台电脑中毒把整层楼交换机打瘫！",
+        "plain": "一台接入层交换机直接面对办公室几百号不懂技术的员工，天天会冒出各种离谱意外：插错网线成环、偷偷插家用小路由器、宿舍电脑互相传勒索病毒……这一讲给接入交换机穿上<strong>“防呆防折腾防弹衣”</strong>：<br/><br/><strong>1. 端口隔离（`port-isolate enable`）= 酒店客房走廊</strong><br/>100 间客房都共用 1 条走廊（同一个 VLAN 10、同一个网段），但给每扇房门都加了单向隔断——<strong>每间房客人都可以顺着走廊去 1 楼大厅出门上网（上行口未隔离），但 301 和 302 之间敲不开彼此的门！</strong>既省了 100 个 VLAN，又彻底防住了勒索病毒在房间之间横向传染！<br/><br/><strong>2. 边缘端口 + BPDU 保护 = 抓“私接小交换机”的捕兽夹</strong><br/>平时员工电脑插网线只发普通数据，不发生成树 BPDU 报文。管理员把所有工位口标成边缘端口并打开全局 `stp bpdu-protection`——哪天员工嫌工位网口不够，自己偷偷买了个 5 口小交换机插上去还插错了线，小交换机一吐出 BPDU，捕兽夹“咔嚓”一声<strong>直接把违规端口断电闭口（Error-Down）</strong>，保住全公司不断网！<br/><br/><strong>3. 端口安全 3 种惩罚动作（restrict / protect / shutdown）怎么分？</strong><br/>• <strong>protect（默不作声拦人）</strong>：只把多出来的陌生 MAC 丢弃，<strong>不发告警日志</strong>；<br/>• <strong>restrict（拦人 + 吹哨，默认！）</strong>：丢弃非法包，并且<strong>发告警日志通知网管</strong>；<br/>• <strong>shutdown（最狠直接封门！）</strong>：立刻把整个物理网口关成 `Error-Down`，必须网管手动排查后敲 `undo shutdown` 才能恢复！",
+        "example": "<strong>【手把手看懂 1 套接入交换机完整防私接配置模板！】</strong><br/><span class=\"mono\">sysname Access-SW1</span><br/><span class=\"mono\">vlan batch 10 20</span><br/><span class=\"mono\">lldp enable</span>（开邻居发现方便查线）<br/><span class=\"mono\">stp bpdu-protection</span>（全局开 BPDU 保护）<br/><span class=\"mono\">dhcp enable</span> → <span class=\"mono\">dhcp snooping enable</span><br/><span class=\"mono\">vlan 10</span> → <span class=\"mono\">dhcp snooping enable</span><br/><span class=\"mono\">port-group group-member G0/0/1 to G0/0/20</span><br/>  <span class=\"mono\">port link-type access</span> → <span class=\"mono\">port default vlan 10</span><br/>  <span class=\"mono\">stp edged-port enable</span>（秒转发）<br/>  <span class=\"mono\">port-isolate enable</span>（同 VLAN 终端互访隔离）<br/><span class=\"mono\">interface G0/0/24</span>（上行连核心交换机！）<br/>  <span class=\"mono\">port link-type trunk</span> → <span class=\"mono\">port trunk allow-pass vlan 10 20</span><br/>  <span class=\"mono\">dhcp snooping trusted</span>（<strong>核心得分行：上行口设为 DHCP 信任口！</strong>）",
+        "pitfall": "<strong>【考场 4 大超级高频坑！】</strong><br/>1. <strong>端口隔离（`port-isolate`）只隔离“同开启了隔离的端口之间”的互访</strong>，上行连网关的 Trunk 口绝不能配 `port-isolate enable`，否则所有电脑都连不上网关！<br/>2. <strong>`stp bpdu-protection` 是在系统视图 `[Huawei]` 全局开启的</strong>，且只对配置了 `stp edged-port enable` 的边缘端口生效！<br/>3. <strong>LLDP 是 IEEE 802.1AB 国际通用标准（支持华为/思科/H3C 跨厂发现邻居）</strong>，而 CDP 是思科私有协议！<br/>4. <strong>端口安全三种惩罚动作中，默认的是 `restrict`（丢包且告警），最严格导致端口直接关闭的是 `shutdown`！</strong>",
+        "mnemonic": "批量配口 port-group，查线邻居开 LLDP；同 VLAN 防互访用端口隔离（上行莫隔）；接入加固四件套：边缘口配 BPDU 保护（全局开）、DHCP 监听上行配 trusted、端口安全限 MAC（restrict 告警 shutdown 关口）！"
+      },
+      {
+        "id": "L8_3",
+        "num": 53,
+        "chapter": "ch8",
+        "duration": "24分钟",
+        "title": "第8章第3讲：核心三层交换机综合实战——VLANIF 网关、DHCP 服务与跨部门 ACL 精准管控",
+        "official": "<strong>【一、中型企业核心三层交换机“四步标准化建网法”（下午大题核心骨架！）】</strong><br/>在软考下午案例题中，核心三层交换机通常同时承担 4 项重任，配置严格按以下 4 步推进，条理极其清晰：<br/>• <strong>第 1 步（二层打通）</strong>：批量创建业务 VLAN + 上行互联 VLAN（如 `vlan batch 10 20 30 100`）；下联汇聚/接入交换机的接口配 `Trunk` 并放行全部业务 VLAN；上联防火墙/出口路由器的接口划入互联 VLAN 100（Access）。<br/>• <strong>第 2 步（三层网关）</strong>：为每个业务 VLAN 创建虚拟三层网关（`interface Vlanif 10/20/30` 配 `.1` 或 `.254` 网关 IP），为上联互联 VLAN 创建 `interface Vlanif 100`（如 `/30` 互联地址），并配置默认路由 `ip route-static 0.0.0.0 0.0.0.0 <防火墙内口IP>`。<br/>• <strong>第 3 步（自动发 IP）</strong>：全局开启 `dhcp enable`，建立各业务网段全局地址池（`ip pool vlan10` 设网段、网关、DNS 及 `excluded-ip-address` 排除静态服务器 IP），并在对应 `Vlanif` 接口下敲 `dhcp select global`（若由独立服务器集中发 IP，则敲 `dhcp select relay` + `dhcp relay server-ip ...`）。<br/>• <strong>第 4 步（安全隔离）</strong>：用高级 ACL 3000 实现部门间访问控制（如允许访客区 VLAN 30 上外网，但<strong>禁止访客区访问财务区 VLAN 10 和服务器区 VLAN 20</strong>！）。<br/><br/><strong>【二、跨 VLAN 隔离的 ACL 挂接位置与方向（下午经典易错题！）】</strong><br/>假设财务区是 `VLAN 10（192.168.10.0/24）`，访客区是 `VLAN 30（192.168.30.0/24）`，在核心三层交换机上做跨部门拦截：<br/>• <strong>写法</strong>：`acl 3000` → `rule 5 deny ip source 192.168.30.0 0.0.0.255 destination 192.168.10.0 0.0.0.255` → `rule 10 permit ip`；<br/>• <strong>调用位置（两种常见方式）</strong>：<br/>  ① 挂在访客区进入核心的<strong>物理接口</strong>或 <strong>`Vlanif 30` 的 `inbound`（入方向）</strong>（推荐！源头直接拦死，不进三层路由转发引擎）；<br/>  ② 或使用华为全局 <strong>`traffic-filter vlan 30 inbound acl 3000`</strong>（直接对整个 VLAN 30 入站流量生效！）。<br/>• <strong>切记细节</strong>：核心交换机要能把外网返回包送回员工，<strong>出口防火墙/路由器必须有一条指向核心交换机的“回程汇总静态路由”</strong>（如 `ip route-static 192.168.0.0 16 10.0.0.1`），否则去得了外网回不来！",
+        "plain": "如果把整栋企业大楼的网络画成一张图，最中间最忙碌的“大脑枢纽”就是<strong>核心三层交换机</strong>！把下面这 4 步背熟，遇到下午核心交换机配置大题，填空像照抄答案一样顺：<br/><br/><strong>1. 核心交换机“四步走”口诀</strong><br/>• <strong>① 先挖通道（建 VLAN + 下联 Trunk + 上联互联口）</strong>：让各楼层的车都能开进核心大脑；<br/>• <strong>② 再装红绿灯网关（`interface Vlanif` + 默认路由指防火墙）</strong>：各部门立刻能互访，去外网全交大门防火墙；<br/>• <strong>③ 再开自动发号机（`dhcp enable` + `ip pool` + 接口 `dhcp select global`）</strong>：员工插上网线自动领 IP；<br/>• <strong>④ 最后立门禁牌（高级 ACL 3000）</strong>：访客区想看淘宝（外网）放行，想偷瞄财务部（VLAN 10）一脚踹回去！<br/><br/><strong>2. 最容易坑死人的“回程路由”！</strong><br/>好多考生配完核心交换机和防火墙后一测：`ping` 百度不通！一查原因笑哭了——核心交换机配了默认路由把包送到了防火墙，防火墙也把包送到公网取回结果了，可<strong>防火墙手里没有一条“192.168.0.0/16 往回交给核心交换机”的回程路由！</strong>数据包在防火墙门口迷路被丢了！记住：<strong>网络通信永远是双行道，配了去程默认路由，对端必配回程明细/汇总路由！</strong>",
+        "example": "<strong>【手把手精读 1 套下午原味核心交换机配置片段（每空都是高频考点！）】</strong><br/><span class=\"mono\">vlan batch 10 30 100</span><br/><span class=\"mono\">dhcp enable</span><br/><span class=\"mono\">ip pool guest</span> → <span class=\"mono\">network 192.168.30.0 mask 24</span> → <span class=\"mono\">gateway-list 192.168.30.1</span> → <span class=\"mono\">dns-list 114.114.114.114</span><br/><span class=\"mono\">interface Vlanif 10</span> → <span class=\"mono\">ip address 192.168.10.1 24</span><br/><span class=\"mono\">interface Vlanif 30</span> → <span class=\"mono\">ip address 192.168.30.1 24</span> → <span class=\"mono\">dhcp select global</span><br/><span class=\"mono\">interface Vlanif 100</span> → <span class=\"mono\">ip address 10.0.0.1 30</span>（连防火墙 `10.0.0.2`）<br/><span class=\"mono\">ip route-static 0.0.0.0 0.0.0.0 10.0.0.2</span>（去外网！）<br/><span class=\"mono\">acl 3000</span> → <span class=\"mono\">rule 5 deny ip source 192.168.30.0 0.0.0.255 destination 192.168.10.0 0.0.0.255</span><br/><span class=\"mono\">interface Vlanif 30</span> → <span class=\"mono\">traffic-filter inbound acl 3000</span>（源头拦死访客访问财务！）",
+        "pitfall": "<strong>【考场 4 大超级丢分坑！】</strong><br/>1. <strong>忘记在出口防火墙/路由器上配置“指回核心交换机”的回程路由！</strong>去程通、回程断是下午案例第一高频坑！<br/>2. <strong>在 `Vlanif 30` 下调用 `traffic-filter inbound` 拦截访客去财务的流量</strong>——千万别错挂成 `outbound`（数据包离开访客电脑往核心里钻，对 `Vlanif 30` 来说是 `inbound`！）！<br/>3. <strong>配完 `ip pool` 忘了全局 `dhcp enable` 或接口 `dhcp select global`</strong>，导致电脑一直获取失败变 `169.254`！<br/>4. <strong>若企业有“仅允许财务访问研发，禁止研发主动访问财务”的单向控制需求</strong>，不能简单写 `deny ip` 把双向回包也杀死了！高级 ACL 需结合 TCP **`established`**（放行已建立连接的返程 ACK/RST 回包）或在防火墙靠状态检测实现！",
+        "mnemonic": "核心三层四步走：建 VLAN 通 Trunk → 配 Vlanif 网关加默认 → 全局 dhcp 配池选 global → 高级 ACL 挂源头 inbound；切记去程默认、出口必配回程汇总路由；单向访问留 established 或交防火墙！"
+      },
+      {
+        "id": "L8_4",
+        "num": 54,
+        "chapter": "ch8",
+        "duration": "26分钟",
+        "title": "第8章第4讲：双核心高可用黄金组合实战——MSTP + VRRP 主根同侧对齐 + Eth-Trunk（下午压轴！）",
+        "diagramSvg": "<svg viewBox=\"0 0 740 198\" width=\"740\" height=\"198\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"370\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#14365C\">双核心黄金高可用架构：MSTP 主根与 VRRP Master 严格“同侧对齐”实现 100% 双活分担！</text><rect x=\"36\" y=\"38\" width=\"244\" height=\"82\" rx=\"10\" fill=\"#E8F6EE\" stroke=\"#186A42\" stroke-width=\"2.2\"/><text x=\"158\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#115232\">左核心 SW1</text><text x=\"158\" y=\"82\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#186A42\">★ VLAN 10：MSTP主根 + VRRP主(120)</text><text x=\"158\" y=\"102\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">☆ VLAN 20：MSTP备根 + VRRP备(100)</text><rect x=\"460\" y=\"38\" width=\"244\" height=\"82\" rx=\"10\" fill=\"#EAF2FA\" stroke=\"#1D4A7A\" stroke-width=\"2.2\"/><text x=\"582\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#14365C\">右核心 SW2</text><text x=\"582\" y=\"82\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">☆ VLAN 10：MSTP备根 + VRRP备(100)</text><text x=\"582\" y=\"102\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#1D4A7A\">★ VLAN 20：MSTP主根 + VRRP主(120)</text><line x1=\"280\" y1=\"72\" x2=\"460\" y2=\"72\" stroke=\"#A6510A\" stroke-width=\"3\"/><line x1=\"280\" y1=\"84\" x2=\"460\" y2=\"84\" stroke=\"#A6510A\" stroke-width=\"3\"/><text x=\"370\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#A6510A\">Eth-Trunk 1 (LACP 捆绑)</text><text x=\"370\" y=\"102\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7D3B06\">Trunk 放行 VLAN 10/20</text><line x1=\"158\" y1=\"120\" x2=\"310\" y2=\"154\" stroke=\"#186A42\" stroke-width=\"2.8\"/><text x=\"190\" y=\"148\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#186A42\">VLAN 10 主链路</text><line x1=\"582\" y1=\"120\" x2=\"430\" y2=\"154\" stroke=\"#1D4A7A\" stroke-width=\"2.8\"/><text x=\"550\" y=\"148\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#1D4A7A\">VLAN 20 主链路</text><rect x=\"230\" y=\"152\" width=\"280\" height=\"36\" rx=\"9\" fill=\"#FEF5E6\" stroke=\"#A6510A\" stroke-width=\"2\"/><text x=\"370\" y=\"175\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7D3B06\">接入交换机 SW3（双上行直连 SW1 &amp; SW2）</text></svg>",
+        "official": "<strong>【一、为什么企业核心层要部署“MSTP + VRRP + Eth-Trunk”铁三角？（下午压轴常客！）】</strong><br/>大型园区为了消除单核心交换机宕机风险，必配两台核心 SW1 和 SW2，接入交换机 SW3 用两条上行光纤分别双归属连接 SW1 和 SW2，同时 SW1 与 SW2 之间用多根光纤捆成 <strong>Eth-Trunk（LACP）</strong>互联：<br/>1. <strong>MSTP（多生成树 802.1s）</strong>：破除 SW1—SW2—SW3 三角物理环路，并把 <strong>VLAN 10 映射到实例 1</strong>（SW1 当主根，SW2 当备根）、把 <strong>VLAN 20 映射到实例 2</strong>（SW2 当主根，SW1 当备根）→ 两条上行光纤一条跑 VLAN 10、一条跑 VLAN 20，<strong>零浪费双链路负载分担！</strong><br/>2. <strong>VRRP（双网关热备）</strong>：为 VLAN 10 建 VRRP 组 10（<strong>SW1 为 Master 优先级 120</strong>，SW2 为 Backup 100）；为 VLAN 20 建 VRRP 组 20（<strong>SW2 为 Master 优先级 120</strong>，SW1 为 Backup 100）→ 两台核心同时分担网关转发压力并互为热备！<br/>3. <strong>铁律：MSTP 根桥与 VRRP Master 必须“同侧对齐”！（高频简答题！）</strong><br/>   • 若某 VLAN 的 MSTP 根桥在 SW1，则该 VLAN 的 VRRP Master 网关<strong>必须也设在 SW1！</strong><br/>   • <em>反例危害（必背答案！）</em>：如果 VLAN 10 的 MSTP 主根错设在 SW2（导致 SW3 连 SW1 的左链路被阻塞），而 VRRP Master 设在 SW1，那么 VLAN 10 的所有上网数据包必须先走右边上到 SW2，再横穿 SW2↔SW1 之间的 Eth-Trunk 绕去 SW1 网关，<strong>产生严重的次优路径绕行并浪费核心横穿带宽！</strong><br/><br/><strong>【二、华为 MSTP 域配置 4 大必填要素（缺一不生效！）】</strong><br/>同一个 MST 域内的所有交换机（SW1、SW2、SW3），以下 <strong>3 项参数必须完全一模一样</strong>，且最后必须激活：<br/>1. 域名（<span class=\"mono\">region-name CORP</span>）完全相同；<br/>2. 修订级别（<span class=\"mono\">revision-level 1</span>，默认 0）完全相同；<br/>3. VLAN 与实例的映射表（<span class=\"mono\">instance 1 vlan 10</span> / <span class=\"mono\">instance 2 vlan 20</span>）完全相同；<br/>4. <strong>必敲收尾神句：<span class=\"mono\">active region-configuration</span>（激活 MST 域配置！不敲这行全部白配！）</strong>。<br/><br/><strong>【三、华为 MSTP 主备根桥快捷配置命令】</strong><br/>• 在左核心 SW1：<span class=\"mono\">stp instance 1 root primary</span>（实例 1 主根，优先级 0）+ <span class=\"mono\">stp instance 2 root secondary</span>（实例 2 备根，优先级 4096）；<br/>• 在右核心 SW2：<span class=\"mono\">stp instance 2 root primary</span> + <span class=\"mono\">stp instance 1 root secondary</span>！",
+        "plain": "这是软考网络工程师下午案例题里<strong>含金量最高、出题率前三的压轴黄金架构</strong>！咱们用“左右两位会计管两个部门报销”的比方 1 分钟彻底吃透：<br/><br/><strong>1. 为什么要“MSTP 根桥”和“VRRP 主网关”严格同侧对齐？</strong><br/>• 财务部（VLAN 10）归左边 SW1 管，研发部（VLAN 20）归右边 SW2 管。<br/>• <strong>同侧对齐（最优！）</strong>：财务部坐电梯（MSTP 放行左路）直接上左楼找左会计（VRRP Master SW1）盖章出门 → <strong>走直线最快！</strong>研发部走右路直接找右会计 SW2 → <strong>左右两条电梯同时满载运转，谁也不闲着！</strong><br/>• <strong>没对齐（翻车！）</strong>：财务部被保安（MSTP）封死了左电梯，只好先坐右电梯跑到 SW2，再横穿天桥（核心互联 Eth-Trunk）绕回 SW1 盖章！平白多走一倍冤枉路，天桥还堵成一锅粥！<br/><br/><strong>2. 配华为 MSTP 千万别忘点“保存提交键”！</strong><br/>在 `stp region-configuration` 里面写完域名和实例映射表，就像在网上填完表格还没点“确认提交”——必须亲手敲下 <strong>`active region-configuration`</strong>，三台交换机才会真正开始按新规则算多棵生成树！下午填空题十次有八次专门挖这一行空！",
+        "example": "<strong>【手把手核对左核心 SW1 的 10 行压轴满分配置！】</strong><br/>1. <span class=\"mono\">stp mode mstp</span><br/>2. <span class=\"mono\">stp region-configuration</span><br/>3.   <span class=\"mono\">region-name HuaweiNet</span><br/>4.   <span class=\"mono\">instance 1 vlan 10</span><br/>5.   <span class=\"mono\">instance 2 vlan 20</span><br/>6.   <strong><span class=\"mono\">active region-configuration</span></strong>（激活！）<br/>7. <span class=\"mono\">stp instance 1 root primary</span> / <span class=\"mono\">stp instance 2 root secondary</span><br/>8. <span class=\"mono\">interface Vlanif 10</span> → <span class=\"mono\">vrrp vrid 10 virtual-ip 192.168.10.254</span> → <span class=\"mono\">vrrp vrid 10 priority 120</span> → <span class=\"mono\">vrrp vrid 10 track interface G0/0/24 reduced 30</span><br/>9. <span class=\"mono\">interface Vlanif 20</span> → <span class=\"mono\">vrrp vrid 20 virtual-ip 192.168.20.254</span>（保持默认 100 当备网关！）",
+        "pitfall": "<strong>【考场 4 大超级高频坑！】</strong><br/>1. <strong>`active region-configuration` 忘敲则 MST 域全部不生效！</strong><br/>2. <strong>SW1、SW2、SW3 三台交换机的 MST 域名、修订级别、实例映射表必须一字不差完全相同</strong>，只要少映射一个 VLAN 或域名大小写差一个字母，就会被划进不同域导致负载分担彻底失效！<br/>3. <strong>两台核心交换机之间必须用 Eth-Trunk 互联且放行所有业务 VLAN</strong>（不仅承载 VRRP 心跳 224.0.0.18，还在单侧上行故障时充当应急转发通道！）。<br/>4. <strong>若企业预算充足升级为“双核心堆叠（CSS/iStack）+ 跨设备 Eth-Trunk”</strong>，则不再需要 MSTP 和 VRRP（两台已虚拟成 1 台逻辑交换机，零环路零切换延迟！）。",
+        "mnemonic": "双核心铁三角：MSTP 破环分实例 + VRRP 双网关热备 + Eth-Trunk 捆绑防单点；黄金铁律：MSTP 主根与 VRRP Master 必同侧对齐防绕路！MST 域三参数全一致，末尾必敲 active region-configuration！"
+      },
+      {
+        "id": "L8_5",
+        "num": 55,
+        "chapter": "ch8",
+        "duration": "24分钟",
+        "title": "第8章第5讲：企业 OSPF 实战进阶——多区域部署、静默接口、外部路由引入与前缀列表过滤",
+        "official": "<strong>【一、OSPF 静默接口（`silent-interface`，下午安全与优化必考！）】</strong><br/>• <strong>问题</strong>：在核心交换机上把业务网段 `Vlanif 10（192.168.10.0/24）` 宣告进 OSPF 后，核心交换机会每隔 10 秒向所有财务电脑广播/组播 OSPF Hello 报文——既浪费电脑 CPU，又给了黑客在员工工位接入一台假路由器建立 OSPF 邻接注入恶意路由的机会！<br/>• <strong>解法</strong>：在 OSPF 视图下敲入 <strong><span class=\"mono\">silent-interface Vlanif 10</span></strong>！<br/>• <strong>效果</strong>：<strong>该接口直连的网段依然正常作为路由宣告给其他 OSPF 路由器，但禁止该接口收发任何 OSPF Hello 报文！</strong>（安全又省资源！）。<br/><br/><strong>【二、OSPF 外部路由引入（`import-route`）与默认路由下发】</strong><br/>1. <strong>引入外部路由</strong>：企业边界 ASBR 需要把静态路由、直连路由或老旧 RIP 分支路由引入 OSPF：<br/>   <span class=\"mono\">ospf 1</span> → <span class=\"mono\">import-route static</span>（或 `direct` / `rip`）。<br/>2. <strong>外部路由开销类型 Type 1 vs Type 2（高频考点！）</strong>：<br/>   • <strong>Type 2（华为默认！）</strong>：仅计算外部引入开销（默认恒为 1），<strong>完全忽略 OSPF 内部路径开销</strong>（容易导致选路不合理）；<br/>   • <strong>Type 1</strong>：总开销 = 外部开销 + <strong>沿途所有 OSPF 内部链路开销之和</strong>（在多出口场景下选路更精准！命令：`import-route static type 1`）。<br/>3. <strong>出口向 OSPF 全网下发默认路由（下午高频填空！）</strong>：<br/>   • <span class=\"mono\">default-route-advertise</span>：前提是本出口路由器路由表中<strong>已经存在一条有效默认路由</strong>，才会产生 5 类 LSA 通知全网；<br/>   • <span class=\"mono\">default-route-advertise always</span>：<strong>强制无条件向 OSPF 全网下发默认路由</strong>（不管本机当前有没有默认路由！）。<br/><br/><strong>【三、OSPF 认证与路由精准过滤（`ip ip-prefix` + `route-policy`）】</strong><br/>1. <strong>OSPF 认证（防恶意伪造邻居）</strong>：支持接口认证和区域认证（MD5 密文优于明文）：<br/>   <span class=\"mono\">area 0</span> → <span class=\"mono\">authentication-mode md5 1 cipher Huawei@123</span>。<br/>2. <strong>IP 前缀列表（`ip ip-prefix`）为何比 ACL 更适合做路由过滤？</strong><br/>   ACL 只能匹配网络号，无法精确限定子网掩码的长度范围！而 <strong>IP 前缀列表</strong>可以精准控制“网段前缀 + 掩码长度范围（`greater-equal` / `less-equal`）”：<br/>   例：<span class=\"mono\">ip ip-prefix FILTER permit 192.168.0.0 16 greater-equal 24 less-equal 26</span>（只匹配 `192.168.x.x` 且掩码长度在 `/24 ~ /26` 之间的路由！）。<br/>3. <strong>路由策略（`route-policy`）</strong>：在 `import-route` 引入路由时挂载 `route-policy`，既能过滤不想引入的私密网段，又能顺便修改开销 Cost 或类型 Type 1！",
+        "plain": "前面第 5 章咱们学会了 OSPF 的基本原理，这一讲专攻<strong>机房实战与下午配置案例里的 4 个高频进阶开关</strong>：<br/><br/><strong>1. `silent-interface`（静默接口）= “只报家门，不跟外人套近乎”</strong><br/>财务部电脑只管上网，根本不是路由器！把 `Vlanif 10` 设为静默接口后，核心交换机照样把“财务部 192.168.10.0/24 在我这”报告给其他核心路由器，但<strong>绝不再往财务部电脑里乱发 OSPF 接头暗号（Hello）</strong>，就算有黑客拿笔记本伪装 OSPF 路由器插到工位上，核心交换机根本理都不理他！<br/><br/><strong>2. `default-route-advertise always` = “省去全公司几十台路由器手敲默认路由！”</strong><br/>大公司有 30 台路由器全跑 OSPF，只要在最外面那台连互联网的出口路由器上敲这一行命令，它就会发一张广播通知单（5 类 LSA），1 秒钟内全公司 30 台路由器自动学会“去外网全找我！”——加了 `always` 就是无论自己外网通不通都先把通知单发下去！<br/><br/><strong>3. 为什么过滤路由用“前缀列表（ip-prefix）”不用 ACL？</strong><br/>ACL 就像只能查姓氏（只看前几位 IP），分辨不出 `192.168.0.0/16`（大汇总）和 `192.168.0.0/24`（具体小网段）的区别！而<strong>前缀列表 `ip ip-prefix`</strong> 既查姓氏又量身高（掩码长度），精准指哪打哪！",
+        "example": "<strong>【手把手读懂 1 段下午常考的 OSPF 引入 + 过滤组合配置！】</strong><br/>要求：出口路由器 R1 把本地静态路由引入 OSPF，但<strong>只允许引入 `10.1.0.0/16` 下的 `/24` 明细网段</strong>，并改为 Type 1：<br/>1. <span class=\"mono\">ip ip-prefix ALLOW_24 permit 10.1.0.0 16 greater-equal 24 less-equal 24</span><br/>2. <span class=\"mono\">route-policy STATIC_TO_OSPF permit node 10</span><br/>   <span class=\"mono\">if-match ip-prefix ALLOW_24</span><br/>   <span class=\"mono\">apply cost-type type-1</span><br/>3. <span class=\"mono\">ospf 1</span> → <span class=\"mono\">import-route static route-policy STATIC_TO_OSPF</span>（精准引入且自动过滤掉其他无关静态路由！）",
+        "pitfall": "<strong>【考场 4 大超级高频坑！】</strong><br/>1. <strong>千万别把连接“另一台 OSPF 路由器”的互联接口配成 `silent-interface`！</strong>静默接口不发 Hello 报文，配在路由互联口上会立刻把 OSPF 邻居打断！它只能配在连终端电脑的业务接口上！<br/>2. <strong>华为 OSPF `import-route` 引入外部路由的默认优先级是 150（比静态 60 和 RIP 100 还低，专门防路由次优回灌成环！），默认开销类型是 Type 2！</strong><br/>3. <strong>`default-route-advertise` 不加 `always` 时，若本机路由表里没有默认路由，不会向 OSPF 下发任何默认路由！</strong><br/>4. <strong>路由策略 `route-policy` 和前缀列表 `ip ip-prefix` 末尾默认全部隐含 `deny all`！</strong>如果只写了拒绝规则忘了最后加一条空节点 `permit node 20`，其余所有正常路由都会被一锅端全拦死！",
+        "mnemonic": "业务接口配 silent，宣告网段不发 Hello 防伪造；外部引入 import-route，默认 150 优先级 Type 2（不加内费）、Type 1 加内费；下发默认 default-route-advertise（加 always 强制发）；路由过滤用 ip-prefix 精准控掩码，策略末尾隐含 deny 莫忘兜底！"
+      },
+      {
+        "id": "L8_6",
+        "num": 56,
+        "chapter": "ch8",
+        "duration": "24分钟",
+        "title": "第8章第6讲：企业双出口互联网实战——浮动路由+NQA/BFD 联动、PBR 策略分流与双线 NAT",
+        "official": "<strong>【一、双出口高可用痛点：为什么纯浮动静态路由经常“切不过去”？】</strong><br/>企业同时接了电信主线（`G0/0/1`）和联通备线（`G0/0/2`）。正常只配两条静态默认路由（主 60、备 80），但实际上出口路由器 `G0/0/1` 往往连着运营商光猫或二层传输设备——<strong>当马路外面的运营商主干光纤被挖断时，路由器到光猫那 2 米网线依然亮绿灯（接口 UP）！</strong>路由器浑然不知外网已断，主静态路由死赖在路由表里不撤，联通备线根本切不过去！<br/>• <strong>企业级终极解法：静态路由联动 NQA（网络质量分析）或 BFD！</strong><br/>  通过配置 NQA 周期性向电信远端网关（或 `114.114.114.114`）发 ICMP 探测包，一旦连续 3 次探测不通，立刻自动撤销主静态路由，80 优先级的联通备线瞬间接管！<br/>  华为命令：<span class=\"mono\">ip route-static 0.0.0.0 0 202.96.1.1 track nqa admin isp1</span><br/><br/><strong>【二、双出口按部门“智能分流”：华为 PBR 策略路由 MQC 三步模板（下午重磅大题！）】</strong><br/>需求：电信（下一跳 `202.96.1.1`）和联通（下一跳 `218.2.1.1`）同时在线，要求<strong>研发部（192.168.10.0/24）走电信，普通办公区（192.168.20.0/24）走联通</strong>！华为设备采用标准的 <strong>MQC（模块化 QoS 命令行）三步曲</strong>：<br/>1. <strong>第一步：匹配流量（ACL + 流分类 `traffic classifier`）</strong><br/>   • <span class=\"mono\">acl 3001</span> → <span class=\"mono\">rule 5 permit ip source 192.168.10.0 0.0.0.255</span>（圈出研发部）；<br/>   • <span class=\"mono\">traffic classifier c_rd</span> → <span class=\"mono\">if-match acl 3001</span>；<br/>2. <strong>第二步：定义重定向动作（流行为 `traffic behavior`）</strong><br/>   • <span class=\"mono\">traffic behavior b_dx</span> → <strong><span class=\"mono\">redirect ip-nexthop 202.96.1.1</span></strong>（强行指去电信下一跳！）；<br/>3. <strong>第三步：绑定并挂在内网入接口（流策略 `traffic policy`）</strong><br/>   • <span class=\"mono\">traffic policy p_pbr</span> → <span class=\"mono\">classifier c_rd behavior b_dx</span>；<br/>   • <span class=\"mono\">interface GigabitEthernet 0/0/0</span>（内网口！）→ <strong><span class=\"mono\">traffic-policy p_pbr inbound</span></strong>！<br/><br/><strong>【三、双出口 NAT 配置必避致命坑！】</strong><br/>1. 必须在<strong>电信外网口 `G0/0/1`</strong> 和<strong>联通外网口 `G0/0/2`</strong> 上<strong>各自独立配置 NAT（如 `nat outbound 2000`）</strong>！如果只在电信口配了 NAT，走联通口出去的数据包带着私网源 IP 直接被运营商丢弃！<br/>2. <strong>内网互访防误重定向坑（超级实战细节！）</strong>：配 PBR 策略路由时，如果研发部（192.168.10.0）要访问公司内网其他部门（192.168.20.0），ACL 3001 第一条必须先 <strong>`rule 5 deny ip source 192.168.10.0 0.0.0.255 destination 192.168.0.0 0.0.255.255`</strong> 把内网互访排除在 PBR 之外，否则内网互访流量也会被一脚踹去电信公网导致内网瘫痪！",
+        "plain": "如今稍微大点的公司都是“电信 + 联通双宽带”，下午案例题特别喜欢考“双出口怎么防断网、怎么按部门分流”，把下面这 2 招吃透直接稳拿高分：<br/><br/><strong>1. 浮动路由 + NQA 联动 = 给主宽带装个“活体心跳监测仪”</strong><br/>以前只看路由器网口绿灯亮不亮太天真了——光猫到马路外面的光纤断了，路由器网口灯照样绿油油亮着！装上 <strong>NQA（每隔几秒自动往外网发个 ping 探针）</strong>后，只要外面不通，监测仪立刻拉闸停掉主路由，联通备线 10 秒内自动接班！<br/><br/><strong>2. 华为 PBR 策略分流 = “三步流水线（找人 → 定规矩 → 门口站岗）”</strong><br/>记住华为 MQC 三个英文词，以后考 QoS 限速和 PBR 分流全通用：<br/>• ① <strong>`classifier`（分类器 = 找人）</strong>：拿 ACL 把研发部挑出来；<br/>• ② <strong>`behavior`（行为器 = 定规矩）</strong>：下令 **`redirect ip-nexthop`**（强制改道走电信！）；<br/>• ③ <strong>`policy`（策略 = 把人与规矩绑一起）</strong>：贴在内网进来的大门口 **`inbound`**！<br/><em>切记千万先把“去公司自己内网的包”排除出去，不然员工访问内网财务部也被一脚踢到电信公网上去啦！</em>",
+        "example": "<strong>【手把手核对 1 道双出口 PBR 排除内网互访的 ACL 黄金写法！】</strong><br/>需求：研发部（192.168.10.0/24）访问外网强行走电信，但访问公司内网其他部门（192.168.0.0/16）走正常内网路由表：<br/>• <span class=\"mono\">acl 3001</span><br/>• <span class=\"mono\">rule 5 deny ip source 192.168.10.0 0.0.0.255 destination 192.168.0.0 0.0.255.255</span>（<strong>注意：在 PBR 流分类里，ACL 里的 `deny` 不是丢弃数据包，而是“不纳入 PBR 重定向，放回给普通路由表正常转发”！</strong>）<br/>• <span class=\"mono\">rule 10 permit ip source 192.168.10.0 0.0.0.255</span>（其余所有访问外网的流量全部命中 PBR 重定向走电信！）",
+        "pitfall": "<strong>【考场 4 大超级高频坑！】</strong><br/>1. <strong>静态路由遇中间隔着光猫/传输设备，必须联动 NQA 或 BFD 才能感测远端断链自动切换！</strong><br/>2. <strong>PBR 策略路由必须应用在“内网流量进入路由器的入接口（`inbound`）”上</strong>，不能挂在外网出口 `outbound`（到出口时早已选完路了！）。<br/>3. <strong>双外网出口必须在两个 WAN 口分别配置各自的 NAT（Easy IP / 地址池）</strong>，切勿只配主口忘配备口！<br/>4. <strong>ACL 配合 PBR 流分类时，`rule 5 deny` 的含义是“不匹配本策略、交回普通路由表”，不是丢弃数据包！</strong>（常用来排除内网互访流量！）。",
+        "mnemonic": "双线主备防假 UP，静态路由联 NQA/BFD；按源分流用 PBR，MQC 三步记清晰：classifier 配 ACL、behavior 写 redirect 下一跳、policy 挂内网口 inbound；双 WAN 口各自必配 NAT，PBR 莫忘排除内网互访！"
+      },
+      {
+        "id": "L8_7",
+        "num": 57,
+        "chapter": "ch8",
+        "duration": "24分钟",
+        "title": "第8章第7讲：边界防火墙与 VPN 实战——华为 USG 安全策略/NAT 策略/IPSec 4 步配置与 HRP 热备",
+        "official": "<strong>【一、华为 USG6000 防火墙核心配置与路由器差异（下午防火墙案例高频！）】</strong><br/>1. <strong>接口划入区域 + 放行管理服务</strong>：<br/>   • <span class=\"mono\">interface G1/0/1</span> → <span class=\"mono\">ip address 10.0.0.2 30</span> → <span class=\"mono\">service-manage ping permit</span>（不敲这行连内网都 ping 不通防火墙接口！）；<br/>   • <span class=\"mono\">firewall zone trust</span> → <span class=\"mono\">add interface G1/0/1</span>（不划区绝对不转发！）。<br/>2. <strong>防火墙源 NAT 策略（`nat-policy`，与路由器 `nat outbound` 不同！）</strong>：<br/>   <span class=\"mono\">nat-policy</span> → <span class=\"mono\">rule name trust_nat</span> → <span class=\"mono\">source-zone trust</span> → <span class=\"mono\">destination-zone untrust</span> → <span class=\"mono\">source-address 192.168.0.0 16</span> → <strong><span class=\"mono\">action source-nat easy-ip</span></strong>（或引用公网地址池 `nat address-group`）。<br/>3. <strong>防火墙 NAT Server + 安全策略先后顺序（超级干货必考坑！）</strong>：<br/>   • 华为 USG 防火墙处理<strong>目的 NAT（NAT Server）</strong>的内部顺序是：<strong>先查 Server-Map 表把目的公网 IP 翻译成内网 DMZ 真实私网 IP → 再查安全策略（`security-policy`）！</strong><br/>   • 因此，放行外网访问官网的安全策略中，<strong>`destination-address` 必须填写转换后的 DMZ 服务器真实私网 IP（如 `192.168.100.10`），而不是公网 IP！</strong><br/><br/><strong>【二、华为 IPSec VPN（总部 ↔ 分公司）4 步配置骨架（下午高频填空！）】</strong><br/>• <strong>第 1 步（定义感兴趣流）</strong>：用高级 ACL 3000 匹配总部私网到分公司私网的流量（<span class=\"mono\">rule 5 permit ip source 192.168.1.0 0.0.0.255 destination 192.168.2.0 0.0.0.255</span>）；<br/>• <strong>第 2 步（定义加密安全提议）</strong>：<span class=\"mono\">ipsec proposal prop1</span> → <span class=\"mono\">transform esp</span> → <span class=\"mono\">esp encryption-algorithm aes-128</span> → <span class=\"mono\">esp authentication-algorithm sha2-256</span>；<br/>• <strong>第 3 步（定义 IKE 对等体）</strong>：<span class=\"mono\">ike peer branch</span> → <span class=\"mono\">pre-shared-key cipher Huawei@123</span> → <span class=\"mono\">remote-address 202.96.2.2</span>（对端公网 IP）；<br/>• <strong>第 4 步（策略绑定并应用在公网出口）</strong>：<span class=\"mono\">ipsec policy pol1 10 isakmp</span> → 绑定 ACL 3000、proposal、ike-peer → 公网出口 <span class=\"mono\">interface G1/0/3</span> 下敲 <span class=\"mono\">ipsec policy pol1</span>！<br/><em>注意：在出口防火墙上，安全策略必须额外放行 Local ↔ Untrust 的 <strong>IKE（UDP 500/4500）和 ESP（协议 50）</strong>，且源 NAT 策略需把“总部去分公司私网”的流量配为 `no-nat`（免做 NAT 转换！）</em>。<br/><br/><strong>【三、双防火墙 HRP 双机热备】</strong><br/>两台 USG 防火墙之间拉一根专用<strong>心跳线（Heartbeat）</strong>加入 DMZ 或独立区域，开启 <strong><span class=\"mono\">hrp enable</span></strong>，实时同步<strong>配置命令与动态会话状态表</strong>（主备模式或双主负载分担），主墙故障时业务会话毫秒无感切至备墙不断线！",
+        "plain": "下午案例题里有一整道大题专门考<strong>华为 USG 防火墙</strong>！记住下面 3 个“跟路由器不一样”的机关，保您防火墙大题 15 分全揣兜里：<br/><br/><strong>1. 防火墙对外发网站（NAT Server）的大坑：安全策略写“私网 IP”还是“公网 IP”？</strong><br/>记住顺序：外网包裹敲门找 `202.96.1.10:80` → 门口接待员（Server-Map）<strong>先</strong>帮它把地址改成真实内网地址 `192.168.100.10:80` → 然后才送到安检门（`security-policy`）检查！所以安检门上的放行单，目的地必须写<strong>内网真实 IP `192.168.100.10`</strong>（千万别写公网 IP！）！<br/><br/><strong>2. 总部连分公司配 IPSec VPN，最容易忘的 1 件事：`no-nat`！</strong><br/>北京总部的 `192.168.1.10` 想加密访问上海分公司的 `192.168.2.20`：如果出口防火墙先把源 IP `192.168.1.10` 用 Easy IP 翻译成了公网 IP `202.1.1.1`，那数据包就<strong>再也匹配不上 IPSec 的 ACL 3000（要求源是 `192.168.1.0`）</strong>，加密隧道彻底失效！<br/>所以必须先写一条规则：<strong>“凡是去上海分公司 `192.168.2.0` 的包，免做 NAT（`action no-nat`），原封不动送进 IPSec 加密隧道！”</strong><br/><br/><strong>3. 双防火墙 HRP 心跳线 = 双胞胎保安共享记事本</strong><br/>左保安（主墙）正在放行 5000 个连接，靠一根专用心跳线每秒把记事本（会话表）实时抄一份给右保安（备墙）——左保安突然晕倒了，右保安照着记事本接着放行，公司正在开的视频会议连一帧都不卡！",
+        "example": "<strong>【手把手核对防火墙 IPSec 免 NAT 的两条核心规则顺序！】</strong><br/><span class=\"mono\">nat-policy</span><br/>  <span class=\"mono\">rule name bypass_vpn</span>（<strong>必须排在普通上网 NAT 前面！</strong>）<br/>    <span class=\"mono\">source-zone trust</span> → <span class=\"mono\">destination-zone untrust</span><br/>    <span class=\"mono\">source-address 192.168.1.0 24</span> → <span class=\"mono\">destination-address 192.168.2.0 24</span><br/>    <strong><span class=\"mono\">action no-nat</span></strong>（放过它不做公网翻译，让 IPSec 隧道打包！）<br/>  <span class=\"mono\">rule name internet_nat</span><br/>    <span class=\"mono\">source-zone trust</span> → <span class=\"mono\">destination-zone untrust</span><br/>    <span class=\"mono\">source-address 192.168.1.0 24</span> → <span class=\"mono\">action source-nat easy-ip</span>",
+        "pitfall": "<strong>【考场 4 大超级高频坑！】</strong><br/>1. <strong>华为 USG 防火墙放行 NAT Server 网站流量时，`security-policy` 目的地址填 DMZ 私网真实 IP（先做目的 NAT 再查安全策略）！</strong><br/>2. <strong>配置站点到站点 IPSec VPN 时，必须把去往对端私网的流量做 `no-nat` 排除</strong>，且 `no-nat` 规则排在普通上网 NAT 规则之前！<br/>3. <strong>华为双防火墙热备同步会话表的协议叫 HRP（`hrp enable`），不是 HSRP 或 VRRP 本身</strong>（HRP 需配合 VRRP 或 VGMP 联动切换！）。<br/>4. <strong>新防火墙连接口 IP 都 ping 不通，立刻检查接口下是否敲了 `service-manage ping permit`！</strong>",
+        "mnemonic": "USG 防火墙接口先划区、ping 需开 service-manage；源 NAT 写 nat-policy，发网站先转私网再查安全策略（写内网 IP）；IPSec 四步 ACL/提议/IKE/策略挂公口，切记 VPN 流量先配 no-nat；双墙热备靠 HRP 心跳同步会话表！"
+      },
+      {
+        "id": "L8_8",
+        "num": 58,
+        "chapter": "ch8",
+        "duration": "26分钟",
+        "title": "第8章第8讲：下午案例分析“看图秒杀”万能答题模板与十大高频排错清单（考前通关秘籍！）",
+        "official": "<strong>【一、软考下午《应用技术》（4 道大题 · 75 分 · 45 分及格）四大固定题型与得分率攻略】</strong><br/>1. <strong>题型一：企业园区网规划与拓扑填空（约 15~20 分，最易拿满分！）</strong>：<br/>   • <strong>介质选型</strong>：≤100 米办公桌面用超五类/六类双绞线；楼内短距机房（≤550m）用多模光纤；跨楼/园区骨干（>550m~几十公里）必选<strong>单模光纤</strong>！<br/>   • <strong>安全摆位</strong>：防火墙/IPS <strong>串联</strong>在边界主干；IDS/SOC/流量审计 <strong>旁路接核心镜像口</strong>；WAF 放 <strong>DMZ 区 Web 服务器前端</strong>；堡垒机放运维管理区；<br/>   • <strong>高可用关键词</strong>：双核心堆叠/CSS + 跨设备 Eth-Trunk、双防火墙 HRP 热备、双出口 NQA/BFD 联动、服务器 RAID 5/10 冗余。<br/>2. <strong>题型二：IP 地址与 VLSM 子网规划表（约 15 分，纯算术白送分！）</strong>：<br/>   • 严格按人数<strong>“从大到小”</strong>分配；主机数满足 `2^h - 2 ≥ 终端数 + 网关`；步长 = `256 - 掩码`，起点必须是步长整数倍；点对点路由互联必用 `/30`；服务器/路由器 Loopback 用 `/32`！<br/>3. <strong>题型三：华为设备命令行配置填空（约 20~25 分，背熟 10 大模板直接稳拿 18+！）</strong>：<br/>   • 必背 10 组高频空：`vlan batch`、`port trunk allow-pass vlan`、`interface Vlanif`、`arp broadcast enable`、`active region-configuration`、`vrrp vrid ... track ... reduced`、`ospf network 反掩码`、`dhcp select global/relay`、`nat outbound / nat server`、`security-policy`！<br/>4. <strong>题型四：综合网络故障排查问答（约 15~20 分，按 OSI 分层答绝不漏得分点！）</strong>：<br/>   • <strong>万能 OSI 自下而上分层排查法</strong>：<br/>     ① <strong>物理层</strong>：查网线水晶头、光纤收发接反、电源、端口 `display ip interface brief` 物理是否 UP、速率双工是否匹配；<br/>     ② <strong>数据链路层</strong>：查接口 VLAN 划分、Trunk 是否漏放行 VLAN、两端 PVID 是否一致、STP 是否阻塞端口、ARP 缓存与 MAC 漂移；<br/>     ③ <strong>网络层</strong>：查 IP/掩码/默认网关、查 `display ip routing-table`（尤其<strong>回程路由！</strong>）、查 OSPF 邻居参数（区域/认证/MTU/Router ID）、查 NAT 转换表；<br/>     ④ <strong>传输与应用层</strong>：查 ACL 规则顺序与挂载方向、防火墙安全策略、DNS 解析、服务器监听端口是否开启！<br/><br/><strong>【二、下午案例“十大秒杀排错对照表”（考前背一遍，直接多拿 15 分！）】</strong><br/>1. 电脑 IP 变成 <strong>`169.254.x.x`</strong> → <strong>DHCP 故障</strong>（查 `dhcp enable` / 中继 Relay / 交换机 DHCP Snooping 是否漏配信任口）；<br/>2. 能 ping 通外网 IP（114.114.114.114）却打不开任何网址 → <strong>DNS 故障</strong>；<br/>3. 能 ping 通同室同事，ping 不通跨部门或外网 → <strong>默认网关填错 / 三层 Vlanif DOWN / 缺回程路由 / 缺 NAT</strong>；<br/>4. 华为单臂路由子接口配好了但 ping 不通网关 → <strong>漏敲 `arp broadcast enable`</strong>；<br/>5. 华为 MSTP 域映射写好了却不按多实例分流 → <strong>漏敲 `active region-configuration`</strong> 或三台交换机域名不一致；<br/>6. VRRP 主核心上行光纤断了但备核心没接管 → <strong>没配 `track` 上行口，或 `reduced` 扣分不够低（未低于备机 100）</strong>；<br/>7. OSPF 邻居一直卡在 `ExStart / Exchange` → <strong>两端接口 MTU 不一致</strong>（或 Router ID 冲突）；<br/>8. 出口双线主断不切备 → <strong>中间隔光猫接口假 UP，缺 NQA/BFD 联动</strong>；<br/>9. FTP 登录成功但列不出目录传不了文件 → <strong>主动模式 20 口被防火墙拦，改被动模式 PASV</strong>；<br/>10. 防火墙配了 NAT Server 但外网打不开官网 → <strong>安全策略未放行 `untrust → dmz`（或目的 IP 误写成了公网 IP 而非 DMZ 私网 IP！）</strong>！",
+        "plain": "50 岁考生考软考中级，最怕的往往不是上午选择题，而是下午 4 道案例大题（怕背不完命令、怕看拓扑图发懵）。其实下午题有极强的<strong>“套路重复率”</strong>，只要记住下面 3 条保命心法，及格 45 分轻轻松松：<br/><br/><strong>心法一：看不懂整张复杂拓扑图？用“铅笔圈块法”把图切成 3 块！</strong><br/>不管考场拓扑图画得多花哨，99% 全是固定三层积木：<strong>底下（接入层：VLAN/DHCP/端口安全）→ 中间（核心层：Vlanif/MSTP/VRRP/OSPF）→ 上头（边界出口：防火墙/NAT/VPN/双出口）</strong>！哪道小题问哪块，眼睛就只盯那一块，绝不自我吓唬！<br/><br/><strong>心法二：命令行填空想不起完整拼写怎么办？“抄上下行照葫芦画瓢”！</strong><br/>下午配置题通常会把 80% 的配置印在试卷上，只挖 5~6 个空！比如上面印着 `vrrp vrid 10 virtual-ip ...`，下面挖空让您写 VLAN 20 的配置——<strong>照着上面一行把 10 改成 20 就稳拿分！</strong>华为命令极其工整，千万别空着不写！<br/><br/><strong>心法三：排错简答题答不全怎么办？“按 1→2→3→4 层顺口溜往外倒！”</strong><br/>只要问“某故障可能的原因有哪些（请写出 3 点）”，按<strong>“查网线物理灯 → 查 VLAN/Trunk 放行 → 查 IP/网关/双向路由/NAT → 查 ACL/防火墙安全策略/DNS”</strong>四层各挑最贴合的写上，阅卷老师按得分点给分，答满 4 条稳稳把全分吃干抹净！",
+        "example": "<strong>【考场实战：20 秒快速核查下午交卷前 5 大防低级失误！】</strong><br/>1. OSPF 的 `network` 后面检查是不是填了<strong>反掩码</strong>（`0.0.0.255` 而不是 `255.255.255.0`）？<br/>2. 子网规划表里检查有没有把<strong>网络号（全 0）或广播地址（全 1）</strong>误填进了“可用主机范围”？<br/>3. 防火墙安全策略放行 DMZ 官网时，目的地址是不是填了<strong>内网 DMZ 私网 IP</strong>？<br/>4. 路由器配完默认路由，检查对端边界设备有没有配<strong>回程路由</strong>？<br/>5. 遇到选择填空给选项的（近几年机考越来越多下拉选择填空！），直接用咱们的排除法把明显错项划掉，准确率飙升 90%！",
+        "pitfall": "<strong>【下午机考连考 3 大时间与心态防坑！】</strong><br/>1. <strong>上午《基础知识》满 90 分钟即可交卷，把省下的 30 分钟带进下午！</strong>这样下午就有整整 <strong>150 分钟</strong>从容做 4 道案例题（平均每道大题近 37 分钟，时间极其充裕！）。<br/>2. <strong>第一题写卡壳了立刻跳过先做后面会做的！</strong>4 道题每道占约 18~20 分，先把白送分的子网规划表、设备选型和熟悉命令分全拿到手，心态立刻稳如泰山！<br/>3. <strong>简答题切忌长篇大论写作文</strong>，分点标号“（1）…（2）…（3）…”直击专业关键词（如“端口隔离”、“DHCP 中继”、“回程路由”、“反掩码”），阅卷人一眼就能给满分！",
+        "mnemonic": "下午四题有套路：拓扑选型看距离摆安全，子网表步长先大后小，命令填空照上下文抄，排错自下而上四层查（物理→VLAN/STP→IP/路由/NAT→ACL/防火/DNS）；上午省半时留下午，分点作答稳过四五！"
       },
       {
         "id": "L28",
-        "num": 52,
+        "num": 59,
         "chapter": "ch9",
         "duration": "10分钟",
         "title": "SNMP 网管协议、Windows 排错命令与网络分层定位",
@@ -2142,7 +2227,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L29",
-        "num": 53,
+        "num": 60,
         "chapter": "ch10",
         "duration": "12分钟",
         "title": "RAID 阵列、SAN/NAS 存储架构与综合布线六大子系统",
@@ -2154,7 +2239,7 @@ D. 关闭交换机电源
       },
       {
         "id": "L30",
-        "num": 54,
+        "num": 61,
         "chapter": "ch10",
         "duration": "12分钟",
         "title": "软考上午最后 5 分：高频网络专业英语 30 词速背表",
@@ -7171,51 +7256,803 @@ D. 关闭交换机电源
         ]
       },
       {
-        "id": "q69",
+        "id": "q8_1_1",
         "lessonId": "L27",
         "chapter": "ch8",
-        "title": "在华为交换机上把 G0/0/24 设为 Trunk 模式并放行 VLAN 10 和 20，正确命令组合是？",
+        "title": "【第8章第1讲·真题1】在华为 VRP 交换机中，工程师在接口视图 `[SW1-GigabitEthernet0/0/1]` 下完成了配置，现在想一键退回最高层级视图并把内存中的当前配置永久保存到闪存中防止断电丢失，应依次执行哪两条命令？",
         "options": [
-          "port link-type trunk 和 port trunk allow-pass vlan 10 20",
-          "switchport mode trunk 和 vlan batch 10 20",
-          "port link-type access 和 port default vlan 10 20",
-          "port trunk vlan 10 20"
-        ],
-        "answer": 0,
-        "steps": [
-          "华为交换机统一用 port 开头（switchport 是思科的），Trunk 放行固定句式 port trunk allow-pass vlan 10 20！选 A！"
-        ]
-      },
-      {
-        "id": "q70",
-        "lessonId": "L27",
-        "chapter": "ch8",
-        "title": "在华为路由器 OSPF 区域 0 中宣告网段 192.168.10.0/24（掩码 255.255.255.0），network 命令后应跟什么反掩码？",
-        "options": [
-          "255.255.255.0",
-          "0.0.0.255",
-          "0.0.255.255",
-          "255.255.255.255"
+          "quit 和 write",
+          "return 和 save",
+          "exit 和 copy running-config startup-config",
+          "undo 和 reload"
         ],
         "answer": 1,
         "steps": [
-          "华为 OSPF network 必须写反掩码：255.255.255.255 减 255.255.255.0 = 0.0.0.255！选 B！"
+          "✅ 为什么选 B：在华为 VRP 中，从任意深层视图一键退回用户视图 `<SW1>` 的命令是 `return`（或 `Ctrl+Z`）；然后在用户视图下执行 `save` 将内存配置永久写入闪存！",
+          "❌ 其他选项错在哪：",
+          "• A 错：`quit` 只能退回上一级系统视图 `[SW1]`（退不到用户视图），且 `write` 是思科保存命令不是华为命令。",
+          "• C 错：`copy running-config startup-config` 是典型的思科 IOS 保存命令，不是华为 VRP 命令。",
+          "• D 错：`undo` 是撤销删除配置，`reload`（华为为 `reboot`）是重启，没保存直接重启配置全丢！"
         ]
       },
       {
-        "id": "q71",
+        "id": "q8_1_2",
         "lessonId": "L27",
         "chapter": "ch8",
-        "title": "在华为设备上配置完路由与接口后，为防止断电重启配置丢失，必须在用户视图 <Huawei> 下执行？",
+        "title": "【第8章第1讲·真题2】按照等保 2.0 合规要求，管理员必须禁用华为交换机的明文 Telnet 远程管理，仅允许使用加密的 SSH（Stelnet）加 AAA 账号认证登入。以下配置在 `user-interface vty 0 4` 视图下最关键的两条命令是？",
         "options": [
-          "save",
-          "commit",
-          "display ip routing-table",
-          "undo shutdown"
+          "authentication-mode password 和 protocol inbound telnet",
+          "authentication-mode aaa 和 protocol inbound ssh",
+          "authentication-mode none 和 protocol inbound all",
+          "stp enable 和 dhcp enable"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：在虚拟终端线路 `user-interface vty 0 4` 下，配置 `authentication-mode aaa` 启用独立用户名+密码认证，配置 `protocol inbound ssh` 严格限制仅放行 SSH（TCP 22）加密接入并拒绝明文 Telnet！",
+          "❌ 其他选项错在哪：",
+          "• A 错：`protocol inbound telnet` 恰恰放行了被禁止的明文 Telnet，且 `password` 模式无法区分不同管理员个人账号。",
+          "• C 错：`authentication-mode none` 表示完全免密码登录，属于极其严重的安全事故！",
+          "• D 错：生成树和 DHCP 是全局网络功能，根本不能敲在 `vty` 远程登录视图下。"
+        ]
+      },
+      {
+        "id": "q8_1_3",
+        "lessonId": "L27",
+        "chapter": "ch8",
+        "title": "【第8章第1讲·真题3】机房新拆箱一台华为核心交换机（尚未配置任何管理 IP），工程师使用 Console 串口配置线直连笔记本电脑进行首次初始化配置（带外管理），串口终端软件的标准默认通信参数是？",
+        "options": [
+          "波特率 115200、7 位数据位、奇校验、2 位停止位",
+          "波特率 9600、8 位数据位、无奇偶校验、1 位停止位、无流控",
+          "波特率 1000000、16 位数据位、偶校验、1 位停止位",
+          "必须先配好 OSPF 协议才能用 Console 线登录"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：全行业路由交换机 Console 串口通信的绝对黄金默认参数是 `9600-8-N-1`（波特率 9600、8 数据位、无校验 None、1 停止位、无流控）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：波特率 115200 常见于部分嵌入式单片机或特定光模块，路由交换机标准 Console 为 9600、8 位无校验。",
+          "• C 错：异步串口不存在 16 位数据位和 1M 默认 Console 波特率。",
+          "• D 错：Console 属于纯物理“带外管理”，设备连 IP 和路由都没配甚至系统崩溃进 BootROM 时也能直接登录！"
+        ]
+      },
+      {
+        "id": "q8_1_4",
+        "lessonId": "L27",
+        "chapter": "ch8",
+        "title": "【第8章第1讲·真题4】在华为交换机 AAA 本地用户视图下配置管理员密码时，`local-user admin password cipher Admin@2026` 中的关键字 `cipher` 与 `simple` 的本质区别是？",
+        "options": [
+          "`cipher` 表示密码永久免费，`simple` 表示需要付费",
+          "`cipher` 会将密码加密成不可逆密文存入配置文件，防止他人查看配置泄密；`simple` 则是明文存储",
+          "`cipher` 只能设纯数字密码，`simple` 可以设字母密码",
+          "两者没有任何区别"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：配置密码时必须用 `cipher`（密文加密），这样执行 `display current-configuration` 导出配置时密码显示为长串加密密文；如果用 `simple` 会在旧版配置中明文暴露，违反安全审计规范！",
+          "❌ 其他选项错在哪：",
+          "• A 错：与收费免费毫无关系。",
+          "• C 错：`cipher` 支持大小写字母、数字和特殊符号组合的复杂强密码。",
+          "• D 错：两者在配置文件中的明文/密文存储安全性有天壤之别。"
+        ]
+      },
+      {
+        "id": "q8_1_5",
+        "lessonId": "L27",
+        "chapter": "ch8",
+        "title": "【第8章第1讲·真题5】在华为三层交换机故障排查中，网管希望用最简洁的一条命令同时查清“所有接口的 IP 地址、物理层 UP/DOWN 状态以及协议层 UP/DOWN 状态”，应执行哪条命令？",
+        "options": [
+          "display mac-address",
+          "display ip interface brief",
+          "display stp",
+          "display version"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：`display ip interface brief` 会以极其清爽的表格形式列出所有三层接口的 IP/掩码、Physical（物理层）和 Protocol（协议层）状态，是定位网线松动、接口 shutdown、Vlanif DOWN 的第一诊断命令！",
+          "❌ 其他选项错在哪：",
+          "• A 错：`display mac-address` 只看二层学习到的 MAC 地址表，看不到接口 IP 和三层协议状态。",
+          "• C 错：`display stp` 看的是二层生成树角色与阻塞状态，不显示接口 IP。",
+          "• D 错：`display version` 看的是设备型号、VRP 软件版本号和累计开机运行时间。"
+        ]
+      },
+      {
+        "id": "q8_2_1",
+        "lessonId": "L8_2",
+        "chapter": "ch8",
+        "title": "【第8章第2讲·真题1】某连锁酒店 200 间客房全部接入楼层交换机的同一个业务 VLAN 20（同一 IP 网段）。酒店要求“所有客房电脑都能正常访问网关上外网，但任意两间客房之间绝对不能互相扫描或二层互访”，最简单省资源的配置技术是？",
+        "options": [
+          "给 200 间客房划分 200 个独立 VLAN 和 200 个子网",
+          "在连接客房的接入端口下开启端口隔离（`port-isolate enable`），上行连网关的接口不开启隔离",
+          "在所有客房口下配置 `port link-type trunk`",
+          "拔掉所有客房网线改用蓝牙"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：端口隔离（Port Isolate）就是为酒店客房、宿舍、营业厅量身定做的神器——把所有终端口划在同一 VLAN 省掉海量 VLAN 与子网规划，只需在客房口配 `port-isolate enable`，房间之间立刻彻底二层隔离，而访问未隔离的上行网关畅通无阻！",
+          "❌ 其他选项错在哪：",
+          "• A 错：划 200 个 VLAN 和 200 个子网既极度浪费 IP 地址又让三层网关维护复杂十倍，完全没必要。",
+          "• C 错：客房电脑不识别 Trunk 带标签帧，改成 Trunk 全店客人立刻断网。",
+          "• D 错：蓝牙覆盖距离仅 10 米，完全不切实际。"
+        ]
+      },
+      {
+        "id": "q8_2_2",
+        "lessonId": "L8_2",
+        "chapter": "ch8",
+        "title": "【第8章第2讲·真题2】在华为接入层交换机上，工程师为员工口配置了边缘端口 `stp edged-port enable`，又在系统视图全局开启了 `stp bpdu-protection`。当某员工擅自将一台小交换机插在自己工位网口上并发出 BPDU 报文时，接入交换机会立刻采取什么保护动作？",
+        "options": [
+          "忽略该 BPDU，放任网络形成环路",
+          "立刻自动将该违规边缘端口置为 Error-Down（关闭状态），防止非法交换机破坏全网生成树拓扑",
+          "自动把全公司核心交换机重启",
+          "自动给该员工分配更高的千兆 VIP 带宽"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：全局开启 `stp bpdu-protection` 后，边缘端口就像装了捕兽夹——一旦收到不该出现的 BPDU 报文，交换机立刻将其强制关闭（Error-Down）并发告警，严防私接交换机抢当根桥或制造环路！",
+          "❌ 其他选项错在哪：",
+          "• A 错：不开启 BPDU 保护时边缘口只是退化为普通 STP 端口；开启 BPDU 保护后会直接关口阻断。",
+          "• C 错：只需精准关闭出事的单个违规接入端口，绝不会重启核心交换机影响全公司。",
+          "• D 错：非法私接设备会被阻断封禁，绝不会提速。"
+        ]
+      },
+      {
+        "id": "q8_2_3",
+        "lessonId": "L8_2",
+        "chapter": "ch8",
+        "title": "【第8章第2讲·真题3】大型企业机房里布满了华为、思科、新华三（H3C）多个品牌的交换机和路由器。网管在不拔网线的情况下，希望通过跨厂商国际标准协议直接查询本交换机每个接口直连的对端设备名称和接口编号，应全网开启哪种协议？",
+        "options": [
+          "CDP（思科发现协议）",
+          "LLDP（链路层发现协议，IEEE 802.1AB）",
+          "RIP 路由协议",
+          "POP3 协议"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：LLDP（Link Layer Discovery Protocol，IEEE 802.1AB）是国际开放的跨厂商二层邻居发现标准，华为/思科/H3C 全部兼容，敲 `lldp enable` 后用 `display lldp neighbor brief` 即可 1 秒摸清全机房连线拓扑！",
+          "❌ 其他选项错在哪：",
+          "• A 错：CDP 是思科（Cisco）私有协议，华为和 H3C 之间默认无法靠 CDP 互通。",
+          "• C 错：RIP 是三层动态路由协议，不汇报二层物理接口直连拓扑与设备型号。",
+          "• D 错：POP3 是收电子邮件的协议。"
+        ]
+      },
+      {
+        "id": "q8_2_4",
+        "lessonId": "L8_2",
+        "chapter": "ch8",
+        "title": "【第8章第2讲·真题4】在华为接入交换机上配置了端口安全（`port-security enable`）并限制最大 MAC 数为 1，防范员工私接集线器或发起 MAC 泛洪攻击。关于三种违规惩罚动作 `protect`、`restrict`、`shutdown` 的区别，说法正确的是？",
+        "options": [
+          "默认动作是 `restrict`（丢弃违规帧并发送告警日志）；`protect` 仅丢弃不告警；`shutdown` 最严格，直接将接口置为 Error-Down 关闭状态",
+          "三种动作全部会直接关闭物理接口",
+          "`protect` 会放行违规帧，只发告警",
+          "`shutdown` 只丢弃数据包，不关闭端口"
         ],
         "answer": 0,
         "steps": [
-          "切记退回尖括号用户视图 <Huawei> 敲 save 并按 y 确认存盘！选 A！"
+          "✅ 为什么选 A：精准记住端口安全惩罚三档力度——`protect`（静默丢包、不发告警）< `restrict`（默认！丢包 + 上报 Trap/日志告警）< `shutdown`（直接把违规接口物理关闭成 Error-Down）！",
+          "❌ 其他选项错在哪：",
+          "• B 错：只有 `shutdown` 会直接关闭物理接口，前两种只丢违规 MAC 的包，已学习的合法电脑依然正常通信。",
+          "• C 错：`protect` 同样会丢弃超限违规帧，绝不放行。",
+          "• D 错：恰恰相反，`shutdown` 的核心动作就是直接关闭该违规端口。"
+        ]
+      },
+      {
+        "id": "q8_2_5",
+        "lessonId": "L8_2",
+        "chapter": "ch8",
+        "title": "【第8章第2讲·真题5】工程师需要将一台 24 口华为接入交换机的 G0/0/1 到 G0/0/20 这 20 个接口全部统一设为 Access 模式并划入 VLAN 30。为了避免重复敲 20 次相同命令，在系统视图下最规范高效的方法是使用？",
+        "options": [
+          "interface Eth-Trunk 1",
+          "port-group group-member GigabitEthernet 0/0/1 to GigabitEthernet 0/0/20",
+          "vlan batch 1 to 20",
+          "ip route-static 0.0.0.0 0"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：华为临时端口组 `port-group group-member G0/0/1 to G0/0/20` 允许管理员一口气把 20 个接口拉进一个临时组里，敲一次 `port link-type access` 和 `port default vlan 30` 瞬间同时下发到全部 20 个端口，省时且零出错！",
+          "❌ 其他选项错在哪：",
+          "• A 错：Eth-Trunk 是把多根连向同一对端设备的链路捆绑成一条逻辑粗线，绝不能把接 20 台不同电脑的口捆成 Eth-Trunk！",
+          "• C 错：`vlan batch 1 to 20` 是批量创建 20 个 VLAN，不是把 20 个物理口划入同一个 VLAN 30。",
+          "• D 错：静态默认路由与批量划分二层接入接口毫无关系。"
+        ]
+      },
+      {
+        "id": "q8_3_1",
+        "lessonId": "L8_3",
+        "chapter": "ch8",
+        "title": "【第8章第3讲·真题1】某企业核心三层交换机下挂 VLAN 10（192.168.10.0/24）和 VLAN 20（192.168.20.0/24），核心交换机已配置 `ip route-static 0.0.0.0 0.0.0.0 10.0.0.2` 指向出口路由器，出口路由器已配好 Easy IP 上网。但员工电脑能 ping 通核心网关，却完全无法访问互联网，最可能漏配了哪项关键配置？",
+        "options": [
+          "核心交换机漏配了 STP 生成树",
+          "出口路由器上漏配了指向内网 `192.168.0.0/16`（下一跳 10.0.0.1 核心交换机）的回程静态路由",
+          "员工电脑漏配了 MAC 地址",
+          "核心交换机漏配了单臂路由子接口"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：下午网络排错头号经典坑！核心交换机通过默认路由把内网包送到了出口路由器，出口路由器也做了 NAT 送往公网，但外网回包到达出口路由器翻译回 `192.168.10.x` 后，如果出口路由器没有“指向核心交换机 `10.0.0.1` 的回程路由”，包就会被丢弃导致有去无回！",
+          "❌ 其他选项错在哪：",
+          "• A 错：员工电脑已经能正常 ping 通核心网关，说明二层交换链路完全畅通，不是 STP 问题。",
+          "• C 错：MAC 地址出厂固化在网卡硬件里，无需手工配置。",
+          "• D 错：核心已经是三层交换机（用 Vlanif），不需要单臂路由子接口。"
+        ]
+      },
+      {
+        "id": "q8_3_2",
+        "lessonId": "L8_3",
+        "chapter": "ch8",
+        "title": "【第8章第3讲·真题2】在核心三层交换机上，财务部在 VLAN 10（192.168.10.0/24），访客区在 VLAN 30（192.168.30.0/24）。现已编好高级 ACL 3000 禁止源 `192.168.30.0/24` 访问目的 `192.168.10.0/24`。为第一时间在网关入口拦住访客非法流量，应如何应用该 ACL？",
+        "options": [
+          "在 `interface Vlanif 30` 下执行 `traffic-filter inbound acl 3000`",
+          "在 `interface Vlanif 30` 下执行 `traffic-filter outbound acl 3000`",
+          "在 `interface Vlanif 10` 下执行 `traffic-filter inbound acl 3000`",
+          "不需要在任何接口调用，建好 ACL 3000 就会自动全机生效"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：站在核心交换机视角看流量流向——访客电脑（VLAN 30）发往财务部的数据包是从 `Vlanif 30` 钻进交换机三层引擎的（入方向 `inbound`），再从 `Vlanif 10` 出去（出方向 `outbound`）！因此挂在 `Vlanif 30` 的 `inbound` 最精准高效！",
+          "❌ 其他选项错在哪：",
+          "• B 错：`Vlanif 30` 的 `outbound` 是发回给访客电脑的返程包（源 IP 是财务、目的 IP 是访客），与 ACL 3000 规则完全对不上！",
+          "• C 错：`Vlanif 10` 的 `inbound` 是财务部发出来的包，不是访客发进来的包（若挂在 Vlanif 10 应选 `outbound`）。",
+          "• D 错：ACL 创建后如果不通过 `traffic-filter` / `nat` 等方式调用，绝不会自动生效！"
+        ]
+      },
+      {
+        "id": "q8_3_3",
+        "lessonId": "L8_3",
+        "chapter": "ch8",
+        "title": "【第8章第3讲·真题3】企业要求用三层交换机的高级 ACL 实现“允许研发部（192.168.20.0/24）主动访问财务 Web 服务器（10.1.1.10:80），但严禁财务服务器主动发起 TCP 连接访问研发部”。如果直接写一条 `deny tcp source 10.1.1.10 0 destination 192.168.20.0 0.0.0.255` 会把研发部看网页的返程回包也一并杀掉！解决该单向访问难题应在 ACL 中配合使用哪个 TCP 关键字？",
+        "options": [
+          "established（放行已建立连接的 ACK/RST 返程包，拒绝新发起的纯 SYN 请求）",
+          "no-pat",
+          "root primary",
+          "passive-interface"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：在无状态的普通路由器/交换机 ACL 中，利用 TCP 标志位检测——先写 `permit tcp source 10.1.1.10 0 destination 192.168.20.0 0.0.0.255 established`（只放行带有 ACK 或 RST 标志的返程数据包！），后面再跟 `deny tcp`，就能拦截财务主动发起的首次 SYN 握手包，同时完美放行研发访问财务的返程回包！",
+          "❌ 其他选项错在哪：",
+          "• B 错：`no-pat` 是动态 NAT 禁用端口复用的参数。",
+          "• C 错：`root primary` 是 STP 生成树指定主根桥的命令。",
+          "• D 错：`passive-interface`（华为叫 `silent-interface`）是路由协议禁止接口发路由更新的命令。"
+        ]
+      },
+      {
+        "id": "q8_3_4",
+        "lessonId": "L8_3",
+        "chapter": "ch8",
+        "title": "【第8章第3讲·真题4】某公司在核心三层交换机上把物理接口 G0/0/24 连向出口防火墙，该款盒式三层交换机不支持 `undo portswitch` 命令。网管如何给核心交换机配一个独立的三层互联 IP（10.0.0.1/30）与防火墙（10.0.0.2/30）通信？",
+        "options": [
+          "新建独立互联 VLAN 100，把 G0/0/24 划为 Access VLAN 100，再创建 `interface Vlanif 100` 配置 IP 10.0.0.1/30",
+          "直接放弃连接防火墙",
+          "把 G0/0/24 改成半双工就能直接配 IP",
+          "把防火墙的 IP 改成和员工一样的 VLAN 10 网段并关闭三层转发"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：这是华为 S5700 等盒式三层交换机连接防火墙/出口路由器的绝对标准套路——新建专属互联 VLAN（如 VLAN 100），将物理上联口设为 Access 划入 VLAN 100，再在 `interface Vlanif 100` 下配 `/30` 互联 IP！",
+          "❌ 其他选项错在哪：",
+          "• B 错：盒式三层交换机本来就是用互联 Vlanif 接出口防火墙的，完全正常。",
+          "• C 错：双工模式与接口能否直接配 IP 毫无关系。",
+          "• D 错：关闭三层转发会导致所有部门 VLAN 间全部无法互通。"
+        ]
+      },
+      {
+        "id": "q8_3_5",
+        "lessonId": "L8_3",
+        "chapter": "ch8",
+        "title": "【第8章第3讲·真题5】在核心交换机启用本地 DHCP 全局地址池（`ip pool vlan10`）给 VLAN 10 终端自动发 IP 后，若要排查当前已经成功分配出去的 IP 列表、对应客户端 MAC 地址及剩余租约时间，应执行哪条华为命令？",
+        "options": [
+          "display ip pool name vlan10 used",
+          "display stp brief",
+          "display ospf lsdb",
+          "display acl all"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：`display ip pool name <池名> used` 是华为查看全局 DHCP 地址池已分配清单、对应终端 MAC 地址、过期租约与剩余可用数目的标准排错命令！",
+          "❌ 其他选项错在哪：",
+          "• B 错：`display stp brief` 查看的是生成树端口角色与转发/阻塞状态。",
+          "• C 错：`display ospf lsdb` 查看的是 OSPF 链路状态数据库。",
+          "• D 错：`display acl all` 查看的是 ACL 访问控制规则及命中计数。"
+        ]
+      },
+      {
+        "id": "q8_4_1",
+        "lessonId": "L8_4",
+        "chapter": "ch8",
+        "title": "【第8章第4讲·真题1】在双核心交换机（SW1、SW2）加接入交换机（SW3）的三角形高可用组网中，同时部署了 MSTP 和 VRRP 实现 VLAN 10 与 VLAN 20 的负载分担。为什么必须保证“VLAN 10 的 MSTP 主根桥与 VRRP Master 同在 SW1，VLAN 20 的 MSTP 主根桥与 VRRP Master 同在 SW2”？",
+        "options": [
+          "如果不对齐，交换机通电会立刻烧毁主板",
+          "如果 MSTP 根桥与 VRRP 主网关分处两台不同核心，会导致业务流量先走另一侧核心再横穿核心互联链路绕回主网关，产生严重的次优路径并浪费横穿带宽",
+          "华为系统规定 VRRP Master 只能配在优先级为 32768 的设备上",
+          "为了强制阻塞掉两台核心之间所有的上行光纤"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：下午压轴简答题满分标准答案！MSTP 决定了二层物理数据往左走还是往右走，VRRP 决定了三层网关在左边还是右边！唯有让二者严格“同侧对齐”，流量才能直接走最短直达链路到达主网关，彻底避免绕行次优路径！",
+          "❌ 其他选项错在哪：",
+          "• A 错：不对齐依然能通（不会烧毁主板），只是出现严重的绕路次优路径性能隐患。",
+          "• C 错：VRRP 优先级范围是 1~254（默认 100），32768 是 STP 桥优先级，别张冠李戴！",
+          "• D 错：MSTP + VRRP 双活的目的恰恰是让左右两条上行光纤各承接一半 VLAN 实现 100% 利用，而不是全阻塞。"
+        ]
+      },
+      {
+        "id": "q8_4_2",
+        "lessonId": "L8_4",
+        "chapter": "ch8",
+        "title": "【第8章第4讲·真题2】工程师在华为交换机的 `stp region-configuration` 视图下配置了域名 `region-name CORP` 以及 `instance 1 vlan 10`、`instance 2 vlan 20`，随后直接 `quit` 退出并保存。但检查发现 MSTP 实例根本没有生效，最关键的漏敲命令是？",
+        "options": [
+          "arp broadcast enable",
+          "active region-configuration",
+          "undo summary",
+          "dhcp enable"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：下午 MSTP 填空题头号必考行！在 `stp region-configuration` 视图下修改完域名和 VLAN 实例映射后，必须执行 `active region-configuration` 显式激活域配置，否则全部改动不会生效！",
+          "❌ 其他选项错在哪：",
+          "• A 错：`arp broadcast enable` 是华为路由器单臂路由子接口必敲命令。",
+          "• C 错：`undo summary` 是 RIPv2 关闭自动汇总的命令。",
+          "• D 错：`dhcp enable` 是全局开启 DHCP 服务的命令。"
+        ]
+      },
+      {
+        "id": "q8_4_3",
+        "lessonId": "L8_4",
+        "chapter": "ch8",
+        "title": "【第8章第4讲·真题3】要使双核心 SW1、SW2 与接入交换机 SW3 全部成功加入同一个 MST 域以协同计算多棵生成树，这三台交换机上哪三项 MST 域配置参数必须保持完全一致？",
+        "options": [
+          "管理 IP 地址、设备主机名、MAC 地址",
+          "域名（region-name）、修订级别（revision-level）、VLAN 与实例的映射关系表",
+          "VRRP 优先级、接口速率、登录密码",
+          "只需要三台交换机都插上网线即可，无需任何一致参数"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：IEEE 802.1s（MSTP）铁律——判定多台交换机是否属于同一 MST 域的唯一依据就是三要素全同：① 域名（region-name）；② 修订级别（revision-level）；③ VLAN 到 Instance 的映射表！",
+          "❌ 其他选项错在哪：",
+          "• A 错：每台交换机的管理 IP、主机名和 MAC 地址天然各不相同，绝不能相同！",
+          "• C 错：VRRP 优先级故意设成一高一低（如 120 vs 100）来选主备，跟 MST 域划分无关。",
+          "• D 错：三要素只要有一项不匹配，交换机就会彼此视为不同 MST 域，导致跨实例负载分担彻底失效！"
+        ]
+      },
+      {
+        "id": "q8_4_4",
+        "lessonId": "L8_4",
+        "chapter": "ch8",
+        "title": "【第8章第4讲·真题4】在双核心 MSTP 组网中，为了将左核心 SW1 设为实例 1 的主根桥、同时设为实例 2 的备份根桥，在华为系统视图下最简洁标准的命令组合是？",
+        "options": [
+          "stp root primary 和 stp root secondary",
+          "stp instance 1 root primary 和 stp instance 2 root secondary",
+          "vrrp instance 1 master 和 vrrp instance 2 backup",
+          "stp priority 120"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：在 MSTP 多实例模式下，必须加上 `instance <编号>` 来分别为不同实例指定主/备根桥——`stp instance 1 root primary`（优先级设为 0）和 `stp instance 2 root secondary`（优先级设为 4096）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：不写 `instance <编号>` 默认只修改了实例 0（公共生成树），而且同一台设备不能同时又是实例 0 主根又是备根。",
+          "• C 错：VRRP 没有 `vrrp instance` 这种语法，VRRP 用 `vrrp vrid ... priority ...`。",
+          "• D 错：STP 桥优先级修改步长必须是 4096 的整数倍，120 根本是非法参数直接报错！"
+        ]
+      },
+      {
+        "id": "q8_4_5",
+        "lessonId": "L8_4",
+        "chapter": "ch8",
+        "title": "【第8章第4讲·真题5】在新一代大型园区网络升级改造中，许多企业选择用“两台框式核心交换机组建 CSS 堆叠 + 向下联接入交换机配置跨设备 Eth-Trunk”来替代传统的“MSTP + VRRP”架构，这种演进最突出的工程优势是？",
+        "options": [
+          "逻辑上变成单一核心设备，彻底消除物理二层环路（无需 MSTP 阻塞端口），无需配置复杂 VRRP 且故障切换达到毫秒级",
+          "省去了购买两台核心交换机的硬件预算",
+          "可以把所有接入网线缩短到 1 米以内",
+          "彻底不再需要划分 VLAN"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：框式堆叠（CSS）/盒式堆叠（iStack）+ 跨设备链路聚合是现代园区网“去环路、极简化”的终极方案——两台物理核心虚拟成逻辑 1 台，双上行捆成 1 条逻辑 Eth-Trunk，彻底消灭环路、100% 并发转发且倒换极快！",
+          "❌ 其他选项错在哪：",
+          "• B 错：依然需要购买两台高性能核心交换机及专用堆叠卡/线缆。",
+          "• C 错：堆叠不会缩短大楼楼层到机房的物理布线距离。",
+          "• D 错：不同部门隔离广播域依然需要正常划分 VLAN。"
+        ]
+      },
+      {
+        "id": "q8_5_1",
+        "lessonId": "L8_5",
+        "chapter": "ch8",
+        "title": "【第8章第5讲·真题1】在运行 OSPF 的核心三层交换机上，工程师把连接员工办公电脑的业务接口 `Vlanif 10` 配置为静默接口（`silent-interface Vlanif 10`）。关于该配置的实际效果，下列说法完全正确的是？",
+        "options": [
+          "Vlanif 10 接口会被直接关闭，VLAN 10 员工彻底断网",
+          "Vlanif 10 所属网段的路由依然正常被 OSPF 宣告给其他路由器，但该接口禁止收发 OSPF Hello 报文，既节省资源又防止员工侧伪造 OSPF 邻居",
+          "Vlanif 10 所属网段会从全网 OSPF 路由表中彻底消失",
+          "应该把连接两台核心路由器之间的互联接口也配成静默接口"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：`silent-interface` 是 OSPF 生产网标配安全优化命令——保留把该接口直连网段写进 1 类 LSA 通告给全网的能力，同时禁止向终端用户网段发送/接收 OSPF Hello 报文，彻底杜绝终端私接路由器伪造 OSPF 邻接！",
+          "❌ 其他选项错在哪：",
+          "• A 错：静默接口只禁发 OSPF 协议控制包，绝不会关闭接口或影响员工正常业务上网。",
+          "• C 错：网段路由依然正常宣告出去，只是不从这个口往外找 OSPF 邻居。",
+          "• D 错：两台核心路由器之间的互联口必须靠 Hello 建邻，配成静默接口会立刻把核心 OSPF 邻居掐断！"
+        ]
+      },
+      {
+        "id": "q8_5_2",
+        "lessonId": "L8_5",
+        "chapter": "ch8",
+        "title": "【第8章第5讲·真题2】在企业出口边界路由器上，希望不管本机当前路由表中是否存在静态默认路由，都强制向内部 OSPF 自治系统下发一条默认路由（0.0.0.0/0）指引内网流量出网，应在 OSPF 视图下执行哪条华为命令？",
+        "options": [
+          "ip route-static 0.0.0.0 0.0.0.0",
+          "default-route-advertise always",
+          "import-route direct",
+          "undo summary"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：在 OSPF 视图下，`default-route-advertise` 需本机已有默认路由才会下发；加上关键字 `always` 后，无条件强制产生 5 类默认 LSA 通告给全网 OSPF 路由器！",
+          "❌ 其他选项错在哪：",
+          "• A 错：这是在本机写一条静态默认路由，不会自动下发同步给内网其他几十台 OSPF 路由器。",
+          "• C 错：`import-route direct` 是把直连网段引入 OSPF，不能下发默认路由（OSPF 出于防环默认不会通过 `import-route static` 引入默认路由！）。",
+          "• D 错：`undo summary` 是 RIPv2 关闭自动汇总的命令。"
+        ]
+      },
+      {
+        "id": "q8_5_3",
+        "lessonId": "L8_5",
+        "chapter": "ch8",
+        "title": "【第8章第5讲·真题3】在华为 OSPF 路由引入配置中，关于外部路由类型 `Type 1`（E1）与 `Type 2`（E2）的区别，下列说法完全正确的是？",
+        "options": [
+          "华为默认引入类型为 Type 2（开销仅算外部开销、不累加内部链路开销）；Type 1 会累加“外部开销 + 内部所有路径开销”，在多出口场景下选路更精确",
+          "华为默认引入类型为 Type 1，且 Type 2 优先级高于 Type 1",
+          "Type 1 和 Type 2 的开销计算方法完全相同",
+          "Type 2 会累加全网所有内部链路开销"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：华为 `import-route` 默认生成 ASE Type 2 路由（只看外部默认 Cost=1，不加内部沿途 Cost）；而 Type 1 同时累加外部与内部总开销，选路更真实准确，且在 OSPF 选路规则中 Type 1 永远优先于 Type 2！",
+          "❌ 其他选项错在哪：",
+          "• B 错：默认是 Type 2，且选路优先级是 Type 1 高于 Type 2，全写反了。",
+          "• C 错：是否累加内部路径开销正是两者最本质的区别。",
+          "• D 错：累加内部所有链路开销的是 Type 1，不是 Type 2。"
+        ]
+      },
+      {
+        "id": "q8_5_4",
+        "lessonId": "L8_5",
+        "chapter": "ch8",
+        "title": "【第8章第5讲·真题4】在配置路由过滤策略时，为什么网络工程师通常优先选用“IP 前缀列表（`ip ip-prefix`）”而不是普通 ACL 来精准匹配路由条目？",
+        "options": [
+          "前缀列表配置命令比 ACL 短得多",
+          "前缀列表既能匹配网络地址前缀，又能精确指定子网掩码长度范围（如 `/24 ~ /26`），而普通 ACL 无法区分相同网络号但不同掩码长度的路由",
+          "普通 ACL 根本不能用于任何路由器设备",
+          "前缀列表可以直接用来加密 OSPF 报文"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：比如路由表里同时有 `192.168.0.0/16` 和 `192.168.0.0/24`，普通 ACL 只看 IP 前缀根本分不清它俩的掩码长度；而 `ip ip-prefix` 通过 `greater-equal` 和 `less-equal` 可以精准锁定掩码长度，是路由策略过滤的不二利器！",
+          "❌ 其他选项错在哪：",
+          "• A 错：不是因为字数短，而是因为精准匹配掩码长度的强大能力。",
+          "• C 错：ACL 广泛用于路由器接口报文过滤、NAT 和 IPSec，只是做“路由条目过滤”不如前缀列表精准。",
+          "• D 错：前缀列表只做路由条目匹配，不具备报文加密功能。"
+        ]
+      },
+      {
+        "id": "q8_5_5",
+        "lessonId": "L8_5",
+        "chapter": "ch8",
+        "title": "【第8章第5讲·真题5】在华为设备上创建路由策略 `route-policy FILTER` 时，工程师只写了一个拒绝节点 `route-policy FILTER deny node 10`（用来过滤掉某条不想要的路由），没有再写其他任何 `permit` 节点，就直接在 OSPF 引入时调用了该策略。结果会发生什么？",
+        "options": [
+          "精准过滤掉那 1 条路由，其余所有路由正常引入",
+          "全部路由（包括正常路由）统统被过滤掉，1 条也引不进来！（因 route-policy 末尾默认隐含拒绝所有！）",
+          "所有路由包括被拒绝的那条全部被引入",
+          "路由器自动死机重启"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：超级经典的路由策略排错坑！`route-policy` 和 `ip ip-prefix` 末尾默认全部隐含 `deny all`！因此写完 `deny node 10` 后，必须在最后补写一条空的兜底放行节点 `route-policy FILTER permit node 20`（不写 if-match 即放行其余所有），否则所有正常路由全被一锅端！",
+          "❌ 其他选项错在哪：",
+          "• A 错：那是华为接口 `traffic-filter` 调用普通 ACL 的表现，不是 `route-policy` 的行为！",
+          "• C 错：未命中 node 10 的路由会撞上末尾隐含 deny，全被拒绝。",
+          "• D 错：策略过滤只丢弃路由条目，绝不会导致设备死机重启。"
+        ]
+      },
+      {
+        "id": "q8_6_1",
+        "lessonId": "L8_6",
+        "chapter": "ch8",
+        "title": "【第8章第6讲·真题1】某公司出口路由器接电信主线（经运营商光猫中转）和联通备线，配置了主默认路由（优先级 60）和联通浮动静态默认路由（优先级 80）。结果某天小区外主干光缆被挖断，公司全员断网且并未自动切到联通备线。最根本的原因及标准解决方案是？",
+        "options": [
+          "联通优先级 80 设得太大了，应该改成 200",
+          "由于中间隔着光猫，路由器物理口仍保持 UP 无法感知远端断纤，主路由未撤销；应配置主静态路由联动 NQA 或 BFD 探测远端连通性",
+          "浮动静态路由只能用于单出口网络",
+          "应把主备两条路由优先级都改成 100"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：生产网第一高频故障！静态路由默认只看本地物理接口是不是 UP——隔着光猫或二层传输设备时，远端断纤本地口照样 UP，静态路由纹丝不动！必须联动 NQA（ICMP 探针）或 BFD（毫秒检测）端到端探测远端网关，一断立刻撤销主路由切备线！",
+          "❌ 其他选项错在哪：",
+          "• A 错：80 已经劣于 60 完全正确，改 200 依然切不过去，病根在主路由没撤销！",
+          "• C 错：浮动静态路由本来就是专为双出口主备切换设计的。",
+          "• D 错：优先级都改 100 会变成等价负载分担（ECMP），导致一半流量继续往断掉的电信黑洞里掉！"
+        ]
+      },
+      {
+        "id": "q8_6_2",
+        "lessonId": "L8_6",
+        "chapter": "ch8",
+        "title": "【第8章第6讲·真题2】在华为出口路由器上使用 MQC 策略路由（PBR）实现“研发部（192.168.10.0/24）访问外网强行重定向走电信下一跳 `202.96.1.1`”，以下三步配置要素及接口挂接方向完全正确的是？",
+        "options": [
+          "traffic classifier（配 ACL）+ traffic behavior（配 `redirect ip-nexthop 202.96.1.1`）+ traffic policy，应用在“内网口入方向（inbound）”",
+          "只配 ACL 3001，应用在电信外网口的出方向（outbound）",
+          "traffic behavior 配 `deny`，应用在电信外网口入方向",
+          "在 OSPF 里把电信接口 Cost 改为 1"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：华为 MQC 策略路由（PBR）铁律三步曲——`classifier` 圈定源网段、`behavior` 执行 `redirect ip-nexthop` 重定向下一跳、`policy` 绑定两者并应用在“内网流量进入路由器的入接口（inbound）”，在查普通路由表之前完成改道！",
+          "❌ 其他选项错在哪：",
+          "• B 错：数据包已经跑到外网出接口时早就走完路由选路流程了，在出接口无法再做下一跳重定向。",
+          "• C 错：behavior 配 `deny` 是直接丢弃数据包，不是分流到电信出口。",
+          "• D 错：调整 OSPF Cost 会影响所有部门（按目的路由），做不到“按源网段研发走电信、办公走联通”。"
+        ]
+      },
+      {
+        "id": "q8_6_3",
+        "lessonId": "L8_6",
+        "chapter": "ch8",
+        "title": "【第8章第6讲·真题3】工程师配置完上述双出口 PBR 策略路由后，研发部员工能正常走电信上外网了，却突然发现“研发部再也连不上公司内网其他部门（192.168.20.0/24）的服务器了”。最可能的原因是？",
+        "options": [
+          "公司内网服务器全部同时断电了",
+          "PBR 所引用的 ACL 中未把“访问内网其他网段（192.168.0.0/16）”的流量用 `deny` 规则排除在外，导致内网互访包也被重定向踢到了电信公网！",
+          "电信宽带欠费停机了",
+          "研发部电脑的 DNS 填错了"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：双出口 PBR 实战头号大坑！由于 PBR 优先级高于普通路由表，如果 ACL 直接 `permit ip source 192.168.10.0 0.0.0.255` 没排除内网目的段，研发去访问内网 192.168.20.x 也会被 PBR 一脚踹去电信公网！必须在 ACL 最前面先加 `rule 5 deny ip source 192.168.10.0 0.0.0.255 destination 192.168.0.0 0.0.255.255` 让内网互访回归正常路由表！",
+          "❌ 其他选项错在哪：",
+          "• A 错：其他部门还能正常访问内网服务器，并非断电。",
+          "• C 错：题干明确说研发部走电信上外网完全正常，电信没欠费。",
+          "• D 错：直接 ping 内网 IP 也不通，与 DNS 无关。"
+        ]
+      },
+      {
+        "id": "q8_6_4",
+        "lessonId": "L8_6",
+        "chapter": "ch8",
+        "title": "【第8章第6讲·真题4】某企业双出口路由器同时接入电信（G0/0/1）和联通（G0/0/2），平时走电信上网正常；但当电信主线断线、路由表已成功切换为联通默认路由后，全公司依然打不开任何网页。排查发现最常见的配置遗漏是？",
+        "options": [
+          "忘了在联通外网出口 G0/0/2 上配置 NAT（如 `nat outbound 2000`）",
+          "忘了在 G0/0/2 上开启生成树 STP",
+          "忘了在 G0/0/2 上配置 DHCP 中继",
+          "忘了把联通网线换成交叉线"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：双出口最容易犯的低级错——只在电信主口 `G0/0/1` 配了 `nat outbound 2000`，忘了在联通备口 `G0/0/2` 也配 NAT！切到联通后，内网私网源 IP 直接发往联通公网，运营商路由器瞬间将其丢弃！",
+          "❌ 其他选项错在哪：",
+          "• B 错：三层路由器广域外网口不跑二层生成树 STP。",
+          "• C 错：外网口面向运营商，绝不需要配置内网 DHCP 中继。",
+          "• D 错：现代路由器网口均支持线序自动翻转，且题干表明联通线路路由本身已正常切换。"
+        ]
+      },
+      {
+        "id": "q8_6_5",
+        "lessonId": "L8_6",
+        "chapter": "ch8",
+        "title": "【第8章第6讲·真题5】在华为 PBR 策略路由中，流分类引用的 ACL 里写了一条 `rule 5 deny ip source 192.168.10.0 0.0.0.255 destination 192.168.20.0 0.0.0.255`。当研发部访问 `192.168.20.5` 命中该条 `deny` 规则时，路由器对该数据包的处理是？",
+        "options": [
+          "立刻丢弃该数据包",
+          "不执行 PBR 重定向动作，而是将该数据包交还给普通 IP 路由表按正常路由转发",
+          "强行重定向到电信公网",
+          "关闭研发部交换机端口"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：超级重要的华为概念区分！只有 `traffic-filter` 调用 ACL 时，`deny` 才代表丢弃数据包；在 PBR 策略路由、NAT、IPSec 等业务引用 ACL 做“流量匹配”时，`deny` 仅代表“不命中本策略，绕过重定向回归普通路由表正常转发”！",
+          "❌ 其他选项错在哪：",
+          "• A 错：混淆了 `traffic-filter` 过滤和 PBR 流量匹配中 `deny` 的不同语义。",
+          "• C 错：只有命中 `permit` 规则的包才会执行 `redirect` 重定向。",
+          "• D 错：ACL 匹配绝不会关闭物理端口。"
+        ]
+      },
+      {
+        "id": "q8_7_1",
+        "lessonId": "L8_7",
+        "chapter": "ch8",
+        "title": "【第8章第7讲·真题1】在华为 USG6000 防火墙上配置 NAT Server，将外网公网 IP `202.96.1.10` 的 80 端口映射到 DMZ 区官网服务器 `192.168.100.10` 的 80 端口。随后在 `security-policy` 中放行 Untrust → DMZ 流量时，`destination-address` 字段必须填写哪个 IP？",
+        "options": [
+          "必须填写公网 IP `202.96.1.10`",
+          "必须填写转换后的 DMZ 真实私网 IP `192.168.100.10`（因华为 USG 先做目的 NAT 转换，再匹配安全策略！）",
+          "必须填写 `0.0.0.0`",
+          "配完 NAT Server 后无需配置任何安全策略即可直接访问"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：下午华为 USG 防火墙案例第一经典大坑！华为防火墙内部转发流程是先查 Server-Map 表完成目的 NAT（把 `202.96.1.10` 翻译成 `192.168.100.10`），然后再送入安全策略检查，因此安全策略里的 `destination-address` 必须填真实私网 IP `192.168.100.10`！",
+          "❌ 其他选项错在哪：",
+          "• A 错：填公网 IP 会导致目的地址匹配失败，包直接被安全策略默认 deny 拦截，外网死活打不开官网！",
+          "• C 错：放行 `0.0.0.0` 等同向全网暴露整个 DMZ 区所有主机，违反最小权限安全原则。",
+          "• D 错：华为 USG 跨安全区域（Untrust → DMZ）默认全部拒绝，必须配安全策略放行！"
+        ]
+      },
+      {
+        "id": "q8_7_2",
+        "lessonId": "L8_7",
+        "chapter": "ch8",
+        "title": "【第8章第7讲·真题2】北京总部 USG 防火墙（内网 192.168.1.0/24）同时配置了“员工 Easy IP 上网”和“到上海分公司（192.168.2.0/24）的站点到站点 IPSec VPN”。配置完成后员工能上百度，但就是 ping 不通上海分公司内网，抓包发现去上海的数据包被错误转换成了公网 IP。最关键的排错修复是？",
+        "options": [
+          "在 `nat-policy` 中普通上网 NAT 规则之前，新增一条匹配 `192.168.1.0/24 → 192.168.2.0/24` 的 `action no-nat` 规则，排除 VPN 流量免做 NAT",
+          "删除上网 Easy IP 规则让全公司断网",
+          "把 IPSec 协议从 ESP 改成 AH",
+          "关闭防火墙所有安全策略"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：防火墙/路由器同时做上网 NAT 和 IPSec VPN 时的经典必考坑！源 NAT 如果把去往分公司的私网源 IP 改成了公网 IP，就会导致包再也匹配不上 IPSec 的 ACL 感兴趣流！必须在 NAT 策略最前面加一条 `action no-nat` 把 VPN 互访流量豁免出来！",
+          "❌ 其他选项错在哪：",
+          "• B 错：删掉上网 NAT 会导致全公司不能访问公网互联网。",
+          "• C 错：改成 AH 不仅解决不了被源 NAT 篡改源 IP 的问题，还会失去加密和 NAT 穿越能力。",
+          "• D 错：关闭安全策略违背安全规范，且依然解决不了源 NAT 误转换源 IP 的问题。"
+        ]
+      },
+      {
+        "id": "q8_7_3",
+        "lessonId": "L8_7",
+        "chapter": "ch8",
+        "title": "【第8章第7讲·真题3】在华为双 USG 防火墙高可用出口组网中，两台防火墙之间通过专用心跳线运行哪项协议来实时同步安全策略配置与动态会话状态表，确保主墙宕机时正在进行的业务连接毫秒无感切换不断线？",
+        "options": [
+          "OSPF",
+          "HRP（华为冗余协议）",
+          "SNMP",
+          "DHCP"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：HRP（Huawei Redundancy Protocol，华为冗余协议）专门用于两台华为 USG 防火墙之间实时同步配置命令和动态状态会话表，实现主备或负载分担双机热备无缝切换！",
+          "❌ 其他选项错在哪：",
+          "• A 错：OSPF 只同步三层路由表，不同步防火墙的状态会话表和安全策略。",
+          "• C 错：SNMP 用于网管监控告警，不负责双防火墙会话热备。",
+          "• D 错：DHCP 用于给终端自动分配 IP 地址。"
+        ]
+      },
+      {
+        "id": "q8_7_4",
+        "lessonId": "L8_7",
+        "chapter": "ch8",
+        "title": "【第8章第7讲·真题4】在华为 USG6000 防火墙上为新配置的内网接口 G1/0/1 配好了 IP `10.0.0.2/30` 并划入了 Trust 区，但内网核心交换机 `10.0.0.1` 死活 ping 不通 `10.0.0.2`。最常见的原因是在 G1/0/1 接口下默认关闭了哪项管理权限？",
+        "options": [
+          "未在接口下配置 `service-manage ping permit`",
+          "未在接口下配置 `port link-type trunk`",
+          "未在接口下配置 `stp enable`",
+          "未在接口下配置 `dhcp select global`"
+        ],
+        "answer": 0,
+        "steps": [
+          "✅ 为什么选 A：华为新 USG 防火墙出于极致安全加固考虑，业务接口默认关闭了 ping/https/ssh 等发往防火墙自身的访问控制！必须手动在接口下执行 `service-manage ping permit`（或放行 Trust → Local 策略），才能 ping 通防火墙接口 IP！",
+          "❌ 其他选项错在哪：",
+          "• B 错：防火墙互联口通常是三层路由口，不需要配成二层 Trunk。",
+          "• C 错：三层路由口不运行二层 STP。",
+          "• D 错：固定互联静态 IP 与 DHCP 无关。"
+        ]
+      },
+      {
+        "id": "q8_7_5",
+        "lessonId": "L8_7",
+        "chapter": "ch8",
+        "title": "【第8章第7讲·真题5】华为新一代 USG 防火墙上配置内网员工复用出口公网 IP 上网（Easy IP），其标准命令所属的配置视图和动作关键字是？",
+        "options": [
+          "在出口物理接口视图下敲 `nat outbound 2000`",
+          "在全局 `nat-policy` 视图下建规则，动作写 `action source-nat easy-ip`",
+          "在 `ospf 1` 视图下敲 `easy-ip enable`",
+          "在 `vlan 10` 视图下敲 `nat enable`"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：注意区分华为路由器和 USG6000 防火墙的语法差异！华为 AR 路由器在接口下敲 `nat outbound 2000`，而新一代 USG6000 防火墙统一在全局 `nat-policy` 策略视图下按安全区域（source-zone trust → destination-zone untrust）配置 `action source-nat easy-ip`！",
+          "❌ 其他选项错在哪：",
+          "• A 错：`nat outbound 2000` 是华为 AR 系列路由器（而非 USG6000 防火墙）的接口 NAT 语法。",
+          "• C 错：OSPF 是动态路由视图，与 NAT 无关。",
+          "• D 错：二层 VLAN 视图不能配置三层 NAT 策略。"
+        ]
+      },
+      {
+        "id": "q8_8_1",
+        "lessonId": "L8_8",
+        "chapter": "ch8",
+        "title": "【第8章第8讲·真题1】某企业两台新对接的 OSPF 核心路由器建立邻居关系时，通过 `display ospf peer` 观察到邻居状态长时间反复卡死在 `ExStart` 或 `Exchange` 状态，始终无法进入 `Full`。最经典的根因是？",
+        "options": [
+          "两台路由器的接口速率都是千兆",
+          "两台路由器互联接口的 MTU 值不一致（例如一端开启了 MTU 检测且两端数值不同）或两台设备配了相同的 Router ID",
+          "没有在接口下开启 DHCP 服务",
+          "没有配置单臂路由"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：下午 OSPF 排错压轴题！Hello 协商通过后进入 `ExStart / Exchange` 交互 DD 报文阶段，如果两端接口 MTU 不匹配（且开启了 MTU 校验）或两端 Router ID 冲突，DD 协商就会彻底卡死在 `ExStart/Exchange` 进不了 `Full`！",
+          "❌ 其他选项错在哪：",
+          "• A 错：两端速率同为千兆是完全正常健康的状态。",
+          "• C 错：核心路由器互联口一般配静态 `/30` IP，绝不依赖 DHCP。",
+          "• D 错：路由器直连与单臂路由毫无关系。"
+        ]
+      },
+      {
+        "id": "q8_8_2",
+        "lessonId": "L8_8",
+        "chapter": "ch8",
+        "title": "【第8章第8讲·真题2】在下午案例分析中，遇到“某办公区所有电脑突然无法访问任何网站”的综合网络故障时，最科学、最不容易漏掉阅卷得分点的排查思路是？",
+        "options": [
+          "直接重装全公司 100 台电脑的 Windows 系统",
+          "严格遵循 OSI 七层模型“自下而上”逐层排查：物理层（网线/指示灯）→ 链路层（VLAN/Trunk/STP）→ 网络层（IP/网关/路由/NAT）→ 高层（ACL/防火墙/DNS）",
+          "先随意把核心交换机配置全部清空重敲",
+          "直接更换一台新的打印机"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：按 OSI 模型自下而上（1 物理 → 2 链路 → 3 网络 → 4~7 传输/应用）分层排查，既是真实机房最高效的方法，也是下午案例排错题按点踩分拿满分的黄金答题模板！",
+          "❌ 其他选项错在哪：",
+          "• A 错：全办公区集体断网显然是网络链路/设备故障，重装电脑系统既耗时又治标不治本。",
+          "• C 错：严禁未经定位盲目清空生产核心交换机配置，会引发灾难性全网事故。",
+          "• D 错：打印机与整个办公区访问网站毫无关系。"
+        ]
+      },
+      {
+        "id": "q8_8_3",
+        "lessonId": "L8_8",
+        "chapter": "ch8",
+        "title": "【第8章第8讲·真题3】在一道下午园区网规划拓扑题中，题目给出了以下 4 段连线距离：① 员工桌面到楼层配线间（65 米）；② 1 楼机房到 3 楼汇聚交换机（180 米）；③ 南校区中心机房到北校区机房（3.5 公里）。最优且最经济的传输介质选型依次是？",
+        "options": [
+          "单模光纤、超六类双绞线、多模光纤",
+          "超五类/六类双绞线（UTP）、多模光纤（MMF）、单模光纤（SMF）",
+          "全部使用普通五类双绞线",
+          "多模光纤、双绞线、同轴电缆"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：套用下午介质选型铁律——① ≤100 米办公桌面必选经济实惠的 Cat5e/Cat6 双绞线；② 100~550 米楼内短距骨干可选性价比高的多模光纤；③ 超过 550 米（3.5 公里跨校区）必须选用无模式色散的单模光纤！",
+          "❌ 其他选项错在哪：",
+          "• A 错：桌面拉单模光纤成本极高，180 米超过了双绞线 100 米极限，3.5 公里超过了万兆/千兆多模上限，全配反了！",
+          "• C 错：双绞线最长仅支持 100 米，180 米和 3.5 公里彻底不通。",
+          "• D 错：180 米不能用双绞线，且同轴电缆早已淘汰不能当 3.5 公里高速园区骨干。"
+        ]
+      },
+      {
+        "id": "q8_8_4",
+        "lessonId": "L8_8",
+        "chapter": "ch8",
+        "title": "【第8章第8讲·真题4】在下午机考连考考场实战中，针对第一科《基础知识》与第二科《应用技术》的时间分配策略，最有利于 50 岁考生稳妥双科过 45 分的做法是？",
+        "options": [
+          "在第一科死磕 120 分钟一秒不留，就算交卷前还在发呆也绝不提前交",
+          "第一科遇到卡壳难题先标记跳过，确保稳拿基础分并在满 90 分钟时交卷，将省下的 30 分钟顺延给第二科（共 150 分钟）从容审图和核查命令",
+          "第一科随便瞎蒙 30 分钟立刻强行交卷",
+          "只复习第二科案例题，完全放弃第一科选择题"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：连考规则规定第一科最短 90 分钟交卷、最长 120 分钟，省下的最多 30 分钟自动加到第二科！75 道单选 90 分钟完全够做，把宝贵的 30 分钟留给需要读拓扑图、算子网表、填命令的第二科，双科通关率最高！",
+          "❌ 其他选项错在哪：",
+          "• A 错：白白浪费可以把 30 分钟转给下午大题的连考红利。",
+          "• C 错：机考系统规定第一科不满 90 分钟根本不允许交卷，且瞎蒙极易上午不及格前功尽弃。",
+          "• D 错：软考两科必须同场均 ≥ 45 分才发证，偏废任何一科都拿不到证。"
+        ]
+      },
+      {
+        "id": "q8_8_5",
+        "lessonId": "L8_8",
+        "chapter": "ch8",
+        "title": "【第8章第8讲·真题5】下列关于软考下午华为配置命令填空题的“快速防错核查清单”，完全无误的是？",
+        "options": [
+          "OSPF `network` 后填正掩码（255.255.255.0），静态路由后填反掩码（0.0.0.255）",
+          "OSPF `network` 和 ACL 后必须填反掩码/通配符（如 `0.0.0.255`）；静态路由和接口 IP 后填正掩码（`255.255.255.0` 或 `24`）",
+          "华为所有命令后面全部统一填反掩码",
+          "华为所有命令后面全部统一填正掩码"
+        ],
+        "answer": 1,
+        "steps": [
+          "✅ 为什么选 B：这是下午写华为命令最致命也最容易 1 秒拿稳的铁律——“接口 IP、静态路由、DHCP 池”一律用正掩码（如 `255.255.255.0` 或 `24`）；“OSPF 宣告 `network`、ACL 规则”一律用反掩码/通配符（如 `0.0.0.255`）！",
+          "❌ 其他选项错在哪：",
+          "• A 错：把正掩码和反掩码的适用场景彻底颠倒了！",
+          "• C 错：接口 IP、静态路由如果填反掩码会直接报错。",
+          "• D 错：OSPF `network` 和 ACL 如果填正掩码同样直接报错或匹配全错！"
         ]
       },
       {
